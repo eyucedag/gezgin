@@ -1,0 +1,164 @@
+/**
+ * Navigation guard tests: real root/auth/tabs layouts, stub screens.
+ * Reproduces state transitions (signed out → needs profile → ready) without a backend.
+ */
+import { act, fireEvent, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
+import { renderRouter } from 'expo-router/testing-library';
+import { Pressable, Text } from 'react-native';
+import { create } from 'zustand';
+import { useAuthStore } from '../../auth/authStore';
+
+type ProfileState = { isPending: boolean; isError: boolean; error: null; data: { id: string } | null; refetch: () => void };
+const mockProfileStore = create<{ state: ProfileState }>(() => ({
+  state: { isPending: false, isError: false, error: null, data: null, refetch: () => undefined },
+}));
+
+jest.mock('../../profile/api', () => ({
+  useMyProfile: () => mockProfileStore((s) => s.state),
+}));
+jest.mock('../../auth/useAuthBootstrap', () => ({ useAuthBootstrap: () => undefined }));
+jest.mock('../../../lib/env', () => ({
+  env: { supabaseUrl: 'https://example.supabase.co', supabaseKey: 'sb_publishable_testtesttesttest', appEnv: 'development' },
+}));
+jest.mock('@expo-google-fonts/inter', () => ({
+  useFonts: () => [true],
+  Inter_400Regular: 1,
+  Inter_500Medium: 1,
+  Inter_600SemiBold: 1,
+  Inter_700Bold: 1,
+}));
+
+/* eslint-disable @typescript-eslint/no-require-imports */
+const RootLayout = require('../../../app/_layout').default;
+const AuthLayout = require('../../../app/(auth)/_layout').default;
+const TabsLayout = require('../../../app/(tabs)/_layout').default;
+const IndexRoute = require('../../../app/index').default;
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+const stub = (label: string) =>
+  function Stub() {
+    return <Text>{label}</Text>;
+  };
+
+function ProfileSetupStub() {
+  // Mirrors the real screen: save profile, then hand control back to the router.
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => {
+        mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+        ROUTE_AFTER_SAVE?.();
+      }}
+    >
+      <Text>profile-setup</Text>
+    </Pressable>
+  );
+}
+
+function CallbackStub() {
+  // Mirrors the real callback: exchange code → session, then router.replace('/').
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => {
+        useAuthStore.setState({ session: fakeSession });
+        mockProfileStore.setState((st) => ({ state: { ...st.state, isPending: true } }));
+        router.replace('/');
+      }}
+    >
+      <Text>callback</Text>
+    </Pressable>
+  );
+}
+
+let ROUTE_AFTER_SAVE: (() => void) | undefined;
+
+const routes = {
+  _layout: RootLayout,
+  index: IndexRoute,
+  '(auth)/_layout': AuthLayout,
+  '(auth)/welcome': stub('welcome'),
+  '(auth)/sign-in': stub('sign-in'),
+  '(auth)/sign-up': stub('sign-up'),
+  '(auth)/verify-email': stub('verify-email'),
+  '(auth)/forgot-password': stub('forgot-password'),
+  'reset-password': stub('reset-password'),
+  'profile-setup': ProfileSetupStub,
+  '(tabs)/_layout': TabsLayout,
+  '(tabs)/map': stub('map'),
+  '(tabs)/routes': stub('routes'),
+  '(tabs)/explore': stub('explore'),
+  '(tabs)/messages': stub('messages'),
+  '(tabs)/profile': stub('profile'),
+  notifications: stub('notifications'),
+  settings: stub('settings'),
+  'profile-edit': stub('profile-edit'),
+  'auth/callback': CallbackStub,
+  'legal/[doc]': stub('legal'),
+};
+
+const fakeSession = { user: { id: 'u1', email: 'a@test.invalid' } } as never;
+
+beforeEach(() => {
+  ROUTE_AFTER_SAVE = () => router.replace('/');
+  mockProfileStore.setState({ state: { isPending: false, isError: false, error: null, data: null, refetch: () => undefined } });
+  useAuthStore.setState({ initialized: true, session: null, recovery: false, pendingEmail: null });
+});
+
+describe('auth deep link flow', () => {
+  it('deep link → loading → profile setup → save → map', async () => {
+    await renderRouter(routes, { initialUrl: '/auth/callback?code=abc' });
+    await fireEvent.press(screen.getByText('callback'));
+    await act(async () => mockProfileStore.setState((st) => ({ state: { ...st.state, isPending: false, data: null } })));
+    expect(await screen.findByText('profile-setup')).toBeTruthy();
+    await fireEvent.press(screen.getByText('profile-setup'));
+    expect(await screen.findByText('map')).toBeTruthy();
+  });
+});
+
+describe('root navigation guards', () => {
+  it('signed out users land on welcome', async () => {
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen.getByText('welcome')).toBeTruthy();
+  });
+
+  it('signed-in users without a profile land on profile setup', async () => {
+    useAuthStore.setState({ session: fakeSession });
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen).toHavePathname('/profile-setup');
+  });
+
+  it('ready users land on the map tab', async () => {
+    useAuthStore.setState({ session: fakeSession });
+    mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen.getByText('map')).toBeTruthy();
+  });
+
+  it('moves from profile setup to the map after saving (no redirect loop)', async () => {
+    useAuthStore.setState({ session: fakeSession });
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen).toHavePathname('/profile-setup');
+    await fireEvent.press(screen.getByRole('button'));
+    expect(await screen.findByText('map')).toBeTruthy();
+    expect(screen).toHavePathname('/map');
+  });
+
+  it('signing out returns to welcome', async () => {
+    useAuthStore.setState({ session: fakeSession });
+    mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+    await renderRouter(routes, { initialUrl: '/' });
+    await act(async () => useAuthStore.setState({ session: null }));
+    expect(await screen.findByText('welcome')).toBeTruthy();
+  });
+
+  it('password recovery shows only the reset screen', async () => {
+    useAuthStore.setState({ session: fakeSession, recovery: true });
+    mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen).toHavePathname('/reset-password');
+  });
+});
+
+
