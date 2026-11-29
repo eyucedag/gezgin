@@ -18,6 +18,14 @@ Listede `gezgin://**` ve `exp://**` birlikte bulunmalı.
 ### 3. Projeyi indir
 Başlat menüsünden **PowerShell**'i aç ve komutları sırayla çalıştır. Kısa bir klasör yolu Windows'taki uzun dosya yolu sorunlarını önler.
 
+PowerShell varsayılan olarak betik çalıştırmaz (`running scripts is disabled on this system` hatası). Yalnızca kendi kullanıcın için yerel betiklere izin ver (`Y` ile onayla):
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+> Ayarı değiştirmek istemezsen komutlarda `npm.cmd`, `npx.cmd`, `pnpm.cmd` kullan.
+
 ```powershell
 npm install -g pnpm@10.28.0
 ```
