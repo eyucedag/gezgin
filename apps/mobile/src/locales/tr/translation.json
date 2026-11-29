@@ -1,0 +1,236 @@
+{
+  "common": {
+    "appName": "Gezgin",
+    "continue": "Devam et",
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "retry": "Tekrar dene",
+    "back": "Geri",
+    "close": "Kapat",
+    "loading": "Yükleniyor…",
+    "optional": "İsteğe bağlı",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "selected": "Seçili",
+    "notSelected": "Seçili değil"
+  },
+  "config": {
+    "missingTitle": "Uygulama yapılandırması eksik",
+    "missingBody": "Sunucu bağlantı bilgileri bulunamadı. Geliştirici için: apps/mobile/.env.local dosyasında EXPO_PUBLIC_SUPABASE_URL ve EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY değerlerini tanımlayın."
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    "network": "Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene.",
+    "invalidCredentials": "E-posta veya şifre hatalı.",
+    "emailNotConfirmed": "E-posta adresin henüz doğrulanmadı. Gelen kutunu kontrol et.",
+    "userAlreadyExists": "Bu e-posta adresiyle zaten bir hesap var.",
+    "weakPassword": "Bu şifre yeterince güçlü değil. Daha uzun veya farklı bir şifre dene.",
+    "rateLimited": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.",
+    "usernameTaken": "Bu kullanıcı adı alınmış.",
+    "linkInvalid": "Bağlantı geçersiz veya süresi dolmuş. Yeni bir bağlantı iste.",
+    "photoTooLarge": "Fotoğraf çok büyük. Lütfen başka bir fotoğraf seç.",
+    "photoPermissionDenied": "Fotoğraflarına erişim izni verilmedi. İzni cihaz ayarlarından açabilirsin."
+  },
+  "validation": {
+    "required": "Bu alan zorunlu.",
+    "email": { "invalid": "Geçerli bir e-posta adresi gir." },
+    "password": {
+      "tooShort": "Şifre en az 10 karakter olmalı.",
+      "tooLong": "Şifre en fazla 72 karakter olabilir.",
+      "mismatch": "Şifreler eşleşmiyor."
+    },
+    "consents": { "required": "Devam etmek için zorunlu onayları vermelisin." },
+    "username": {
+      "tooShort": "Kullanıcı adı en az 3 karakter olmalı.",
+      "tooLong": "Kullanıcı adı en fazla 30 karakter olabilir.",
+      "format": "Yalnızca İngilizce harf, rakam, alt çizgi ve nokta kullanılabilir. Nokta başta, sonda veya art arda olamaz.",
+      "reserved": "Bu kullanıcı adı kullanılamaz."
+    },
+    "displayName": { "tooLong": "Görünen ad en fazla 60 karakter olabilir." },
+    "bio": { "tooLong": "Hakkımda en fazla 1000 karakter olabilir." },
+    "travelStyles": { "required": "En az bir seyahat biçimi seç." }
+  },
+  "auth": {
+    "welcome": {
+      "title": "Yola birlikte çıkalım",
+      "body": "Kamp alanları, su kaynakları, rotalar ve gezgin dayanışması tek bir haritada.",
+      "signUp": "Hesap oluştur",
+      "signIn": "Giriş yap"
+    },
+    "signIn": {
+      "title": "Giriş yap",
+      "email": "E-posta",
+      "password": "Şifre",
+      "submit": "Giriş yap",
+      "forgot": "Şifremi unuttum",
+      "noAccount": "Hesabın yok mu? Hesap oluştur"
+    },
+    "signUp": {
+      "title": "Hesap oluştur",
+      "email": "E-posta",
+      "password": "Şifre",
+      "passwordHint": "En az 10 karakter.",
+      "passwordConfirm": "Şifre (tekrar)",
+      "consentsTitle": "Onaylar",
+      "consentTerms": "Kullanım Koşulları'nı okudum ve kabul ediyorum.",
+      "consentPrivacy": "KVKK Aydınlatma Metni'ni okudum.",
+      "consentTransfer": "Kişisel verilerimin, hizmetin barındırıldığı yurt dışındaki sunucularda (AB) işlenmesine açık rıza veriyorum.",
+      "readDocument": "Metni oku",
+      "submit": "Hesap oluştur",
+      "haveAccount": "Zaten hesabın var mı? Giriş yap"
+    },
+    "verify": {
+      "title": "E-postanı doğrula",
+      "body": "{{email}} adresine bir doğrulama bağlantısı gönderdik. Bağlantıya bu cihazdan dokunarak hesabını etkinleştir.",
+      "resend": "Bağlantıyı yeniden gönder",
+      "resent": "Yeni bağlantı gönderildi.",
+      "toSignIn": "Giriş ekranına dön"
+    },
+    "forgot": {
+      "title": "Şifremi unuttum",
+      "body": "Hesabına bağlı e-posta adresini gir. Şifreni yenilemen için bir bağlantı göndereceğiz.",
+      "submit": "Bağlantı gönder",
+      "sent": "Eğer bu adresle bir hesap varsa, şifre yenileme bağlantısı gönderildi."
+    },
+    "reset": {
+      "title": "Yeni şifre belirle",
+      "password": "Yeni şifre",
+      "passwordConfirm": "Yeni şifre (tekrar)",
+      "submit": "Şifreyi güncelle",
+      "done": "Şifren güncellendi."
+    },
+    "callback": {
+      "working": "Bağlantı doğrulanıyor…"
+    },
+    "signOut": "Çıkış yap"
+  },
+  "legal": {
+    "draftNotice": "TASLAK — Bu metin hukuki inceleme bekliyor ve nihai hâli değildir.",
+    "terms": {
+      "title": "Kullanım Koşulları",
+      "body": "Gezgin, gezginlerin bilgi ve deneyim paylaştığı bir topluluk platformudur.\n\n• Uygulamadaki bilgiler kaynaklarıyla birlikte sunulur. Resmî olmayan bilgiler açıkça belirtilir; kendi güvenliğin için her zaman yerel koşulları ve resmî kaynakları kontrol et.\n• Gezgin resmî bir acil yardım hizmeti değildir. Acil durumda 112'yi ara.\n• Paylaştığın içeriklerden sen sorumlusun. Başkalarının haklarını ihlal eden, yanıltıcı veya yasa dışı içerik paylaşma.\n• Topluluk kurallarını ihlal eden hesaplar kısıtlanabilir.\n• Hizmeti kullanmak için 18 yaşını doldurmuş olmalısın."
+    },
+    "privacy_notice": {
+      "title": "KVKK Aydınlatma Metni",
+      "body": "Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında hazırlanacaktır.\n\nİşlenen veriler (bu sürüm): e-posta adresi, şifrenin geri döndürülemez özeti, profil bilgilerin (kullanıcı adı, görünen ad, profil fotoğrafı, hakkımda, diller, seyahat biçimleri, ilgi alanları), verdiğin onaylar ve tarihleri.\n\nAmaç: hesabını oluşturmak ve yönetmek, hizmeti sunmak, güvenliği sağlamak.\n\nProfil fotoğraflarındaki konum bilgisi (EXIF) yüklenmeden önce cihazında silinir.\n\nHakların: verilerine erişme, düzeltme, silme ve itiraz etme. Veri sorumlusu ve iletişim bilgileri nihai metinde yer alacaktır."
+    },
+    "cross_border_transfer": {
+      "title": "Yurt Dışına Aktarım",
+      "body": "Gezgin'in sunucuları Avrupa Birliği'nde (Frankfurt) bulunan bir bulut sağlayıcısında barındırılmaktadır. Hesap ve profil verilerin bu sunucularda saklanır ve işlenir. Bu aktarım için açık rızan gereklidir. Rızanı geri çekmen hâlinde hesabını kullanmaya devam edemezsin; hesabını silebilirsin."
+    }
+  },
+  "profile": {
+    "setup": {
+      "title": "Gezgin profilini oluştur",
+      "subtitle": "Bu bilgiler profilinde görünür. Daha sonra değiştirebilirsin.",
+      "submit": "Profilimi oluştur"
+    },
+    "edit": { "title": "Profili düzenle", "submit": "Değişiklikleri kaydet", "saved": "Profilin güncellendi." },
+    "fields": {
+      "avatar": "Profil fotoğrafı",
+      "avatarChoose": "Fotoğraf seç",
+      "avatarChange": "Fotoğrafı değiştir",
+      "avatarRemove": "Fotoğrafı kaldır",
+      "username": "Kullanıcı adı",
+      "usernameHint": "Örnek: dag_gezgini. Küçük harf, rakam, _ ve . kullanılabilir.",
+      "usernameAvailable": "Kullanılabilir",
+      "usernameChecking": "Kontrol ediliyor…",
+      "displayName": "Görünen ad",
+      "bio": "Hakkımda",
+      "travelStyles": "Seyahat biçimin",
+      "languages": "Konuştuğun diller",
+      "interests": "İlgi alanların"
+    },
+    "joined": "{{date}} tarihinde katıldı",
+    "noBio": "Henüz bir şey yazılmamış.",
+    "editButton": "Profili düzenle",
+    "settingsButton": "Ayarlar"
+  },
+  "travelStyles": {
+    "tent": "Çadır",
+    "caravan": "Karavan",
+    "bicycle": "Bisiklet",
+    "motorcycle": "Motosiklet",
+    "car": "Otomobil",
+    "walking": "Yürüyüş",
+    "public_transport": "Toplu taşıma",
+    "hitchhiking": "Otostop",
+    "mixed": "Karma"
+  },
+  "interests": {
+    "nature": "Doğa",
+    "camping": "Kamp",
+    "hiking": "Yürüyüş",
+    "cycling": "Bisiklet",
+    "culture": "Kültür",
+    "history": "Tarih",
+    "local_food": "Yerel mutfak",
+    "crafts": "El sanatları",
+    "photography": "Fotoğrafçılık",
+    "volunteering": "Gönüllülük",
+    "sustainability": "Sürdürülebilir yaşam",
+    "remote_work": "Uzaktan çalışma"
+  },
+  "languages": {
+    "tr": "Türkçe",
+    "en": "İngilizce",
+    "de": "Almanca",
+    "fr": "Fransızca",
+    "es": "İspanyolca",
+    "it": "İtalyanca",
+    "nl": "Felemenkçe",
+    "pt": "Portekizce",
+    "ru": "Rusça",
+    "ar": "Arapça",
+    "fa": "Farsça",
+    "ku": "Kürtçe",
+    "el": "Yunanca",
+    "bg": "Bulgarca",
+    "ka": "Gürcüce",
+    "ja": "Japonca",
+    "zh": "Çince"
+  },
+  "tabs": {
+    "map": "Harita",
+    "routes": "Rotalarım",
+    "explore": "Keşfet",
+    "messages": "Mesajlar",
+    "profile": "Profil"
+  },
+  "comingSoon": {
+    "map": {
+      "title": "Harita yakında burada",
+      "body": "Kamp alanları, su kaynakları, doğa ve kültür noktaları ile acil yardım kısa yolu Aşama 2'de bu ekrana gelecek."
+    },
+    "routes": {
+      "title": "Rotaların yakında burada",
+      "body": "Rota planlama, yolculuk takibi ve çevrimdışı rotalar Aşama 3'te bu ekrana gelecek."
+    },
+    "explore": {
+      "title": "Keşfet yakında burada",
+      "body": "Gezginlerin keşifleri, blog yazıları ve paylaşılan rotalar Aşama 4'te bu ekrana gelecek."
+    },
+    "messages": {
+      "title": "Mesajlar yakında burada",
+      "body": "Gezginlerle mesajlaşma ve mesaj istekleri Aşama 5'te bu ekrana gelecek."
+    },
+    "notifications": {
+      "title": "Henüz bildirimin yok",
+      "body": "Konum başvurularının sonuçları ve diğer bildirimler Aşama 2'den itibaren burada görünecek."
+    }
+  },
+  "notifications": { "title": "Bildirimler", "open": "Bildirimleri aç" },
+  "settings": {
+    "title": "Ayarlar",
+    "appearance": "Görünüm",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "language": "Dil",
+    "languageOnlyTurkish": "Şu anda yalnızca Türkçe destekleniyor.",
+    "account": "Hesap",
+    "signedInAs": "{{email}} olarak giriş yapıldı",
+    "legal": "Yasal metinler",
+    "version": "Sürüm {{version}}"
+  }
+}

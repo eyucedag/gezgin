@@ -1,4 +1,29 @@
+# env
 .env
 .env.*
 !.env.example
+
+# deps / build
 node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# expo
+.expo/
+expo-env.d.ts
+apps/mobile/ios/
+apps/mobile/android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# supabase
+supabase/.branches/
+supabase/.temp/
+
+# misc
+.DS_Store
+*.log

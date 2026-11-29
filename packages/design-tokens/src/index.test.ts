@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { colors, contrastRatio, palette } from './index';
+
+const AA_TEXT = 4.5;
+const AA_LARGE = 3;
+
+describe('contrast', () => {
+  it('computes known ratios', () => {
+    expect(contrastRatio('#000000', '#FFFFFF')).toBeCloseTo(21, 1);
+    expect(contrastRatio('#FFFFFF', '#FFFFFF')).toBeCloseTo(1, 5);
+  });
+
+  for (const scheme of ['light', 'dark'] as const) {
+    const c = colors[scheme];
+    it(`${scheme}: body text meets AA on background and surface`, () => {
+      expect(contrastRatio(c.textPrimary, c.background)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.textPrimary, c.surface)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.textSecondary, c.background)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+    it(`${scheme}: primary button text meets AA`, () => {
+      expect(contrastRatio(c.textOnPrimary, c.primary)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+    it(`${scheme}: danger and accent usable for large text / icons`, () => {
+      expect(contrastRatio(c.danger, c.background)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.accent, c.background)).toBeGreaterThanOrEqual(AA_LARGE);
+    });
+  }
+
+  it('documents that sage is not a text color', () => {
+    expect(contrastRatio(palette.sage, palette.offWhite)).toBeLessThan(AA_LARGE);
+  });
+});

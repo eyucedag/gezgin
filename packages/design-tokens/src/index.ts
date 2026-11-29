@@ -1,0 +1,144 @@
+/**
+ * Gezgin design tokens — single source of truth.
+ * Values come from docs/DESIGN_SYSTEM.md (approved 2026-11-29).
+ * Do not change values without the project owner's approval.
+ */
+
+/** Raw UI palette. UI colors are never used as map category colors. */
+export const palette = {
+  forest: '#28483F',
+  sage: '#A3B5A2',
+  offWhite: '#F7F5EF',
+  sand: '#DED2BC',
+  terracotta: '#B96D50',
+  anthracite: '#293330',
+  slate: '#5B6662',
+  borderSubtle: '#E6E0D3',
+  success: '#2F7A4F',
+  warning: '#B7791F',
+  danger: '#B3261E',
+  info: '#2F6690',
+  white: '#FFFFFF',
+  // dark theme
+  darkBase: '#141A18',
+  darkSurface: '#1D2522',
+  darkRaised: '#26302C',
+  darkText: '#ECE8DF',
+  darkTextSecondary: '#A9B1AD',
+  darkBorder: '#34403B',
+  darkPrimary: '#8FB3A3',
+  darkAccent: '#D08B6E',
+  darkDanger: '#F2B8B5',
+  darkSuccess: '#7CC79A',
+} as const;
+
+export type ColorScheme = 'light' | 'dark';
+
+export interface SemanticColors {
+  background: string;
+  surface: string;
+  surfaceRaised: string;
+  surfaceMuted: string;
+  textPrimary: string;
+  textSecondary: string;
+  textOnPrimary: string;
+  border: string;
+  primary: string;
+  /** Accent: large text / icons only on light backgrounds (contrast ~3.6:1). */
+  accent: string;
+  selectedChip: string;
+  success: string;
+  warning: string;
+  danger: string;
+  info: string;
+}
+
+export const colors: Record<ColorScheme, SemanticColors> = {
+  light: {
+    background: palette.offWhite,
+    surface: palette.white,
+    surfaceRaised: palette.white,
+    surfaceMuted: palette.sand,
+    textPrimary: palette.anthracite,
+    textSecondary: palette.slate,
+    textOnPrimary: palette.offWhite,
+    border: palette.borderSubtle,
+    primary: palette.forest,
+    accent: palette.terracotta,
+    selectedChip: palette.sage,
+    success: palette.success,
+    warning: palette.warning,
+    danger: palette.danger,
+    info: palette.info,
+  },
+  dark: {
+    background: palette.darkBase,
+    surface: palette.darkSurface,
+    surfaceRaised: palette.darkRaised,
+    surfaceMuted: palette.darkRaised,
+    textPrimary: palette.darkText,
+    textSecondary: palette.darkTextSecondary,
+    textOnPrimary: palette.darkBase,
+    border: palette.darkBorder,
+    primary: palette.darkPrimary,
+    accent: palette.darkAccent,
+    selectedChip: palette.darkRaised,
+    success: palette.darkSuccess,
+    warning: '#E3B341',
+    danger: palette.darkDanger,
+    info: '#9CC3E6',
+  },
+};
+
+/**
+ * Map category color families (separate token family from UI colors).
+ * Used from Phase 2. `work` is reserved for v2.
+ */
+export const categoryColors = {
+  accommodation: { base: '#9A4A2E', tones: ['#7B3A24', '#B5603C', '#C2814F', '#8C6A4B'] },
+  travel_needs: { base: '#1E6FB0', tones: ['#13889A', '#2A8BD0', '#0F6E78', '#4F6FA8', '#5A86B5'] },
+  nature: { base: '#2E8540', tones: ['#1D5E2C', '#48A35A', '#5C8A2E', '#2F7D64'] },
+  culture: { base: '#B8860B', tones: ['#9C7410', '#CFA22A', '#A9821F', '#D6A93A'] },
+  work: { base: '#6B4C9A', tones: ['#563D80', '#8566B8', '#7A5AA6'] },
+  emergency: { base: '#C8102E', tones: ['#A50D25', '#E0313F'] },
+  travelerDiscovery: { base: '#9C2C77', tones: [] },
+} as const;
+
+export const spacing = { xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
+
+export const radius = { chip: 999, button: 12, card: 16, sheet: 24 } as const;
+
+export const fontSize = { xs: 12, sm: 14, md: 16, lg: 18, xl: 22, xxl: 28, display: 34 } as const;
+
+export const lineHeight = (size: number): number => Math.round(size * 1.45);
+
+export const fontFamily = {
+  regular: 'Inter_400Regular',
+  medium: 'Inter_500Medium',
+  semibold: 'Inter_600SemiBold',
+  bold: 'Inter_700Bold',
+} as const;
+
+export const motion = { fast: 150, normal: 200, slow: 250 } as const;
+
+/** Minimum touch target (pt). */
+export const minTouchTarget = 44;
+
+// ---- Contrast utilities (used by tests to guard token changes) ----
+
+const channel = (hex: string, offset: number): number => {
+  const v = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+  return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+};
+
+export const relativeLuminance = (hex: string): number => {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) throw new Error(`Invalid hex color: ${hex}`);
+  return 0.2126 * channel(hex, 1) + 0.7152 * channel(hex, 3) + 0.0722 * channel(hex, 5);
+};
+
+export const contrastRatio = (a: string, b: string): number => {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  const [hi, lo] = la > lb ? [la, lb] : [lb, la];
+  return (hi + 0.05) / (lo + 0.05);
+};

@@ -6,7 +6,7 @@ Bu dosya, yapay zekâ destekli geliştirme oturumlarında proje bağlamının ko
 Harita merkezli gezgin platformu (iOS + Android). Tam gereksinimler: `docs/PRODUCT_REQUIREMENTS.md`. Güncel durum ve açık kararlar: `docs/PROJECT_STATUS.md`.
 
 ## Mevcut aşama
-Aşama 0 **onaylandı** (2026-11-29). Kararlar: `docs/PROJECT_STATUS.md`. Aşama 1 planı onay bekliyor. Onay gelmeden Aşama 1 koduna başlama.
+Aşama 1 kodu tamamlandı; Supabase bağlantısı + cihaz testi bekleniyor. Kararlar ve test raporu: `docs/PROJECT_STATUS.md`. Aşama 2'ye onay almadan başlama.
 
 ## Dil kuralları
 - Kullanıcıyla iletişim ve dokümanlar: **Türkçe**
@@ -35,3 +35,14 @@ Aşama 0 **onaylandı** (2026-11-29). Kararlar: `docs/PROJECT_STATUS.md`. Aşama
 - Kesin konum istemciye yalnızca yetkiliyse gönderilir. Yaklaşık konum sunucuda üretilir.
 - Türkçe büyük/küçük harf için `tr-TR` yerel ayarı kullanılır.
 - `tile.openstreetmap.org` kullanılmaz (kullanım politikası).
+
+## Komutlar
+- `pnpm check` — tüm paketlerde typecheck + lint + test
+- `bash supabase/tests/run-local.sh` — migration + RLS testleri (Docker gerekmez)
+- Yeni Expo paketi: `cd apps/mobile && npx expo install <paket>` (bulut ortamında `EXPO_OFFLINE=1` gerekir)
+
+## Uygulama yapısı
+- Rotalar: `apps/mobile/src/app` (yalnızca ekran kompozisyonu). Özellik kodu: `src/features/<özellik>`. UI: `src/components/ui`
+- Sekmeler `expo-router/js-tabs` ile (tasarım kontrolü için native tabs değil)
+- Migration'lar değiştirilmez; yeni dosya eklenir. Enum/listeler `packages/shared/src/constants.ts` ile senkron olmalı (test bunu denetler)
+- Bulut oturumunda `docs.expo.dev` erişilemiyor: API'ler kurulu paketlerin tip tanımlarından doğrulanır (`apps/mobile/AGENTS.md`)

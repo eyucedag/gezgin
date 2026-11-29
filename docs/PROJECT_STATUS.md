@@ -3,26 +3,62 @@
 > Son güncelleme: 2026-11-29
 
 ## Mevcut aşama
-**Aşama 0 — Analiz ve Tasarım: ONAYLANDI (2026-11-29).**
+**Aşama 1 — Temel Altyapı: kod tamamlandı, Supabase bağlantısı ve cihaz testi bekleniyor.**
 
-Proje sahibi kararı: #16 takas v2'ye taşındı. Diğer tüm açık kararlarda aşağıdaki "Önerim" sütunu **kabul edildi**. Bu sütun artık geçerli karardır.
+Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 
-**Sıradaki:** Aşama 1 planı sunuldu, onay bekleniyor.
+### Aşama 1'de yapılanlar
+- pnpm monorepo: `apps/mobile`, `packages/shared`, `packages/design-tokens`, `supabase/`
+- Expo SDK 58, React Native 0.88, Expo Router (dosya tabanlı, `src/app`), TypeScript strict + `noUncheckedIndexedAccess`
+- Tasarım token'ları (açık/koyu tema, onaylı palet, kategori renk aileleri) ve kontrast testleri
+- Temel bileşenler: Text, Button, TextField, Chip, ChipGroup, Checkbox, Avatar, Screen, Loading/Empty/Error/Inline durumları
+- Türkçe i18n altyapısı (tüm metinler `locales/tr/translation.json` içinde)
+- Supabase istemcisi: PKCE, oturum AES-256-GCM ile şifreli (anahtar Keychain/Keystore'da)
+- Kayıt (KVKK onayları ile), e-posta doğrulama, giriş, şifre sıfırlama, derin bağlantı (`gezgin://auth/callback`)
+- Profil oluşturma ve düzenleme (kullanıcı adı müsaitlik kontrolü, fotoğraf: 1024 px'e küçültme + EXIF/GPS temizleme)
+- 5 alt sekme + bildirim butonu. Henüz gelmemiş bölümlerde dürüst "Aşama X'te gelecek" ekranları; sahte buton yok
+- Ayarlar: tema (sistem/açık/koyu), yasal metinler, çıkış
+- Veritabanı: `profiles`, `user_roles`, `consents`, `moderation_logs` (yalnızca ekleme), avatar bucket'ı, RLS + kolon bazlı yetkiler, rol atama RPC'leri
+- GitHub Actions CI: typecheck, lint, birim testleri, veritabanı testleri
+- EAS derleme profilleri (development / preview / production)
 
-Henüz uygulama kodu, veritabanı veya harici servis hesabı **yok**. Yalnızca dokümantasyon var.
-
-| Doküman | Durum |
+### Test raporu
+**Yapılan ve geçen testler (bu oturumda):**
+| Test | Sonuç |
 |---|---|
-| PRODUCT_REQUIREMENTS.md | Onaylandı |
-| ARCHITECTURE.md | Onaylandı |
-| DATABASE_SCHEMA.md | Mantıksal model onaylandı. SQL Aşama 1'de |
-| DESIGN_SYSTEM.md | Onaylandı |
-| SECURITY.md | Onaylandı |
-| ROADMAP.md | Onaylandı |
+| TypeScript (3 paket) | ✅ hatasız |
+| ESLint (expo config) | ✅ hatasız, uyarısız |
+| `packages/design-tokens` birim testleri (kontrast) | ✅ 8/8 |
+| `packages/shared` birim testleri (şemalar + DB/enum senkronu) | ✅ 11/11 |
+| `apps/mobile` birim testleri (şifreli depo, UTF-8, hata eşleme, i18n kapsamı, bileşenler) | ✅ 22/22 |
+| Veritabanı migration + RLS testleri (pgTAP, yerel PostgreSQL 16 + PostGIS) | ✅ 30/30 |
+| Android + iOS JS paketleme (`expo export`) | ✅ başarılı |
+| Yerel proje üretimi (`expo prebuild`): bundle id, şema, izinler | ✅ doğrulandı |
+| `expo-doctor` | ⚠️ 18/20; 2 kontrol ağ erişimi olmadığı için çalışamadı (sorun bulunmadı) |
 
-## Testler
-- Yapılan: yok (kod yok).
-- Doğrulanmamış varsayımlar: fiyatlar, sağlayıcı lisans koşulları, Türkiye acil numaraları ve renk kontrast değerleri (elle hesaplandı).
+**Yapılmamış testler:**
+- Gerçek Supabase projesine bağlantı ve migration uygulama (proje URL'si bekleniyor)
+- Uçtan uca kayıt → e-posta → profil akışı (gerçek Supabase gerekli)
+- iOS ve Android cihazda çalıştırma (development build + cihaz gerekli)
+- Gerçek AES-GCM şifreleme (yerel modül; testlerde taklit edildi, cihazda doğrulanacak)
+- Fotoğraf seçme/yükleme ve EXIF temizlemenin cihazda doğrulanması
+- Ekran okuyucu (VoiceOver/TalkBack) ve büyük yazı testleri
+- CI iş akışının GitHub'da ilk çalışması (gönderildikten sonra görülecek)
+
+### Bilinen sınırlamalar / bilinçli ertelemeler
+- Kullanıcı adı oluşturulduktan sonra değiştirilemez (taklit riskine karşı; ileride kontrollü değişiklik eklenebilir)
+- Misafir modu Aşama 2'de (harita gelince) eklenecek
+- Hesap silme ve veri dışa aktarma mağaza yayınından önce (Aşama 6'dan önce) eklenecek
+- CAPTCHA yayın öncesi eklenecek
+- Yasal metinler **TASLAK** ve uygulamada öyle işaretli; hukuki inceleme gerekli
+- Uygulama ikonu ve açılış ekranı Expo'nun varsayılanı; tasarım gerekiyor
+- Veritabanı tipleri elle yazıldı; Supabase bağlanınca otomatik üretilecek
+
+### Proje sahibinden beklenenler
+1. Supabase **proje URL'si** (`https://xxxx.supabase.co`). Publishable key alındı
+2. Supabase'de migration'ların uygulanması ve Auth ayarları (bkz. `supabase/README.md`)
+3. Expo hesabı (EAS ile cihaz derlemesi için)
+4. iPhone'da test için Apple Developer üyeliği (yıllık ~$99); Android için gerekmez
 
 ## Kararlar (2026-11-29'da kabul edildi)
 
@@ -52,7 +88,7 @@ Henüz uygulama kodu, veritabanı veya harici servis hesabı **yok**. Yalnızca 
 | 22 | Pilot bölge | Bir il / bir rota (ör. Likya Yolu) / tüm Türkiye | Tek bölge pilot |
 | 23 | Moderatörler | Yalnızca ekip · gönüllü topluluk moderatörleri | Başta ekip, sonra gönüllüler |
 | 24 | Kod deposu | — | ✅ github.com/eyucedag/gezgin |
-| 25 | Uygulama adı ve alan adı | "Gezgin Ekosistemi" geçici | Görünen ad "Gezgin", bundle id önerisi `com.eyucedag.gezgin` (teyit bekliyor). Alan adı sonra |
+| 25 | Uygulama adı ve alan adı | "Gezgin Ekosistemi" geçici | Görünen ad "Gezgin", bundle id `com.eyucedag.gezgin` (yayından önce değiştirilebilir, sonra değiştirilemez). Alan adı sonra |
 
 ## Bir sonraki adım
-Kararlar yanıtlanıp onay verildiğinde → Aşama 1 planı ayrıntılı olarak sunulacak, ardından kurulum başlayacak.
+Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (harita) planının sunulması.

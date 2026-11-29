@@ -1,0 +1,41 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { APP_ROLES, CONSENT_TYPES, INTERESTS, LANGUAGE_CODES, RESERVED_USERNAMES, TRAVEL_STYLES } from './constants';
+
+/** Guards against drift between packages/shared constants and SQL migrations. */
+const migrationsDir = join(__dirname, '../../../supabase/migrations');
+const sql = readdirSync(migrationsDir)
+  .filter((f) => f.endsWith('.sql'))
+  .sort()
+  .map((f) => readFileSync(join(migrationsDir, f), 'utf8'))
+  .join('\n');
+
+const quoted = (fragment: string) => [...fragment.matchAll(/'([a-z_0-9]+)'/g)].map((m) => m[1]);
+
+const enumValues = (name: string) => {
+  const m = sql.match(new RegExp(`create type public\\.${name} as enum \\(([^;]+)\\);`));
+  if (!m?.[1]) throw new Error(`enum ${name} not found`);
+  return quoted(m[1]);
+};
+
+const arrayAfter = (marker: string) => {
+  const start = sql.indexOf(marker);
+  if (start < 0) throw new Error(`marker not found: ${marker}`);
+  const open = sql.indexOf('array[', start);
+  const close = sql.indexOf(']', open);
+  return quoted(sql.slice(open, close));
+};
+
+describe('DB ↔ shared constants', () => {
+  it('enums match', () => {
+    expect(enumValues('app_role')).toEqual([...APP_ROLES]);
+    expect(enumValues('travel_style')).toEqual([...TRAVEL_STYLES]);
+    expect(enumValues('consent_type')).toEqual([...CONSENT_TYPES]);
+  });
+  it('allowed languages, interests and reserved usernames match', () => {
+    expect(arrayAfter('constraint profiles_languages_allowed')).toEqual([...LANGUAGE_CODES]);
+    expect(arrayAfter('constraint profiles_interests_allowed')).toEqual([...INTERESTS]);
+    expect(arrayAfter('function private.is_reserved_username')).toEqual([...RESERVED_USERNAMES]);
+  });
+});

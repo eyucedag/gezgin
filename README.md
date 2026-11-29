@@ -2,25 +2,59 @@
 
 Seyahat eden insanların ihtiyaçlarını karşılamasını, güvenilir bilgi paylaşmasını, becerilerini değerlendirmesini ve yerel topluluklarla ilişki kurmasını sağlayan harita merkezli bir mobil platform (iOS + Android).
 
-> **Durum:** Aşama 0 onaylandı, Aşama 1 planı onay bekliyor. Henüz çalışan kod yok. Ayrıntılar için [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+> **Durum:** Aşama 1 (temel altyapı) geliştirildi; Supabase bağlantısı ve cihaz testleri bekleniyor. Ayrıntılar: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+
+## Depo yapısı
+```
+apps/mobile/            Expo (SDK 58) + Expo Router uygulaması
+packages/shared/        Zod şemaları, sabitler (mobil + ileride web paneli)
+packages/design-tokens/ Renk, tipografi, boşluk token'ları + kontrast testleri
+supabase/               Migration'lar, RLS testleri (bkz. supabase/README.md)
+docs/                   Ürün, mimari, şema, tasarım, güvenlik, yol haritası
+```
+
+## Geliştirme
+Gereksinimler: Node 22+, pnpm 10.
+
+```bash
+pnpm install
+```
+
+```bash
+cp apps/mobile/.env.example apps/mobile/.env.local   # Supabase URL + publishable key
+```
+
+```bash
+pnpm check                          # typecheck + lint + birim testleri (tüm paketler)
+```
+
+```bash
+bash supabase/tests/run-local.sh    # veritabanı + RLS testleri
+```
+
+Uygulama **Expo Go'da çalışmaz** (yerel modüller kullanılıyor); bir *development build* gerekir:
+
+```bash
+cd apps/mobile && npx eas-cli@latest build --profile development --platform android
+```
+
+Kurulan uygulamayı geliştirme sunucusuna bağlamak için:
+
+```bash
+cd apps/mobile && npx expo start --dev-client
+```
 
 ## Dokümanlar
 | Dosya | İçerik |
 |---|---|
-| [docs/PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md) | Değerlendirme, kapsam, ekranlar, navigasyon, akışlar, moderasyon, çelişkiler |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Teknoloji yığını, harita/çevrimdışı stratejisi, riskler |
-| [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | ER diyagramı, tablolar, indeksler, RLS |
-| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Renkler, kategori paleti, tipografi, bileşenler |
+| [docs/PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md) | Değerlendirme, kapsam, ekranlar, navigasyon, akışlar, moderasyon |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Teknoloji yığını, harita/çevrimdışı strateji, riskler |
+| [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | ER diyagramı, tablolar, RLS |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Renkler, tipografi, bileşenler |
 | [docs/SECURITY.md](docs/SECURITY.md) | Güvenlik, gizlilik, KVKK/GDPR |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Aşamalar, bağımlılıklar, maliyetler |
-| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Güncel durum ve açık kararlar |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Aşamalar, maliyetler |
+| [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Güncel durum, testler, kararlar |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Değişiklik günlüğü |
-
-## Planlanan teknoloji (onay bekliyor)
-React Native + Expo (dev build) · TypeScript · Expo Router · Supabase (Postgres + PostGIS, Auth, Storage, Realtime, Edge Functions) · MapLibre · expo-sqlite · TanStack Query · Zustand · Zod · i18next.
-
-## Kurulum
-Aşama 1'de eklenecek. Ortam değişkenleri için `.env.example` dosyasına bakın.
 
 ## Harita atfı
 Harita verileri © OpenStreetMap katkıcıları (ODbL).
