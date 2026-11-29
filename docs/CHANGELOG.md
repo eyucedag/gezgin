@@ -16,6 +16,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - pgTAP RLS testleri + Docker gerektirmeyen yerel test betiği
 - GitHub Actions CI, EAS derleme profilleri
 #### Yapılandırma
+- `docs/TESTING_EXPO_GO.md`: Windows + Expo Go test rehberi (iPhone ve Android)
 - EAS projesi `@eyucedag/gezgin` bağlandı (`app.json` → `owner`, `extra.eas.projectId`); Android imza anahtarı Expo sunucusunda
 - Supabase projesi bağlandı (URL + publishable key `eas.json` içinde; ikisi de herkese açık değerlerdir)
 - Bulut geliştirme ortamı `gezgin` oluşturuldu: Supabase ve Expo adreslerine erişim, PostGIS/pgTAP kurulum betiği

@@ -57,12 +57,16 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 - Yasal metinler **TASLAK** ve uygulamada öyle işaretli; hukuki inceleme gerekli
 - Uygulama ikonu ve açılış ekranı Expo'nun varsayılanı; tasarım gerekiyor
 
+### Yayın öncesi geri alınacak test ayarları
+- Supabase Redirect URLs listesindeki `exp://**` (yalnızca Expo Go testleri için) kaldırılacak
+
 ### Proje sahibinden beklenenler
 1. ~~Supabase proje URL'si~~ ✅ alındı (2026-11-29), uygulama bağlandı. Bağlantı test edildi: Auth erişilebilir, "Confirm email" açık
 2. ~~Migration'ların uygulanması~~ ✅ 2026-11-29'da Management API ile uygulandı (0001–0004) ve canlıda doğrulandı
 3. ~~Auth ayarları~~ ✅ 2026-11-29'da doğrulandı (Redirect URL `gezgin://**`, min. şifre 10, e-posta doğrulama açık). Not: yerleşik e-posta servisi saatte 2 e-posta ile sınırlı; yayından önce SMTP gerekli
 4. ~~Expo hesabı~~ ✅ EAS projesi `@eyucedag/gezgin` oluşturuldu; ilk Android preview derlemesi başlatıldı
-5. iPhone'da test için Apple Developer üyeliği (yıllık ~$99); Android için gerekmez
+5. Windows bilgisayarda Expo Go ile test (iPhone + Android): `docs/TESTING_EXPO_GO.md`. Önce Supabase'e `exp://**` redirect URL'si eklenmeli
+6. iPhone'da test için Apple Developer üyeliği (yıllık ~$99); Android için gerekmez
 
 ## Kararlar (2026-11-29'da kabul edildi)
 

@@ -32,7 +32,7 @@ pnpm check                          # typecheck + lint + birim testleri (tüm pa
 bash supabase/tests/run-local.sh    # veritabanı + RLS testleri
 ```
 
-Uygulama **Expo Go'da çalışmaz** (yerel modüller kullanılıyor); bir *development build* gerekir:
+Aşama 1 Expo Go ile telefonda test edilebilir: [docs/TESTING_EXPO_GO.md](docs/TESTING_EXPO_GO.md). Harita (Aşama 2) ile birlikte *development build* gerekecek:
 
 ```bash
 cd apps/mobile && npx eas-cli@latest build --profile development --platform android

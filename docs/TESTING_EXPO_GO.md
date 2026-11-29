@@ -1,0 +1,92 @@
+# Telefonda Expo Go ile Test (Windows)
+
+> Aşama 1 için geçerlidir. Harita (Aşama 2) eklendiğinde Expo Go yetmeyecek; o zaman development build kullanılacak.
+
+## Bir kerelik hazırlık
+
+### 1. Supabase ayarı (test dönemi için)
+Supabase → **Authentication → URL Configuration → Redirect URLs** → **Add URL** → `exp://**` → Kaydet.
+Listede `gezgin://**` ve `exp://**` birlikte bulunmalı.
+
+> ⚠️ `exp://**` yalnızca Expo Go testleri içindir. **Mağaza yayınından önce kaldırılacak.**
+
+### 2. Bilgisayara programlar
+1. **Node.js LTS (22.x)**: https://nodejs.org → "Windows Installer (.msi)" → varsayılan ayarlarla kur.
+2. **Git**: https://git-scm.com/download/win → varsayılan ayarlarla kur.
+3. Bilgisayarı yeniden başlat (PATH ayarlarının yüklenmesi için).
+
+### 3. Projeyi indir
+Başlat menüsünden **PowerShell**'i aç ve komutları sırayla çalıştır. Kısa bir klasör yolu Windows'taki uzun dosya yolu sorunlarını önler.
+
+```powershell
+npm install -g pnpm@10.28.0
+```
+
+```powershell
+mkdir C:\dev; cd C:\dev
+```
+
+```powershell
+git clone https://github.com/eyucedag/gezgin.git
+```
+
+```powershell
+cd C:\dev\gezgin; pnpm install
+```
+
+### 4. Bağlantı bilgilerini yaz
+Bu değerler herkese açık (publishable) değerlerdir, gizli değildir:
+
+```powershell
+@'
+EXPO_PUBLIC_APP_ENV=development
+EXPO_PUBLIC_SUPABASE_URL=https://spbilqgtgtrvhyfdcdma.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_75MSnkT5FgyDB3LcIOQfwA_LUQXEZov
+'@ | Set-Content -Encoding utf8 C:\dev\gezgin\apps\mobile\.env.local
+```
+
+### 5. Expo hesabına giriş
+iPhone'da Expo Go'nun projeyi açması için bilgisayar ve Expo Go **aynı Expo hesabında** oturum açmış olmalıdır.
+
+```powershell
+cd C:\dev\gezgin\apps\mobile; npx expo login
+```
+
+### 6. Telefonlara Expo Go
+- iPhone: App Store → **Expo Go** → aç → aynı Expo hesabıyla giriş yap.
+- Android: Play Store → **Expo Go** → aç → aynı Expo hesabıyla giriş yap.
+
+## Her test oturumunda
+
+```powershell
+cd C:\dev\gezgin; git pull; pnpm install
+```
+
+```powershell
+cd C:\dev\gezgin\apps\mobile; npx expo start --go
+```
+
+- Windows Güvenlik Duvarı izin isterse **Özel ağlar** için izin ver.
+- Bilgisayar ve telefon **aynı Wi-Fi** ağında olmalı.
+- **iPhone:** Kamera uygulamasıyla terminaldeki QR kodu okut → Expo Go'da aç.
+- **Android:** Expo Go'yu aç → "Scan QR code" → QR kodu okut.
+- PowerShell penceresi açık kaldığı sürece uygulama çalışır. Kapatmak için `Ctrl + C`.
+
+## Test listesi
+1. Hesap oluştur (gerçek e-posta adresinle), KVKK onaylarını işaretle.
+2. Gelen e-postadaki bağlantıya **aynı telefondan** dokun. Expo Go açılmalı ve profil oluşturma ekranı gelmeli. Bu sırada `npx expo start` çalışıyor olmalı.
+3. Profili oluştur: fotoğraf, ad, seyahat biçimi.
+4. Profil sekmesini kontrol et, profili düzenle.
+5. Ayarlar → koyu tema → çıkış → tekrar giriş.
+6. "Şifremi unuttum" akışı (isteğe bağlı).
+
+> Supabase'in yerleşik e-posta servisi saatte yalnızca **2 e-posta** gönderebilir. E-posta gelmezse bir saat bekle.
+
+## Sık karşılaşılan sorunlar
+| Sorun | Çözüm |
+|---|---|
+| "Project is incompatible with this version of Expo Go" | Telefonda Expo Go'yu mağazadan güncelle |
+| "You need to be signed in…" (iPhone) | `npx expo login` ve Expo Go'da aynı hesap |
+| QR okutuluyor ama bağlanmıyor | Aynı Wi-Fi'da mısınız? Güvenlik duvarı izni? Olmazsa: `npx expo start --go --tunnel` |
+| E-posta bağlantısı uygulamayı açmıyor | Redirect URL listesinde `exp://**` var mı? Bağlantıya telefondan mı dokundun? |
+| `pnpm` bulunamadı | PowerShell'i kapatıp yeniden aç, gerekirse bilgisayarı yeniden başlat |
