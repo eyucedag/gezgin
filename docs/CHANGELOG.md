@@ -19,6 +19,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Supabase projesi bağlandı (URL + publishable key `eas.json` içinde; ikisi de herkese açık değerlerdir)
 - Bulut geliştirme ortamı `gezgin` oluşturuldu: Supabase ve Expo adreslerine erişim, PostGIS/pgTAP kurulum betiği
 
+#### Güvenlik
+- Canlı denetimde fark edildi: Supabase, `public` fonksiyonlarına `anon` için varsayılan çalıştırma izni veriyor. Migration 0004 ile rol/onay RPC'lerinden kaldırıldı ve yeni fonksiyonlar için varsayılan kapatıldı (fonksiyonlar zaten içeride kontrol yapıyordu, yani açık istismar edilebilir değildi)
+- Yerel test ortamı Supabase varsayılan izinlerini taklit edecek şekilde güncellendi, yeni yetki testleri eklendi (9 test)
+#### Veritabanı
+- Migration'lar 0001–0004 canlı projeye uygulandı (`supabase/scripts/apply-remote.sh`)
+- Veritabanı tipleri canlı projeden üretiliyor (`supabase/scripts/gen-types.sh`)
+
 #### Bağımlılıklar (hepsi ücretsiz / açık kaynak)
 - Planlananlara ek: `expo-file-system` (dosya okuma), `expo-crypto` (AES; `aes-js` yerine), `vitest` (paket testleri), `@types/node`
 - ESLint 9'a sabitlendi (ESLint 10, Expo lint eklentileriyle uyumsuz)

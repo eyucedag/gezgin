@@ -70,6 +70,14 @@
 ## 8. Uçtan Uca Şifreleme
 v1'de mesajlar sunucuda (Supabase, diskte şifreli) saklanır ve RLS ile korunur. E2EE bildirme/moderasyon, çoklu cihaz ve çevrimdışı senkronizasyonla çelişir ve karmaşıklığı ciddi biçimde artırır. Bu yüzden v1 dışı öneriyorum (açık karar).
 
-## 9. Denetim
+## 9. Kabul edilmiş Supabase güvenlik denetimi uyarıları
+Supabase Security Advisor (2026-11-29) 6 uyarı verdi: `anon/authenticated_security_definer_function_executable`. Bunlar bilinçli tasarım. Proje kuralı gereği rol, onay ve durum alanları yalnızca `SECURITY DEFINER` RPC'lerle değişir. Her fonksiyon çağıranı içeride kontrol eder (`auth.uid()`, `private.has_role('admin')`) ve bu kontroller pgTAP testleriyle doğrulanır.
+- `is_username_available`: misafirlerin de çağırması gerekir. Gizli profilleri de görebilmesi için definer'dır ve yalnızca true/false döner.
+- `assign_role`, `revoke_role`: yalnızca admin. `anon` çalıştırma izni kaldırıldı (migration 0004).
+- `record_consent`, `revoke_consent`: yalnızca kendi kaydı. `anon` izni kaldırıldı.
+
+Yeni bir RPC eklendiğinde bu liste güncellenir. `public` şemasındaki yeni fonksiyonlar varsayılan olarak `anon` tarafından çalıştırılamaz (migration 0004).
+
+## 10. Denetim
 - `moderation_logs` yalnızca ekleme yapılabilen bir tablodur. Rol değişiklikleri, kullanıcı yasaklamaları ve veri dışa aktarma istekleri de loglanır.
 - Yayın öncesinde Supabase Security Advisor ve RLS testleri çalıştırılır, bağımlılıklar `npm audit` ile taranır ve sırların repoya girip girmediği kontrol edilir (gitleaks).

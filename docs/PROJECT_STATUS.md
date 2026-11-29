@@ -31,14 +31,18 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 | `packages/design-tokens` birim testleri (kontrast) | ✅ 8/8 |
 | `packages/shared` birim testleri (şemalar + DB/enum senkronu) | ✅ 11/11 |
 | `apps/mobile` birim testleri (şifreli depo, UTF-8, hata eşleme, i18n kapsamı, bileşenler) | ✅ 22/22 |
-| Veritabanı migration + RLS testleri (pgTAP, yerel PostgreSQL 16 + PostGIS) | ✅ 30/30 |
+| Veritabanı migration + RLS testleri (pgTAP, yerel PostgreSQL 16 + PostGIS, Supabase varsayılan izinleri taklit ediliyor) | ✅ 39/39 |
+| Canlı Supabase: migration'lar (tekrar çalıştırmada atlanıyor) | ✅ |
+| Canlı Supabase, misafir anahtarıyla: profil okuma boş liste, kullanıcı adı kontrolü çalışıyor; profil ekleme, rol atama, roller/onaylar/loglar okuma **reddediliyor** | ✅ |
+| Canlı Supabase: tüm `public` tablolarında RLS açık, avatar bucket'ı hazır | ✅ |
+| Supabase Security Advisor | ⚠️ 6 uyarı. Bilinçli tasarım olarak kabul edildi (SECURITY.md §9) |
+| Veritabanı tipleri canlı veritabanından üretildi, uygulama bu tiplerle derleniyor | ✅ |
 | Android + iOS JS paketleme (`expo export`) | ✅ başarılı |
 | Yerel proje üretimi (`expo prebuild`): bundle id, şema, izinler | ✅ doğrulandı |
 | `expo-doctor` | ⚠️ 18/20; 2 kontrol ağ erişimi olmadığı için çalışamadı (sorun bulunmadı) |
 
 **Yapılmamış testler:**
-- Gerçek Supabase projesine bağlantı ve migration uygulama (proje URL'si bekleniyor)
-- Uçtan uca kayıt → e-posta → profil akışı (gerçek Supabase gerekli)
+- Uçtan uca kayıt → e-posta → profil akışı (gerçek e-posta adresi ve cihaz gerekli; sahte adresle deneme, Supabase'in e-posta limitlerini harcadığı için yapılmadı)
 - iOS ve Android cihazda çalıştırma (development build + cihaz gerekli)
 - Gerçek AES-GCM şifreleme (yerel modül; testlerde taklit edildi, cihazda doğrulanacak)
 - Fotoğraf seçme/yükleme ve EXIF temizlemenin cihazda doğrulanması
@@ -52,13 +56,13 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 - CAPTCHA yayın öncesi eklenecek
 - Yasal metinler **TASLAK** ve uygulamada öyle işaretli; hukuki inceleme gerekli
 - Uygulama ikonu ve açılış ekranı Expo'nun varsayılanı; tasarım gerekiyor
-- Veritabanı tipleri elle yazıldı; Supabase bağlanınca otomatik üretilecek
 
 ### Proje sahibinden beklenenler
 1. ~~Supabase proje URL'si~~ ✅ alındı (2026-11-29), uygulama bağlandı. Bağlantı test edildi: Auth erişilebilir, "Confirm email" açık
-2. Supabase'de migration'ların uygulanması (2026-11-29 kontrolü: **henüz uygulanmamış**) ve Auth ayarları (bkz. `supabase/README.md`)
-3. Expo hesabı (EAS ile cihaz derlemesi için)
-4. iPhone'da test için Apple Developer üyeliği (yıllık ~$99); Android için gerekmez
+2. ~~Migration'ların uygulanması~~ ✅ 2026-11-29'da Management API ile uygulandı (0001–0004) ve canlıda doğrulandı
+3. **Auth ayarları (proje sahibi yapacak):** Redirect URL `gezgin://**`, minimum şifre uzunluğu 10 (bu ayarlar buradan okunamıyor)
+4. Expo hesabı (EAS ile cihaz derlemesi için)
+5. iPhone'da test için Apple Developer üyeliği (yıllık ~$99); Android için gerekmez
 
 ## Kararlar (2026-11-29'da kabul edildi)
 
