@@ -35,7 +35,16 @@
       "expo-secure-store",
       [
         "expo-localization",
-        { "supportedLocales": { "ios": ["tr"], "android": ["tr"] } }
+        {
+          "supportedLocales": {
+            "ios": [
+              "tr"
+            ],
+            "android": [
+              "tr"
+            ]
+          }
+        }
       ],
       "expo-image",
       [
@@ -49,6 +58,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "owner": "eyucedag",
+    "extra": {
+      "eas": {
+        "projectId": "3791ee48-badd-41c9-982e-ab3d5990a5a7"
+      }
     }
   }
 }
