@@ -21,6 +21,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Supabase projesi bağlandı (URL + publishable key `eas.json` içinde; ikisi de herkese açık değerlerdir)
 - Bulut geliştirme ortamı `gezgin` oluşturuldu: Supabase ve Expo adreslerine erişim, PostGIS/pgTAP kurulum betiği
 
+#### Düzeltildi
+- Profil oluşturulduktan sonra cihazda "Maximum update depth exceeded" (Expo Router yönlendirme kuyruğu döngüsü). Neden: koruma kurallarının (Stack.Protected) yaptığı yönlendirme, `index` ekranındaki `Redirect` ve elle yapılan `router.replace` ile çakışıyordu. Çözüm: `index` yönlendirme ekranı kaldırıldı, harita sekmesi `(tabs)/index` oldu, durum değişince yalnızca koruma kuralları yönlendiriyor (`redirectTo` ile hedef açıkça belirtildi). Navigasyon geçişleri için 8 test eklendi.
+
 #### Güvenlik
 - Canlı denetimde fark edildi: Supabase, `public` fonksiyonlarına `anon` için varsayılan çalıştırma izni veriyor. Migration 0004 ile rol/onay RPC'lerinden kaldırıldı ve yeni fonksiyonlar için varsayılan kapatıldı (fonksiyonlar zaten içeride kontrol yapıyordu, yani açık istismar edilebilir değildi)
 - Yerel test ortamı Supabase varsayılan izinlerini taklit edecek şekilde güncellendi, yeni yetki testleri eklendi (9 test)

@@ -41,6 +41,10 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 | Yerel proje üretimi (`expo prebuild`): bundle id, şema, izinler | ✅ doğrulandı |
 | `expo-doctor` | ⚠️ 18/20; 2 kontrol ağ erişimi olmadığı için çalışamadı (sorun bulunmadı) |
 
+**Cihaz testi (proje sahibi, iPhone + Expo Go, 2026-11-29):**
+- ✅ Kayıt + KVKK onayları → doğrulama e-postası → bağlantıyla uygulamaya dönüş → profil oluşturma (veritabanında doğrulandı: profil, 3 onay, traveler rolü)
+- ❌→🔧 Profil kaydından sonra yönlendirme döngüsü. Düzeltildi, cihazda yeniden test bekleniyor
+
 **Yapılmamış testler:**
 - Uçtan uca kayıt → e-posta → profil akışı (gerçek e-posta adresi ve cihaz gerekli; sahte adresle deneme, Supabase'in e-posta limitlerini harcadığı için yapılmadı)
 - iOS ve Android cihazda çalıştırma (development build + cihaz gerekli)

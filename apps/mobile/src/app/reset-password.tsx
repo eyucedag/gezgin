@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { newPasswordSchema, type NewPasswordInput } from '@gezgin/shared';
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -21,8 +20,8 @@ export default function ResetPassword() {
     setError(null);
     try {
       await updatePassword(password);
+      // Leaving recovery flips the route guards; the router moves on by itself.
       useAuthStore.getState().setRecovery(false);
-      router.replace('/');
     } catch (e) {
       setError(errorKey(e));
     }

@@ -43,6 +43,7 @@ Aşama 1 kodu tamamlandı; Supabase bağlantısı + cihaz testi bekleniyor. Kara
 
 ## Uygulama yapısı
 - Rotalar: `apps/mobile/src/app` (yalnızca ekran kompozisyonu). Özellik kodu: `src/features/<özellik>`. UI: `src/components/ui`
-- Sekmeler `expo-router/js-tabs` ile (tasarım kontrolü için native tabs değil)
+- Sekmeler `expo-router/js-tabs` ile (tasarım kontrolü için native tabs değil). Harita sekmesi `(tabs)/index`
+- Oturum/profil durumuna göre yönlendirmeyi **yalnızca** kök `_layout.tsx` içindeki `Stack.Protected` + `redirectTo` yapar. Durum değişikliğinden sonra `Redirect` veya `router.replace` ekleme (yönlendirme döngüsüne yol açtı). Testler: `src/features/app/__tests__/navigation.test.tsx`
 - Migration'lar değiştirilmez; yeni dosya eklenir. Enum/listeler `packages/shared/src/constants.ts` ile senkron olmalı (test bunu denetler)
 - Bulut oturumunda `docs.expo.dev` erişilemiyor: API'ler kurulu paketlerin tip tanımlarından doğrulanır (`apps/mobile/AGENTS.md`)

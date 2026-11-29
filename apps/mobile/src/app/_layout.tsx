@@ -1,7 +1,7 @@
 import '../lib/i18n';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -71,6 +71,8 @@ function RootNavigator() {
   const inRecovery = !!session && recovery;
   const needsProfile = !!session && !recovery && profile.data === null;
   const ready = !!session && !recovery && !!profile.data;
+  // Where a blocked route sends the user. Explicit, so it never depends on route ordering.
+  const home: Href = signedOut ? '/welcome' : inRecovery ? '/reset-password' : needsProfile ? '/profile-setup' : '/';
 
   return (
     <Stack
@@ -80,21 +82,22 @@ function RootNavigator() {
         contentStyle: { backgroundColor: t.colors.background },
       }}
     >
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Protected guard={signedOut}>
-        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-      </Stack.Protected>
-      <Stack.Protected guard={inRecovery}>
-        <Stack.Screen name="reset-password" options={{ title: tr('auth.reset.title'), headerBackVisible: false }} />
-      </Stack.Protected>
-      <Stack.Protected guard={needsProfile}>
-        <Stack.Screen name="profile-setup" options={{ title: tr('profile.setup.title'), headerBackVisible: false }} />
-      </Stack.Protected>
-      <Stack.Protected guard={ready}>
+      {/* Navigation is driven only by these guards (no Redirects / manual replaces on state change).
+          When a guard flips, Expo Router sends the user to `home`. */}
+      <Stack.Protected guard={ready} redirectTo={home}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="notifications" options={{ title: tr('notifications.title') }} />
         <Stack.Screen name="settings" options={{ title: tr('settings.title') }} />
         <Stack.Screen name="profile-edit" options={{ title: tr('profile.edit.title') }} />
+      </Stack.Protected>
+      <Stack.Protected guard={needsProfile} redirectTo={home}>
+        <Stack.Screen name="profile-setup" options={{ title: tr('profile.setup.title'), headerBackVisible: false }} />
+      </Stack.Protected>
+      <Stack.Protected guard={inRecovery} redirectTo={home}>
+        <Stack.Screen name="reset-password" options={{ title: tr('auth.reset.title'), headerBackVisible: false }} />
+      </Stack.Protected>
+      <Stack.Protected guard={signedOut} redirectTo={home}>
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
       </Stack.Protected>
       <Stack.Screen name="auth/callback" options={{ headerShown: false }} />
       <Stack.Screen name="legal/[doc]" options={{ presentation: 'modal', title: '' }} />

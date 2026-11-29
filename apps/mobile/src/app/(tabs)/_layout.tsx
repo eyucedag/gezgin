@@ -42,7 +42,7 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: t.colors.surface, borderTopColor: t.colors.border },
       }}
     >
-      <Tabs.Screen name="map" options={{ title: tr('tabs.map'), tabBarIcon: icon(Map) }} />
+      <Tabs.Screen name="index" options={{ title: tr('tabs.map'), tabBarIcon: icon(Map) }} />
       <Tabs.Screen name="routes" options={{ title: tr('tabs.routes'), tabBarIcon: icon(Route) }} />
       <Tabs.Screen name="explore" options={{ title: tr('tabs.explore'), tabBarIcon: icon(Compass) }} />
       <Tabs.Screen name="messages" options={{ title: tr('tabs.messages'), tabBarIcon: icon(MessageCircle) }} />

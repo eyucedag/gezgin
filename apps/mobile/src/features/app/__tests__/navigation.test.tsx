@@ -33,7 +33,6 @@ jest.mock('@expo-google-fonts/inter', () => ({
 const RootLayout = require('../../../app/_layout').default;
 const AuthLayout = require('../../../app/(auth)/_layout').default;
 const TabsLayout = require('../../../app/(tabs)/_layout').default;
-const IndexRoute = require('../../../app/index').default;
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 const stub = (label: string) =>
@@ -76,7 +75,6 @@ let ROUTE_AFTER_SAVE: (() => void) | undefined;
 
 const routes = {
   _layout: RootLayout,
-  index: IndexRoute,
   '(auth)/_layout': AuthLayout,
   '(auth)/welcome': stub('welcome'),
   '(auth)/sign-in': stub('sign-in'),
@@ -86,7 +84,7 @@ const routes = {
   'reset-password': stub('reset-password'),
   'profile-setup': ProfileSetupStub,
   '(tabs)/_layout': TabsLayout,
-  '(tabs)/map': stub('map'),
+  '(tabs)/index': stub('map'),
   '(tabs)/routes': stub('routes'),
   '(tabs)/explore': stub('explore'),
   '(tabs)/messages': stub('messages'),
@@ -101,7 +99,8 @@ const routes = {
 const fakeSession = { user: { id: 'u1', email: 'a@test.invalid' } } as never;
 
 beforeEach(() => {
-  ROUTE_AFTER_SAVE = () => router.replace('/');
+  // Real profile-setup no longer navigates after saving; the guards do it.
+  ROUTE_AFTER_SAVE = undefined;
   mockProfileStore.setState({ state: { isPending: false, isError: false, error: null, data: null, refetch: () => undefined } });
   useAuthStore.setState({ initialized: true, session: null, recovery: false, pendingEmail: null });
 });
@@ -136,13 +135,21 @@ describe('root navigation guards', () => {
     expect(screen.getByText('map')).toBeTruthy();
   });
 
+  it('a stale manual replace after saving does not loop', async () => {
+    ROUTE_AFTER_SAVE = () => router.replace('/');
+    useAuthStore.setState({ session: fakeSession });
+    await renderRouter(routes, { initialUrl: '/' });
+    await fireEvent.press(screen.getByRole('button'));
+    expect(await screen.findByText('map')).toBeTruthy();
+  });
+
   it('moves from profile setup to the map after saving (no redirect loop)', async () => {
     useAuthStore.setState({ session: fakeSession });
     await renderRouter(routes, { initialUrl: '/' });
     expect(screen).toHavePathname('/profile-setup');
     await fireEvent.press(screen.getByRole('button'));
     expect(await screen.findByText('map')).toBeTruthy();
-    expect(screen).toHavePathname('/map');
+    expect(screen).toHavePathname('/');
   });
 
   it('signing out returns to welcome', async () => {
