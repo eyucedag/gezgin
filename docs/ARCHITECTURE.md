@@ -1,6 +1,6 @@
 # Gezgin Ekosistemi — Sistem Mimarisi
 
-> **Durum:** Aşama 0 taslağı. **Onay bekliyor.** Temel mimari, proje sahibinin onayı olmadan değiştirilmez.
+> **Durum:** Aşama 0 — **onaylandı (2026-11-29)**. Temel mimari, proje sahibinin onayı olmadan değiştirilmez.
 > Fiyat ve lisans bilgileri bilgi birikimime dayanıyor ve bu oturumda çevrimiçi doğrulanmadı. Her biri karar öncesinde sağlayıcının güncel sayfasından teyit edilmeli.
 
 ---

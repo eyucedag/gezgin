@@ -1,6 +1,6 @@
 # Gezgin Ekosistemi — Ürün Gereksinimleri (PRD)
 
-> **Durum:** Aşama 0 taslağı. **Onay bekliyor.** Bu dokümandaki kapsam ve kararlar proje sahibi onaylamadan kesinleşmiş sayılmaz.
+> **Durum:** Aşama 0 — **onaylandı (2026-11-29)**. Kapsam değişiklikleri yalnızca proje sahibinin onayıyla yapılır.
 > Son güncelleme: 2026-11-29
 
 ---

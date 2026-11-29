@@ -3,26 +3,30 @@
 > Son güncelleme: 2026-11-29
 
 ## Mevcut aşama
-**Aşama 0 — Analiz ve Tasarım: taslak tamamlandı, onay bekleniyor.**
+**Aşama 0 — Analiz ve Tasarım: ONAYLANDI (2026-11-29).**
+
+Proje sahibi kararı: #16 takas v2'ye taşındı. Diğer tüm açık kararlarda aşağıdaki "Önerim" sütunu **kabul edildi**. Bu sütun artık geçerli karardır.
+
+**Sıradaki:** Aşama 1 planı sunuldu, onay bekleniyor.
 
 Henüz uygulama kodu, veritabanı veya harici servis hesabı **yok**. Yalnızca dokümantasyon var.
 
 | Doküman | Durum |
 |---|---|
-| PRODUCT_REQUIREMENTS.md | Taslak, onay bekliyor |
-| ARCHITECTURE.md | Taslak, onay bekliyor |
-| DATABASE_SCHEMA.md | Mantıksal model taslağı, onay bekliyor |
-| DESIGN_SYSTEM.md | Öneri, onay bekliyor |
-| SECURITY.md | Taslak, onay bekliyor |
-| ROADMAP.md | Taslak, onay bekliyor |
+| PRODUCT_REQUIREMENTS.md | Onaylandı |
+| ARCHITECTURE.md | Onaylandı |
+| DATABASE_SCHEMA.md | Mantıksal model onaylandı. SQL Aşama 1'de |
+| DESIGN_SYSTEM.md | Onaylandı |
+| SECURITY.md | Onaylandı |
+| ROADMAP.md | Onaylandı |
 
 ## Testler
 - Yapılan: yok (kod yok).
 - Doğrulanmamış varsayımlar: fiyatlar, sağlayıcı lisans koşulları, Türkiye acil numaraları ve renk kontrast değerleri (elle hesaplandı).
 
-## Açık Kararlar (proje sahibi yanıtlayacak)
+## Kararlar (2026-11-29'da kabul edildi)
 
-| # | Karar | Seçenekler | Önerim |
+| # | Karar | Seçenekler | Karar |
 |---|---|---|---|
 | 1 | v1'in mağazaya çıkış dilimi | (a) Tüm v1 tek seferde · (b) v1.0 çekirdek + v1.1–1.3 | (b) |
 | 2 | Harita karo sağlayıcısı | OpenFreeMap · MapTiler · Stadia · kendi PMTiles | Geliştirmede OpenFreeMap/MapTiler, üretimde kendi PMTiles |
@@ -47,8 +51,8 @@ Henüz uygulama kodu, veritabanı veya harici servis hesabı **yok**. Yalnızca 
 | 21 | Supabase bölgesi + KVKK yurt dışı aktarım | AB (Frankfurt) + standart sözleşme · Türkiye'de kendi sunucusu | AB + hukuki süreç |
 | 22 | Pilot bölge | Bir il / bir rota (ör. Likya Yolu) / tüm Türkiye | Tek bölge pilot |
 | 23 | Moderatörler | Yalnızca ekip · gönüllü topluluk moderatörleri | Başta ekip, sonra gönüllüler |
-| 24 | Kod deposu | GitHub reposu adı/sahibi | — (bu oturumdaki dosyalar henüz hiçbir repoya gönderilmedi) |
-| 25 | Uygulama adı ve alan adı | "Gezgin Ekosistemi" geçici | Mağaza adı ve bundle id (`com.?.gezgin`) Aşama 1 öncesi gerekli |
+| 24 | Kod deposu | — | ✅ github.com/eyucedag/gezgin |
+| 25 | Uygulama adı ve alan adı | "Gezgin Ekosistemi" geçici | Görünen ad "Gezgin", bundle id önerisi `com.eyucedag.gezgin` (teyit bekliyor). Alan adı sonra |
 
 ## Bir sonraki adım
 Kararlar yanıtlanıp onay verildiğinde → Aşama 1 planı ayrıntılı olarak sunulacak, ardından kurulum başlayacak.

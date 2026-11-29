@@ -1,6 +1,6 @@
 # Gezgin Ekosistemi — Yol Haritası ve Maliyetler
 
-> **Durum:** Aşama 0 taslağı. **Onay bekliyor.**
+> **Durum:** Aşama 0 — **onaylandı (2026-11-29)**.
 
 ## 1. Aşamalar ve Bağımlılıklar
 

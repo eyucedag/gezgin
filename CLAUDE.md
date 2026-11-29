@@ -6,7 +6,7 @@ Bu dosya, yapay zekâ destekli geliştirme oturumlarında proje bağlamının ko
 Harita merkezli gezgin platformu (iOS + Android). Tam gereksinimler: `docs/PRODUCT_REQUIREMENTS.md`. Güncel durum ve açık kararlar: `docs/PROJECT_STATUS.md`.
 
 ## Mevcut aşama
-Aşama 0 tamamlandı, **onay bekleniyor**. Onay gelmeden Aşama 1 koduna başlama.
+Aşama 0 **onaylandı** (2026-11-29). Kararlar: `docs/PROJECT_STATUS.md`. Aşama 1 planı onay bekliyor. Onay gelmeden Aşama 1 koduna başlama.
 
 ## Dil kuralları
 - Kullanıcıyla iletişim ve dokümanlar: **Türkçe**

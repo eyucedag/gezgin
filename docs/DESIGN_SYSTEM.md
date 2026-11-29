@@ -1,6 +1,6 @@
 # Gezgin Ekosistemi — Tasarım Sistemi
 
-> **Durum:** Aşama 0 önerisi. **Onay bekliyor.** Onaylandıktan sonra token'lar `packages/design-tokens` içinde tek doğruluk kaynağı olur ve kendiliğinden değiştirilmez.
+> **Durum:** Aşama 0 — **onaylandı (2026-11-29)**. Token'lar `packages/design-tokens` içinde tek doğruluk kaynağı olur ve kendiliğinden değiştirilmez.
 
 ## 1. Karakter
 Modern, minimalist, organik, premium, harita odaklı. Haritada arayüz "geri çekilir": kartlar yarı saydam değil opak olur (gün ışığında okunabilirlik için), gölgeler yumuşak ve kısa tutulur, köşe yarıçapları ölçülü kalır.

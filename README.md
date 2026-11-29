@@ -2,7 +2,7 @@
 
 Seyahat eden insanların ihtiyaçlarını karşılamasını, güvenilir bilgi paylaşmasını, becerilerini değerlendirmesini ve yerel topluluklarla ilişki kurmasını sağlayan harita merkezli bir mobil platform (iOS + Android).
 
-> **Durum:** Aşama 0 (analiz ve tasarım). Henüz çalışan kod yok. Ayrıntılar için [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+> **Durum:** Aşama 0 onaylandı, Aşama 1 planı onay bekliyor. Henüz çalışan kod yok. Ayrıntılar için [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## Dokümanlar
 | Dosya | İçerik |

@@ -1,6 +1,6 @@
 # Gezgin Ekosistemi — Veritabanı Şeması
 
-> **Durum:** Aşama 0 taslağı (mantıksal model). **Onay bekliyor.** SQL migration'ları Aşama 1'de onaydan sonra yazılacak.
+> **Durum:** Aşama 0 mantıksal model — **onaylandı (2026-11-29)**. SQL migration'ları Aşama 1'de onaydan sonra yazılacak.
 > Postgres 15+ · PostGIS · pg_trgm · unaccent · tüm tablolarda RLS açık.
 
 ---

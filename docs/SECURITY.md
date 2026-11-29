@@ -1,6 +1,6 @@
 # Gezgin Ekosistemi — Güvenlik ve Gizlilik Mimarisi
 
-> **Durum:** Aşama 0 taslağı. **Onay bekliyor.** Bu doküman hukuki danışmanlık değildir. KVKK/GDPR uyumu için yayın öncesi bir uzman görüşü alınmalıdır.
+> **Durum:** Aşama 0 — **onaylandı (2026-11-29)**. Bu doküman hukuki danışmanlık değildir. KVKK/GDPR uyumu için yayın öncesi bir uzman görüşü alınmalıdır.
 
 ## 1. İlkeler
 1. **Varsayılan olarak reddet:** Her tabloda RLS açıktır. Politikası olmayan tabloya erişilemez.
