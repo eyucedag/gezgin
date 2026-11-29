@@ -71,11 +71,18 @@ cd C:\dev\gezgin; git pull; pnpm install
 ```
 
 ```powershell
-cd C:\dev\gezgin\apps\mobile; npx expo start --go
+cd C:\dev\gezgin; pnpm mobile
 ```
 
-- Windows Güvenlik Duvarı izin isterse **Özel ağlar** için izin ver.
-- Bilgisayar ve telefon **aynı Wi-Fi** ağında olmalı.
+`pnpm mobile`, sunucuyu doğru klasörden (`apps\mobile`) tünel ile başlatır. Elle başlatmak istersen **mutlaka `apps\mobile` içinden** çalıştır, kökten başlatılırsa `Unable to resolve "../../App"` hatası alınır:
+
+```powershell
+cd C:\dev\gezgin\apps\mobile; npx expo start --go --tunnel
+```
+
+- Tünel için bilgisayarda `npx expo login` ile giriş yapılmış olmalı.
+- Tünelsiz (aynı Wi-Fi) çalışmak için `--tunnel` olmadan başlat. Windows Güvenlik Duvarı izin isterse **Özel ağlar** için izin ver.
+- Tünelsiz modda bilgisayar ve telefon **aynı Wi-Fi** ağında olmalı (tünelde gerekmez).
 - **iPhone:** Kamera uygulamasıyla terminaldeki QR kodu okut → Expo Go'da aç.
 - **Android:** Expo Go'yu aç → "Scan QR code" → QR kodu okut.
 - PowerShell penceresi açık kaldığı sürece uygulama çalışır. Kapatmak için `Ctrl + C`.
@@ -95,6 +102,8 @@ cd C:\dev\gezgin\apps\mobile; npx expo start --go
 |---|---|
 | "Project is incompatible with this version of Expo Go" | Telefonda Expo Go'yu mağazadan güncelle |
 | "You need to be signed in…" (iPhone) | `npx expo login` ve Expo Go'da aynı hesap |
-| QR okutuluyor ama bağlanmıyor | Aynı Wi-Fi'da mısınız? Güvenlik duvarı izni? Olmazsa: `npx expo start --go --tunnel` |
+| QR okutuluyor ama bağlanmıyor ("taking much longer…") | Wi-Fi ağ profili "Özel" mi, Node.js güvenlik duvarında izinli mi? En kolayı: `pnpm mobile` (tünel) |
+| `Unable to resolve "../../App"` | Sunucu kök klasörden başlatılmış. `pnpm mobile` kullan veya `apps\mobile` içinden başlat |
+| `Couldn't create a signed tunnel URL… not logged in` | `npx expo login`, sonra `npx expo whoami` ile kontrol et |
 | E-posta bağlantısı uygulamayı açmıyor | Redirect URL listesinde `exp://**` var mı? Bağlantıya telefondan mı dokundun? |
 | `pnpm` bulunamadı | PowerShell'i kapatıp yeniden aç, gerekirse bilgisayarı yeniden başlat |
