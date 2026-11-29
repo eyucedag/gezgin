@@ -15,6 +15,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Migration'lar: temel yapı, profiller/roller/onaylar/denetim kaydı, avatar bucket'ı
 - pgTAP RLS testleri + Docker gerektirmeyen yerel test betiği
 - GitHub Actions CI, EAS derleme profilleri
+#### Yapılandırma
+- Supabase projesi bağlandı (URL + publishable key `eas.json` içinde; ikisi de herkese açık değerlerdir)
+- Bulut geliştirme ortamı `gezgin` oluşturuldu: Supabase ve Expo adreslerine erişim, PostGIS/pgTAP kurulum betiği
+
 #### Bağımlılıklar (hepsi ücretsiz / açık kaynak)
 - Planlananlara ek: `expo-file-system` (dosya okuma), `expo-crypto` (AES; `aes-js` yerine), `vitest` (paket testleri), `@types/node`
 - ESLint 9'a sabitlendi (ESLint 10, Expo lint eklentileriyle uyumsuz)

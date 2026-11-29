@@ -55,8 +55,8 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 - Veritabanı tipleri elle yazıldı; Supabase bağlanınca otomatik üretilecek
 
 ### Proje sahibinden beklenenler
-1. Supabase **proje URL'si** (`https://xxxx.supabase.co`). Publishable key alındı
-2. Supabase'de migration'ların uygulanması ve Auth ayarları (bkz. `supabase/README.md`)
+1. ~~Supabase proje URL'si~~ ✅ alındı (2026-11-29), uygulama bağlandı. Bağlantı test edildi: Auth erişilebilir, "Confirm email" açık
+2. Supabase'de migration'ların uygulanması (2026-11-29 kontrolü: **henüz uygulanmamış**) ve Auth ayarları (bkz. `supabase/README.md`)
 3. Expo hesabı (EAS ile cihaz derlemesi için)
 4. iPhone'da test için Apple Developer üyeliği (yıllık ~$99); Android için gerekmez
 
