@@ -10,10 +10,25 @@ Listede `gezgin://**` ve `exp://**` birlikte bulunmalı.
 
 > ⚠️ `exp://**` yalnızca Expo Go testleri içindir. **Mağaza yayınından önce kaldırılacak.**
 
-### 2. Bilgisayara programlar
-1. **Node.js LTS (22.x)**: https://nodejs.org → "Windows Installer (.msi)" → varsayılan ayarlarla kur.
-2. **Git**: https://git-scm.com/download/win → varsayılan ayarlarla kur.
+### 2. Bilgisayara programlar (hepsi D: diskine)
+1. **Node.js LTS (22.x)**: https://nodejs.org → "Windows Installer (.msi)". Kurulumda "Destination Folder" adımında **Change** → `D:\nodejs\`.
+2. **Git**: https://git-scm.com/download/win. "Select Destination Location" adımında `D:\Git`.
 3. Bilgisayarı yeniden başlat (PATH ayarlarının yüklenmesi için).
+4. npm ve pnpm'in dosyalarını da D: diskine yönlendir (PowerShell):
+
+```powershell
+npm config set prefix "D:\npm-global"; npm config set cache "D:\npm-cache"
+```
+
+```powershell
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";D:\npm-global", "User")
+```
+
+PowerShell'i kapatıp yeniden aç. pnpm paket deposu da D: diskinde olsun (proje ile aynı diskte olması kurulumu hızlandırır):
+
+```powershell
+npm install -g pnpm@10.28.0; pnpm config set store-dir "D:\pnpm-store"
+```
 
 ### 3. Projeyi indir
 Başlat menüsünden **PowerShell**'i aç ve komutları sırayla çalıştır. Kısa bir klasör yolu Windows'taki uzun dosya yolu sorunlarını önler.
@@ -27,11 +42,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 > Ayarı değiştirmek istemezsen komutlarda `npm.cmd`, `npx.cmd`, `pnpm.cmd` kullan.
 
 ```powershell
-npm install -g pnpm@10.28.0
-```
-
-```powershell
-mkdir C:\dev; cd C:\dev
+mkdir D:\dev; cd D:\dev
 ```
 
 ```powershell
@@ -39,7 +50,7 @@ git clone https://github.com/eyucedag/gezgin.git
 ```
 
 ```powershell
-cd C:\dev\gezgin; pnpm install
+cd D:\dev\gezgin; pnpm install
 ```
 
 ### 4. Bağlantı bilgilerini yaz
@@ -50,14 +61,14 @@ Bu değerler herkese açık (publishable) değerlerdir, gizli değildir:
 EXPO_PUBLIC_APP_ENV=development
 EXPO_PUBLIC_SUPABASE_URL=https://spbilqgtgtrvhyfdcdma.supabase.co
 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_75MSnkT5FgyDB3LcIOQfwA_LUQXEZov
-'@ | Set-Content -Encoding utf8 C:\dev\gezgin\apps\mobile\.env.local
+'@ | Set-Content -Encoding utf8 D:\dev\gezgin\apps\mobile\.env.local
 ```
 
 ### 5. Expo hesabına giriş
 iPhone'da Expo Go'nun projeyi açması için bilgisayar ve Expo Go **aynı Expo hesabında** oturum açmış olmalıdır.
 
 ```powershell
-cd C:\dev\gezgin\apps\mobile; npx expo login
+cd D:\dev\gezgin\apps\mobile; npx expo login
 ```
 
 ### 6. Telefonlara Expo Go
@@ -67,17 +78,17 @@ cd C:\dev\gezgin\apps\mobile; npx expo login
 ## Her test oturumunda
 
 ```powershell
-cd C:\dev\gezgin; git pull; pnpm install
+cd D:\dev\gezgin; git pull; pnpm install
 ```
 
 ```powershell
-cd C:\dev\gezgin; pnpm mobile
+cd D:\dev\gezgin; pnpm mobile
 ```
 
 `pnpm mobile`, sunucuyu doğru klasörden (`apps\mobile`) tünel ile başlatır. Elle başlatmak istersen **mutlaka `apps\mobile` içinden** çalıştır, kökten başlatılırsa `Unable to resolve "../../App"` hatası alınır:
 
 ```powershell
-cd C:\dev\gezgin\apps\mobile; npx expo start --go --tunnel
+cd D:\dev\gezgin\apps\mobile; npx expo start --go --tunnel
 ```
 
 - Tünel için bilgisayarda `npx expo login` ile giriş yapılmış olmalı.
