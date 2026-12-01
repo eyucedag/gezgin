@@ -26,6 +26,7 @@ Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler, yerler ve yö
 - Yönetici: haritaya uzun bas → yer ekleme formu; kartta "Arşivle"
 - Plan değişikliği: `@gorhom/bottom-sheet` + reanimated + gesture-handler yerine kendi kartımız (gesture-handler 3 ile uyumluluk cihazda doğrulanamıyordu; 3 bağımlılık daha az)
 - Testler: veritabanı 61/61, uygulama 47/47, paylaşılan 20/20; tarayıcıda işaret/küme çizimi ✅ (stil ikonlarıyla isim çakışması bulundu ve düzeltildi)
+- Değişiklik (proje sahibi geri bildirimi, 2026-12-01): harita altlığının kendi nokta ikonları (OpenStreetMap kamp alanı, kafe vb.) gizlendi; haritada yalnızca Gezgin'in doğrulanmış yerleri görünür
 - Yapılmadı: telefonda test (yer ekleme, kart, filtreler)
 
 ### 2a — Harita temeli: kod tamamlandı, cihazda test edildi

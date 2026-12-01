@@ -52,6 +52,9 @@ describe('map page', () => {
     expect(html).toContain(`href="${MAPLIBRE_ASSETS.css.url}" integrity="${MAPLIBRE_ASSETS.css.integrity}"`);
     expect(MAPLIBRE_ASSETS.js.url).toContain(`@${MAPLIBRE_ASSETS.version}/`);
   });
+  it('hides the base map points of interest', () => {
+    expect(buildMapHtml(cfg)).toContain("['source-layer'] === 'poi'");
+  });
   it('never uses the OSM Foundation tile servers', () => {
     expect(MAP_STYLE_URL).not.toContain('tile.openstreetmap.org');
     expect(buildMapHtml(cfg)).not.toContain('tile.openstreetmap.org');

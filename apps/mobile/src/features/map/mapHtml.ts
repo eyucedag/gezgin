@@ -94,7 +94,16 @@ export function buildMapHtml(config: MapPageConfig): string {
     }
   }
 
-  map.on('style.load', function () { styleReady = true; localizeLabels(); registerMarkers(); addLayers(); });
+  // Hide the base map's own points of interest (OSM campsites, cafés, stops…): only Gezgin's
+  // verified places are shown as places. Street, place and water names stay.
+  function hideBasePois() {
+    var layers = map.getStyle().layers || [];
+    for (var i = 0; i < layers.length; i++) {
+      if (layers[i]['source-layer'] === 'poi') map.setLayoutProperty(layers[i].id, 'visibility', 'none');
+    }
+  }
+
+  map.on('style.load', function () { styleReady = true; localizeLabels(); hideBasePois(); registerMarkers(); addLayers(); });
   map.once('load', function () { post({ type: 'ready' }); sendCamera(); });
 
   function sendCamera() {

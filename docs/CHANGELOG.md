@@ -10,6 +10,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Migration 0005: kategoriler, alt kategoriler, bilgi alanı tanımları, `places`, `place_sources`, `places_in_view`, `place_detail`, `admin_create_place`, `admin_archive_place` (22 yeni pgTAP testi)
 - Harita işaretleri (Lucide ikonlarından üretilir: `scripts/gen-marker-icons.mjs`), kümeleme, kategori paneli, alt kategori çipleri
 - Alttan açılan yer kartı (bağımlılıksız), yönetici yer ekleme formu ve arşivleme
+#### Değişti
+- Harita altlığının kendi nokta ikonları (OSM `poi` katmanları) gizlendi; yalnızca Gezgin yerleri görünür
 #### Kararlar
 - `admin01` yönetici; Acil Durum kategorisi pasif; bottom-sheet paketi yerine kendi bileşenimiz
 
