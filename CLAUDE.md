@@ -6,7 +6,7 @@ Bu dosya, yapay zekâ destekli geliştirme oturumlarında proje bağlamının ko
 Harita merkezli gezgin platformu (iOS + Android). Tam gereksinimler: `docs/PRODUCT_REQUIREMENTS.md`. Güncel durum ve açık kararlar: `docs/PROJECT_STATUS.md`.
 
 ## Mevcut aşama
-Aşama 2 devam ediyor (2a cihazda test edildi, 2b kodlandı). Parça sırası ve kararlar: `docs/PROJECT_STATUS.md`. Her parçadan sonra cihaz testi; sıradaki parçaya geçmeden önce kapsamı kısaca açıkla. Kararlar ve test raporu: `docs/PROJECT_STATUS.md`.
+Aşama 2 devam ediyor: harita, kategoriler/yerler, gezgin önerileri + moderasyon, bildirimler, hata bildirimi, fotoğraflar ve web yönetim sitesi kodlandı (web sitesi canlıda doğrulandı). Sıradaki: 2c (kaydetme, ziyaret, değerlendirme, güncel durum, hatalı bilgi bildirme, arama, yol tarifi). Parça sırası ve kararlar: `docs/PROJECT_STATUS.md`. Her parçadan sonra cihaz testi; sıradaki parçaya geçmeden önce kapsamı kısaca açıkla. Kararlar ve test raporu: `docs/PROJECT_STATUS.md`.
 
 ## Dil kuralları
 - Kullanıcıyla iletişim ve dokümanlar: **Türkçe**

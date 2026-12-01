@@ -27,14 +27,14 @@ Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yö
 - Acil Durum kategorisi de ertelendi (veritabanında pasif)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
 
-### Web yönetim sitesi: yayında (https://eyucedag.github.io/gezgin/), gerçek hesapla giriş testi bekleniyor
+### Web yönetim sitesi: yayında ve çalışıyor (https://eyucedag.github.io/gezgin/)
 - `apps/admin`: Vite + React + TypeScript; adres https://eyucedag.github.io/gezgin/ (hash yönlendirme, arama motorlarına kapalı, CSP)
 - Giriş: e-posta + şifre; yönetici olmayan hesap çıkış yaptırılır (asıl koruma veritabanı RLS)
 - Sayfalar: Özet, Başvurular (+ harita, mükerrerler, onay/düzeltme/ret), Düzeltme bekleyen, Fotoğraflar (+ onay/ret), Geri bildirimler (+ ekran görüntüsü, durum), Son işlemler (denetim kaydı)
 - Ortak kod: veritabanı tipleri ve konum çözücü `packages/shared`'e taşındı; Türkçe etiketler mobil çeviri dosyasından
 - Otomatik yayın: `.github/workflows/admin-pages.yml` (her `main` gönderiminde derle + yayınla)
 - Testler: tip kontrolü, 3 birim testi (i18n anahtarları, yönlendirme); Chromium'da giriş sayfası (yanlış şifre → Türkçe hata, CSP Supabase'i engellemiyor, telefon genişliğinde taşma yok) ve **test verisiyle taklit edilmiş** oturumla özet + başvuru detayı (harita, mükerrer, konum çözümü) ✅
-- Yapılmadı: gerçek yönetici hesabıyla giriş (GitHub Pages açılınca proje sahibi deneyecek)
+- ✅ Proje sahibi gerçek yönetici hesabıyla giriş yaptı, site çalışıyor (2026-12-01)
 - GitHub Pages proje sahibi tarafından açıldı; ilk yayın 2026-12-01'de başarılı (build + deploy). Site bu bulut ortamından açılamadığı için yayındaki sayfa buradan doğrulanmadı
 
 ### Fotoğraflar (konaklayanlar için): kod tamamlandı, cihaz testi bekleniyor
