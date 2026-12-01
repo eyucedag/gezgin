@@ -2,6 +2,7 @@ import { ATTRIBUTE_DEFS, OFFICIAL_SOURCE_KINDS, attributesFor, type SourceKind }
 import { BadgeCheck, ExternalLink, X } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { router } from 'expo-router';
 import { ActivityIndicator, Alert, Animated, Linking, PanResponder, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, InlineMessage, Text } from '../../components/ui';
@@ -12,6 +13,8 @@ import { categoryColor } from '../map/markers';
 import { useArchivePlace, usePlaceDetail, type PlaceDetail } from './api';
 import { CatalogIcon } from './CatalogIcon';
 import { PlacePhotos } from '../photos/PlacePhotos';
+import { PlaceActions } from './PlaceActions';
+import { ConditionSection, RatingSummary, ReviewSection } from './PlaceCommunity';
 import { distanceMeters, formatDistance } from './geo';
 
 type Snap = 'half' | 'full';
@@ -237,6 +240,10 @@ function PlaceBody({
         {distance ? <Text tone="secondary">{tr('place.distance', { distance })}</Text> : null}
       </View>
 
+      <RatingSummary placeId={place.id} />
+
+      <PlaceActions placeId={place.id} name={place.name} lat={place.lat} lng={place.lng} />
+
       {place.approximate ? <InlineMessage tone="secondary" text={tr('place.approximate')} /> : null}
 
       <Text tone={place.description ? 'primary' : 'secondary'}>{place.description || tr('place.noDescription')}</Text>
@@ -256,7 +263,11 @@ function PlaceBody({
         </View>
       ) : null}
 
+      <ConditionSection placeId={place.id} name={place.name} />
+
       <PlacePhotos placeId={place.id} placeName={place.name} />
+
+      <ReviewSection placeId={place.id} name={place.name} />
 
       <View style={{ gap: t.spacing.xs }}>
         <Text variant="heading">{tr('place.sources')}</Text>
@@ -290,6 +301,12 @@ function PlaceBody({
           </Text>
         ) : null}
       </View>
+
+      <Button
+        label={tr('placeReport.open')}
+        variant="ghost"
+        onPress={() => router.push({ pathname: '/place-report', params: { id: place.id, name: place.name } })}
+      />
 
       {isAdmin ? (
         <View style={{ gap: t.spacing.xs }}>

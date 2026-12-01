@@ -1,12 +1,12 @@
 # Proje Durumu
 
-> Son güncelleme: 2026-11-29
+> Son güncelleme: 2026-12-01
 
 ## Mevcut aşama
 **Aşama 1 — Temel Altyapı: TAMAMLANDI (2026-12-01).** Cihazda (iPhone, Expo Go) proje sahibi tarafından test edildi.
 
 ## Aşama 2 — Harita ve Konumlar (devam ediyor)
-Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yönetici yer ekleme → **2d+2e: gezgin önerileri + uygulama içi yönetim + bildirimler + hata bildirimi** → konaklayanlar için fotoğraf → web yönetim paneli (GitHub Pages) → 2c etkileşim/arama.
+Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yönetici yer ekleme → **2d+2e: gezgin önerileri + uygulama içi yönetim + bildirimler + hata bildirimi** → konaklayanlar için fotoğraf → web yönetim paneli (GitHub Pages) → **2c etkileşim/arama (kod tamamlandı)**.
 
 **Kararlar (2026-12-01):**
 - Harita filtresi: kategori seçilmeden hiçbir yer görünmez; yalnızca seçilen kategoriler (ve alt kategoriler) gösterilir; Gezgin Keşifleri tek başına tüm onaylı gezgin keşiflerini gösterir
@@ -26,6 +26,38 @@ Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yö
 - Haritadaki "Yönetici: …" ipucu yazısı kaldırıldı (proje sahibi isteği)
 - Acil Durum kategorisi de ertelendi (veritabanında pasif)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
+
+### 2c — Kaydetme, ziyaret, değerlendirme, güncel durum, hatalı bilgi, arama, yol tarifi: kod tamamlandı, cihaz testi bekleniyor
+- Veritabanı (migration 0008 + 0009, canlıya uygulandı):
+  - `saved_places` ve `visited_places`: yalnızca sahibi görür.
+  - `place_reviews`: kişi başı yer başına 1 değerlendirme (1–5 yıldız + metin), herkese açık, yazma yalnızca RPC ile.
+  - `place_condition_reports`: 14 gün geçerli.
+  - `place_reports`: hatalı bilgi bildirimi; yöneticilere bildirim gider.
+  - `search_places`: Türkçe harf ve büyük-küçük harf duyarsız (unaccent + trigram).
+  - `nearby_places`: 100 km içi.
+  - `places_by_ids`
+  - Hız sınırları: günde 30 değerlendirme, 20 durum bildirimi, 20 hatalı bilgi bildirimi.
+- **Gizlilik düzeltmesi (0009):** arama ve yakındaki yerler mesafeyi kesin konumdan hesaplıyordu. Yaklaşık konumlu yerlerde bu, gerçek noktanın üçgenlemeyle bulunmasına izin verirdi. Artık mesafe ve sıralama yuvarlanmış noktadan yapılıyor; pgTAP testi eklendi.
+- Bölge araması: Supabase Edge Function `geocode`, Photon'a ara sunucu olarak çalışıyor.
+  - Kullanıcının IP adresi ve arama metni doğrudan üçüncü tarafa gitmiyor.
+  - Yalnızca giriş yapmış kullanıcılar kullanabiliyor.
+  - Konum ~1 km yuvarlanarak gönderiliyor.
+  - Yayın: `supabase/scripts/deploy-function.sh geocode`.
+- Uygulama:
+  - Yer kartında Kaydet / Gittim / Yol tarifi / Paylaş, puan özeti, "Güncel durum" + "Durum bildir", değerlendirmeler + "Değerlendir/Düzenle/Sil", "Hatalı bilgi bildir".
+  - Yol tarifi: iOS'ta Apple Haritalar, Android'de Google Haritalar.
+  - Paylaş: yer adı + OpenStreetMap bağlantısı.
+  - Haritada arama düğmesi. Arama ekranı: Gezgin yerleri + bölgeler; boşken yakındaki yerler. Sonuca dokununca harita oraya gidiyor ve yer kartı açılıyor.
+  - Profilde "Kaydettiklerim" ve "Gittiğim yerler".
+  - Yönetimde "Hatalı bilgi bildirimleri" listesi ve detayı (haritada göster, çözüldü/kapat).
+- Web sitesi: "Hatalı bilgi" sayfası (liste, detay, mini harita, durum değiştirme); özette sayaç.
+- Testler: veritabanı 128/128, uygulama 59/59, paylaşılan 20/20, web 3/3, typecheck + lint temiz, web sitesi derleniyor.
+  - Canlıda misafir anahtarıyla: arama ve yakındaki yerler çalışıyor, hatalı bilgi bildirimleri okunamıyor ✅.
+  - `geocode` girişsiz isteği 401 ile reddediyor ✅.
+- Yapılmadı:
+  - Telefonda test.
+  - Giriş yapmış kullanıcıyla bölge araması. Photon bu bulut ortamından erişilemiyor ve test için gerçek oturum gerekiyor; ilk cihaz testinde doğrulanacak.
+- Bilinen sınırlama: kart her yer için 50 değerlendirmeyi gösteriyor (sayfalama yok). Değerlendirmeleri yöneticinin gizlemesi için arayüz henüz yok (`status = 'hidden'` alanı hazır).
 
 ### Web yönetim sitesi: yayında ve çalışıyor (https://eyucedag.github.io/gezgin/)
 - `apps/admin`: Vite + React + TypeScript; adres https://eyucedag.github.io/gezgin/ (hash yönlendirme, arama motorlarına kapalı, CSP)

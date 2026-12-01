@@ -1,6 +1,6 @@
 begin;
 \ir helpers.psql
-select plan(20);
+select plan(23);
 
 insert into auth.users (id, email) values
   ('00000000-0000-4000-8000-0000000000ad', 'admin@test.invalid'),
@@ -11,6 +11,7 @@ insert into public.user_roles (user_id, role) values ('00000000-0000-4000-8000-0
 select tests.as_user('00000000-0000-4000-8000-0000000000ad');
 select public.admin_create_place('Şelale Kampı', 'campsite', 30.50, 36.50, 'site_visit', 'Ziyaret');
 select public.admin_create_place('Çeşme', 'water', 30.51, 36.51, 'site_visit', 'Ziyaret');
+select public.admin_create_place('Yayla Evi', 'lodging', 30.5234, 36.5234, 'site_visit', 'Ziyaret', '', '{}'::jsonb, 'approximate');
 select public.admin_create_place('Gizli Mağara', 'cave', 30.52, 36.52, 'site_visit', 'Ziyaret', '', '{}'::jsonb, 'restricted');
 
 -- Saved / visited
@@ -60,7 +61,13 @@ select lives_ok($$ select public.admin_set_place_report_status((select id from p
 select tests.as_anon();
 select is((select name from public.search_places('selale')), 'Şelale Kampı', 'search ignores Turkish accents and case');
 select is((select count(*)::int from public.search_places('gizli')), 0, 'restricted places are not searchable');
-select is((select array_agg(name order by distance_m) from public.nearby_places(30.501, 36.501)), array['Şelale Kampı', 'Çeşme'], 'nearby places sorted by distance, restricted excluded');
+select is((select array_agg(name order by distance_m) from public.nearby_places(30.501, 36.501)), array['Şelale Kampı', 'Çeşme', 'Yayla Evi'], 'nearby places sorted by distance, restricted excluded');
+select is((select distance_m from public.nearby_places(30.52, 36.52) where name = 'Yayla Evi'), 0,
+  'approximate place distance is measured from the snapped point');
+select is((select (lng, lat)::text from public.search_places('yayla')), '(30.52,36.52)', 'search returns snapped coordinates');
+select tests.as_superuser();
+select is((select array_agg(name order by name collate "C") from public.places_by_ids(array(select id from public.places))), array['Yayla Evi', 'Çeşme', 'Şelale Kampı'],
+  'places_by_ids skips restricted places');
 
 select * from finish();
 rollback;

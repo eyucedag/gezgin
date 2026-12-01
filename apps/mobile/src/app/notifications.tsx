@@ -18,6 +18,8 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
     case 'photo_approved':
     case 'photo_rejected':
       return null;
+    case 'admin_new_place_report':
+      return p.reportId ? { pathname: '/admin/place-reports/[id]', params: { id: p.reportId } } : '/admin/place-reports';
     case 'admin_new_feedback':
       return p.feedbackId ? { pathname: '/admin/feedback/[id]', params: { id: p.feedbackId } } : '/admin/feedback';
     default:

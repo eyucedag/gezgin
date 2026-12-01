@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { InlineMessage, Screen, Text } from '../../components/ui';
 import { useFeedbackList } from '../../features/feedback/api';
+import { usePlaceReports } from '../../features/places/interactions';
 import { usePendingPhotos } from '../../features/photos/api';
 import { useSubmissionQueue } from '../../features/submissions/api';
 import { useTheme } from '../../theme';
@@ -48,11 +49,13 @@ export default function AdminHome() {
   const changes = useSubmissionQueue(['changes_requested']);
   const feedback = useFeedbackList('open');
   const photos = usePendingPhotos();
+  const reports = usePlaceReports('open');
   return (
     <Screen>
       <Row label={tr('admin.pending')} count={pending.data?.length ?? null} to={{ pathname: '/admin/submissions', params: { status: 'pending' } }} />
       <Row label={tr('admin.changes')} count={changes.data?.length ?? null} to={{ pathname: '/admin/submissions', params: { status: 'changes' } }} />
       <Row label={tr('admin.photosPending')} count={photos.data?.length ?? null} to="/admin/photos" />
+      <Row label={tr('admin.placeReports.open')} count={reports.data?.length ?? null} to="/admin/place-reports" />
       <Row label={tr('admin.feedbackOpen')} count={feedback.data?.length ?? null} to="/admin/feedback" />
       <InlineMessage tone="secondary" text={tr('admin.webNote')} />
     </Screen>

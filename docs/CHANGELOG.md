@@ -4,6 +4,15 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 2c — Etkileşim ve arama (2026-12-01)
+#### Eklendi
+- Migration 0008: kaydedilenler, gidilenler, değerlendirmeler, güncel durum bildirimleri (14 gün), hatalı bilgi bildirimleri (+ yönetici bildirimi), arama ve yakındaki yerler RPC'leri (23 pgTAP testi)
+- Supabase Edge Function `geocode` (Photon ara sunucusu, yalnızca giriş yapmış kullanıcılar) ve `supabase/scripts/deploy-function.sh`
+- Uygulama: yer kartında Kaydet/Gittim/Yol tarifi/Paylaş, puanlar, değerlendirmeler, güncel durum, hatalı bilgi bildirimi; arama ekranı (yerler + bölgeler + yakındakiler); Kaydettiklerim / Gittiğim yerler; yönetimde hatalı bilgi bildirimleri
+- Web sitesi: "Hatalı bilgi" sayfası
+#### Güvenlik
+- Migration 0009: arama/yakındaki yerler mesafeyi yaklaşık konumlu yerlerde yuvarlanmış noktadan hesaplıyor (kesin konum üçgenlemeyle bulunamaz); `places_by_ids`
+
 ### Harita filtresi (2026-12-01)
 #### Değişti
 - Kategori seçilmeden haritada yer gösterilmiyor; seçilen kategoriler gösteriliyor (proje sahibi kararı), ekranda ipucu

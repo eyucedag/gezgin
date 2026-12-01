@@ -58,6 +58,8 @@ export default function ProfileTab() {
       <TagList title={tr('profile.fields.interests')} items={p.interests.map((s) => tr(`interests.${s}`))} />
       <View style={{ gap: t.spacing.sm, marginTop: t.spacing.sm }}>
         <Button label={tr('profile.editButton')} variant="secondary" onPress={() => router.push('/profile-edit')} />
+        <Button label={tr('myPlaces.saved')} variant="secondary" onPress={() => router.push({ pathname: '/my-places', params: { kind: 'saved' } })} />
+        <Button label={tr('myPlaces.visited')} variant="secondary" onPress={() => router.push({ pathname: '/my-places', params: { kind: 'visited' } })} />
         <Button label={tr('profile.submissionsButton')} variant="secondary" onPress={() => router.push('/submissions')} />
         {isAdmin ? <Button label={tr('profile.adminButton')} onPress={() => router.push('/admin')} /> : null}
       </View>

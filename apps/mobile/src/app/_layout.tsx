@@ -92,6 +92,11 @@ function RootNavigator() {
         <Stack.Screen name="place-new" options={{ title: tr('place.new.title'), presentation: 'modal' }} />
         <Stack.Screen name="submissions" options={{ title: tr('submissions.title') }} />
         <Stack.Screen name="feedback" options={{ title: tr('feedback.title') }} />
+        <Stack.Screen name="place-review" options={{ title: tr('reviews.formTitle'), presentation: 'modal' }} />
+        <Stack.Screen name="place-condition" options={{ title: tr('conditions.formTitle'), presentation: 'modal' }} />
+        <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal' }} />
+        <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal' }} />
+        <Stack.Screen name="my-places" options={{ title: '' }} />
         <Stack.Screen name="admin" options={{ headerShown: false }} />
       </Stack.Protected>
       <Stack.Protected guard={needsProfile} redirectTo={home}>

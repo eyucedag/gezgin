@@ -1,11 +1,12 @@
 import { subcategoryBySlug } from '@gezgin/shared';
 import { router } from 'expo-router';
-import { Crosshair, LocateFixed, MapPinPlus, Minus, Plus } from 'lucide-react-native';
+import { Crosshair, LocateFixed, MapPinPlus, Minus, Plus, Search } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
 import { Button, IconButton, InlineMessage, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
+import { useMapFocus, type MapFocus } from '../../features/map/focusStore';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
@@ -51,6 +52,22 @@ export default function MapTab() {
     return () => clearTimeout(timer);
   }, [message, dismiss]);
 
+  // Focus requests from search / saved lists. Applied when they arrive (map ready) or once the map becomes ready.
+  const ready = useRef(false);
+  const applyFocus = useCallback((f: MapFocus | null) => {
+    if (!f) return;
+    setPicking(false);
+    mapRef.current?.flyTo(f.center, f.zoom);
+    setSelectedPlace(f.placeId ?? null);
+  }, []);
+  useEffect(
+    () =>
+      useMapFocus.subscribe((s) => {
+        if (s.pending && ready.current) applyFocus(useMapFocus.getState().take());
+      }),
+    [applyFocus],
+  );
+
   const flyToLocation = useCallback((loc: { lng: number; lat: number } | null) => {
     if (loc) mapRef.current?.flyTo([loc.lng, loc.lat], LOCATE_ZOOM);
   }, []);
@@ -91,9 +108,15 @@ export default function MapTab() {
         userLocation={location}
         places={visiblePlaces}
         longPressEnabled
-        onReady={() => setMapState('ready')}
+        onReady={() => {
+          ready.current = true;
+          setMapState('ready');
+          applyFocus(useMapFocus.getState().take());
+        }}
         onError={(e) => {
-          if (e.code !== 'runtime') setMapState('error');
+          if (e.code === 'runtime') return;
+          ready.current = false;
+          setMapState('error');
         }}
         onCameraChange={onCameraChange}
         onPlacePress={setSelectedPlace}
@@ -124,6 +147,15 @@ export default function MapTab() {
           <CategoryRail top={t.spacing.sm} />
 
           <View style={[styles.controls, { left: t.spacing.md, bottom: t.spacing.lg, gap: t.spacing.sm, display: picking ? 'none' : 'flex' }]}>
+            <IconButton
+              icon={Search}
+              label={tr('search.open')}
+              onPress={() => {
+                const from = location ? 'me' : 'map';
+                const [lng, lat] = location ? [location.lng, location.lat] : center.current;
+                router.push({ pathname: '/search', params: { lng: String(lng), lat: String(lat), from } });
+              }}
+            />
             <IconButton icon={Plus} label={tr('map.zoomIn')} onPress={() => mapRef.current?.zoomBy(1)} />
             <IconButton icon={Minus} label={tr('map.zoomOut')} onPress={() => mapRef.current?.zoomBy(-1)} />
             <IconButton

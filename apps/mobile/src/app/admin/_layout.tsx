@@ -31,6 +31,8 @@ export default function AdminLayout() {
       <Stack.Screen name="photo/[id]" options={{ title: tr('admin.photoDetail.title') }} />
       <Stack.Screen name="feedback/index" options={{ title: tr('admin.feedbackAll') }} />
       <Stack.Screen name="feedback/[id]" options={{ title: tr('admin.feedbackDetail.title') }} />
+      <Stack.Screen name="place-reports/index" options={{ title: tr('admin.placeReports.title') }} />
+      <Stack.Screen name="place-reports/[id]" options={{ title: tr('admin.placeReports.detailTitle') }} />
     </Stack>
   );
 }

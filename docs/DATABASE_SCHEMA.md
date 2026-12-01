@@ -166,6 +166,13 @@ Kısaltmalar: **PK** birincil anahtar · **FK** yabancı anahtar · **IX** indek
 
 **saved_places**: PK (`user_id`, `place_id`), `list_name text null`. **visited_places**: `id, user_id, place_id, visited_on, source` (`manual` | `journey`), `journey_id null`. Unique (`user_id`, `place_id`, `visited_on`).
 
+> **Uygulandı (2026-12-01, migration 0008–0009), plandan farklar:**
+> - `place_reviews`: `visited_on` yok, `updated_at` var. `status` değerleri: `published` | `hidden`. Yazma yalnızca `upsert_review` / `delete_my_review` ile.
+> - `place_reports`: `reason` enum (`closed_permanently` | `wrong_location` | `wrong_info` | `duplicate` | `dangerous` | `other`), `resolved_at` var. Durum yalnızca `admin_set_place_report_status` ile değişir (denetim kaydına yazılır).
+> - `saved_places`: `list_name` henüz yok.
+> - `visited_places`: PK (`user_id`, `place_id`), `visited_on`. `journey` bağlantısı rotalar aşamasında eklenecek.
+> - Okuma RPC'leri: `place_rating`, `review_authors`, `search_places`, `nearby_places`, `places_by_ids`. Mesafe ve koordinatlar her zaman `private.public_point` (yaklaşık yerlerde yuvarlanmış nokta) üzerinden.
+
 **admin_areas** (istatistik için): `id, country_code, level, name, geom geography(MultiPolygon)`. GIST indeksli, açık veriden içe aktarılır.
 
 ### 3.4 Rotalar ve yolculuklar

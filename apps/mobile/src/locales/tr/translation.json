@@ -260,7 +260,8 @@
       "admin_new_feedback": "Yeni geri bildirim ({{kind}})",
       "photo_approved": "\"{{name}}\" için gönderdiğin fotoğraf onaylandı.",
       "photo_rejected": "\"{{name}}\" için gönderdiğin fotoğraf reddedildi. Sebep: {{feedback}}",
-      "admin_new_photo": "Yeni fotoğraf onay bekliyor: \"{{name}}\""
+      "admin_new_photo": "Yeni fotoğraf onay bekliyor: \"{{name}}\"",
+      "admin_new_place_report": "Hatalı bilgi bildirimi: \"{{name}}\""
     }
   },
   "settings": {
@@ -479,6 +480,13 @@
       "start": "Yer ekle",
       "hint": "Haritayı kaydırarak artı işaretini eklemek istediğin noktaya getir.",
       "confirm": "Bu konuma ekle"
+    },
+    "actions": {
+      "save": "Kaydet",
+      "saved": "Kaydedildi",
+      "visited": "Gittim",
+      "directions": "Yol tarifi",
+      "share": "Paylaş"
     }
   },
   "submissions": {
@@ -521,7 +529,7 @@
     "changes": "Düzeltme beklenenler",
     "feedbackOpen": "Açık geri bildirimler",
     "feedbackAll": "Tüm geri bildirimler",
-    "webNote": "Bilgisayardan yönetim için web paneli bir sonraki adımda eklenecek.",
+    "webNote": "Bilgisayardan yönetim için web paneli: eyucedag.github.io/gezgin",
     "queueEmpty": "Bekleyen başvuru yok.",
     "submittedBy": "{{user}} · {{date}}",
     "unknownUser": "silinmiş kullanıcı",
@@ -560,6 +568,17 @@
       "reasonRequired": "Reddetmek için sebep yaz.",
       "stayed": "Yükleyen \"Burada konakladım\" beyanında bulundu.",
       "notAwaiting": "Bu fotoğraf artık onay beklemiyor."
+    },
+    "placeReports": {
+      "open": "Hatalı bilgi bildirimleri",
+      "title": "Hatalı bilgi bildirimleri",
+      "detailTitle": "Hatalı bilgi bildirimi",
+      "all": "Tümü",
+      "empty": "Bildirim yok.",
+      "noDetails": "Açıklama yazılmamış.",
+      "showOnMap": "Yeri haritada göster",
+      "placeGone": "Bu yer artık haritada değil (arşivlenmiş olabilir).",
+      "howTo": "Konum hatalıysa yeri arşivleyip doğru konumla yeniden ekleyebilirsin. İşin bitince bildirimi \"Çözüldü\" olarak işaretle."
     }
   },
   "photos": {
@@ -577,5 +596,82 @@
     "privacy": "Fotoğraf yüklenmeden önce küçültülür ve içindeki konum bilgisi silinir.",
     "send": "Fotoğrafı gönder",
     "sent": "Teşekkürler! Fotoğrafın yönetici onayından sonra görünecek."
+  },
+  "reviews": {
+    "title": "Değerlendirmeler",
+    "none": "Henüz değerlendirme yok",
+    "summary": "{{avg}} · {{count}} değerlendirme",
+    "summaryA11y": "5 üzerinden {{avg}}, {{count}} değerlendirme",
+    "empty": "İlk değerlendirmeyi sen yaz.",
+    "write": "Değerlendir",
+    "editMine": "Değerlendirmeni düzenle",
+    "formTitle": "Değerlendirme",
+    "ratingLabel": "Puanın",
+    "stars": "{{count}} yıldız",
+    "bodyLabel": "Yorumun",
+    "bodyHint": "Gittiğin zamanı, ulaşımı, dikkat edilmesi gerekenleri yazabilirsin.",
+    "publicNote": "Değerlendirmen kullanıcı adınla herkese açık görünür. Her yer için bir değerlendirme yazabilirsin; sonradan düzenleyebilirsin.",
+    "submit": "Kaydet",
+    "delete": "Değerlendirmeyi sil",
+    "deleteConfirm": "Değerlendirmen silinsin mi?",
+    "you": "Sen"
+  },
+  "conditions": {
+    "title": "Güncel durum",
+    "none": "Son 14 günde bildirilen bir durum yok.",
+    "report": "Durum bildir",
+    "formTitle": "Durum bildir",
+    "intro": "Şu an burada ne durumda? Bildirimin 14 gün boyunca diğer gezginlere görünür.",
+    "note": "Not",
+    "submit": "Bildir",
+    "expiryNote": "Durum bildirimleri 14 gün sonra kendiliğinden kalkar.",
+    "kinds": {
+      "open": "Açık / kullanılabilir",
+      "closed": "Kapalı",
+      "dry": "Su akmıyor",
+      "crowded": "Kalabalık",
+      "damaged": "Hasarlı / bakımsız",
+      "unsafe": "Güvenli değil",
+      "other": "Diğer"
+    }
+  },
+  "placeReport": {
+    "open": "Hatalı bilgi bildir",
+    "title": "Hatalı bilgi bildir",
+    "intro": "Bildirimin yöneticilere gider; inceleyip yer bilgisini düzeltirler.",
+    "details": "Açıklama",
+    "detailsHint": "Neyin yanlış olduğunu ve doğrusunu yaz (en az 10 karakter).",
+    "submit": "Gönder",
+    "sent": "Teşekkürler, bildirimin yöneticilere iletildi.",
+    "reasons": {
+      "closed_permanently": "Kalıcı olarak kapandı",
+      "wrong_location": "Konum yanlış",
+      "wrong_info": "Bilgiler yanlış",
+      "duplicate": "Mükerrer kayıt",
+      "dangerous": "Tehlikeli",
+      "other": "Diğer"
+    }
+  },
+  "search": {
+    "title": "Ara",
+    "open": "Yer veya bölge ara",
+    "label": "Yer veya bölge",
+    "placeholder": "Örn. Kaş, şelale, çeşme",
+    "places": "Gezgin yerleri",
+    "regions": "Bölgeler",
+    "noResults": "Sonuç bulunamadı.",
+    "regionsError": "Bölge araması şu an yapılamıyor.",
+    "nearMe": "Yakınındaki yerler",
+    "nearMap": "Harita merkezine yakın yerler",
+    "nearbyEmpty": "100 km içinde yer yok.",
+    "noLocation": "Konum bilinmiyor; yakındaki yerler gösterilemiyor.",
+    "attribution": "Bölge verileri: © OpenStreetMap katkıda bulunanlar (Photon)"
+  },
+  "myPlaces": {
+    "saved": "Kaydettiklerim",
+    "visited": "Gittiğim yerler",
+    "savedEmpty": "Henüz kaydettiğin yer yok. Yer kartındaki \"Kaydet\" ile ekleyebilirsin.",
+    "visitedEmpty": "Henüz \"Gittim\" olarak işaretlediğin yer yok.",
+    "openOnMap": "Haritada açar"
   }
 }

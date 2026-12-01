@@ -1,0 +1,61 @@
+import { INTERACTION_LIMITS } from '@gezgin/shared';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, View } from 'react-native';
+import { Button, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
+import { useDeleteReview, useMyPlaceState, useUpsertReview } from '../features/places/interactions';
+import { StarInput } from '../features/places/Stars';
+import { errorKey } from '../lib/errors';
+import { useTheme } from '../theme';
+
+export default function PlaceReview() {
+  const { id, name } = useLocalSearchParams<{ id: string; name?: string }>();
+  const mine = useMyPlaceState(id);
+  if (mine.isPending) return <LoadingState />;
+  // Keyed so the form starts from the saved review once it has loaded.
+  return <ReviewForm key={mine.data?.review ? 'edit' : 'new'} placeId={id} placeName={name ?? ''} initial={mine.data?.review ?? null} />;
+}
+
+function ReviewForm({ placeId, placeName, initial }: { placeId: string; placeName: string; initial: { rating: number; body: string } | null }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const upsert = useUpsertReview();
+  const remove = useDeleteReview();
+  const [rating, setRating] = useState(initial?.rating ?? 0);
+  const [body, setBody] = useState(initial?.body ?? '');
+  const error = upsert.error ?? remove.error;
+
+  const save = () => upsert.mutate({ placeId, rating, body: body.trim() }, { onSuccess: () => router.back() });
+  const confirmDelete = () =>
+    Alert.alert(tr('reviews.deleteConfirm'), undefined, [
+      { text: tr('common.cancel'), style: 'cancel' },
+      { text: tr('reviews.delete'), style: 'destructive', onPress: () => remove.mutate(placeId, { onSuccess: () => router.back() }) },
+    ]);
+
+  return (
+    <Screen>
+      {placeName ? <Text variant="heading">{placeName}</Text> : null}
+      <View style={{ gap: t.spacing.xs }}>
+        <Text variant="label" tone="secondary">
+          {tr('reviews.ratingLabel')}
+        </Text>
+        <StarInput value={rating} onChange={setRating} />
+      </View>
+      <TextField
+        label={`${tr('reviews.bodyLabel')} (${tr('common.optional')})`}
+        hint={tr('reviews.bodyHint')}
+        value={body}
+        onChangeText={setBody}
+        multiline
+        maxLength={INTERACTION_LIMITS.reviewBodyMax}
+      />
+      <Text variant="caption" tone="secondary">
+        {tr('reviews.publicNote')}
+      </Text>
+      {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
+      <Button label={tr('reviews.submit')} disabled={rating === 0} loading={upsert.isPending} onPress={save} />
+      {initial ? <Button label={tr('reviews.delete')} variant="danger" loading={remove.isPending} onPress={confirmDelete} /> : null}
+    </Screen>
+  );
+}

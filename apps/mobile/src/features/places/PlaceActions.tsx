@@ -1,0 +1,76 @@
+import { Bookmark, BookmarkCheck, CircleCheck, Navigation, Share2, type LucideIcon } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Linking, Platform, Pressable, Share, View } from 'react-native';
+import { InlineMessage, Text } from '../../components/ui';
+import { errorKey } from '../../lib/errors';
+import { useTheme } from '../../theme';
+import { directionsUrl, shareMessage } from './directions';
+import { useMyPlaceState, useToggleMyPlace } from './interactions';
+
+function Action({ icon: Icon, label, active, busy, onPress }: { icon: LucideIcon; label: string; active?: boolean; busy?: boolean; onPress: () => void }) {
+  const t = useTheme();
+  const color = active ? t.colors.textOnPrimary : t.colors.primary;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={active === undefined ? { busy } : { selected: active, busy }}
+      disabled={busy}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flex: 1,
+        minHeight: 64,
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: t.spacing.xxs,
+        paddingVertical: t.spacing.xs,
+        borderRadius: t.radius.card,
+        borderWidth: 1,
+        borderColor: active ? t.colors.primary : t.colors.border,
+        backgroundColor: active ? t.colors.primary : t.colors.surface,
+        opacity: pressed ? 0.85 : 1,
+      })}
+    >
+      {busy ? <ActivityIndicator color={color} /> : <Icon size={22} color={color} />}
+      <Text variant="caption" align="center" numberOfLines={1} style={{ color }}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+/** Save / visited / directions / share for a place. */
+export function PlaceActions({ placeId, name, lat, lng }: { placeId: string; name: string; lat: number; lng: number }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const mine = useMyPlaceState(placeId);
+  const save = useToggleMyPlace('saved');
+  const visit = useToggleMyPlace('visited');
+  const saved = mine.data?.saved ?? false;
+  const visited = mine.data?.visited ?? false;
+  const error = save.error ?? visit.error;
+
+  return (
+    <View style={{ gap: t.spacing.xs }}>
+      <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
+        <Action
+          icon={saved ? BookmarkCheck : Bookmark}
+          label={saved ? tr('place.actions.saved') : tr('place.actions.save')}
+          active={saved}
+          busy={mine.isPending || save.isPending}
+          onPress={() => save.mutate({ placeId, on: !saved })}
+        />
+        <Action
+          icon={CircleCheck}
+          label={tr('place.actions.visited')}
+          active={visited}
+          busy={mine.isPending || visit.isPending}
+          onPress={() => visit.mutate({ placeId, on: !visited })}
+        />
+        <Action icon={Navigation} label={tr('place.actions.directions')} onPress={() => void Linking.openURL(directionsUrl(Platform.OS, { lat, lng }))} />
+        <Action icon={Share2} label={tr('place.actions.share')} onPress={() => void Share.share({ message: shareMessage(name, { lat, lng }) })} />
+      </View>
+      {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
+    </View>
+  );
+}

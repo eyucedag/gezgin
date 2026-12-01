@@ -932,6 +932,17 @@ export type Database = {
           rating_count: number
         }[]
       }
+      places_by_ids: {
+        Args: { p_ids: string[] }
+        Returns: {
+          category: string
+          id: string
+          lat: number
+          lng: number
+          name: string
+          subcategory: string
+        }[]
+      }
       places_in_view: {
         Args: {
           max_lat: number
