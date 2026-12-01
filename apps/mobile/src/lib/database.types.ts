@@ -226,6 +226,66 @@ export type Database = {
         }
         Relationships: []
       }
+      place_photos: {
+        Row: {
+          caption: string | null
+          created_at: string
+          height: number
+          id: string
+          place_id: string
+          reject_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["photo_status"]
+          stayed_declared: boolean
+          storage_path: string
+          thumb_path: string
+          uploader_id: string | null
+          width: number
+        }
+        ComputedFields: never
+        Insert: {
+          caption?: string | null
+          created_at?: string
+          height: number
+          id?: string
+          place_id: string
+          reject_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["photo_status"]
+          stayed_declared: boolean
+          storage_path: string
+          thumb_path: string
+          uploader_id?: string | null
+          width: number
+        }
+        Update: {
+          caption?: string | null
+          created_at?: string
+          height?: number
+          id?: string
+          place_id?: string
+          reject_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["photo_status"]
+          stayed_declared?: boolean
+          storage_path?: string
+          thumb_path?: string
+          uploader_id?: string | null
+          width?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "place_photos_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       place_sources: {
         Row: {
           created_at: string
@@ -608,6 +668,10 @@ export type Database = {
         }
         Returns: string
       }
+      admin_review_photo: {
+        Args: { p_approve: boolean; p_photo_id: string; p_reason?: string }
+        Returns: undefined
+      }
       admin_review_submission: {
         Args: { p_action: string; p_feedback?: string; p_submission_id: string }
         Returns: string
@@ -728,6 +792,18 @@ export type Database = {
         }
         Returns: string
       }
+      submit_place_photo: {
+        Args: {
+          p_caption?: string
+          p_height: number
+          p_place_id: string
+          p_stayed: boolean
+          p_storage_path: string
+          p_thumb_path: string
+          p_width: number
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role:
@@ -752,6 +828,10 @@ export type Database = {
         | "submission_changes_requested"
         | "admin_new_submission"
         | "admin_new_feedback"
+        | "photo_approved"
+        | "photo_rejected"
+        | "admin_new_photo"
+      photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_sensitivity: "public" | "approximate" | "restricted"
       place_status: "published" | "hidden" | "archived" | "merged"
@@ -936,7 +1016,11 @@ export const Constants = {
         "submission_changes_requested",
         "admin_new_submission",
         "admin_new_feedback",
+        "photo_approved",
+        "photo_rejected",
+        "admin_new_photo",
       ],
+      photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],
       place_sensitivity: ["public", "approximate", "restricted"],
       place_status: ["published", "hidden", "archived", "merged"],

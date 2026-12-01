@@ -57,6 +57,7 @@ create function storage.foldername(name text) returns text[] language sql immuta
 $$;
 grant usage on schema storage to anon, authenticated, service_role;
 grant select, insert, update, delete on storage.objects to authenticated;
+grant select on storage.objects to anon; -- as on Supabase; RLS decides what is visible
 grant select on storage.buckets to anon, authenticated;
 grant execute on all functions in schema storage to anon, authenticated, service_role;
 
