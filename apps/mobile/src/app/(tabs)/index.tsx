@@ -1,5 +1,7 @@
+import { subcategoryBySlug } from '@gezgin/shared';
+import { router } from 'expo-router';
 import { LocateFixed, Minus, Plus } from 'lucide-react-native';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
 import { Button, IconButton, InlineMessage, Text } from '../../components/ui';
@@ -7,6 +9,12 @@ import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
+import { useIsAdmin, usePlacesInView } from '../../features/places/api';
+import { CategoryRail, SubcategoryChips } from '../../features/places/CategoryRail';
+import { applyFilters, usePlaceFilters } from '../../features/places/filterStore';
+import { quantizeBbox, type Bbox } from '../../features/places/geo';
+import { PlaceSheet } from '../../features/places/PlaceSheet';
+import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 
 const STATUS_MESSAGE: Partial<Record<LocationStatus, string>> = {
@@ -15,15 +23,26 @@ const STATUS_MESSAGE: Partial<Record<LocationStatus, string>> = {
   unavailable: 'map.location.unavailable',
 };
 
+const subcategoryCategory = (slug: string) => subcategoryBySlug(slug)?.category;
+
 export default function MapTab() {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
   const mapRef = useRef<MapViewHandle>(null);
   const [mapState, setMapState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [bbox, setBbox] = useState<Bbox | null>(null);
+  const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const { status, location, locate, requestPermission, dismiss } = useCurrentLocation();
+  const isAdmin = useIsAdmin();
+  const places = usePlacesInView(bbox);
+  const { categories, subcategories } = usePlaceFilters();
   const message = STATUS_MESSAGE[status];
 
-  // Hide location messages after a few seconds.
+  const visiblePlaces = useMemo(
+    () => applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory),
+    [places.data, categories, subcategories],
+  );
+
   useEffect(() => {
     if (!message) return;
     const timer = setTimeout(dismiss, 6000);
@@ -34,13 +53,24 @@ export default function MapTab() {
     if (loc) mapRef.current?.flyTo([loc.lng, loc.lat], LOCATE_ZOOM);
   }, []);
 
-  const onLocatePress = async () => flyToLocation(await locate());
-  const onAllow = async () => flyToLocation(await requestPermission());
+  const onCameraChange = useCallback((c: { zoom: number; bounds: Bbox }) => {
+    const next = quantizeBbox(c.bounds, c.zoom);
+    setBbox((prev) => (prev && prev.every((v, i) => v === next[i]) ? prev : next));
+  }, []);
+
+  const onLongPress = useCallback(
+    ([lng, lat]: [number, number]) => {
+      if (isAdmin) router.push({ pathname: '/place-new', params: { lng: String(lng), lat: String(lat) } });
+    },
+    [isAdmin],
+  );
 
   const retry = () => {
     setMapState('loading');
     mapRef.current?.reload();
   };
+
+  const filterEmpty = mapState === 'ready' && categories.length > 0 && places.isSuccess && visiblePlaces.length === 0;
 
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.background }}>
@@ -51,13 +81,18 @@ export default function MapTab() {
         initialZoom={DEFAULT_CAMERA.zoom}
         background={t.colors.background}
         userDotColor={t.colors.info}
+        clusterColor={t.colors.primary}
         language={i18n.language}
         userLocation={location}
+        places={visiblePlaces}
+        longPressEnabled={isAdmin}
         onReady={() => setMapState('ready')}
         onError={(e) => {
-          // Only a missing library/style blocks the map; runtime warnings (e.g. a tile) do not.
           if (e.code !== 'runtime') setMapState('error');
         }}
+        onCameraChange={onCameraChange}
+        onPlacePress={setSelectedPlace}
+        onLongPress={onLongPress}
       />
 
       {mapState === 'loading' ? (
@@ -80,13 +115,28 @@ export default function MapTab() {
 
       {mapState === 'ready' ? (
         <>
+          <SubcategoryChips top={t.spacing.sm} />
+          <CategoryRail top={t.spacing.sm} />
+
           <View style={[styles.controls, { left: t.spacing.md, bottom: t.spacing.lg, gap: t.spacing.sm }]}>
             <IconButton icon={Plus} label={tr('map.zoomIn')} onPress={() => mapRef.current?.zoomBy(1)} />
             <IconButton icon={Minus} label={tr('map.zoomOut')} onPress={() => mapRef.current?.zoomBy(-1)} />
-            <IconButton icon={LocateFixed} label={tr('map.locate')} busy={status === 'locating'} onPress={() => void onLocatePress()} />
+            <IconButton
+              icon={LocateFixed}
+              label={tr('map.locate')}
+              busy={status === 'locating'}
+              onPress={() => void locate().then(flyToLocation)}
+            />
           </View>
+
+          <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: t.spacing.lg, gap: t.spacing.xs }}>
+            {places.isError ? <InlineMessage tone="danger" text={tr(errorKey(places.error))} /> : null}
+            {filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
+            {isAdmin && !selectedPlace ? <InlineMessage tone="secondary" text={tr('place.addHint')} /> : null}
+          </View>
+
           {message ? (
-            <View style={{ position: 'absolute', top: t.spacing.md, left: t.spacing.md, right: t.spacing.md, gap: t.spacing.xs }}>
+            <View style={{ position: 'absolute', top: 64, left: t.spacing.md, right: 80, gap: t.spacing.xs }}>
               <InlineMessage tone="danger" text={tr(message)} />
               {status === 'blocked' ? (
                 <Button label={tr('map.location.openSettings')} variant="secondary" fullWidth={false} onPress={() => void Linking.openSettings()} />
@@ -96,7 +146,8 @@ export default function MapTab() {
         </>
       ) : null}
 
-      <LocationPermissionSheet visible={status === 'needsExplanation'} onAllow={() => void onAllow()} onClose={dismiss} />
+      <PlaceSheet placeId={selectedPlace} userLocation={location} isAdmin={isAdmin} onClose={() => setSelectedPlace(null)} />
+      <LocationPermissionSheet visible={status === 'needsExplanation'} onAllow={() => void requestPermission().then(flyToLocation)} onClose={dismiss} />
     </View>
   );
 }

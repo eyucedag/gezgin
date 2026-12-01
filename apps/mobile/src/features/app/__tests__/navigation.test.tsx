@@ -92,6 +92,7 @@ const routes = {
   notifications: stub('notifications'),
   settings: stub('settings'),
   'profile-edit': stub('profile-edit'),
+  'place-new': stub('place-new'),
   'auth/callback': CallbackStub,
   'legal/[doc]': stub('legal'),
 };

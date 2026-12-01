@@ -89,6 +89,7 @@ function RootNavigator() {
         <Stack.Screen name="notifications" options={{ title: tr('notifications.title') }} />
         <Stack.Screen name="settings" options={{ title: tr('settings.title') }} />
         <Stack.Screen name="profile-edit" options={{ title: tr('profile.edit.title') }} />
+        <Stack.Screen name="place-new" options={{ title: tr('place.new.title'), presentation: 'modal' }} />
       </Stack.Protected>
       <Stack.Protected guard={needsProfile} redirectTo={home}>
         <Stack.Screen name="profile-setup" options={{ title: tr('profile.setup.title'), headerBackVisible: false }} />

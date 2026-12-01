@@ -4,6 +4,16 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 2b — Kategoriler, yerler, yönetici yer ekleme (2026-12-01)
+#### Eklendi
+- Kategori kataloğu (`packages/shared/src/catalog.ts`) + SQL üretici (`scripts/gen-catalog-sql.mjs`) + senkron testi
+- Migration 0005: kategoriler, alt kategoriler, bilgi alanı tanımları, `places`, `place_sources`, `places_in_view`, `place_detail`, `admin_create_place`, `admin_archive_place` (22 yeni pgTAP testi)
+- Harita işaretleri (Lucide ikonlarından üretilir: `scripts/gen-marker-icons.mjs`), kümeleme, kategori paneli, alt kategori çipleri
+- Alttan açılan yer kartı (bağımlılıksız), yönetici yer ekleme formu ve arşivleme
+#### Kararlar
+- `admin01` yönetici; Acil Durum kategorisi pasif; bottom-sheet paketi yerine kendi bileşenimiz
+
+
 ### Aşama 2a — Harita temeli (2026-12-01)
 #### Eklendi
 - MapLibre GL JS (5.24.1, SRI ile) + WebView harita bileşeni; uygulama ↔ harita mesaj protokolü (Zod doğrulamalı)

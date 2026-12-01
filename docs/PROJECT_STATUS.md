@@ -6,7 +6,7 @@
 **Aşama 1 — Temel Altyapı: TAMAMLANDI (2026-12-01).** Cihazda (iPhone, Expo Go) proje sahibi tarafından test edildi.
 
 ## Aşama 2 — Harita ve Konumlar (devam ediyor)
-Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler ve yerler → 2c etkileşim/arama → 2d konum ekleme → 2e moderatör paneli → 2f yönetici yer ekleme aracı.
+Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler, yerler ve yönetici yer ekleme (2f öne çekildi) → 2c etkileşim/arama → 2d gezgin konum önerisi → 2e moderatör paneli.
 
 **Aşama 2 kararları (2026-12-01):**
 - Harita: **MapLibre GL JS, WebView içinde** (Expo Go'da çalışması için). Stil ve katmanlar MapLibre standardında; çevrimdışı harita (Aşama 3) için yerel MapLibre'ye geçilecek
@@ -14,7 +14,19 @@ Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler ve yerler → 
 - Gerçek yerleri proje sahibi **yönetici olarak elle ekleyecek** (toplu OSM içe aktarma yok, pilot bölge kararı gerekmiyor)
 - Şifre sıfırlamada 6 haneli kod: şimdilik yapılmayacak
 - **Acil yardım kutusu ertelendi** (proje sahibi kararı). Doğrulanmış bilgiler hazır: 112, 81 ilde tek acil çağrı numarası (kaynak: https://www.112.gov.tr/hakkimizda, 2026-12-01); web ihbar: https://ihbar.ng112.gov.tr (kaynak: https://www.icisleri.gov.tr, 2026-12-01)
+- `admin01` hesabına yönetici rolü verildi (2026-12-01, denetim kaydıyla)
+- Acil Durum kategorisi de ertelendi (veritabanında pasif)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
+
+### 2b — Kategoriler, yerler, yönetici yer ekleme: kod tamamlandı, cihaz testi bekleniyor
+- Katalog: 4 aktif kategori, 32 aktif alt kategori (İş ve Üretim v2, Acil ertelendi), kategoriye özel bilgi alanları; tek kaynak `packages/shared/src/catalog.ts`, SQL bundan üretiliyor
+- Veritabanı: `places` (PostGIS), `place_sources`; içilebilir su yalnızca resmî kaynakla (veritabanı kuralı); yaklaşık konumlar ~1 km yuvarlanıyor, kısıtlı yerler hiç gösterilmiyor
+- Harita: kategori renginde ikonlu işaretler, sayılı kümeler, sağda açılıp kapanan kategori paneli, alt kategori çipleri, filtre temizleme
+- Yer kartı: alttan açılan kart (sürükle: yarım/tam/kapat), doğrulama rozeti, uzaklık, bilgiler, kaynaklar
+- Yönetici: haritaya uzun bas → yer ekleme formu; kartta "Arşivle"
+- Plan değişikliği: `@gorhom/bottom-sheet` + reanimated + gesture-handler yerine kendi kartımız (gesture-handler 3 ile uyumluluk cihazda doğrulanamıyordu; 3 bağımlılık daha az)
+- Testler: veritabanı 61/61, uygulama 47/47, paylaşılan 20/20; tarayıcıda işaret/küme çizimi ✅ (stil ikonlarıyla isim çakışması bulundu ve düzeltildi)
+- Yapılmadı: telefonda test (yer ekleme, kart, filtreler)
 
 ### 2a — Harita temeli: kod tamamlandı, cihazda test edildi
 - Tam ekran harita (OpenFreeMap Liberty; koyu temada da açık kalır), Türkçe yer adları (`name:tr` → yerel ad)

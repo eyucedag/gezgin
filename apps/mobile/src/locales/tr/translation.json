@@ -29,7 +29,8 @@
     "usernameTaken": "Bu kullanıcı adı alınmış.",
     "linkInvalid": "Bağlantı geçersiz veya süresi dolmuş. Yeni bir bağlantı iste.",
     "photoTooLarge": "Fotoğraf çok büyük. Lütfen başka bir fotoğraf seç.",
-    "photoPermissionDenied": "Fotoğraflarına erişim izni verilmedi. İzni cihaz ayarlarından açabilirsin."
+    "photoPermissionDenied": "Fotoğraflarına erişim izni verilmedi. İzni cihaz ayarlarından açabilirsin.",
+    "forbidden": "Bu işlem için yetkin yok."
   },
   "validation": {
     "required": "Bu alan zorunlu.",
@@ -58,6 +59,19 @@
     },
     "travelStyles": {
       "required": "En az bir seyahat biçimi seç."
+    },
+    "url": {
+      "invalid": "Bağlantı https:// ile başlamalı."
+    },
+    "place": {
+      "nameTooShort": "Yer adı en az 2 karakter olmalı.",
+      "nameTooLong": "Yer adı en fazla 120 karakter olabilir.",
+      "subcategoryRequired": "Bir alt kategori seç.",
+      "descriptionTooLong": "Açıklama en fazla 2000 karakter olabilir.",
+      "sourceNameRequired": "Kaynak adını yaz.",
+      "attributeUnknown": "Bu bilgi bu kategori için geçerli değil.",
+      "attributeInvalid": "Geçersiz değer.",
+      "officialSourceRequired": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir."
     }
   },
   "auth": {
@@ -266,6 +280,171 @@
       "blocked": "Konum izni kapalı. Konumunu göstermek için cihaz ayarlarından izin ver.",
       "unavailable": "Konumun şu anda alınamadı. Açık alanda tekrar dene.",
       "openSettings": "Ayarları aç"
+    }
+  },
+  "categories": {
+    "accommodation": "Konaklama ve Kamp",
+    "travel_needs": "Yolculuk İhtiyaçları",
+    "nature": "Doğa ve Keşif",
+    "culture": "Kültür ve Yerel Yaşam",
+    "work": "İş ve Üretim",
+    "emergency": "Acil Durum ve Güvenlik"
+  },
+  "subcategories": {
+    "campsite": "Kamp alanı",
+    "caravan_park": "Karavan park alanı",
+    "wild_camping": "Doğa kampı",
+    "lodging": "Konaklama tesisi",
+    "alternative_lodging": "Alternatif konaklama",
+    "other_accommodation": "Diğer konaklama",
+    "water": "Su kaynağı",
+    "toilet": "Tuvalet",
+    "shower": "Duş",
+    "power": "Elektrik / şarj",
+    "waste": "Atık / geri dönüşüm",
+    "hygiene": "Temizlik / hijyen",
+    "internet": "İnternet / iletişim",
+    "aid_organization": "Yardım kurumu",
+    "hiking_trail": "Yürüyüş rotası",
+    "trekking": "Trekking / uzun yürüyüş",
+    "cycling_route": "Bisiklet rotası",
+    "summit": "Dağ / zirve",
+    "waterfall": "Şelale / akarsu",
+    "lake": "Göl / doğal su alanı",
+    "viewpoint": "Manzara noktası",
+    "cave": "Mağara / jeolojik oluşum",
+    "other_nature": "Diğer doğa keşfi",
+    "historic_building": "Tarihi yapı",
+    "archaeological_site": "Arkeolojik alan",
+    "museum": "Müze",
+    "traditional_settlement": "Geleneksel yerleşim",
+    "local_market": "Yerel pazar",
+    "crafts": "El sanatları",
+    "workshop_visit": "Üretici / atölye ziyareti",
+    "cultural_site": "Yerel kültür alanı",
+    "other_culture": "Diğer kültürel nokta",
+    "agriculture": "Tarım / hasat",
+    "livestock": "Hayvancılık",
+    "gardening": "Bahçe / peyzaj",
+    "construction": "İnşaat / bakım",
+    "crafts_work": "El işi / zanaat",
+    "tourism_work": "Turizm / konaklama işleri",
+    "gastronomy": "Gastronomi / mutfak",
+    "other_work": "Diğer üretim / çalışma"
+  },
+  "attributes": {
+    "fee": {
+      "label": "Ücret",
+      "options": {
+        "free": "Ücretsiz",
+        "low": "Düşük ücretli",
+        "paid": "Ücretli",
+        "unknown": "Bilinmiyor"
+      }
+    },
+    "potability": {
+      "label": "İçilebilirlik",
+      "options": {
+        "potable": "İçilebilir (resmî kaynak)",
+        "not_potable": "İçilemez",
+        "unknown": "Bilinmiyor"
+      }
+    },
+    "caravan_suitable": {
+      "label": "Karavana uygun",
+      "options": {
+        "true": "Evet",
+        "false": "Hayır"
+      }
+    },
+    "vehicle_access": {
+      "label": "Araçla erişim",
+      "options": {
+        "car": "Binek araçla",
+        "four_by_four": "4x4 ile",
+        "foot_only": "Yalnızca yaya",
+        "unknown": "Bilinmiyor"
+      }
+    },
+    "internet": {
+      "label": "İnternet",
+      "options": {
+        "none": "Yok",
+        "weak": "Zayıf",
+        "good": "İyi",
+        "unknown": "Bilinmiyor"
+      }
+    },
+    "season": {
+      "label": "Mevsimsel uygunluk"
+    },
+    "opening_hours": {
+      "label": "Çalışma saatleri"
+    }
+  },
+  "sourceKinds": {
+    "municipality": "Belediye",
+    "ministry": "Bakanlık",
+    "national_park": "Millî park yönetimi",
+    "tourism_authority": "Resmî turizm kuruluşu",
+    "cultural_institution": "Kültür kurumu",
+    "public_agency": "Kamu kurumu",
+    "open_data": "Açık veri",
+    "business": "İşletme beyanı",
+    "site_visit": "Yerinde ziyaret",
+    "traveler": "Gezgin deneyimi"
+  },
+  "verification": {
+    "official": "Resmî kaynak",
+    "moderator": "Gezgin ekibi ekledi",
+    "community": "Topluluk doğruladı",
+    "unverified": "Doğrulanmamış"
+  },
+  "filters": {
+    "title": "Filtreler",
+    "show": "Filtreleri göster",
+    "hide": "Filtreleri gizle",
+    "clear": "Filtreleri temizle",
+    "category": "{{name}} kategorisini göster",
+    "noResults": "Bu alanda seçili filtrelere uyan yer yok."
+  },
+  "place": {
+    "close": "Kartı kapat",
+    "expand": "Kartı genişlet",
+    "loading": "Yer bilgisi yükleniyor",
+    "notFound": "Bu yer artık görüntülenemiyor.",
+    "distance": "{{distance}} uzaklıkta",
+    "approximate": "Konum yaklaşıktır (hassas alan).",
+    "sources": "Bilgi kaynakları",
+    "openSource": "Kaynağı aç",
+    "details": "Bilgiler",
+    "lastVerified": "Son doğrulama: {{date}}",
+    "noDescription": "Açıklama eklenmemiş.",
+    "archive": "Arşivle (haritadan kaldır)",
+    "archiveConfirmTitle": "Bu yer haritadan kaldırılsın mı?",
+    "archiveConfirmBody": "Yer silinmez, arşivlenir. Kayıt denetim geçmişinde kalır.",
+    "archiveConfirm": "Kaldır",
+    "addHint": "Yönetici: yeni yer eklemek için haritaya uzun bas.",
+    "new": {
+      "title": "Yeni yer",
+      "coords": "Konum: {{lat}}, {{lng}}",
+      "name": "Yer adı",
+      "category": "Kategori",
+      "subcategory": "Alt kategori",
+      "description": "Açıklama",
+      "attributes": "Kategoriye özel bilgiler",
+      "notSet": "Belirtilmedi",
+      "sourceKind": "Bilgi kaynağı türü",
+      "sourceName": "Kaynak adı",
+      "sourceNameHint": "Örn. Muğla Büyükşehir Belediyesi, 'Kendi ziyaretim (Ekim 2026)'",
+      "sourceUrl": "Kaynak bağlantısı (https)",
+      "sensitivity": "Konum paylaşımı",
+      "sensitivityPublic": "Tam konum",
+      "sensitivityApproximate": "Yaklaşık (~1 km)",
+      "submit": "Haritaya ekle",
+      "saved": "Yer haritaya eklendi.",
+      "notAdmin": "Bu işlem yalnızca yöneticiler içindir.",
+      "officialHint": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir."
     }
   }
 }

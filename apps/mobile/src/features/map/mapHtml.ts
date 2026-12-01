@@ -1,4 +1,5 @@
 import { MAPLIBRE_ASSETS, MAX_ZOOM, MIN_ZOOM } from './config';
+import { MARKER_IMAGE_PREFIX, type MarkerImage } from './markers';
 
 export interface MapPageConfig {
   styleUrl: string;
@@ -8,18 +9,22 @@ export interface MapPageConfig {
   userDotColor: string;
   /** ISO 639-1 code used for map labels (falls back to the local name). */
   language: string;
+  /** Cluster bubble color. */
+  clusterColor: string;
+  markers: MarkerImage[];
 }
 
 /** Serializes config for embedding in an HTML <script type="application/json"> block. */
 export function serializeConfig(config: MapPageConfig): string {
-  return JSON.stringify({ ...config, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM })
+  return JSON.stringify({ ...config, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM, markerPrefix: MARKER_IMAGE_PREFIX })
     .replace(/</g, '\\u003c')
     .replace(/>/g, '\\u003e')
     .replace(/&/g, '\\u0026');
 }
 
 /**
- * Self-contained map page. No user content is interpolated into markup; config is passed as JSON.
+ * Self-contained map page. No user content is interpolated into markup; config is passed as JSON,
+ * place data arrives via commands and only ever becomes GeoJSON (never HTML).
  */
 export function buildMapHtml(config: MapPageConfig): string {
   const { js, css } = MAPLIBRE_ASSETS;
@@ -28,7 +33,7 @@ export function buildMapHtml(config: MapPageConfig): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="stylesheet" href="${css.url}" integrity="${css.integrity}" crossorigin="anonymous">
-<style>html,body,#map{margin:0;padding:0;width:100%;height:100%;background:${config.background};overflow:hidden}</style>
+<style>html,body,#map{margin:0;padding:0;width:100%;height:100%;background:${config.background};overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}</style>
 </head><body>
 <div id="map"></div>
 <script id="cfg" type="application/json">${serializeConfig(config)}</script>
@@ -41,6 +46,8 @@ export function buildMapHtml(config: MapPageConfig): string {
   var cfg = JSON.parse(document.getElementById('cfg').textContent);
   var empty = { type: 'FeatureCollection', features: [] };
   var userData = empty;
+  var placesData = empty;
+  var longPressEnabled = false;
   var map = new maplibregl.Map({
     container: 'map', style: cfg.styleUrl, center: cfg.center, zoom: cfg.zoom,
     minZoom: cfg.minZoom, maxZoom: cfg.maxZoom, maxPitch: 0, dragRotate: false, pitchWithRotate: false,
@@ -48,13 +55,7 @@ export function buildMapHtml(config: MapPageConfig): string {
   });
   map.touchZoomRotate.disableRotation();
   var styleReady = false;
-  function addUserLayers() {
-    if (map.getSource('user')) return;
-    map.addSource('user', { type: 'geojson', data: userData });
-    map.addLayer({ id: 'user-dot', type: 'circle', source: 'user', paint: {
-      'circle-radius': 7, 'circle-color': cfg.userDotColor, 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF' } });
-  }
-  // Prefer Turkish names, then the local name (styles default to English).
+
   function localizeLabels() {
     var layers = map.getStyle().layers || [];
     for (var i = 0; i < layers.length; i++) {
@@ -64,20 +65,95 @@ export function buildMapHtml(config: MapPageConfig): string {
       map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:' + cfg.language], ['get', 'name'], ['get', 'name:latin']]);
     }
   }
-  map.on('style.load', function () { styleReady = true; localizeLabels(); addUserLayers(); });
-  map.once('load', function () { post({ type: 'ready' }); });
-  map.on('moveend', function () { var c = map.getCenter(); post({ type: 'camera', center: [c.lng, c.lat], zoom: map.getZoom() }); });
+
+  function registerMarkers() {
+    cfg.markers.forEach(function (m) {
+      if (map.hasImage(m.id)) return;
+      var img = new Image(64, 64);
+      img.onload = function () { if (!map.hasImage(m.id)) map.addImage(m.id, img, { pixelRatio: 2 }); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(m.svg);
+    });
+  }
+
+  function addLayers() {
+    if (!map.getSource('places')) {
+      map.addSource('places', { type: 'geojson', data: placesData, cluster: true, clusterRadius: 48, clusterMaxZoom: 14 });
+      map.addLayer({ id: 'clusters', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: {
+        'circle-color': cfg.clusterColor, 'circle-opacity': 0.92, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 3,
+        'circle-radius': ['step', ['get', 'point_count'], 16, 10, 20, 50, 26] } });
+      map.addLayer({ id: 'cluster-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: {
+        'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-allow-overlap': true },
+        paint: { 'text-color': '#FFFFFF' } });
+      map.addLayer({ id: 'places', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: {
+        'icon-image': ['concat', cfg.markerPrefix, ['get', 's']], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+    }
+    if (!map.getSource('user')) {
+      map.addSource('user', { type: 'geojson', data: userData });
+      map.addLayer({ id: 'user-dot', type: 'circle', source: 'user', paint: {
+        'circle-radius': 7, 'circle-color': cfg.userDotColor, 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF' } });
+    }
+  }
+
+  map.on('style.load', function () { styleReady = true; localizeLabels(); registerMarkers(); addLayers(); });
+  map.once('load', function () { post({ type: 'ready' }); sendCamera(); });
+
+  function sendCamera() {
+    var c = map.getCenter(); var b = map.getBounds();
+    post({ type: 'camera', center: [c.lng, c.lat], zoom: map.getZoom(), bounds: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] });
+  }
+  map.on('moveend', sendCamera);
+
+  map.on('click', 'clusters', function (e) {
+    var f = e.features && e.features[0]; if (!f) return;
+    map.getSource('places').getClusterExpansionZoom(f.properties.cluster_id).then(function (z) {
+      map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z, cfg.maxZoom) });
+    });
+  });
+  map.on('click', 'places', function (e) {
+    var f = e.features && e.features[0];
+    if (f && f.properties && f.properties.id) post({ type: 'placePress', id: String(f.properties.id) });
+  });
+  ['clusters', 'places'].forEach(function (id) {
+    map.on('mouseenter', id, function () { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; });
+  });
+
+  // Long press (touch): 600 ms without moving more than 10 px.
+  var lpTimer = null, lpStart = null;
+  function cancelLongPress() { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }
+  map.on('touchstart', function (e) {
+    cancelLongPress();
+    if (!longPressEnabled || !e.originalEvent || e.originalEvent.touches.length !== 1) return;
+    lpStart = e.point; var at = e.lngLat;
+    lpTimer = setTimeout(function () { lpTimer = null; post({ type: 'longPress', lngLat: [at.lng, at.lat] }); }, 600);
+  });
+  map.on('touchmove', function (e) { if (lpStart && (Math.abs(e.point.x - lpStart.x) > 10 || Math.abs(e.point.y - lpStart.y) > 10)) cancelLongPress(); });
+  map.on('touchend', cancelLongPress);
+  map.on('touchcancel', cancelLongPress);
+  map.on('movestart', cancelLongPress);
+  map.on('contextmenu', function (e) { if (longPressEnabled) post({ type: 'longPress', lngLat: [e.lngLat.lng, e.lngLat.lat] }); });
+
   map.on('error', function (e) {
     var m = e && e.error && e.error.message ? String(e.error.message) : 'map error';
     post({ type: 'error', code: styleReady ? 'runtime' : 'style', message: m.slice(0, 200) });
   });
+
+  function toFeature(p) {
+    return { type: 'Feature', properties: { id: p.id, c: p.c, s: p.s }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
+  }
+
   window.__gezgin = { handle: function (cmd) {
     switch (cmd.type) {
       case 'flyTo': map.flyTo({ center: cmd.center, zoom: cmd.zoom, essential: true }); break;
       case 'zoomBy': map.easeTo({ zoom: map.getZoom() + cmd.delta, duration: 200 }); break;
+      case 'setLongPress': longPressEnabled = !!cmd.enabled; if (!longPressEnabled) cancelLongPress(); break;
+      case 'setPlaces':
+        placesData = { type: 'FeatureCollection', features: (cmd.places || []).map(toFeature) };
+        if (map.getSource('places')) map.getSource('places').setData(placesData);
+        break;
       case 'setUserLocation':
         userData = cmd.location ? { type: 'FeatureCollection', features: [{ type: 'Feature',
-          properties: { accuracy: cmd.location.accuracy }, geometry: { type: 'Point', coordinates: [cmd.location.lng, cmd.location.lat] } }] } : empty;
+          properties: {}, geometry: { type: 'Point', coordinates: [cmd.location.lng, cmd.location.lat] } }] } : empty;
         if (map.getSource('user')) map.getSource('user').setData(userData);
         break;
     }

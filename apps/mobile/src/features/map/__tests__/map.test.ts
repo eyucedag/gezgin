@@ -9,18 +9,25 @@ const cfg = {
   background: '#F7F5EF',
   userDotColor: '#2F6690',
   language: 'tr',
+  clusterColor: '#28483F',
+  markers: [],
 };
 
 describe('map bridge (untrusted WebView messages)', () => {
   it('accepts valid events', () => {
     expect(parseMapEvent('{"type":"ready"}')).toEqual({ type: 'ready' });
-    expect(parseMapEvent('{"type":"camera","center":[29,41],"zoom":10}')).toEqual({ type: 'camera', center: [29, 41], zoom: 10 });
+    expect(parseMapEvent('{"type":"camera","center":[29,41],"zoom":10,"bounds":[28,40,30,42]}')).toEqual({
+      type: 'camera',
+      center: [29, 41],
+      zoom: 10,
+      bounds: [28, 40, 30, 42],
+    });
     expect(parseMapEvent('{"type":"error","code":"style","message":"x"}')?.type).toBe('error');
   });
   it('rejects malformed, unknown or out-of-range events', () => {
     expect(parseMapEvent('not json')).toBeNull();
     expect(parseMapEvent('{"type":"evil"}')).toBeNull();
-    expect(parseMapEvent('{"type":"camera","center":[500,41],"zoom":10}')).toBeNull();
+    expect(parseMapEvent('{"type":"camera","center":[500,41],"zoom":10,"bounds":[0,0,1,1]}')).toBeNull();
     expect(parseMapEvent('{"type":"error","code":"style","message":"' + 'x'.repeat(400) + '"}')).toBeNull();
     expect(parseMapEvent('x'.repeat(20_000))).toBeNull();
   });

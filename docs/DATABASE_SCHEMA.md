@@ -90,6 +90,8 @@ erDiagram
 
 ## 3. Tablolar
 
+> **Uygulamadaki farklar (Aşama 2b, 2026-12-01):** kategori ve alt kategoriler `slug` (text) birincil anahtarlıdır; yer bilgi alanları ayrı `place_attributes` tablosu yerine `places.attributes` jsonb alanında tutulur ve `attribute_definitions` kataloğuna göre sunucuda doğrulanır (alan bazında kaynak ihtiyacı doğarsa tabloya geçilir). Katalog verisi `packages/shared/src/catalog.ts`'ten üretilir.
+
 Kısaltmalar: **PK** birincil anahtar · **FK** yabancı anahtar · **IX** indeks · **RLS** satır güvenliği özeti. Tüm tablolarda `created_at` / `updated_at` vardır, tekrar yazılmadı.
 
 ### 3.1 Kimlik ve profil

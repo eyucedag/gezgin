@@ -17,7 +17,7 @@ const walk = (dir: string): string[] =>
 const literalKeys = (files: string[]) =>
   new Set(
     files.flatMap((f) =>
-      [...readFileSync(f, 'utf8').matchAll(/['"`]((?:errors|validation|auth|profile|settings|common|tabs|legal|notifications|config|comingSoon|map)\.[A-Za-z_.]+)['"`]/g)].map(
+      [...readFileSync(f, 'utf8').matchAll(/['"`]((?:errors|validation|auth|profile|settings|common|tabs|legal|notifications|config|comingSoon|map|place|filters|verification)\.[A-Za-z_.]+)['"`]/g)].map(
         (m) => m[1] as string,
       ),
     ),

@@ -6,9 +6,13 @@ import { z } from 'zod';
  */
 const lngLat = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
 
+const bounds = z.tuple([z.number(), z.number(), z.number(), z.number()]); // [west, south, east, north]
+
 export const mapEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ready') }),
-  z.object({ type: z.literal('camera'), center: lngLat, zoom: z.number().min(0).max(24) }),
+  z.object({ type: z.literal('camera'), center: lngLat, zoom: z.number().min(0).max(24), bounds }),
+  z.object({ type: z.literal('placePress'), id: z.uuid() }),
+  z.object({ type: z.literal('longPress'), lngLat }),
   z.object({ type: z.literal('error'), code: z.enum(['library', 'style', 'runtime']), message: z.string().max(300) }),
 ]);
 export type MapEvent = z.infer<typeof mapEventSchema>;
@@ -25,8 +29,19 @@ export function parseMapEvent(raw: string): MapEvent | null {
 
 export type UserLocation = { lng: number; lat: number; accuracy: number | null };
 
+/** Compact point for the map: id, lng, lat, category (c), subcategory (s). */
+export interface MapPlacePoint {
+  id: string;
+  lng: number;
+  lat: number;
+  c: string;
+  s: string;
+}
+
 export type MapCommand =
   | { type: 'flyTo'; center: [number, number]; zoom: number }
+  | { type: 'setPlaces'; places: MapPlacePoint[] }
+  | { type: 'setLongPress'; enabled: boolean }
   | { type: 'zoomBy'; delta: number }
   | { type: 'setUserLocation'; location: UserLocation | null };
 

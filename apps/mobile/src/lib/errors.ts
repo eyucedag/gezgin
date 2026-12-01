@@ -24,6 +24,7 @@ export function errorKey(e: unknown): string {
   if (code === 'otp_expired' || code === 'flow_state_expired' || code === 'bad_code_verifier' || code === 'flow_state_not_found')
     return 'errors.linkInvalid';
   if (code === '23505' && msg.includes('username')) return 'errors.usernameTaken';
+  if (code === '42501') return 'errors.forbidden';
   if (err.name === 'AuthRetryableFetchError' || msg.includes('network request failed') || msg.includes('failed to fetch'))
     return 'errors.network';
   return 'errors.generic';

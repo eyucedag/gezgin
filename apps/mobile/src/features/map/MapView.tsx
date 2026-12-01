@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ComponentType, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
-import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type UserLocation } from './bridge';
+import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type MapPlacePoint, type UserLocation } from './bridge';
 import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
+import { buildMarkerImages } from './markers';
 
 /**
  * react-native-webview's cross-platform typing declares a FunctionComponent without `ref`,
@@ -27,11 +28,16 @@ export interface MapViewProps {
   initialZoom: number;
   background: string;
   userDotColor: string;
+  clusterColor: string;
   language: string;
   userLocation: UserLocation | null;
+  places: MapPlacePoint[];
+  longPressEnabled: boolean;
   onReady?: () => void;
   onError?: (event: Extract<MapEvent, { type: 'error' }>) => void;
-  onCameraChange?: (center: [number, number], zoom: number) => void;
+  onCameraChange?: (camera: { center: [number, number]; zoom: number; bounds: [number, number, number, number] }) => void;
+  onPlacePress?: (id: string) => void;
+  onLongPress?: (lngLat: [number, number]) => void;
 }
 
 /** Map rendered by MapLibre GL JS inside a WebView (interim renderer, see config.ts). */
@@ -42,18 +48,23 @@ export function MapView({
   initialZoom,
   background,
   userDotColor,
+  clusterColor,
   language,
   userLocation,
+  places,
+  longPressEnabled,
   onReady,
   onError,
   onCameraChange,
+  onPlacePress,
+  onLongPress,
 }: MapViewProps) {
   const webRef = useRef<WebViewImperative>(null);
   const [ready, setReady] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
 
   // The page is built once per (re)load; later changes go through commands so the map is not reset.
-  const [initial] = useState(() => ({ styleUrl, initialCenter, initialZoom, background, userDotColor, language }));
+  const [initial] = useState(() => ({ styleUrl, initialCenter, initialZoom, background, userDotColor, clusterColor, language }));
   const html = useMemo(
     () =>
       buildMapHtml({
@@ -63,6 +74,8 @@ export function MapView({
         background: initial.background,
         userDotColor: initial.userDotColor,
         language: initial.language,
+        clusterColor: initial.clusterColor,
+        markers: buildMarkerImages(),
       }),
     [initial],
   );
@@ -88,6 +101,14 @@ export function MapView({
     if (ready) send({ type: 'setUserLocation', location: userLocation });
   }, [ready, userLocation, send]);
 
+  useEffect(() => {
+    if (ready) send({ type: 'setPlaces', places });
+  }, [ready, places, send]);
+
+  useEffect(() => {
+    if (ready) send({ type: 'setLongPress', enabled: longPressEnabled });
+  }, [ready, longPressEnabled, send]);
+
   const onMessage = useCallback(
     (e: WebViewMessageEvent) => {
       const event = parseMapEvent(e.nativeEvent.data);
@@ -95,10 +116,12 @@ export function MapView({
       if (event.type === 'ready') {
         setReady(true);
         onReady?.();
-      } else if (event.type === 'camera') onCameraChange?.(event.center, event.zoom);
+      } else if (event.type === 'camera') onCameraChange?.({ center: event.center, zoom: event.zoom, bounds: event.bounds });
+      else if (event.type === 'placePress') onPlacePress?.(event.id);
+      else if (event.type === 'longPress') onLongPress?.(event.lngLat);
       else onError?.(event);
     },
-    [onReady, onError, onCameraChange],
+    [onReady, onError, onCameraChange, onPlacePress, onLongPress],
   );
 
   return (
