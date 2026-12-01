@@ -44,7 +44,9 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 **Cihaz testi (proje sahibi, iPhone + Expo Go, 2026-11-29):**
 - ✅ Kayıt + KVKK onayları → doğrulama e-postası → bağlantıyla uygulamaya dönüş → profil oluşturma (veritabanında doğrulandı: profil, 3 onay, traveler rolü)
 - ✅ Profil kaydından sonraki yönlendirme döngüsü düzeltildi; uygulama profil varken doğrudan Harita sekmesiyle açılıyor (iPhone, Expo Go, 2026-12-01)
-- ⏳ Profil görüntüleme/düzenleme, koyu tema, çıkış/giriş: cihazda test ediliyor
+- ✅ Profil görüntüleme/düzenleme, koyu tema, çıkış/giriş (iPhone, Expo Go, 2026-12-01)
+- ❌ Şifre sıfırlama: e-postadaki bağlantı açıldığında "siteye ulaşılamıyor". Ayarlar doğru (`exp://**` izinli); büyük olasılıkla bağlantı Expo Go'nun çalıştığı telefon dışında (bilgisayar / uygulama içi tarayıcı) açıldı. Öneri: bağlantı yerine 6 haneli kod (karar bekliyor)
+- Test hesabı proje sahibinin isteğiyle silindi (2026-12-01); profil, rol ve onay kayıtları cascade ile silindi. Avatar dosyası Storage panelinden elle silinecek
 
 **Yapılmamış testler:**
 - Uçtan uca kayıt → e-posta → profil akışı (gerçek e-posta adresi ve cihaz gerekli; sahte adresle deneme, Supabase'in e-posta limitlerini harcadığı için yapılmadı)
@@ -61,6 +63,10 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 - CAPTCHA yayın öncesi eklenecek
 - Yasal metinler **TASLAK** ve uygulamada öyle işaretli; hukuki inceleme gerekli
 - Uygulama ikonu ve açılış ekranı Expo'nun varsayılanı; tasarım gerekiyor
+
+### Yayın öncesi yapılacaklar (testlerden çıkan)
+- Uygulama içi hesap silme (App Store zorunlu): Edge Function + service role ile auth kullanıcısı **ve Storage dosyaları** (avatar vb.) silinmeli. SQL ile auth.users silmek dosyaları yetim bırakıyor
+- E-posta bağlantısı bilgisayarda açılırsa: alan adı + "uygulamada aç" yönlendirme sayfası (veya kod tabanlı doğrulama)
 
 ### Yayın öncesi geri alınacak test ayarları
 - Supabase Redirect URLs listesindeki `exp://**` (yalnızca Expo Go testleri için) kaldırılacak
