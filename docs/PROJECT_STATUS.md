@@ -5,7 +5,24 @@
 ## Mevcut aşama
 **Aşama 1 — Temel Altyapı: TAMAMLANDI (2026-12-01).** Cihazda (iPhone, Expo Go) proje sahibi tarafından test edildi.
 
-**Sıradaki:** Aşama 2 (Harita ve Konumlar) planı sunuldu, onay bekliyor.
+## Aşama 2 — Harita ve Konumlar (devam ediyor)
+Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler ve yerler → 2c etkileşim/arama → 2d konum ekleme → 2e moderatör paneli → 2f yönetici yer ekleme aracı.
+
+**Aşama 2 kararları (2026-12-01):**
+- Harita: **MapLibre GL JS, WebView içinde** (Expo Go'da çalışması için). Stil ve katmanlar MapLibre standardında; çevrimdışı harita (Aşama 3) için yerel MapLibre'ye geçilecek
+- Harita karoları: OpenFreeMap (ücretsiz, ticari kullanım serbest, anahtarsız; çevrimdışı indirme: indirme başına ≤3.000 karo ve ≤50 MB, ≤4 paralel istek, uygulamaya özel User-Agent; atıf zorunlu — ToS 2026-12-01'de okundu)
+- Gerçek yerleri proje sahibi **yönetici olarak elle ekleyecek** (toplu OSM içe aktarma yok, pilot bölge kararı gerekmiyor)
+- Şifre sıfırlamada 6 haneli kod: şimdilik yapılmayacak
+- **Acil yardım kutusu ertelendi** (proje sahibi kararı). Doğrulanmış bilgiler hazır: 112, 81 ilde tek acil çağrı numarası (kaynak: https://www.112.gov.tr/hakkimizda, 2026-12-01); web ihbar: https://ihbar.ng112.gov.tr (kaynak: https://www.icisleri.gov.tr, 2026-12-01)
+- Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
+
+### 2a — Harita temeli: kod tamamlandı, cihaz testi bekleniyor
+- Tam ekran harita (OpenFreeMap Liberty / koyu temada Dark), Türkçe yer adları (`name:tr` → yerel ad)
+- Yakınlaştır / uzaklaştır, "konumuma git" (izin öncesi açıklama ekranı, yalnızca uygulama kullanılırken, konum sunucuya gönderilmez)
+- Harita yüklenemezse hata ekranı + tekrar dene
+- Güvenlik: MapLibre sabit sürüm + SRI bütünlük kontrolü; WebView'dan gelen mesajlar Zod ile doğrulanıyor
+- Testler: birim (36/36), gerçek tarayıcıda (Chromium) harita yükleme, İstanbul'a uçma, konum noktası, koyu tema geçişi ✅
+- Yapılmadı: iPhone/Android'de Expo Go ile test
 
 Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 

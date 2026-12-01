@@ -1,0 +1,38 @@
+import { z } from 'zod';
+
+/**
+ * Message protocol between the app and the map page in the WebView.
+ * Everything coming FROM the WebView is treated as untrusted and validated.
+ */
+const lngLat = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
+
+export const mapEventSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('ready') }),
+  z.object({ type: z.literal('camera'), center: lngLat, zoom: z.number().min(0).max(24) }),
+  z.object({ type: z.literal('error'), code: z.enum(['library', 'style', 'runtime']), message: z.string().max(300) }),
+]);
+export type MapEvent = z.infer<typeof mapEventSchema>;
+
+export function parseMapEvent(raw: string): MapEvent | null {
+  if (raw.length > 10_000) return null;
+  try {
+    const parsed = mapEventSchema.safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+export type UserLocation = { lng: number; lat: number; accuracy: number | null };
+
+export type MapCommand =
+  | { type: 'flyTo'; center: [number, number]; zoom: number }
+  | { type: 'zoomBy'; delta: number }
+  | { type: 'setStyle'; styleUrl: string }
+  | { type: 'setUserLocation'; location: UserLocation | null };
+
+/** JavaScript to inject into the page. JSON.stringify output is a valid JS literal; `<` is escaped defensively. */
+export function commandToScript(cmd: MapCommand): string {
+  const json = JSON.stringify(cmd).replace(/</g, '\\u003c');
+  return `window.__gezgin && window.__gezgin.handle(${json}); true;`;
+}

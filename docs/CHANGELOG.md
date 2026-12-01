@@ -4,6 +4,17 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 2a — Harita temeli (2026-12-01)
+#### Eklendi
+- MapLibre GL JS (5.24.1, SRI ile) + WebView harita bileşeni; uygulama ↔ harita mesaj protokolü (Zod doğrulamalı)
+- OpenFreeMap haritası, açık/koyu tema, Türkçe etiketler, yakınlaştırma, "konumuma git" ve konum izni açıklama ekranı
+- Yeni paketler: `react-native-webview`, `expo-location` (ikisi de Expo Go'da hazır, ücretsiz)
+#### Kararlar
+- Expo Go ile devam için harita WebView içinde (yerel MapLibre Aşama 3'te); acil yardım kutusu ertelendi; yerleri yönetici elle ekleyecek
+#### Ortam
+- `gezgin` bulut ortamına doğrulama için eklenen adresler: openfreemap.org, tiles.openfreemap.org, www.112.gov.tr, www.icisleri.gov.tr
+
+
 ### Aşama 1 — Temel Altyapı (2026-11-29 → tamamlandı 2026-12-01)
 #### Eklendi
 - pnpm monorepo (`apps/mobile`, `packages/shared`, `packages/design-tokens`, `supabase/`)

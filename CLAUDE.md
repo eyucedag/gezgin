@@ -6,7 +6,7 @@ Bu dosya, yapay zekâ destekli geliştirme oturumlarında proje bağlamının ko
 Harita merkezli gezgin platformu (iOS + Android). Tam gereksinimler: `docs/PRODUCT_REQUIREMENTS.md`. Güncel durum ve açık kararlar: `docs/PROJECT_STATUS.md`.
 
 ## Mevcut aşama
-Aşama 1 tamamlandı (2026-12-01). Aşama 2 planı onay bekliyor; onay almadan Aşama 2 koduna başlama. Kararlar ve test raporu: `docs/PROJECT_STATUS.md`.
+Aşama 2 devam ediyor (plan onaylı, 2a kodlandı). Parça sırası ve kararlar: `docs/PROJECT_STATUS.md`. Her parçadan sonra cihaz testi; sıradaki parçaya geçmeden önce kapsamı kısaca açıkla. Kararlar ve test raporu: `docs/PROJECT_STATUS.md`.
 
 ## Dil kuralları
 - Kullanıcıyla iletişim ve dokümanlar: **Türkçe**
@@ -45,5 +45,7 @@ Aşama 1 tamamlandı (2026-12-01). Aşama 2 planı onay bekliyor; onay almadan A
 - Rotalar: `apps/mobile/src/app` (yalnızca ekran kompozisyonu). Özellik kodu: `src/features/<özellik>`. UI: `src/components/ui`
 - Sekmeler `expo-router/js-tabs` ile (tasarım kontrolü için native tabs değil). Harita sekmesi `(tabs)/index`
 - Oturum/profil durumuna göre yönlendirmeyi **yalnızca** kök `_layout.tsx` içindeki `Stack.Protected` + `redirectTo` yapar. Durum değişikliğinden sonra `Redirect` veya `router.replace` ekleme (yönlendirme döngüsüne yol açtı). Testler: `src/features/app/__tests__/navigation.test.tsx`
+- Harita: MapLibre GL JS WebView içinde (`src/features/map`). WebView mesajları güvenilmez veridir (Zod). MapLibre sürümü + SRI `config.ts`'te sabit; sürüm değişirse SRI yeniden hesaplanır. Harita sayfası gerçek tarayıcıda Playwright ile test edilebilir
+- Git commit kimliği repo-yerel ayarlı (noreply adresi); kişisel e-posta commit'e yazılmaz
 - Migration'lar değiştirilmez; yeni dosya eklenir. Enum/listeler `packages/shared/src/constants.ts` ile senkron olmalı (test bunu denetler)
 - Bulut oturumunda `docs.expo.dev` erişilemiyor: API'ler kurulu paketlerin tip tanımlarından doğrulanır (`apps/mobile/AGENTS.md`)

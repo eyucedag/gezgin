@@ -54,6 +54,14 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Haritada nerede olduğunu gösterebilmek için konumuna, uygulamayı kullanırken erişiyoruz. Konumun sunucuya gönderilmez.",
+          "isAndroidBackgroundLocationEnabled": false,
+          "isIosBackgroundLocationEnabled": false
+        }
       ]
     ],
     "experiments": {

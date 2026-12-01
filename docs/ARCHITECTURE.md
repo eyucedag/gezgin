@@ -94,6 +94,8 @@ Paket yöneticisi önerisi: pnpm workspaces. Supabase tiplerini `supabase gen ty
 
 ## 3. Harita ve Çevrimdışı Kullanım Stratejisi
 
+> **Güncel uygulama (2026-12-01, proje sahibi kararı):** Aşama 2 boyunca harita, Expo Go'da çalışabilmesi için **MapLibre GL JS'in bir WebView içinde** çalıştırılmasıyla gösterilir (`apps/mobile/src/features/map`). Stil URL'leri ve GeoJSON katmanları MapLibre stil standardındadır; çevrimdışı harita ve arka plan konumu gerektiğinde (Aşama 3) yerel `@maplibre/maplibre-react-native`'e geçilecek ve development build kullanılacaktır. Karo sağlayıcısı: OpenFreeMap (koşullar 2026-12-01'de okundu: ücretsiz, ticari kullanım serbest, çevrimdışı indirme kurallı serbest, atıf zorunlu).
+
 ### 3.1 Karo (tile) sağlayıcısı — lisans kritik
 
 | Seçenek | Maliyet | Çevrimdışı indirme | Not |

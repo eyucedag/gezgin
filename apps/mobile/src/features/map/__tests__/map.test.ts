@@ -1,0 +1,51 @@
+import { commandToScript, parseMapEvent } from '../bridge';
+import { MAP_STYLE_URLS, MAPLIBRE_ASSETS } from '../config';
+import { buildMapHtml, serializeConfig } from '../mapHtml';
+
+const cfg = {
+  styleUrl: 'https://tiles.openfreemap.org/styles/liberty',
+  center: [35.24, 38.96] as [number, number],
+  zoom: 5,
+  background: '#F7F5EF',
+  userDotColor: '#2F6690',
+  language: 'tr',
+};
+
+describe('map bridge (untrusted WebView messages)', () => {
+  it('accepts valid events', () => {
+    expect(parseMapEvent('{"type":"ready"}')).toEqual({ type: 'ready' });
+    expect(parseMapEvent('{"type":"camera","center":[29,41],"zoom":10}')).toEqual({ type: 'camera', center: [29, 41], zoom: 10 });
+    expect(parseMapEvent('{"type":"error","code":"style","message":"x"}')?.type).toBe('error');
+  });
+  it('rejects malformed, unknown or out-of-range events', () => {
+    expect(parseMapEvent('not json')).toBeNull();
+    expect(parseMapEvent('{"type":"evil"}')).toBeNull();
+    expect(parseMapEvent('{"type":"camera","center":[500,41],"zoom":10}')).toBeNull();
+    expect(parseMapEvent('{"type":"error","code":"style","message":"' + 'x'.repeat(400) + '"}')).toBeNull();
+    expect(parseMapEvent('x'.repeat(20_000))).toBeNull();
+  });
+  it('serializes commands as a safe script', () => {
+    const script = commandToScript({ type: 'setStyle', styleUrl: 'https://a/</script><script>alert(1)</script>' });
+    expect(script).not.toContain('</script>');
+    expect(script.startsWith('window.__gezgin')).toBe(true);
+    expect(script.endsWith('true;')).toBe(true);
+  });
+});
+
+describe('map page', () => {
+  it('cannot be broken out of by config values', () => {
+    const json = serializeConfig({ ...cfg, background: '</script><script>alert(1)</script>' });
+    expect(json).not.toMatch(/[<>&]/);
+    expect(JSON.parse(json).background).toBe('</script><script>alert(1)</script>');
+  });
+  it('loads pinned MapLibre with Subresource Integrity', () => {
+    const html = buildMapHtml(cfg);
+    expect(html).toContain(`src="${MAPLIBRE_ASSETS.js.url}" integrity="${MAPLIBRE_ASSETS.js.integrity}" crossorigin="anonymous"`);
+    expect(html).toContain(`href="${MAPLIBRE_ASSETS.css.url}" integrity="${MAPLIBRE_ASSETS.css.integrity}"`);
+    expect(MAPLIBRE_ASSETS.js.url).toContain(`@${MAPLIBRE_ASSETS.version}/`);
+  });
+  it('never uses the OSM Foundation tile servers', () => {
+    expect(Object.values(MAP_STYLE_URLS).join(' ')).not.toContain('tile.openstreetmap.org');
+    expect(buildMapHtml(cfg)).not.toContain('tile.openstreetmap.org');
+  });
+});

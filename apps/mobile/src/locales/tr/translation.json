@@ -33,22 +33,32 @@
   },
   "validation": {
     "required": "Bu alan zorunlu.",
-    "email": { "invalid": "Geçerli bir e-posta adresi gir." },
+    "email": {
+      "invalid": "Geçerli bir e-posta adresi gir."
+    },
     "password": {
       "tooShort": "Şifre en az 10 karakter olmalı.",
       "tooLong": "Şifre en fazla 72 karakter olabilir.",
       "mismatch": "Şifreler eşleşmiyor."
     },
-    "consents": { "required": "Devam etmek için zorunlu onayları vermelisin." },
+    "consents": {
+      "required": "Devam etmek için zorunlu onayları vermelisin."
+    },
     "username": {
       "tooShort": "Kullanıcı adı en az 3 karakter olmalı.",
       "tooLong": "Kullanıcı adı en fazla 30 karakter olabilir.",
       "format": "Yalnızca İngilizce harf, rakam, alt çizgi ve nokta kullanılabilir. Nokta başta, sonda veya art arda olamaz.",
       "reserved": "Bu kullanıcı adı kullanılamaz."
     },
-    "displayName": { "tooLong": "Görünen ad en fazla 60 karakter olabilir." },
-    "bio": { "tooLong": "Hakkımda en fazla 1000 karakter olabilir." },
-    "travelStyles": { "required": "En az bir seyahat biçimi seç." }
+    "displayName": {
+      "tooLong": "Görünen ad en fazla 60 karakter olabilir."
+    },
+    "bio": {
+      "tooLong": "Hakkımda en fazla 1000 karakter olabilir."
+    },
+    "travelStyles": {
+      "required": "En az bir seyahat biçimi seç."
+    }
   },
   "auth": {
     "welcome": {
@@ -125,7 +135,11 @@
       "subtitle": "Bu bilgiler profilinde görünür. Daha sonra değiştirebilirsin.",
       "submit": "Profilimi oluştur"
     },
-    "edit": { "title": "Profili düzenle", "submit": "Değişiklikleri kaydet", "saved": "Profilin güncellendi." },
+    "edit": {
+      "title": "Profili düzenle",
+      "submit": "Değişiklikleri kaydet",
+      "saved": "Profilin güncellendi."
+    },
     "fields": {
       "avatar": "Profil fotoğrafı",
       "avatarChoose": "Fotoğraf seç",
@@ -198,10 +212,6 @@
     "profile": "Profil"
   },
   "comingSoon": {
-    "map": {
-      "title": "Harita yakında burada",
-      "body": "Kamp alanları, su kaynakları, doğa ve kültür noktaları ile acil yardım kısa yolu Aşama 2'de bu ekrana gelecek."
-    },
     "routes": {
       "title": "Rotaların yakında burada",
       "body": "Rota planlama, yolculuk takibi ve çevrimdışı rotalar Aşama 3'te bu ekrana gelecek."
@@ -219,7 +229,10 @@
       "body": "Konum başvurularının sonuçları ve diğer bildirimler Aşama 2'den itibaren burada görünecek."
     }
   },
-  "notifications": { "title": "Bildirimler", "open": "Bildirimleri aç" },
+  "notifications": {
+    "title": "Bildirimler",
+    "open": "Bildirimleri aç"
+  },
   "settings": {
     "title": "Ayarlar",
     "appearance": "Görünüm",
@@ -232,5 +245,27 @@
     "signedInAs": "{{email}} olarak giriş yapıldı",
     "legal": "Yasal metinler",
     "version": "Sürüm {{version}}"
+  },
+  "map": {
+    "loading": "Harita yükleniyor",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "locate": "Konumuma git",
+    "error": {
+      "title": "Harita yüklenemedi",
+      "body": "İnternet bağlantını kontrol edip tekrar dene."
+    },
+    "permission": {
+      "title": "Konumunu haritada göster",
+      "body": "Haritada nerede olduğunu gösterebilmek için konumuna, yalnızca uygulamayı kullanırken erişmemiz gerekiyor. Konumun sunucuya gönderilmez ve kimseyle paylaşılmaz.",
+      "allow": "Devam et",
+      "notNow": "Şimdi değil"
+    },
+    "location": {
+      "denied": "Konum izni verilmedi. Konumunu göstermek için tekrar dokunabilirsin.",
+      "blocked": "Konum izni kapalı. Konumunu göstermek için cihaz ayarlarından izin ver.",
+      "unavailable": "Konumun şu anda alınamadı. Açık alanda tekrar dene.",
+      "openSettings": "Ayarları aç"
+    }
   }
 }
