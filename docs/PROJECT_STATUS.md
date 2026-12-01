@@ -27,6 +27,7 @@ Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler, yerler ve yö
 - Plan değişikliği: `@gorhom/bottom-sheet` + reanimated + gesture-handler yerine kendi kartımız (gesture-handler 3 ile uyumluluk cihazda doğrulanamıyordu; 3 bağımlılık daha az)
 - Testler: veritabanı 61/61, uygulama 47/47, paylaşılan 20/20; tarayıcıda işaret/küme çizimi ✅ (stil ikonlarıyla isim çakışması bulundu ve düzeltildi)
 - Değişiklik (proje sahibi geri bildirimi, 2026-12-01): harita altlığının kendi nokta ikonları (OpenStreetMap kamp alanı, kafe vb.) gizlendi; haritada yalnızca Gezgin'in doğrulanmış yerleri görünür
+- Cihaz geri bildirimi: iPhone'da uzun basma çalışmadı. Tarayıcıda (dokunma + parmak titremesi taklidi) çalışıyor; iOS WebView metin seçme/bağlantı önizleme hareketleri kapatıldı, süre 500 ms'ye indirildi ve yöneticiye ayrıca "Yer ekle" butonu + artı işaretiyle konum seçme modu eklendi
 - Yapılmadı: telefonda test (yer ekleme, kart, filtreler)
 
 ### 2a — Harita temeli: kod tamamlandı, cihazda test edildi

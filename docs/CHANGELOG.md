@@ -11,6 +11,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Harita işaretleri (Lucide ikonlarından üretilir: `scripts/gen-marker-icons.mjs`), kümeleme, kategori paneli, alt kategori çipleri
 - Alttan açılan yer kartı (bağımlılıksız), yönetici yer ekleme formu ve arşivleme
 #### Değişti
+- Yönetici için "Yer ekle" butonu ve artı işaretiyle konum seçme modu; iOS'ta uzun basmayı engelleyen WebView hareketleri kapatıldı, süre 500 ms
 - Harita altlığının kendi nokta ikonları (OSM `poi` katmanları) gizlendi; yalnızca Gezgin yerleri görünür
 #### Kararlar
 - `admin01` yönetici; Acil Durum kategorisi pasif; bottom-sheet paketi yerine kendi bileşenimiz

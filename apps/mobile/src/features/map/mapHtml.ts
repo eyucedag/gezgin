@@ -127,14 +127,14 @@ export function buildMapHtml(config: MapPageConfig): string {
     map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; });
   });
 
-  // Long press (touch): 600 ms without moving more than 10 px.
+  // Long press (touch): 500 ms without moving more than 10 px.
   var lpTimer = null, lpStart = null;
   function cancelLongPress() { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }
   map.on('touchstart', function (e) {
     cancelLongPress();
     if (!longPressEnabled || !e.originalEvent || e.originalEvent.touches.length !== 1) return;
     lpStart = e.point; var at = e.lngLat;
-    lpTimer = setTimeout(function () { lpTimer = null; post({ type: 'longPress', lngLat: [at.lng, at.lat] }); }, 600);
+    lpTimer = setTimeout(function () { lpTimer = null; post({ type: 'longPress', lngLat: [at.lng, at.lat] }); }, 500);
   });
   map.on('touchmove', function (e) { if (lpStart && (Math.abs(e.point.x - lpStart.x) > 10 || Math.abs(e.point.y - lpStart.y) > 10)) cancelLongPress(); });
   map.on('touchend', cancelLongPress);

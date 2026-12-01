@@ -137,6 +137,10 @@ export function MapView({
         setSupportMultipleWindows={false}
         allowFileAccess={false}
         applicationNameForUserAgent={MAP_USER_AGENT_SUFFIX}
+        // iOS: no text selection / link preview gestures — they cancel the map's long press.
+        textInteractionEnabled={false}
+        allowsLinkPreview={false}
+        dataDetectorTypes="none"
         bounces={false}
         overScrollMode="never"
         scrollEnabled={false}

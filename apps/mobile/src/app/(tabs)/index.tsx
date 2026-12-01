@@ -1,6 +1,6 @@
 import { subcategoryBySlug } from '@gezgin/shared';
 import { router } from 'expo-router';
-import { LocateFixed, Minus, Plus } from 'lucide-react-native';
+import { Crosshair, LocateFixed, MapPinPlus, Minus, Plus } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
@@ -32,6 +32,8 @@ export default function MapTab() {
   const [mapState, setMapState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [bbox, setBbox] = useState<Bbox | null>(null);
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
+  const [picking, setPicking] = useState(false);
+  const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
   const { status, location, locate, requestPermission, dismiss } = useCurrentLocation();
   const isAdmin = useIsAdmin();
   const places = usePlacesInView(bbox);
@@ -53,16 +55,22 @@ export default function MapTab() {
     if (loc) mapRef.current?.flyTo([loc.lng, loc.lat], LOCATE_ZOOM);
   }, []);
 
-  const onCameraChange = useCallback((c: { zoom: number; bounds: Bbox }) => {
+  const onCameraChange = useCallback((c: { center: [number, number]; zoom: number; bounds: Bbox }) => {
+    center.current = c.center;
     const next = quantizeBbox(c.bounds, c.zoom);
     setBbox((prev) => (prev && prev.every((v, i) => v === next[i]) ? prev : next));
   }, []);
 
+  const openNewPlace = useCallback(([lng, lat]: [number, number]) => {
+    setPicking(false);
+    router.push({ pathname: '/place-new', params: { lng: String(lng), lat: String(lat) } });
+  }, []);
+
   const onLongPress = useCallback(
-    ([lng, lat]: [number, number]) => {
-      if (isAdmin) router.push({ pathname: '/place-new', params: { lng: String(lng), lat: String(lat) } });
+    (lngLat: [number, number]) => {
+      if (isAdmin) openNewPlace(lngLat);
     },
-    [isAdmin],
+    [isAdmin, openNewPlace],
   );
 
   const retry = () => {
@@ -118,9 +126,19 @@ export default function MapTab() {
           <SubcategoryChips top={t.spacing.sm} />
           <CategoryRail top={t.spacing.sm} />
 
-          <View style={[styles.controls, { left: t.spacing.md, bottom: t.spacing.lg, gap: t.spacing.sm }]}>
+          <View style={[styles.controls, { left: t.spacing.md, bottom: t.spacing.lg, gap: t.spacing.sm, display: picking ? 'none' : 'flex' }]}>
             <IconButton icon={Plus} label={tr('map.zoomIn')} onPress={() => mapRef.current?.zoomBy(1)} />
             <IconButton icon={Minus} label={tr('map.zoomOut')} onPress={() => mapRef.current?.zoomBy(-1)} />
+            {isAdmin ? (
+              <IconButton
+                icon={MapPinPlus}
+                label={tr('place.pick.start')}
+                onPress={() => {
+                  setSelectedPlace(null);
+                  setPicking(true);
+                }}
+              />
+            ) : null}
             <IconButton
               icon={LocateFixed}
               label={tr('map.locate')}
@@ -132,8 +150,34 @@ export default function MapTab() {
           <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: t.spacing.lg, gap: t.spacing.xs }}>
             {places.isError ? <InlineMessage tone="danger" text={tr(errorKey(places.error))} /> : null}
             {filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
-            {isAdmin && !selectedPlace ? <InlineMessage tone="secondary" text={tr('place.addHint')} /> : null}
+            {isAdmin && !selectedPlace && !picking ? <InlineMessage tone="secondary" text={tr('place.addHint')} /> : null}
           </View>
+
+          {picking ? (
+            <>
+              <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.center]}>
+                <Crosshair size={40} color={t.colors.primary} strokeWidth={2.5} />
+              </View>
+              <View
+                style={{
+                  position: 'absolute',
+                  left: t.spacing.md,
+                  right: t.spacing.md,
+                  bottom: t.spacing.lg,
+                  padding: t.spacing.md,
+                  gap: t.spacing.sm,
+                  borderRadius: t.radius.card,
+                  backgroundColor: t.colors.surfaceRaised,
+                  borderWidth: 1,
+                  borderColor: t.colors.border,
+                }}
+              >
+                <Text tone="secondary">{tr('place.pick.hint')}</Text>
+                <Button label={tr('place.pick.confirm')} onPress={() => openNewPlace(center.current)} />
+                <Button label={tr('common.cancel')} variant="ghost" onPress={() => setPicking(false)} />
+              </View>
+            </>
+          ) : null}
 
           {message ? (
             <View style={{ position: 'absolute', top: 64, left: t.spacing.md, right: 80, gap: t.spacing.xs }}>
