@@ -67,7 +67,7 @@ describe('catalog integrity', () => {
 });
 
 describe('placeCreateSchema', () => {
-  const base = { name: 'Köy çeşmesi', subcategory: 'water', lng: 29, lat: 41, sourceKind: 'site_visit', sourceName: 'Kendi ziyaretim' } as const;
+  const base = { name: 'Köy çeşmesi', subcategory: 'water', lng: 29, lat: 41, sourceKind: 'site_visit' } as const;
   it('accepts a minimal place', () => {
     expect(placeCreateSchema.safeParse(base).success).toBe(true);
   });

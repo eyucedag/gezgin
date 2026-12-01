@@ -1,7 +1,7 @@
 import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
-import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissions, useUsernames } from '../lib/api';
+import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissionPhotos, useSubmissions, useUsernames } from '../lib/api';
 import { coord, dateTime, t } from '../lib/i18n';
 import { go } from '../lib/router';
 import { supabase } from '../lib/supabase';
@@ -52,6 +52,7 @@ export function SubmissionDetail({ id }: { id: string }) {
   const sub = useSubmission(id);
   const s = sub.data;
   const dup = useDuplicates(s);
+  const photos = useSubmissionPhotos(s?.id);
   const names = useUsernames([s?.submitter_id]);
   const claim = useClaim();
   const review = useReview();
@@ -110,10 +111,19 @@ export function SubmissionDetail({ id }: { id: string }) {
           ))}
           <span className="muted">Kaynak</span>
           <span>
-            {t(`sourceKinds.${s.source_kind}`)} · {s.source_name}{' '}
+            {t(`sourceKinds.${s.source_kind}`)}{s.source_name ? ` · ${s.source_name}` : ''}{' '}
             {s.source_url?.startsWith('https://') ? <a href={s.source_url} target="_blank" rel="noopener noreferrer">bağlantı</a> : null}
           </span>
           {s.reviewer_feedback ? (<><span className="muted">Önceki not</span><span>{s.reviewer_feedback}</span></>) : null}
+        </div>
+
+        <div className="card">
+          <strong>{t('place.new.photos')}</strong>
+          {photos.isPending ? <Loading /> : null}
+          {photos.data && photos.data.length === 0 ? <p className="muted">{t('admin.detail.noPhotos')}</p> : null}
+          <div className="photo-grid">
+            {(photos.data ?? []).map((p) => (p.fullUrl ? <a key={p.id} href={p.fullUrl} target="_blank" rel="noopener noreferrer"><img src={p.thumbUrl ?? p.fullUrl} alt="" loading="lazy" /></a> : null))}
+          </div>
         </div>
 
         {dup.data && dup.data.length > 0 ? (

@@ -6,6 +6,8 @@ import type { Database } from '../../lib/database.types';
 import { requireSupabase } from '../../lib/supabase';
 import { useAuthStore } from '../auth/authStore';
 import { placeKeys } from '../places/api';
+import { uploadNewPlacePhotos } from '../photos/api';
+import type { PickedAsset } from '../media/pickImage';
 
 export type SubmissionStatus = Database['public']['Enums']['submission_status'];
 
@@ -20,7 +22,7 @@ export const submissionSchema = z.object({
   attributes: z.record(z.string(), z.union([z.string(), z.boolean()])),
   sensitivity: z.enum(['public', 'approximate', 'restricted']),
   source_kind: z.string(),
-  source_name: z.string(),
+  source_name: z.string().nullable(),
   source_url: z.string().nullable(),
   reviewer_feedback: z.string().nullable(),
   reviewed_at: z.string().nullable(),
@@ -119,7 +121,6 @@ const rpcArgs = (v: PlaceCreateOutput) => ({
   p_subcategory: v.subcategory,
   p_lng: v.lng,
   p_lat: v.lat,
-  p_source_name: v.sourceName,
   p_source_kind: v.sourceKind,
   p_description: v.description,
   p_attributes: v.attributes,
@@ -129,10 +130,17 @@ const rpcArgs = (v: PlaceCreateOutput) => ({
 
 export function useSubmitPlace() {
   const qc = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
   return useMutation({
-    mutationFn: async (v: PlaceCreateOutput) => {
-      const { data, error } = await requireSupabase().rpc('submit_place', rpcArgs(v));
-      if (error) throw error;
+    mutationFn: async ({ values, photos }: { values: PlaceCreateOutput; photos: PickedAsset[] }) => {
+      if (!userId) throw new Error('not signed in');
+      if (photos.length < 1) throw new Error('photo required');
+      const uploaded = await uploadNewPlacePhotos(userId, photos);
+      const { data, error } = await requireSupabase().rpc('suggest_place', { ...rpcArgs(values), p_photos: uploaded.photos });
+      if (error) {
+        await uploaded.cleanup();
+        throw error;
+      }
       return data;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['submissions'] }),

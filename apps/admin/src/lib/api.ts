@@ -135,7 +135,20 @@ export function usePendingPhotos() {
     queryKey: ['photos', 'pending'],
     refetchInterval: 60_000,
     queryFn: async () => {
-      const { data, error } = await supabase.from('place_photos').select('*').eq('status', 'pending').order('created_at').limit(200);
+      const { data, error } = await supabase.from('place_photos').select('*').eq('status', 'pending').not('place_id', 'is', null).order('created_at').limit(200);
+      if (error) raise(error);
+      return signed(data ?? []);
+    },
+  });
+}
+
+/** Photos sent with a suggestion (reviewed together with the suggestion). */
+export function useSubmissionPhotos(submissionId: string | undefined) {
+  return useQuery({
+    queryKey: ['photos', 'submission', submissionId],
+    enabled: !!submissionId,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('place_photos').select('*').eq('submission_id', submissionId ?? '').order('created_at');
       if (error) raise(error);
       return signed(data ?? []);
     },

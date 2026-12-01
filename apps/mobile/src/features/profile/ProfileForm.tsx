@@ -39,11 +39,11 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
 
   const { control, handleSubmit, setError, formState } = useForm<ProfileSetupInput, unknown, ProfileSetupOutput>({
     resolver: zodResolver(profileSetupSchema),
-    defaultValues: initial ?? { username: '', displayName: '', bio: '', travelStyles: [], languages: ['tr'], interests: [] },
+    defaultValues: initial ?? { username: '', firstName: '', lastName: '', bio: '', travelStyles: [], languages: ['tr'], interests: [] },
   });
 
   const username = useWatch({ control, name: 'username' });
-  const displayName = useWatch({ control, name: 'displayName' });
+  const firstName = useWatch({ control, name: 'firstName' });
 
   // Debounced availability check (create mode only; usernames are not editable afterwards).
   const parsedUsername = usernameSchema.safeParse(username);
@@ -109,7 +109,7 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
   return (
     <View style={{ gap: t.spacing.lg }}>
       <View style={{ alignItems: 'center', gap: t.spacing.sm }}>
-        <Avatar uri={currentAvatarUri} name={displayName || username || '?'} size={96} />
+        <Avatar uri={currentAvatarUri} name={firstName || username || '?'} size={96} />
         <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
           <Button
             variant="secondary"
@@ -147,15 +147,33 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
 
       <Controller
         control={control}
-        name="displayName"
+        name="firstName"
         render={({ field, fieldState }) => (
           <TextField
-            label={tr('profile.fields.displayName')}
+            label={tr('profile.fields.firstName')}
             value={field.value}
             onChangeText={field.onChange}
             onBlur={field.onBlur}
-            autoComplete="name"
-            maxLength={LIMITS.displayNameMax}
+            autoComplete="name-given"
+            textContentType="givenName"
+            maxLength={LIMITS.personNameMax}
+            error={fieldState.error?.message}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="lastName"
+        render={({ field, fieldState }) => (
+          <TextField
+            label={tr('profile.fields.lastName')}
+            hint={tr('profile.fields.nameHint')}
+            value={field.value}
+            onChangeText={field.onChange}
+            onBlur={field.onBlur}
+            autoComplete="name-family"
+            textContentType="familyName"
+            maxLength={LIMITS.personNameMax}
             error={fieldState.error?.message}
           />
         )}

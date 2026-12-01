@@ -79,13 +79,22 @@ export const usernameSchema = z
       .refine((s) => !(RESERVED_USERNAMES as readonly string[]).includes(s), 'validation.username.reserved'),
   );
 
-export const profileSetupSchema = z.object({
+/** Private first / last name (only the owner and admins see the full last name). */
+export const personNameSchema = z.object({
+  firstName: z.string().trim().min(1, 'validation.required').max(LIMITS.personNameMax, 'validation.personName.tooLong'),
+  lastName: z.string().trim().min(1, 'validation.required').max(LIMITS.personNameMax, 'validation.personName.tooLong'),
+});
+export type PersonNameInput = z.input<typeof personNameSchema>;
+
+/** Public name shown to others: "Ece Yücedağ" → "Ece Y." (same rule as the database). */
+export function publicDisplayName(firstName: string, lastName: string): string {
+  const first = firstName.trim().replace(/\s+/g, ' ');
+  const initial = lastName.trim().charAt(0).toLocaleUpperCase('tr-TR');
+  return `${first} ${initial}.`;
+}
+
+export const profileSetupSchema = personNameSchema.extend({
   username: usernameSchema,
-  displayName: z
-    .string()
-    .trim()
-    .min(1, 'validation.required')
-    .max(LIMITS.displayNameMax, 'validation.displayName.tooLong'),
   bio: z.string().trim().max(LIMITS.bioMax, 'validation.bio.tooLong').optional().default(''),
   travelStyles: z.array(z.enum(TRAVEL_STYLES)).min(1, 'validation.travelStyles.required'),
   languages: z.array(z.enum(LANGUAGE_CODES)).max(LIMITS.maxLanguages).default([]),

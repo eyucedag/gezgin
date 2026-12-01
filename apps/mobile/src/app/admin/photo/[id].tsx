@@ -19,7 +19,7 @@ export default function ReviewPhoto() {
   const [localError, setLocalError] = useState<string | null>(null);
   const p = photo.data;
   const names = useUsernames(p?.uploader_id ? [p.uploader_id] : []);
-  const places = usePlaceNames(p ? [p.place_id] : []);
+  const places = usePlaceNames(p?.place_id ? [p.place_id] : []);
 
   if (photo.isPending) return <LoadingState />;
   if (!p) return <InlineMessage tone="danger" text={tr('place.notFound')} />;
@@ -47,7 +47,7 @@ export default function ReviewPhoto() {
       {p.fullUrl ? (
         <Image source={{ uri: p.fullUrl }} style={{ width: '100%', aspectRatio: p.width / p.height, borderRadius: t.radius.card }} contentFit="contain" />
       ) : null}
-      <Text variant="bodyStrong">{tr('admin.photoDetail.place', { name: places.data?.[p.place_id] ?? '…' })}</Text>
+      <Text variant="bodyStrong">{tr('admin.photoDetail.place', { name: (p.place_id ? places.data?.[p.place_id] : null) ?? '…' })}</Text>
       <Text tone="secondary">
         {tr('admin.submittedBy', {
           user: p.uploader_id ? (names.data?.[p.uploader_id] ?? '…') : tr('admin.unknownUser'),

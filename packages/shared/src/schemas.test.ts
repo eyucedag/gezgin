@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { profileSetupSchema, signUpSchema, usernameSchema } from './schemas';
+import { personNameSchema, profileSetupSchema, publicDisplayName, signUpSchema, usernameSchema } from './schemas';
 
 const firstMessage = (r: { success: boolean; error?: { issues: { message: string }[] } }) =>
   r.success ? undefined : r.error?.issues[0]?.message;
@@ -47,16 +47,28 @@ describe('signUpSchema', () => {
   });
 });
 
+describe('names', () => {
+  it('requires both first and last name', () => {
+    expect(personNameSchema.safeParse({ firstName: 'Ece', lastName: ' ' }).success).toBe(false);
+    expect(profileSetupSchema.safeParse({ username: 'ayse', firstName: '', lastName: 'Işık', travelStyles: ['tent'] }).success).toBe(false);
+  });
+  it('builds the public name with Turkish casing', () => {
+    expect(publicDisplayName('Ece', 'yücedağ')).toBe('Ece Y.');
+    expect(publicDisplayName(' Bora ', 'ince')).toBe('Bora İ.');
+    expect(publicDisplayName('Ayşe', 'ışık')).toBe('Ayşe I.');
+  });
+});
+
 describe('profileSetupSchema', () => {
   it('requires at least one travel style and applies defaults', () => {
-    const ok = profileSetupSchema.parse({ username: 'ayse', displayName: 'Ayşe', travelStyles: ['tent'] });
+    const ok = profileSetupSchema.parse({ username: 'ayse', firstName: 'Ayşe', lastName: 'Işık', travelStyles: ['tent'] });
     expect(ok).toMatchObject({ bio: '', languages: [], interests: [] });
-    const bad = profileSetupSchema.safeParse({ username: 'ayse', displayName: 'Ayşe', travelStyles: [] });
+    const bad = profileSetupSchema.safeParse({ username: 'ayse', firstName: 'Ayşe', lastName: 'Işık', travelStyles: [] });
     expect(firstMessage(bad)).toBe('validation.travelStyles.required');
   });
   it('rejects unknown enum values', () => {
     expect(
-      profileSetupSchema.safeParse({ username: 'ayse', displayName: 'A', travelStyles: ['spaceship'] }).success,
+      profileSetupSchema.safeParse({ username: 'ayse', firstName: 'A', lastName: 'B', travelStyles: ['spaceship'] }).success,
     ).toBe(false);
   });
 });

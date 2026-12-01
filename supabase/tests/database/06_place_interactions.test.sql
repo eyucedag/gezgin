@@ -1,6 +1,6 @@
 begin;
 \ir helpers.psql
-select plan(23);
+select plan(22);
 
 insert into auth.users (id, email) values
   ('00000000-0000-4000-8000-0000000000ad', 'admin@test.invalid'),
@@ -34,20 +34,13 @@ select throws_ok($$ select public.upsert_review((select id from public.places wh
 select throws_ok($$ insert into public.place_reviews (place_id, user_id, rating) select id, '00000000-0000-4000-8000-00000000000a', 1 from public.places limit 1 $$,
   '42501', null, 'reviews only through the RPC');
 select tests.as_user('00000000-0000-4000-8000-00000000000b');
-select public.upsert_review((select id from public.places where name = 'Şelale Kampı'), 2::smallint);
+select public.upsert_review((select id from public.places where name = 'Şelale Kampı'), 2::smallint, 'Kalabalık', true);
 select tests.as_anon();
 select is((select (rating_avg, rating_count)::text from public.place_rating((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'campsite'))),
   '(3.0,2)', 'rating summary averages one review per user');
-select is((select count(*)::int from public.place_reviews), 2, 'guests can read reviews');
-
--- Condition reports
-select tests.as_user('00000000-0000-4000-8000-00000000000a');
-select lives_ok($$ select public.report_condition((select id from public.places where name = 'Çeşme'), 'dry', 'Su akmıyor') $$, 'user reports a condition');
-select tests.as_superuser();
-update public.place_condition_reports set expires_at = now() - interval '1 day' where note = 'Su akmıyor';
-insert into public.place_condition_reports (place_id, user_id, condition) select id, '00000000-0000-4000-8000-00000000000a', 'crowded' from public.places where name = 'Çeşme';
-select tests.as_anon();
-select is((select array_agg(condition::text) from public.place_condition_reports), array['crowded'], 'only active condition reports are public');
+select is((select count(*)::int from public.place_review_list((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'campsite'))), 2,
+  'guests can read reviews through the list RPC');
+select throws_ok($$ select count(*) from public.place_reviews $$, '42501', null, 'guests cannot read the reviews table (author ids stay private)');
 
 -- Wrong-info reports
 select tests.as_user('00000000-0000-4000-8000-00000000000a');

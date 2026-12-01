@@ -226,94 +226,58 @@ export type Database = {
         }
         Relationships: []
       }
-      place_condition_reports: {
-        Row: {
-          condition: Database["public"]["Enums"]["place_condition"]
-          created_at: string
-          expires_at: string
-          id: string
-          note: string | null
-          observed_at: string
-          place_id: string
-          user_id: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          condition: Database["public"]["Enums"]["place_condition"]
-          created_at?: string
-          expires_at?: string
-          id?: string
-          note?: string | null
-          observed_at?: string
-          place_id: string
-          user_id?: string | null
-        }
-        Update: {
-          condition?: Database["public"]["Enums"]["place_condition"]
-          created_at?: string
-          expires_at?: string
-          id?: string
-          note?: string | null
-          observed_at?: string
-          place_id?: string
-          user_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "place_condition_reports_place_id_fkey"
-            columns: ["place_id"]
-            isOneToOne: false
-            referencedRelation: "places"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       place_photos: {
         Row: {
+          added_with_place: boolean
           caption: string | null
           created_at: string
           height: number
           id: string
-          place_id: string
+          place_id: string | null
           reject_reason: string | null
           reviewed_at: string | null
           reviewed_by: string | null
           status: Database["public"]["Enums"]["photo_status"]
           stayed_declared: boolean
           storage_path: string
+          submission_id: string | null
           thumb_path: string
           uploader_id: string | null
           width: number
         }
         ComputedFields: never
         Insert: {
+          added_with_place?: boolean
           caption?: string | null
           created_at?: string
           height: number
           id?: string
-          place_id: string
+          place_id?: string | null
           reject_reason?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: Database["public"]["Enums"]["photo_status"]
           stayed_declared: boolean
           storage_path: string
+          submission_id?: string | null
           thumb_path: string
           uploader_id?: string | null
           width: number
         }
         Update: {
+          added_with_place?: boolean
           caption?: string | null
           created_at?: string
           height?: number
           id?: string
-          place_id?: string
+          place_id?: string | null
           reject_reason?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: Database["public"]["Enums"]["photo_status"]
           stayed_declared?: boolean
           storage_path?: string
+          submission_id?: string | null
           thumb_path?: string
           uploader_id?: string | null
           width?: number
@@ -324,6 +288,13 @@ export type Database = {
             columns: ["place_id"]
             isOneToOne: false
             referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "place_photos_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "place_submissions"
             referencedColumns: ["id"]
           },
         ]
@@ -378,6 +349,7 @@ export type Database = {
           body: string
           created_at: string
           id: string
+          is_anonymous: boolean
           place_id: string
           rating: number
           status: string
@@ -389,6 +361,7 @@ export type Database = {
           body?: string
           created_at?: string
           id?: string
+          is_anonymous?: boolean
           place_id: string
           rating: number
           status?: string
@@ -399,6 +372,7 @@ export type Database = {
           body?: string
           created_at?: string
           id?: string
+          is_anonymous?: boolean
           place_id?: string
           rating?: number
           status?: string
@@ -421,7 +395,7 @@ export type Database = {
           created_by: string | null
           id: string
           kind: Database["public"]["Enums"]["source_kind"]
-          name: string
+          name: string | null
           note: string | null
           place_id: string
           url: string | null
@@ -432,7 +406,7 @@ export type Database = {
           created_by?: string | null
           id?: string
           kind: Database["public"]["Enums"]["source_kind"]
-          name: string
+          name?: string | null
           note?: string | null
           place_id: string
           url?: string | null
@@ -442,7 +416,7 @@ export type Database = {
           created_by?: string | null
           id?: string
           kind?: Database["public"]["Enums"]["source_kind"]
-          name?: string
+          name?: string | null
           note?: string | null
           place_id?: string
           url?: string | null
@@ -473,7 +447,7 @@ export type Database = {
           reviewer_id: string | null
           sensitivity: Database["public"]["Enums"]["place_sensitivity"]
           source_kind: Database["public"]["Enums"]["source_kind"]
-          source_name: string
+          source_name: string | null
           source_url: string | null
           status: Database["public"]["Enums"]["submission_status"]
           subcategory: string
@@ -496,7 +470,7 @@ export type Database = {
           reviewer_id?: string | null
           sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
           source_kind?: Database["public"]["Enums"]["source_kind"]
-          source_name: string
+          source_name?: string | null
           source_url?: string | null
           status?: Database["public"]["Enums"]["submission_status"]
           subcategory: string
@@ -518,7 +492,7 @@ export type Database = {
           reviewer_id?: string | null
           sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
           source_kind?: Database["public"]["Enums"]["source_kind"]
-          source_name?: string
+          source_name?: string | null
           source_url?: string | null
           status?: Database["public"]["Enums"]["submission_status"]
           subcategory?: string
@@ -625,6 +599,36 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "subcategories"
             referencedColumns: ["slug"]
+          },
+        ]
+      }
+      profile_names: {
+        Row: {
+          first_name: string
+          last_name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          first_name: string
+          last_name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          first_name?: string
+          last_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_names_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -834,6 +838,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_add_place: {
+        Args: {
+          p_attributes?: Json
+          p_description?: string
+          p_lat: number
+          p_lng: number
+          p_name: string
+          p_photos: Json
+          p_sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
+          p_source_kind: Database["public"]["Enums"]["source_kind"]
+          p_source_url?: string
+          p_subcategory: string
+        }
+        Returns: string
+      }
       admin_archive_place: { Args: { place_id: string }; Returns: undefined }
       admin_claim_submission: {
         Args: { p_submission_id: string }
@@ -932,6 +951,17 @@ export type Database = {
           rating_count: number
         }[]
       }
+      place_review_list: {
+        Args: { p_limit?: number; p_place_id: string }
+        Returns: {
+          author: string
+          body: string
+          id: string
+          is_mine: boolean
+          rating: number
+          updated_at: string
+        }[]
+      }
       places_by_ids: {
         Args: { p_ids: string[] }
         Returns: {
@@ -967,14 +997,6 @@ export type Database = {
         }
         Returns: undefined
       }
-      report_condition: {
-        Args: {
-          p_condition: Database["public"]["Enums"]["place_condition"]
-          p_note?: string
-          p_place_id: string
-        }
-        Returns: undefined
-      }
       report_place: {
         Args: {
           p_details?: string
@@ -992,20 +1014,11 @@ export type Database = {
           p_name: string
           p_sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
           p_source_kind?: Database["public"]["Enums"]["source_kind"]
-          p_source_name: string
           p_source_url?: string
           p_subcategory: string
           p_submission_id: string
         }
         Returns: undefined
-      }
-      review_authors: {
-        Args: { p_ids: string[] }
-        Returns: {
-          display_name: string
-          id: string
-          username: string
-        }[]
       }
       revoke_consent: {
         Args: { kind: Database["public"]["Enums"]["consent_type"] }
@@ -1035,6 +1048,10 @@ export type Database = {
           subcategory: string
         }[]
       }
+      set_my_name: {
+        Args: { p_first: string; p_last: string }
+        Returns: undefined
+      }
       submit_feedback: {
         Args: {
           p_app_version?: string
@@ -1044,21 +1061,6 @@ export type Database = {
           p_os_version?: string
           p_platform?: string
           p_screenshot_path?: string
-        }
-        Returns: string
-      }
-      submit_place: {
-        Args: {
-          p_attributes?: Json
-          p_description?: string
-          p_lat: number
-          p_lng: number
-          p_name: string
-          p_sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
-          p_source_kind?: Database["public"]["Enums"]["source_kind"]
-          p_source_name: string
-          p_source_url?: string
-          p_subcategory: string
         }
         Returns: string
       }
@@ -1074,8 +1076,28 @@ export type Database = {
         }
         Returns: string
       }
+      suggest_place: {
+        Args: {
+          p_attributes?: Json
+          p_description?: string
+          p_lat: number
+          p_lng: number
+          p_name: string
+          p_photos: Json
+          p_sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
+          p_source_kind?: Database["public"]["Enums"]["source_kind"]
+          p_source_url?: string
+          p_subcategory: string
+        }
+        Returns: string
+      }
       upsert_review: {
-        Args: { p_body?: string; p_place_id: string; p_rating: number }
+        Args: {
+          p_anonymous?: boolean
+          p_body?: string
+          p_place_id: string
+          p_rating: number
+        }
         Returns: undefined
       }
     }
@@ -1107,14 +1129,6 @@ export type Database = {
         | "admin_new_photo"
         | "admin_new_place_report"
       photo_status: "pending" | "approved" | "rejected"
-      place_condition:
-        | "open"
-        | "closed"
-        | "dry"
-        | "crowded"
-        | "damaged"
-        | "unsafe"
-        | "other"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
         | "closed_permanently"
@@ -1313,15 +1327,6 @@ export const Constants = {
         "admin_new_place_report",
       ],
       photo_status: ["pending", "approved", "rejected"],
-      place_condition: [
-        "open",
-        "closed",
-        "dry",
-        "crowded",
-        "damaged",
-        "unsafe",
-        "other",
-      ],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],
       place_report_reason: [
         "closed_permanently",

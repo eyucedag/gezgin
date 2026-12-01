@@ -1,4 +1,4 @@
-import { LIMITS, type ProfileSetupOutput } from '@gezgin/shared';
+import { LIMITS, publicDisplayName, type ProfileSetupOutput } from '@gezgin/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { uploadJpeg } from '../media/pickImage';
 import type { ProfileRow } from '../../lib/database.types';
@@ -9,6 +9,7 @@ export { PhotoTooLargeError } from '../media/pickImage';
 
 export const profileKeys = {
   mine: (userId: string | undefined) => ['profile', 'mine', userId] as const,
+  name: (userId: string | undefined) => ['profile', 'name', userId] as const,
 };
 
 
@@ -21,6 +22,41 @@ export function useMyProfile() {
       const { data, error } = await requireSupabase().from('profiles').select('*').eq('id', userId ?? '').maybeSingle();
       if (error) throw error;
       return data;
+    },
+  });
+}
+
+/** The user's private first / last name (null until set — older accounts are asked once). */
+export function useMyName() {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useQuery({
+    queryKey: profileKeys.name(userId),
+    enabled: userId !== undefined,
+    queryFn: async (): Promise<{ firstName: string; lastName: string } | null> => {
+      const { data, error } = await requireSupabase().from('profile_names').select('first_name, last_name').eq('user_id', userId ?? '').maybeSingle();
+      if (error) throw error;
+      return data ? { firstName: data.first_name, lastName: data.last_name } : null;
+    },
+  });
+}
+
+async function setMyName(firstName: string, lastName: string) {
+  const { error } = await requireSupabase().rpc('set_my_name', { p_first: firstName, p_last: lastName });
+  if (error) throw error;
+}
+
+export function useSetMyName() {
+  const qc = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useMutation({
+    mutationFn: ({ firstName, lastName }: { firstName: string; lastName: string }) => setMyName(firstName, lastName),
+    onSuccess: (_, v) => {
+      // Set the cache first so the root guard never sees "profile without name" between the two refetches.
+      qc.setQueryData(profileKeys.name(userId), { firstName: v.firstName, lastName: v.lastName });
+      return Promise.all([
+        qc.invalidateQueries({ queryKey: profileKeys.name(userId) }),
+        qc.invalidateQueries({ queryKey: profileKeys.mine(userId) }),
+      ]);
     },
   });
 }
@@ -56,7 +92,6 @@ export function useSaveProfile(mode: 'create' | 'update') {
       else if (avatarLocalUri === null) avatarPath = null;
 
       const common = {
-        display_name: values.displayName,
         bio: values.bio,
         travel_styles: values.travelStyles,
         languages: values.languages,
@@ -65,17 +100,25 @@ export function useSaveProfile(mode: 'create' | 'update') {
       };
       const { error } =
         mode === 'create'
-          ? await sb.from('profiles').insert({ id: userId, username: values.username, ...common })
+          ? await sb.from('profiles').insert({ id: userId, username: values.username, display_name: publicDisplayName(values.firstName, values.lastName), ...common })
           : await sb.from('profiles').update(common).eq('id', userId);
       if (error) {
         if (avatarPath) await removeAvatar(avatarPath);
         throw error;
       }
+      // The server stores the private name and derives the public display name ("Ece Y.").
+      await setMyName(values.firstName, values.lastName);
       if (avatarPath !== undefined && previous?.avatar_path && previous.avatar_path !== avatarPath) {
         await removeAvatar(previous.avatar_path);
       }
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: profileKeys.mine(userId) }),
+    onSuccess: (_, { values }) => {
+      qc.setQueryData(profileKeys.name(userId), { firstName: values.firstName.trim(), lastName: values.lastName.trim() });
+      return Promise.all([
+        qc.invalidateQueries({ queryKey: profileKeys.mine(userId) }),
+        qc.invalidateQueries({ queryKey: profileKeys.name(userId) }),
+      ]);
+    },
   });
 }
 

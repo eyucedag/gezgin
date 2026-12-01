@@ -3,7 +3,7 @@ import { BadgeCheck, ExternalLink, X } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
-import { ActivityIndicator, Alert, Animated, Linking, PanResponder, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Alert, Animated, Linking, PanResponder, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, InlineMessage, Text } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
@@ -14,7 +14,7 @@ import { useArchivePlace, usePlaceDetail, type PlaceDetail } from './api';
 import { CatalogIcon } from './CatalogIcon';
 import { PlacePhotos } from '../photos/PlacePhotos';
 import { PlaceActions } from './PlaceActions';
-import { ConditionSection, RatingSummary, ReviewSection } from './PlaceCommunity';
+import { RatingSummary, ReviewSection } from './PlaceCommunity';
 import { distanceMeters, formatDistance } from './geo';
 
 type Snap = 'half' | 'full';
@@ -23,22 +23,24 @@ export interface PlaceSheetProps {
   placeId: string | null;
   userLocation: UserLocation | null;
   isAdmin: boolean;
+  /** Height of the map area the sheet lives in (measured by the screen); the sheet never grows past it. */
+  availableHeight: number;
   onClose: () => void;
 }
 
 /** Bottom sheet for place details (built on Animated + PanResponder; no extra dependencies). */
 export function PlaceSheet(props: PlaceSheetProps) {
   // Remount per place so the sheet always opens fresh at half height.
-  if (!props.placeId) return null;
+  if (!props.placeId || props.availableHeight <= 0) return null;
   return <PlaceSheetInner key={props.placeId} {...props} placeId={props.placeId} />;
 }
 
-function PlaceSheetInner({ placeId, userLocation, isAdmin, onClose }: PlaceSheetProps & { placeId: string }) {
+function PlaceSheetInner({ placeId, userLocation, isAdmin, availableHeight, onClose }: PlaceSheetProps & { placeId: string }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const sheetHeight = Math.round(height * 0.88);
+  // Leave a strip of map visible above the fully open sheet so it is always clear how to get back.
+  const sheetHeight = Math.round(availableHeight - 24);
   const offsets = useMemo(() => ({ full: 0, half: Math.round(sheetHeight * 0.5), hidden: sheetHeight }), [sheetHeight]);
   const [translateY] = useState(() => new Animated.Value(offsets.hidden));
   const [snap, setSnap] = useState<Snap>('half');
@@ -263,8 +265,6 @@ function PlaceBody({
         </View>
       ) : null}
 
-      <ConditionSection placeId={place.id} name={place.name} />
-
       <PlacePhotos placeId={place.id} placeName={place.name} />
 
       <ReviewSection placeId={place.id} name={place.name} />
@@ -278,7 +278,7 @@ function PlaceBody({
               <Text variant="label" tone={official ? 'success' : 'secondary'}>
                 {tr(`sourceKinds.${s.kind}`)}
               </Text>
-              <Text>{s.name}</Text>
+              {s.name ? <Text>{s.name}</Text> : null}
               {s.url && s.url.startsWith('https://') ? (
                 <Pressable
                   accessibilityRole="link"

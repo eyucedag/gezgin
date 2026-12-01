@@ -30,7 +30,8 @@ select is((select array_agg(role::text) from public.user_roles), array['traveler
 select throws_ok($$ update public.profiles set trust_score = 100 $$, '42501', null, 'trust_score is not client-writable');
 select throws_ok($$ update public.profiles set is_verified = true $$, '42501', null, 'is_verified is not client-writable');
 select throws_ok($$ update public.profiles set username = 'baskasi' $$, '42501', null, 'username cannot be changed by client');
-select lives_ok($$ update public.profiles set display_name = 'Ayşe Y.', bio = 'Çadırla Anadolu' $$, 'owner can update editable fields');
+select lives_ok($$ update public.profiles set bio = 'Çadırla Anadolu' $$, 'owner can update editable fields');
+select public.set_my_name('Ayşe', 'yılmaz');
 
 -- 10-12: role escalation attempts
 select throws_ok($$ insert into public.user_roles (user_id, role) values ('00000000-0000-4000-8000-00000000000a', 'admin') $$,
@@ -41,7 +42,7 @@ select is((select count(*)::int from public.moderation_logs), 0, 'regular user c
 
 -- 13-15: other user B
 select tests.as_user('00000000-0000-4000-8000-00000000000b');
-update public.profiles set display_name = 'hack' where id = '00000000-0000-4000-8000-00000000000a';
+update public.profiles set bio = 'hack' where id = '00000000-0000-4000-8000-00000000000a';
 select tests.as_superuser();
 select is((select display_name from public.profiles where id = '00000000-0000-4000-8000-00000000000a'), 'Ayşe Y.',
   'user cannot update another profile');

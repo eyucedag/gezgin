@@ -10,11 +10,12 @@ import { ErrorState, LoadingState } from '../components/ui';
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
-import { useMyProfile } from '../features/profile/api';
+import { useMyName, useMyProfile } from '../features/profile/api';
 import { env } from '../lib/env';
 import { errorKey } from '../lib/errors';
 import { queryClient } from '../lib/queryClient';
 import { ThemeProvider, useTheme } from '../theme';
+import { useStackScreenOptions } from '../features/app/stackOptions';
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
@@ -56,31 +57,31 @@ function NavigationTheme({ children }: { children: React.ReactNode }) {
 }
 
 function RootNavigator() {
-  const t = useTheme();
+  const screenOptions = useStackScreenOptions();
   const { t: tr } = useTranslation();
   const initialized = useAuthStore((s) => s.initialized);
   const session = useAuthStore((s) => s.session);
   const recovery = useAuthStore((s) => s.recovery);
   const profile = useMyProfile();
+  const name = useMyName();
 
   if (!env) return <ConfigMissing />;
-  if (!initialized || (session && profile.isPending)) return <LoadingState />;
+  if (!initialized || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
   if (session && profile.isError) return <ErrorState messageKey={errorKey(profile.error)} onRetry={() => void profile.refetch()} />;
+  if (session && profile.data && name.isError) return <ErrorState messageKey={errorKey(name.error)} onRetry={() => void name.refetch()} />;
 
   const signedOut = !session;
   const inRecovery = !!session && recovery;
   const needsProfile = !!session && !recovery && profile.data === null;
-  const ready = !!session && !recovery && !!profile.data;
+  // Accounts created before first/last name became mandatory complete it once.
+  const needsName = !!session && !recovery && !!profile.data && name.data === null;
+  const ready = !!session && !recovery && !!profile.data && !needsName;
   // Where a blocked route sends the user. Explicit, so it never depends on route ordering.
-  const home: Href = signedOut ? '/welcome' : inRecovery ? '/reset-password' : needsProfile ? '/profile-setup' : '/';
+  const home: Href = signedOut ? '/welcome' : inRecovery ? '/reset-password' : needsProfile ? '/profile-setup' : needsName ? '/name-setup' : '/';
 
   return (
     <Stack
-      screenOptions={{
-        headerTitleStyle: { fontFamily: t.fontFamily.semibold },
-        headerBackButtonDisplayMode: 'minimal',
-        contentStyle: { backgroundColor: t.colors.background },
-      }}
+      screenOptions={screenOptions}
     >
       {/* Navigation is driven only by these guards (no Redirects / manual replaces on state change).
           When a guard flips, Expo Router sends the user to `home`. */}
@@ -93,7 +94,6 @@ function RootNavigator() {
         <Stack.Screen name="submissions" options={{ title: tr('submissions.title') }} />
         <Stack.Screen name="feedback" options={{ title: tr('feedback.title') }} />
         <Stack.Screen name="place-review" options={{ title: tr('reviews.formTitle'), presentation: 'modal' }} />
-        <Stack.Screen name="place-condition" options={{ title: tr('conditions.formTitle'), presentation: 'modal' }} />
         <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal' }} />
         <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal' }} />
         <Stack.Screen name="my-places" options={{ title: '' }} />
@@ -101,6 +101,9 @@ function RootNavigator() {
       </Stack.Protected>
       <Stack.Protected guard={needsProfile} redirectTo={home}>
         <Stack.Screen name="profile-setup" options={{ title: tr('profile.setup.title'), headerBackVisible: false }} />
+      </Stack.Protected>
+      <Stack.Protected guard={needsName} redirectTo={home}>
+        <Stack.Screen name="name-setup" options={{ title: tr('profile.nameSetup.title'), headerBackVisible: false }} />
       </Stack.Protected>
       <Stack.Protected guard={inRecovery} redirectTo={home}>
         <Stack.Screen name="reset-password" options={{ title: tr('auth.reset.title'), headerBackVisible: false }} />

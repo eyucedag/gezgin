@@ -15,8 +15,11 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { Image } from 'expo-image';
+import { X } from 'lucide-react-native';
+import { Alert, Pressable, View } from 'react-native';
 import { Button, Chip, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
+import { PhotoPermissionError, PhotoTooLargeError, pickImageAsset, type PickedAsset } from '../features/media/pickImage';
 import { useCreatePlace, useIsAdmin } from '../features/places/api';
 import { formatDistance } from '../features/places/geo';
 import { useDuplicateCandidates, useResubmitPlace, useSubmission, useSubmitPlace } from '../features/submissions/api';
@@ -77,7 +80,6 @@ export default function NewPlace() {
           sensitivity: s.sensitivity === 'restricted' ? 'public' : s.sensitivity,
           attributes: s.attributes,
           sourceKind: s.source_kind as PlaceCreateInput['sourceKind'],
-          sourceName: s.source_name,
           sourceUrl: s.source_url ?? '',
         }}
       />
@@ -99,7 +101,6 @@ export default function NewPlace() {
         sensitivity: 'public',
         attributes: {},
         sourceKind: isAdmin ? 'site_visit' : 'traveler',
-        sourceName: '',
         sourceUrl: '',
       }}
     />
@@ -116,6 +117,19 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
   const resubmit = useResubmitPlace();
   const active = mode === 'admin' ? create : mode === 'suggest' ? suggest : resubmit;
   const [category, setCategory] = useState<string | null>(() => subcategoryBySlug(initial.subcategory)?.category ?? null);
+  // Mandatory photos for new places (a fix keeps the photos already sent with the suggestion).
+  const [photos, setPhotos] = useState<PickedAsset[]>([]);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const needsPhotos = mode !== 'fix';
+  const pickPhoto = async () => {
+    setPhotoError(null);
+    try {
+      const asset = await pickImageAsset();
+      if (asset) setPhotos((p) => [...p, asset].slice(0, PLACE_LIMITS.photosMax));
+    } catch (e) {
+      setPhotoError(e instanceof PhotoPermissionError ? 'errors.photoPermissionDenied' : 'errors.generic');
+    }
+  };
 
   const { control, handleSubmit, setValue, formState } = useForm<PlaceCreateInput, unknown, PlaceCreateOutput>({
     resolver: zodResolver(placeCreateSchema),
@@ -135,8 +149,8 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
 
   const onSubmit = handleSubmit(async (values) => {
     try {
-      if (mode === 'admin') await create.mutateAsync(values);
-      else if (mode === 'suggest') await suggest.mutateAsync(values);
+      if (mode === 'admin') await create.mutateAsync({ values, photos });
+      else if (mode === 'suggest') await suggest.mutateAsync({ values, photos });
       else if (submissionId) await resubmit.mutateAsync({ id: submissionId, values });
       if (mode !== 'admin') Alert.alert(tr('place.new.moderationNote'));
       router.back();
@@ -323,22 +337,6 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
 
       <Controller
         control={control}
-        name="sourceName"
-        render={({ field, fieldState }) => (
-          <TextField
-            label={tr('place.new.sourceName')}
-            hint={tr('place.new.sourceNameHint')}
-            value={field.value}
-            onChangeText={field.onChange}
-            onBlur={field.onBlur}
-            maxLength={PLACE_LIMITS.sourceNameMax}
-            error={fieldState.error?.message}
-          />
-        )}
-      />
-
-      <Controller
-        control={control}
         name="sourceUrl"
         render={({ field, fieldState }) => (
           <TextField
@@ -372,6 +370,33 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
         )}
       />
 
+      {needsPhotos ? (
+        <Section title={tr('place.new.photos')}>
+          <Text variant="caption" tone="secondary">
+            {tr('place.new.photosHint', { max: PLACE_LIMITS.photosMax })}
+          </Text>
+          <ChipRow>
+            {photos.map((p, i) => (
+              <Pressable
+                key={`${p.uri}-${i}`}
+                accessibilityRole="button"
+                accessibilityLabel={tr('place.new.photoRemove', { n: i + 1 })}
+                onPress={() => setPhotos((all) => all.filter((_, j) => j !== i))}
+              >
+                <Image source={{ uri: p.uri }} style={{ width: 88, height: 88, borderRadius: t.radius.card }} contentFit="cover" />
+                <View style={{ position: 'absolute', top: 4, right: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center' }}>
+                  <X size={16} color="#FFFFFF" />
+                </View>
+              </Pressable>
+            ))}
+          </ChipRow>
+          {photos.length < PLACE_LIMITS.photosMax ? (
+            <Button label={tr('place.new.photoAdd')} variant="secondary" onPress={() => void pickPhoto()} />
+          ) : null}
+          {photoError ? <InlineMessage tone="danger" text={tr(photoError)} /> : null}
+        </Section>
+      ) : null}
+
       {duplicates.data && duplicates.data.length > 0 ? (
         <View style={{ gap: t.spacing.xxs }}>
           <InlineMessage tone="danger" text={tr('place.new.duplicatesTitle')} />
@@ -382,11 +407,13 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
           ))}
         </View>
       ) : null}
-      {active.error ? <InlineMessage tone="danger" text={tr(errorKey(active.error))} /> : null}
+      {active.error ? (
+        <InlineMessage tone="danger" text={tr(active.error instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(active.error))} />
+      ) : null}
       <Button
         label={submitLabel}
         loading={formState.isSubmitting || active.isPending}
-        disabled={!subcategoryBySlug(subcategory ?? '')}
+        disabled={!subcategoryBySlug(subcategory ?? '') || (needsPhotos && photos.length < PLACE_LIMITS.photosMin)}
         onPress={() => void onSubmit()}
       />
     </Screen>

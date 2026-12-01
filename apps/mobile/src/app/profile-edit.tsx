@@ -2,14 +2,15 @@ import type { Interest, LanguageCode, TravelStyle } from '@gezgin/shared';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ErrorState, LoadingState, Screen } from '../components/ui';
-import { useMyProfile } from '../features/profile/api';
+import { useMyName, useMyProfile } from '../features/profile/api';
 import { ProfileForm } from '../features/profile/ProfileForm';
 import { errorKey } from '../lib/errors';
 
 export default function ProfileEdit() {
   const { t } = useTranslation();
   const profile = useMyProfile();
-  if (profile.isPending) return <LoadingState />;
+  const name = useMyName();
+  if (profile.isPending || name.isPending) return <LoadingState />;
   if (profile.isError || !profile.data) return <ErrorState messageKey={errorKey(profile.error)} onRetry={() => void profile.refetch()} />;
   const p = profile.data;
   return (
@@ -19,7 +20,8 @@ export default function ProfileEdit() {
         submitLabel={t('profile.edit.submit')}
         initial={{
           username: p.username,
-          displayName: p.display_name,
+          firstName: name.data?.firstName ?? '',
+          lastName: name.data?.lastName ?? '',
           bio: p.bio,
           travelStyles: p.travel_styles as TravelStyle[],
           languages: p.languages as LanguageCode[],

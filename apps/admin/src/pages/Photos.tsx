@@ -15,7 +15,7 @@ export function Photos() {
       {list.data && list.data.length === 0 ? <Empty>{t('admin.queueEmpty')}</Empty> : null}
       <div className="photo-grid">
         {(list.data ?? []).map((p) => (
-          <button key={p.id} onClick={() => go(`/photo/${p.id}`)} aria-label={places.data?.[p.place_id] ?? t('photos.open')}>
+          <button key={p.id} onClick={() => go(`/photo/${p.id}`)} aria-label={(p.place_id ? places.data?.[p.place_id] : null) ?? t('photos.open')}>
             {p.thumbUrl ? <img src={p.thumbUrl} alt="" loading="lazy" /> : null}
           </button>
         ))}
@@ -46,7 +46,7 @@ export function PhotoDetail({ id }: { id: string }) {
   return (
     <>
       <BackLink to="/photos" />
-      <h1>{t('admin.photoDetail.place', { name: places.data?.[p.place_id] ?? '…' })}</h1>
+      <h1>{t('admin.photoDetail.place', { name: (p.place_id ? places.data?.[p.place_id] : null) ?? '…' })}</h1>
       <div className="grid">
         {p.fullUrl ? <img className="full-img" src={p.fullUrl} alt={p.caption ?? ''} /> : null}
         <div className="card kv">

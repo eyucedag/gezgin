@@ -5,6 +5,8 @@ import { requireSupabase } from '../../lib/supabase';
 import { useAuthStore } from '../auth/authStore';
 import type { MapPlacePoint } from '../map/bridge';
 import type { Bbox } from './geo';
+import type { PickedAsset } from '../media/pickImage';
+import { uploadNewPlacePhotos } from '../photos/api';
 
 export const placeKeys = {
   all: ['places'] as const,
@@ -45,7 +47,7 @@ export const placeDetailSchema = z.object({
   last_verified_at: z.string().nullable(),
   created_at: z.string(),
   has_official_source: z.boolean(),
-  sources: z.array(z.object({ kind: z.string(), name: z.string(), url: z.string().nullable() })),
+  sources: z.array(z.object({ kind: z.string(), name: z.string().nullable(), url: z.string().nullable() })),
 });
 export type PlaceDetail = z.infer<typeof placeDetailSchema>;
 
@@ -83,21 +85,28 @@ export function useIsAdmin(): boolean {
 
 export function useCreatePlace() {
   const qc = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
   return useMutation({
-    mutationFn: async (v: PlaceCreateOutput) => {
-      const { data, error } = await requireSupabase().rpc('admin_create_place', {
+    mutationFn: async ({ values: v, photos }: { values: PlaceCreateOutput; photos: PickedAsset[] }) => {
+      if (!userId) throw new Error('not signed in');
+      if (photos.length < 1) throw new Error('photo required');
+      const uploaded = await uploadNewPlacePhotos(userId, photos);
+      const { data, error } = await requireSupabase().rpc('admin_add_place', {
+        p_photos: uploaded.photos,
         p_name: v.name,
         p_subcategory: v.subcategory,
         p_lng: v.lng,
         p_lat: v.lat,
         p_source_kind: v.sourceKind,
-        p_source_name: v.sourceName,
         p_description: v.description,
         p_attributes: v.attributes,
         p_sensitivity: v.sensitivity,
         p_source_url: v.sourceUrl === '' ? undefined : v.sourceUrl,
       });
-      if (error) throw error;
+      if (error) {
+        await uploaded.cleanup();
+        throw error;
+      }
       return data;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: placeKeys.all }),

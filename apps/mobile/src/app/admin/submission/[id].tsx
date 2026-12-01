@@ -2,11 +2,13 @@ import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Linking, View } from 'react-native';
+import { Image } from 'expo-image';
+import { ActivityIndicator, Alert, Linking, View } from 'react-native';
 import { Button, InlineMessage, LoadingState, Screen, Text, TextField } from '../../../components/ui';
 import { MapView } from '../../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../../features/map/config';
 import { formatDistance } from '../../../features/places/geo';
+import { useSubmissionPhotos } from '../../../features/photos/api';
 import { StatusBadge } from '../../../features/submissions/StatusBadge';
 import {
   useClaimSubmission,
@@ -33,6 +35,7 @@ export default function ReviewSubmission() {
   const claimed = useRef(false);
   const s = sub.data;
   const names = useUsernames(s?.submitter_id ? [s.submitter_id] : []);
+  const photos = useSubmissionPhotos(s?.id ?? null);
   const duplicates = useDuplicateCandidates(s ? { lng: s.lng, lat: s.lat, subcategory: s.subcategory, name: s.name } : null);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const fmt = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 5 }), [locale]);
@@ -122,11 +125,25 @@ export default function ReviewSubmission() {
           {tr('place.sources')}
         </Text>
         <Text>
-          {tr(`sourceKinds.${s.source_kind}`)} · {s.source_name}
+          {tr(`sourceKinds.${s.source_kind}`)}
+          {s.source_name ? ` · ${s.source_name}` : ''}
         </Text>
         {s.source_url?.startsWith('https://') ? (
           <Button label={s.source_url.replace(/^https:\/\//, '')} variant="ghost" fullWidth={false} onPress={() => void Linking.openURL(s.source_url ?? '')} />
         ) : null}
+      </View>
+
+      <View style={{ gap: t.spacing.xs }}>
+        <Text variant="label" tone="secondary">
+          {tr('place.new.photos')}
+        </Text>
+        {photos.isPending ? <ActivityIndicator color={t.colors.primary} /> : null}
+        {photos.data?.length === 0 ? <Text tone="secondary">{tr('admin.detail.noPhotos')}</Text> : null}
+        {photos.data?.map((p) =>
+          p.fullUrl ? (
+            <Image key={p.id} source={{ uri: p.fullUrl }} style={{ width: '100%', aspectRatio: p.width / p.height, borderRadius: t.radius.card }} contentFit="cover" />
+          ) : null,
+        )}
       </View>
 
       {duplicates.data && duplicates.data.length > 0 ? (

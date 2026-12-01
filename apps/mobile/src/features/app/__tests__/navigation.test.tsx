@@ -14,8 +14,14 @@ const mockProfileStore = create<{ state: ProfileState }>(() => ({
   state: { isPending: false, isError: false, error: null, data: null, refetch: () => undefined },
 }));
 
+type NameState = { isPending: boolean; isError: boolean; error: null; data: { firstName: string; lastName: string } | null; refetch: () => void };
+const mockNameStore = create<{ state: NameState }>(() => ({
+  state: { isPending: false, isError: false, error: null, data: { firstName: 'Ece', lastName: 'Y' }, refetch: () => undefined },
+}));
+
 jest.mock('../../profile/api', () => ({
   useMyProfile: () => mockProfileStore((s) => s.state),
+  useMyName: () => mockNameStore((s) => s.state),
 }));
 jest.mock('../../auth/useAuthBootstrap', () => ({ useAuthBootstrap: () => undefined }));
 jest.mock('../../../lib/env', () => ({
@@ -71,6 +77,17 @@ function CallbackStub() {
   );
 }
 
+function NameSetupStub() {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => mockNameStore.setState((s) => ({ state: { ...s.state, data: { firstName: 'Ece', lastName: 'Y' } } }))}
+    >
+      <Text>name-setup</Text>
+    </Pressable>
+  );
+}
+
 let ROUTE_AFTER_SAVE: (() => void) | undefined;
 
 const routes = {
@@ -83,6 +100,7 @@ const routes = {
   '(auth)/forgot-password': stub('forgot-password'),
   'reset-password': stub('reset-password'),
   'profile-setup': ProfileSetupStub,
+  'name-setup': NameSetupStub,
   '(tabs)/_layout': TabsLayout,
   '(tabs)/index': stub('map'),
   '(tabs)/routes': stub('routes'),
@@ -106,6 +124,7 @@ beforeEach(() => {
   // Real profile-setup no longer navigates after saving; the guards do it.
   ROUTE_AFTER_SAVE = undefined;
   mockProfileStore.setState({ state: { isPending: false, isError: false, error: null, data: null, refetch: () => undefined } });
+  mockNameStore.setState({ state: { isPending: false, isError: false, error: null, data: { firstName: 'Ece', lastName: 'Y' }, refetch: () => undefined } });
   useAuthStore.setState({ initialized: true, session: null, recovery: false, pendingEmail: null });
 });
 
@@ -154,6 +173,16 @@ describe('root navigation guards', () => {
     await fireEvent.press(screen.getByRole('button'));
     expect(await screen.findByText('map')).toBeTruthy();
     expect(screen).toHavePathname('/');
+  });
+
+  it('older accounts without a name fill it in once, then reach the map', async () => {
+    useAuthStore.setState({ session: fakeSession });
+    mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+    mockNameStore.setState((s) => ({ state: { ...s.state, data: null } }));
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen).toHavePathname('/name-setup');
+    await fireEvent.press(screen.getByText('name-setup'));
+    expect(await screen.findByText('map')).toBeTruthy();
   });
 
   it('signing out returns to welcome', async () => {

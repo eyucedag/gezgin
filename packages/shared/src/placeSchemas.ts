@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { OFFICIAL_SOURCE_KINDS, PLACE_SENSITIVITIES, SOURCE_KINDS, attributesFor, subcategoryBySlug, type SourceKind } from './catalog';
 
-export const PLACE_LIMITS = { nameMax: 120, descriptionMax: 2000, sourceNameMax: 160, urlMax: 500 } as const;
+export const PLACE_LIMITS = { nameMax: 120, descriptionMax: 2000, urlMax: 500, photosMin: 1, photosMax: 5 } as const;
 
 const httpsUrl = z
   .string()
@@ -20,7 +20,6 @@ export const placeCreateSchema = z
     sensitivity: z.enum(PLACE_SENSITIVITIES).default('public'),
     attributes: z.record(z.string(), z.union([z.string(), z.boolean()])).default({}),
     sourceKind: z.enum(SOURCE_KINDS),
-    sourceName: z.string().trim().min(2, 'validation.place.sourceNameRequired').max(PLACE_LIMITS.sourceNameMax),
     sourceUrl: z.union([z.literal(''), httpsUrl]).default(''),
   })
   .superRefine((v, ctx) => {

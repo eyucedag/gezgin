@@ -1,17 +1,13 @@
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../theme';
+import { useStackScreenOptions } from '../../features/app/stackOptions';
 
 export default function AuthLayout() {
-  const t = useTheme();
+  const screenOptions = useStackScreenOptions();
   const { t: tr } = useTranslation();
   return (
     <Stack
-      screenOptions={{
-        headerTitleStyle: { fontFamily: t.fontFamily.semibold },
-        headerBackButtonDisplayMode: 'minimal',
-        contentStyle: { backgroundColor: t.colors.background },
-      }}
+      screenOptions={screenOptions}
     >
       <Stack.Screen name="welcome" options={{ headerShown: false }} />
       <Stack.Screen name="sign-in" options={{ title: tr('auth.signIn.title') }} />

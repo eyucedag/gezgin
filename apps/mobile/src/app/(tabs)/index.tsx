@@ -1,5 +1,5 @@
 import { subcategoryBySlug } from '@gezgin/shared';
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { Crosshair, LocateFixed, MapPinPlus, Minus, Plus, Search } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +34,7 @@ export default function MapTab() {
   const [bbox, setBbox] = useState<Bbox | null>(null);
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
+  const [areaHeight, setAreaHeight] = useState(0);
   const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
   const { status, location, locate, requestPermission, dismiss } = useCurrentLocation();
   const isAdmin = useIsAdmin();
@@ -52,21 +53,22 @@ export default function MapTab() {
     return () => clearTimeout(timer);
   }, [message, dismiss]);
 
-  // Focus requests from search / saved lists. Applied when they arrive (map ready) or once the map becomes ready.
-  const ready = useRef(false);
+  // Focus requests from search, saved lists and admin screens. Applied only while this tab is on screen and the
+  // map is ready: a WebView in a background tab may drop injected commands (seen on device).
+  const isFocused = useIsFocused();
+  const pendingFocus = useMapFocus((s) => s.pending);
   const applyFocus = useCallback((f: MapFocus | null) => {
     if (!f) return;
     setPicking(false);
     mapRef.current?.flyTo(f.center, f.zoom);
     setSelectedPlace(f.placeId ?? null);
   }, []);
-  useEffect(
-    () =>
-      useMapFocus.subscribe((s) => {
-        if (s.pending && ready.current) applyFocus(useMapFocus.getState().take());
-      }),
-    [applyFocus],
-  );
+  useEffect(() => {
+    if (!isFocused || mapState !== 'ready' || !pendingFocus) return;
+    // Short delay so the tab / modal transition has finished and the WebView is attached again.
+    const timer = setTimeout(() => applyFocus(useMapFocus.getState().take()), 300);
+    return () => clearTimeout(timer);
+  }, [isFocused, mapState, pendingFocus, applyFocus]);
 
   const flyToLocation = useCallback((loc: { lng: number; lat: number } | null) => {
     if (loc) mapRef.current?.flyTo([loc.lng, loc.lat], LOCATE_ZOOM);
@@ -95,7 +97,7 @@ export default function MapTab() {
   const filterEmpty = mapState === 'ready' && (categories.length > 0 || travelerOnly) && places.isSuccess && visiblePlaces.length === 0;
 
   return (
-    <View style={{ flex: 1, backgroundColor: t.colors.background }}>
+    <View style={{ flex: 1, backgroundColor: t.colors.background }} onLayout={(e) => setAreaHeight(e.nativeEvent.layout.height)}>
       <MapView
         ref={mapRef}
         styleUrl={MAP_STYLE_URL}
@@ -108,14 +110,9 @@ export default function MapTab() {
         userLocation={location}
         places={visiblePlaces}
         longPressEnabled
-        onReady={() => {
-          ready.current = true;
-          setMapState('ready');
-          applyFocus(useMapFocus.getState().take());
-        }}
+        onReady={() => setMapState('ready')}
         onError={(e) => {
           if (e.code === 'runtime') return;
-          ready.current = false;
           setMapState('error');
         }}
         onCameraChange={onCameraChange}
@@ -217,7 +214,7 @@ export default function MapTab() {
         </>
       ) : null}
 
-      <PlaceSheet placeId={selectedPlace} userLocation={location} isAdmin={isAdmin} onClose={() => setSelectedPlace(null)} />
+      <PlaceSheet placeId={selectedPlace} userLocation={location} isAdmin={isAdmin} availableHeight={areaHeight} onClose={() => setSelectedPlace(null)} />
       <LocationPermissionSheet visible={status === 'needsExplanation'} onAllow={() => void requestPermission().then(flyToLocation)} onClose={dismiss} />
     </View>
   );

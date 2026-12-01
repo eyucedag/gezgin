@@ -10,17 +10,17 @@ insert into public.user_roles (user_id, role) values ('00000000-0000-4000-8000-0
 
 -- Submit
 select tests.as_user('00000000-0000-4000-8000-00000000000a');
-select lives_ok($$ select public.submit_place('Göl kenarı kamp', 'wild_camping', 30.1, 37.1, 'Kendi deneyimim') $$, 'traveler can submit a place');
+select lives_ok($$ select public.suggest_place('Göl kenarı kamp', 'wild_camping', 30.1, 37.1, jsonb_build_array(jsonb_build_object('storage_path', '00000000-0000-4000-8000-00000000000a/gol.jpg', 'thumb_path', '00000000-0000-4000-8000-00000000000a/gol_t.jpg', 'width', 1600, 'height', 1200))) $$, 'traveler can submit a place');
 select is((select status::text from public.place_submissions where name = 'Göl kenarı kamp'), 'pending_review', 'submission waits for review');
 select is((select count(*)::int from public.places_in_view(25, 35, 45, 43)), 0, 'pending submission is not on the map');
-select throws_ok($$ select public.submit_place('Çeşme', 'water', 30.2, 37.2, 'Ziyaret', 'traveler', '', '{"potability":"potable"}'::jsonb) $$,
+select throws_ok($$ select public.suggest_place('Çeşme', 'water', 30.2, 37.2, jsonb_build_array(jsonb_build_object('storage_path', '00000000-0000-4000-8000-00000000000a/cesme.jpg', 'thumb_path', '00000000-0000-4000-8000-00000000000a/cesme_t.jpg', 'width', 1600, 'height', 1200)), 'traveler', '', '{"potability":"potable"}'::jsonb) $$,
   '23514', null, 'traveler cannot claim potable water without an official link');
 select throws_ok($$ select public.admin_review_submission((select id from public.place_submissions limit 1), 'approve') $$,
   '42501', null, 'traveler cannot approve');
 
 select tests.as_user('00000000-0000-4000-8000-00000000000b');
 select is((select count(*)::int from public.place_submissions), 0, 'users cannot see other users submissions');
-select throws_ok($$ select public.resubmit_place((select id from public.place_submissions limit 1), 'x', 'campsite', 1, 1, 'xx') $$,
+select throws_ok($$ select public.resubmit_place((select id from public.place_submissions limit 1), 'x', 'campsite', 1, 1) $$,
   '42501', null, 'cannot edit someone else submission');
 
 -- Admin side
@@ -38,7 +38,7 @@ select lives_ok($$ select public.admin_review_submission((select id from public.
 select tests.as_user('00000000-0000-4000-8000-00000000000a');
 select is((select (data->>'feedback') from public.notifications where type = 'submission_changes_requested'), 'Konumu biraz kuzeye al',
   'submitter receives the feedback');
-select lives_ok($$ select public.resubmit_place((select id from public.place_submissions limit 1), 'Göl kenarı kamp', 'wild_camping', 30.1, 37.11, 'Kendi deneyimim') $$,
+select lives_ok($$ select public.resubmit_place((select id from public.place_submissions limit 1), 'Göl kenarı kamp', 'wild_camping', 30.1, 37.11) $$,
   'submitter resubmits after changes');
 
 -- Approve
@@ -66,8 +66,8 @@ select throws_ok($$ select public.submit_feedback('bug', 'Başkasının dosyası
 
 -- Rate limit: 10 submissions per 24 h (one already used above → 9 more pass, the next fails)
 select tests.as_user('00000000-0000-4000-8000-00000000000b');
-do $$ begin for i in 1..10 loop perform public.submit_place('Deneme ' || i, 'viewpoint', 31, 38, 'Deneme'); end loop; end $$;
-select throws_ok($$ select public.submit_place('Fazla', 'viewpoint', 31, 38, 'Deneme') $$, 'P0429', null, 'daily submission limit is enforced');
+do $$ begin for i in 1..10 loop perform public.suggest_place('Deneme ' || i, 'viewpoint', 31, 38, jsonb_build_array(jsonb_build_object('storage_path', '00000000-0000-4000-8000-00000000000b/d' || i || '.jpg', 'thumb_path', '00000000-0000-4000-8000-00000000000b/d' || i || '_t.jpg', 'width', 10, 'height', 10))); end loop; end $$;
+select throws_ok($$ select public.suggest_place('Fazla', 'viewpoint', 31, 38, jsonb_build_array(jsonb_build_object('storage_path', '00000000-0000-4000-8000-00000000000b/fazla.jpg', 'thumb_path', '00000000-0000-4000-8000-00000000000b/fazla_t.jpg', 'width', 1600, 'height', 1200))) $$, 'P0429', null, 'daily submission limit is enforced');
 
 select tests.as_user('00000000-0000-4000-8000-00000000000a');
 select throws_ok($$ select public.admin_set_feedback_status((select id from public.feedback_reports limit 1), 'resolved') $$,

@@ -1,4 +1,4 @@
-import { INTERACTION_LIMITS, type PlaceCondition, type PlaceReportReason, type PlaceReportStatus } from '@gezgin/shared';
+import { INTERACTION_LIMITS, type PlaceReportReason, type PlaceReportStatus } from '@gezgin/shared';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import type { Database } from '../../lib/database.types';
@@ -10,7 +10,6 @@ export const interactionKeys = {
   myList: (kind: MyListKind) => ['my-places', kind] as const,
   rating: (placeId: string) => ['place-rating', placeId] as const,
   reviews: (placeId: string) => ['place-reviews', placeId] as const,
-  conditions: (placeId: string) => ['place-conditions', placeId] as const,
   reports: ['place-reports'] as const,
 };
 
@@ -29,7 +28,7 @@ export function useMyPlaceState(placeId: string) {
       const [saved, visited, review] = await Promise.all([
         sb.from('saved_places').select('place_id').eq('place_id', placeId).maybeSingle(),
         sb.from('visited_places').select('place_id').eq('place_id', placeId).maybeSingle(),
-        sb.from('place_reviews').select('rating, body').eq('place_id', placeId).eq('user_id', userId ?? '').maybeSingle(),
+        sb.from('place_reviews').select('rating, body, is_anonymous').eq('place_id', placeId).eq('user_id', userId ?? '').maybeSingle(),
       ]);
       if (saved.error) throw saved.error;
       if (visited.error) throw visited.error;
@@ -115,32 +114,22 @@ export function usePlaceRating(placeId: string) {
 
 export interface ReviewItem {
   id: string;
-  userId: string;
   rating: number;
   body: string;
   updatedAt: string;
+  /** null when the reviewer chose to hide their name */
   author: string | null;
+  isMine: boolean;
 }
 
+/** Reviews come from an RPC: reviewer ids never reach the client, anonymous reviews carry no name. */
 export function usePlaceReviews(placeId: string) {
   return useQuery({
     queryKey: interactionKeys.reviews(placeId),
     queryFn: async (): Promise<ReviewItem[]> => {
-      const sb = requireSupabase();
-      const { data, error } = await sb
-        .from('place_reviews')
-        .select('id, user_id, rating, body, updated_at')
-        .eq('place_id', placeId)
-        .eq('status', 'published')
-        .order('updated_at', { ascending: false })
-        .limit(50);
+      const { data, error } = await requireSupabase().rpc('place_review_list', { p_place_id: placeId, p_limit: 50 });
       if (error) throw error;
-      const rows = data ?? [];
-      const ids = [...new Set(rows.map((r) => r.user_id))];
-      const authors = ids.length > 0 ? await sb.rpc('review_authors', { p_ids: ids }) : { data: [], error: null };
-      if (authors.error) throw authors.error;
-      const names = new Map((authors.data ?? []).map((a) => [a.id, a.display_name || a.username]));
-      return rows.map((r) => ({ id: r.id, userId: r.user_id, rating: r.rating, body: r.body, updatedAt: r.updated_at, author: names.get(r.user_id) ?? null }));
+      return (data ?? []).map((r) => ({ id: r.id, rating: r.rating, body: r.body, updatedAt: r.updated_at, author: r.author, isMine: r.is_mine }));
     },
   });
 }
@@ -163,9 +152,14 @@ function useInvalidateReviews() {
 export function useUpsertReview() {
   const invalidate = useInvalidateReviews();
   return useMutation({
-    mutationFn: async ({ placeId, rating, body }: { placeId: string; rating: number; body: string }) => {
+    mutationFn: async ({ placeId, rating, body, anonymous }: { placeId: string; rating: number; body: string; anonymous: boolean }) => {
       const v = reviewSchema.parse({ rating, body });
-      const { error } = await requireSupabase().rpc('upsert_review', { p_place_id: placeId, p_rating: v.rating, p_body: v.body });
+      const { error } = await requireSupabase().rpc('upsert_review', {
+        p_place_id: placeId,
+        p_rating: v.rating,
+        p_body: v.body,
+        p_anonymous: anonymous,
+      });
       if (error) throw error;
     },
     onSuccess: (_, { placeId }) => invalidate(placeId),
@@ -180,43 +174,6 @@ export function useDeleteReview() {
       if (error) throw error;
     },
     onSuccess: (_, placeId) => invalidate(placeId),
-  });
-}
-
-// ---------------------------------------------------------------------------
-// Condition reports (active 14 days)
-// ---------------------------------------------------------------------------
-export type ConditionRow = Pick<Database['public']['Tables']['place_condition_reports']['Row'], 'id' | 'condition' | 'note' | 'observed_at'>;
-
-export function usePlaceConditions(placeId: string) {
-  return useQuery({
-    queryKey: interactionKeys.conditions(placeId),
-    queryFn: async (): Promise<ConditionRow[]> => {
-      const { data, error } = await requireSupabase()
-        .from('place_condition_reports')
-        .select('id, condition, note, observed_at')
-        .eq('place_id', placeId)
-        .gt('expires_at', new Date().toISOString())
-        .order('observed_at', { ascending: false })
-        .limit(20);
-      if (error) throw error;
-      return data ?? [];
-    },
-  });
-}
-
-export function useReportCondition() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ placeId, condition, note }: { placeId: string; condition: PlaceCondition; note: string }) => {
-      const { error } = await requireSupabase().rpc('report_condition', {
-        p_place_id: placeId,
-        p_condition: condition,
-        p_note: note.trim().slice(0, INTERACTION_LIMITS.conditionNoteMax) || undefined,
-      });
-      if (error) throw error;
-    },
-    onSuccess: (_, { placeId }) => qc.invalidateQueries({ queryKey: interactionKeys.conditions(placeId) }),
   });
 }
 
@@ -279,7 +236,7 @@ export function useSetPlaceReportStatus() {
 }
 
 // ---------------------------------------------------------------------------
-// Search (own places + regions via the geocode Edge Function) and nearby
+// Search (own places) and nearby
 // ---------------------------------------------------------------------------
 export interface PlaceHit {
   id: string;
@@ -311,35 +268,6 @@ export function useSearchPlaces(query: string, near: { lng: number; lat: number 
   });
 }
 
-export const regionHitSchema = z.object({
-  name: z.string().min(1).max(120),
-  kind: z.string().max(120).nullable(),
-  context: z.string().max(400).nullable(),
-  lng: z.number().min(-180).max(180),
-  lat: z.number().min(-90).max(90),
-  extent: z.tuple([z.number(), z.number(), z.number(), z.number()]).nullable(),
-});
-export type RegionHit = z.infer<typeof regionHitSchema>;
-const geocodeResponseSchema = z.object({ results: z.array(regionHitSchema).max(20) });
-
-export function useSearchRegions(query: string, near: { lng: number; lat: number } | null) {
-  const q = query.trim();
-  return useQuery({
-    queryKey: ['search', 'regions', q, near?.lng.toFixed(1), near?.lat.toFixed(1)],
-    enabled: q.length >= INTERACTION_LIMITS.searchQueryMin,
-    placeholderData: keepPreviousData,
-    staleTime: 10 * 60_000,
-    retry: 1,
-    queryFn: async (): Promise<RegionHit[]> => {
-      const { data, error } = await requireSupabase().functions.invoke('geocode', {
-        body: { q: q.slice(0, INTERACTION_LIMITS.searchQueryMax), lng: near?.lng, lat: near?.lat },
-      });
-      if (error) throw error;
-      return geocodeResponseSchema.parse(data).results;
-    },
-  });
-}
-
 export function useNearbyPlaces(near: { lng: number; lat: number } | null) {
   return useQuery({
     queryKey: ['nearby', near?.lng.toFixed(3), near?.lat.toFixed(3)],
@@ -352,29 +280,4 @@ export function useNearbyPlaces(near: { lng: number; lat: number } | null) {
       return data ?? [];
     },
   });
-}
-
-/** Zoom level that roughly fits a Photon extent ([west, north, east, south]); falls back by place kind. */
-export function regionZoom(hit: Pick<RegionHit, 'extent' | 'kind'>): number {
-  if (hit.extent) {
-    const [w, n, e, s] = hit.extent;
-    const span = Math.max(Math.abs(e - w), Math.abs(n - s), 0.001);
-    return Math.max(3, Math.min(15, Math.round(Math.log2(360 / span))));
-  }
-  switch (hit.kind) {
-    case 'country':
-      return 5;
-    case 'state':
-    case 'province':
-    case 'region':
-      return 7;
-    case 'city':
-    case 'county':
-      return 10;
-    case 'town':
-    case 'island':
-      return 12;
-    default:
-      return 13;
-  }
 }

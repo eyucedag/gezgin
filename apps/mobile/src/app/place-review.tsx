@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
+import { Button, Checkbox, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
 import { useDeleteReview, useMyPlaceState, useUpsertReview } from '../features/places/interactions';
 import { StarInput } from '../features/places/Stars';
 import { errorKey } from '../lib/errors';
@@ -17,16 +17,17 @@ export default function PlaceReview() {
   return <ReviewForm key={mine.data?.review ? 'edit' : 'new'} placeId={id} placeName={name ?? ''} initial={mine.data?.review ?? null} />;
 }
 
-function ReviewForm({ placeId, placeName, initial }: { placeId: string; placeName: string; initial: { rating: number; body: string } | null }) {
+function ReviewForm({ placeId, placeName, initial }: { placeId: string; placeName: string; initial: { rating: number; body: string; is_anonymous: boolean } | null }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const upsert = useUpsertReview();
   const remove = useDeleteReview();
   const [rating, setRating] = useState(initial?.rating ?? 0);
   const [body, setBody] = useState(initial?.body ?? '');
+  const [anonymous, setAnonymous] = useState(initial?.is_anonymous ?? false);
   const error = upsert.error ?? remove.error;
 
-  const save = () => upsert.mutate({ placeId, rating, body: body.trim() }, { onSuccess: () => router.back() });
+  const save = () => upsert.mutate({ placeId, rating, body: body.trim(), anonymous }, { onSuccess: () => router.back() });
   const confirmDelete = () =>
     Alert.alert(tr('reviews.deleteConfirm'), undefined, [
       { text: tr('common.cancel'), style: 'cancel' },
@@ -50,8 +51,9 @@ function ReviewForm({ placeId, placeName, initial }: { placeId: string; placeNam
         multiline
         maxLength={INTERACTION_LIMITS.reviewBodyMax}
       />
+      <Checkbox label={tr('reviews.anonymous')} checked={anonymous} onChange={setAnonymous} />
       <Text variant="caption" tone="secondary">
-        {tr('reviews.publicNote')}
+        {tr(anonymous ? 'reviews.anonymousNote' : 'reviews.publicNote')}
       </Text>
       {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
       <Button label={tr('reviews.submit')} disabled={rating === 0} loading={upsert.isPending} onPress={save} />

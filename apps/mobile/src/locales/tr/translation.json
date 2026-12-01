@@ -77,6 +77,9 @@
     },
     "feedback": {
       "tooShort": "Lütfen en az 10 karakterle anlat."
+    },
+    "personName": {
+      "tooLong": "En fazla 40 karakter olabilir."
     }
   },
   "auth": {
@@ -168,18 +171,25 @@
       "usernameHint": "Örnek: dag_gezgini. Küçük harf, rakam, _ ve . kullanılabilir.",
       "usernameAvailable": "Kullanılabilir",
       "usernameChecking": "Kontrol ediliyor…",
-      "displayName": "Görünen ad",
       "bio": "Hakkımda",
       "travelStyles": "Seyahat biçimin",
       "languages": "Konuştuğun diller",
-      "interests": "İlgi alanların"
+      "interests": "İlgi alanların",
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "nameHint": "Diğer gezginler adını ve soyadının baş harfini görür (ör. \"Ece Y.\"). Tam soyadını yalnızca sen ve yöneticiler görür."
     },
     "joined": "{{date}} tarihinde katıldı",
     "noBio": "Henüz bir şey yazılmamış.",
     "editButton": "Profili düzenle",
     "settingsButton": "Ayarlar",
     "submissionsButton": "Önerilerim",
-    "adminButton": "Yönetim paneli"
+    "adminButton": "Yönetim paneli",
+    "nameSetup": {
+      "title": "Adın ve soyadın",
+      "subtitle": "Devam etmek için adını ve soyadını gir.",
+      "submit": "Kaydet"
+    }
   },
   "travelStyles": {
     "tent": "Çadır",
@@ -457,8 +467,6 @@
       "attributes": "Kategoriye özel bilgiler",
       "notSet": "Belirtilmedi",
       "sourceKind": "Bilgi kaynağı türü",
-      "sourceName": "Kaynak adı",
-      "sourceNameHint": "Örn. Muğla Büyükşehir Belediyesi, 'Kendi ziyaretim (Ekim 2026)'",
       "sourceUrl": "Kaynak bağlantısı (https)",
       "sensitivity": "Konum paylaşımı",
       "sensitivityPublic": "Tam konum",
@@ -474,7 +482,11 @@
       "moderationNote": "Önerin yönetici onayından sonra haritada görünecek.",
       "duplicatesTitle": "Bu yer zaten haritada olabilir:",
       "duplicateItem": "{{name}} · {{distance}}",
-      "feedbackFromAdmin": "Yöneticinin notu: {{feedback}}"
+      "feedbackFromAdmin": "Yöneticinin notu: {{feedback}}",
+      "photos": "Fotoğraflar",
+      "photosHint": "En az 1 fotoğraf zorunlu (en fazla {{max}}). Konum bilgisi fotoğraftan silinir.",
+      "photoAdd": "Fotoğraf ekle",
+      "photoRemove": "{{n}}. fotoğrafı kaldır"
     },
     "pick": {
       "start": "Yer ekle",
@@ -544,7 +556,8 @@
       "feedbackLabel": "Öneren kişiye not",
       "feedbackRequired": "Düzeltme ve ret için not zorunlu.",
       "done": "İşlem kaydedildi.",
-      "notAwaiting": "Bu başvuru artık inceleme beklemiyor."
+      "notAwaiting": "Bu başvuru artık inceleme beklemiyor.",
+      "noPhotos": "Bu öneride fotoğraf yok."
     },
     "feedbackDetail": {
       "title": "Geri bildirim",
@@ -610,30 +623,14 @@
     "stars": "{{count}} yıldız",
     "bodyLabel": "Yorumun",
     "bodyHint": "Gittiğin zamanı, ulaşımı, dikkat edilmesi gerekenleri yazabilirsin.",
-    "publicNote": "Değerlendirmen kullanıcı adınla herkese açık görünür. Her yer için bir değerlendirme yazabilirsin; sonradan düzenleyebilirsin.",
+    "publicNote": "Değerlendirmen adınla (ör. \"Ece Y.\") herkese açık görünür. Her yer için bir değerlendirme yazabilirsin; sonradan düzenleyebilirsin.",
     "submit": "Kaydet",
     "delete": "Değerlendirmeyi sil",
     "deleteConfirm": "Değerlendirmen silinsin mi?",
-    "you": "Sen"
-  },
-  "conditions": {
-    "title": "Güncel durum",
-    "none": "Son 14 günde bildirilen bir durum yok.",
-    "report": "Durum bildir",
-    "formTitle": "Durum bildir",
-    "intro": "Şu an burada ne durumda? Bildirimin 14 gün boyunca diğer gezginlere görünür.",
-    "note": "Not",
-    "submit": "Bildir",
-    "expiryNote": "Durum bildirimleri 14 gün sonra kendiliğinden kalkar.",
-    "kinds": {
-      "open": "Açık / kullanılabilir",
-      "closed": "Kapalı",
-      "dry": "Su akmıyor",
-      "crowded": "Kalabalık",
-      "damaged": "Hasarlı / bakımsız",
-      "unsafe": "Güvenli değil",
-      "other": "Diğer"
-    }
+    "you": "Sen",
+    "anonymous": "Adımı gizle",
+    "anonymousAuthor": "Bir gezgin",
+    "anonymousNote": "Değerlendirmen \"Bir gezgin\" adıyla görünür; kim olduğun diğer kullanıcılara gösterilmez."
   },
   "placeReport": {
     "open": "Hatalı bilgi bildir",
@@ -654,18 +651,15 @@
   },
   "search": {
     "title": "Ara",
-    "open": "Yer veya bölge ara",
-    "label": "Yer veya bölge",
-    "placeholder": "Örn. Kaş, şelale, çeşme",
-    "places": "Gezgin yerleri",
-    "regions": "Bölgeler",
+    "open": "Yer ara",
+    "label": "Yer adı",
+    "placeholder": "Örn. şelale, çeşme",
+    "places": "Sonuçlar",
     "noResults": "Sonuç bulunamadı.",
-    "regionsError": "Bölge araması şu an yapılamıyor.",
     "nearMe": "Yakınındaki yerler",
     "nearMap": "Harita merkezine yakın yerler",
     "nearbyEmpty": "100 km içinde yer yok.",
-    "noLocation": "Konum bilinmiyor; yakındaki yerler gösterilemiyor.",
-    "attribution": "Bölge verileri: © OpenStreetMap katkıda bulunanlar (Photon)"
+    "noLocation": "Konum bilinmiyor; yakındaki yerler gösterilemiyor."
   },
   "myPlaces": {
     "saved": "Kaydettiklerim",

@@ -6,7 +6,6 @@ import {
   CONSENT_TYPES,
   INTERESTS,
   LANGUAGE_CODES,
-  PLACE_CONDITIONS,
   PLACE_REPORT_REASONS,
   PLACE_REPORT_STATUSES,
   RESERVED_USERNAMES,
@@ -42,7 +41,6 @@ describe('DB ↔ shared constants', () => {
     expect(enumValues('app_role')).toEqual([...APP_ROLES]);
     expect(enumValues('travel_style')).toEqual([...TRAVEL_STYLES]);
     expect(enumValues('consent_type')).toEqual([...CONSENT_TYPES]);
-    expect(enumValues('place_condition')).toEqual([...PLACE_CONDITIONS]);
     expect(enumValues('place_report_reason')).toEqual([...PLACE_REPORT_REASONS]);
     expect(enumValues('place_report_status')).toEqual([...PLACE_REPORT_STATUSES]);
   });
