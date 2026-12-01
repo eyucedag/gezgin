@@ -78,14 +78,10 @@ cd D:\dev\gezgin\apps\mobile; npx expo login
 ## Her test oturumunda
 
 ```powershell
-cd D:\dev\gezgin; git pull; pnpm install
-```
-
-```powershell
 cd D:\dev\gezgin; pnpm mobile
 ```
 
-`pnpm mobile`, sunucuyu doğru klasörden (`apps\mobile`) tünel ile başlatır. Elle başlatmak istersen **mutlaka `apps\mobile` içinden** çalıştır, kökten başlatılırsa `Unable to resolve "../../App"` hatası alınır:
+`pnpm mobile`, sunucuyu doğru klasörden (`apps\mobile`) tünel ile başlatır ve **GitHub'ı 30 saniyede bir kontrol ederek yeni kodu kendisi indirir** (`git pull` gerekmez; paket listesi değişirse `pnpm install`'ı da kendisi çalıştırır). Değişiklikler telefona genelde kendiliğinden yansır; yansımazsa PowerShell'de `r` ile yeniden yükle. Bilgisayarda bir dosya değiştirilmişse otomatik güncelleme güvenlik için atlanır. Elle başlatmak istersen **mutlaka `apps\mobile` içinden** çalıştır, kökten başlatılırsa `Unable to resolve "../../App"` hatası alınır:
 
 ```powershell
 cd D:\dev\gezgin\apps\mobile; npx expo start --go --tunnel

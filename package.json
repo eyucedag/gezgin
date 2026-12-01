@@ -6,7 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "mobile": "pnpm --filter @gezgin/mobile exec expo start --go --tunnel",
+    "mobile": "node scripts/mobile-dev.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "pnpm -r --if-present lint",
     "test": "pnpm -r --if-present test",
