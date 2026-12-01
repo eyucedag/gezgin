@@ -11,6 +11,7 @@ import type { UserLocation } from '../map/bridge';
 import { categoryColor } from '../map/markers';
 import { useArchivePlace, usePlaceDetail, type PlaceDetail } from './api';
 import { CatalogIcon } from './CatalogIcon';
+import { PlacePhotos } from '../photos/PlacePhotos';
 import { distanceMeters, formatDistance } from './geo';
 
 type Snap = 'half' | 'full';
@@ -254,6 +255,8 @@ function PlaceBody({
           })}
         </View>
       ) : null}
+
+      <PlacePhotos placeId={place.id} placeName={place.name} />
 
       <View style={{ gap: t.spacing.xs }}>
         <Text variant="heading">{tr('place.sources')}</Text>

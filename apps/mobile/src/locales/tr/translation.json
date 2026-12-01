@@ -257,7 +257,10 @@
       "submission_rejected": "\"{{name}}\" önerin reddedildi. Sebep: {{feedback}}",
       "submission_changes_requested": "\"{{name}}\" önerin için düzeltme istendi: {{feedback}}",
       "admin_new_submission": "Yeni yer önerisi: \"{{name}}\"",
-      "admin_new_feedback": "Yeni geri bildirim ({{kind}})"
+      "admin_new_feedback": "Yeni geri bildirim ({{kind}})",
+      "photo_approved": "\"{{name}}\" için gönderdiğin fotoğraf onaylandı.",
+      "photo_rejected": "\"{{name}}\" için gönderdiğin fotoğraf reddedildi. Sebep: {{feedback}}",
+      "admin_new_photo": "Yeni fotoğraf onay bekliyor: \"{{name}}\""
     }
   },
   "settings": {
@@ -545,6 +548,33 @@
         "resolved": "Çözüldü",
         "dismissed": "Kapatıldı"
       }
+    },
+    "photosPending": "Bekleyen fotoğraflar",
+    "photoDetail": {
+      "title": "Fotoğraf",
+      "place": "Yer: {{name}}",
+      "approve": "Onayla",
+      "reject": "Reddet",
+      "reasonLabel": "Ret sebebi (yükleyene gider)",
+      "reasonRequired": "Reddetmek için sebep yaz.",
+      "stayed": "Yükleyen \"Burada konakladım\" beyanında bulundu.",
+      "notAwaiting": "Bu fotoğraf artık onay beklemiyor."
     }
+  },
+  "photos": {
+    "title": "Fotoğraflar",
+    "none": "Henüz fotoğraf yok.",
+    "open": "Fotoğrafı aç",
+    "pending": "Onay bekliyor",
+    "add": "Fotoğraf ekle",
+    "addTitle": "{{name}} için fotoğraf",
+    "rules": "Fotoğrafları yalnızca burada konaklamış gezginler ekleyebilir. Fotoğrafın yönetici onayından sonra herkese görünür.",
+    "stayed": "Burada konakladım",
+    "choose": "Fotoğraf seç",
+    "change": "Başka fotoğraf seç",
+    "caption": "Kısa açıklama",
+    "privacy": "Fotoğraf yüklenmeden önce küçültülür ve içindeki konum bilgisi silinir.",
+    "send": "Fotoğrafı gönder",
+    "sent": "Teşekkürler! Fotoğrafın yönetici onayından sonra görünecek."
   }
 }

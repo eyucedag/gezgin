@@ -27,6 +27,8 @@ export default function AdminLayout() {
       <Stack.Screen name="index" options={{ title: tr('admin.title') }} />
       <Stack.Screen name="submissions" options={{ title: tr('admin.pending') }} />
       <Stack.Screen name="submission/[id]" options={{ title: tr('admin.detail.title') }} />
+      <Stack.Screen name="photos" options={{ title: tr('admin.photosPending') }} />
+      <Stack.Screen name="photo/[id]" options={{ title: tr('admin.photoDetail.title') }} />
       <Stack.Screen name="feedback/index" options={{ title: tr('admin.feedbackAll') }} />
       <Stack.Screen name="feedback/[id]" options={{ title: tr('admin.feedbackDetail.title') }} />
     </Stack>

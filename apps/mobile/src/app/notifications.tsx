@@ -13,6 +13,11 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
   switch (n.type) {
     case 'admin_new_submission':
       return p.submissionId ? { pathname: '/admin/submission/[id]', params: { id: p.submissionId } } : '/admin/submissions';
+    case 'admin_new_photo':
+      return p.photoId ? { pathname: '/admin/photo/[id]', params: { id: p.photoId } } : '/admin/photos';
+    case 'photo_approved':
+    case 'photo_rejected':
+      return null;
     case 'admin_new_feedback':
       return p.feedbackId ? { pathname: '/admin/feedback/[id]', params: { id: p.feedbackId } } : '/admin/feedback';
     default:

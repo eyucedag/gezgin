@@ -4,6 +4,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Fotoğraflar (2026-12-01)
+#### Eklendi
+- Migration 0007: `place_photos`, özel `place-photos` bucket'ı, fotoğraf onay RPC'leri ve bildirimleri (16 pgTAP testi)
+- Yer kartında fotoğraflar ve "Fotoğraf ekle" (yalnızca "Burada konakladım" beyanıyla); yönetimde bekleyen fotoğraflar
+
+
 ### Aşama 2d+2e — Öneriler, yönetim, bildirimler, hata bildirimi (2026-12-01)
 #### Eklendi
 - Migration 0006: yer önerileri + moderasyon RPC'leri, bildirimler, geri bildirim (ekran görüntüsü bucket'ı), hız sınırı

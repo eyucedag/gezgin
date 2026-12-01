@@ -26,6 +26,11 @@ Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yö
 - Acil Durum kategorisi de ertelendi (veritabanında pasif)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
 
+### Fotoğraflar (konaklayanlar için): kod tamamlandı, cihaz testi bekleniyor
+- Veritabanı (migration 0007): `place_photos` ("Burada konakladım" beyanı zorunlu, dosyalar yükleyenin klasöründe), özel `place-photos` bucket'ı (onaylanınca herkes okuyabilir; uygulama süreli bağlantı kullanır), günde 20 sınır, yönetici/yükleyen bildirimleri; 16 yeni pgTAP testi (toplam 105)
+- Uygulama: yer kartında fotoğraf şeridi + tam ekran görüntüleme + "Fotoğraf ekle" (beyan kutusu, 1600 px + 400 px önizleme, EXIF silinir); yönetimde "Bekleyen fotoğraflar" ızgarası + onay/gerekçeli ret
+- Yapılmadı: telefonda test
+
 ### 2d+2e — Öneriler, uygulama içi yönetim, bildirimler, hata bildirimi: kod tamamlandı, cihaz testi bekleniyor
 - Veritabanı (migration 0006): `place_submissions` (inceleme kilidi, onay/düzeltme/ret, tekrar gönderme, mükerrer adayları), `notifications`, `feedback_reports` + özel `feedback` bucket'ı, `rate_limit_events`; 28 yeni pgTAP testi (toplam 89)
 - Uygulama: herkes için "Yer ekle" + uzun basma; öneri formu (mükerrer uyarısı); Önerilerim (durumlar, yönetici notu, düzelt-gönder); Bildirimler (okunmamış sayısı zilde); Hata bildir (ekran görüntüsü, EXIF temizlenir); Yönetim paneli (bekleyen/düzeltme bekleyen başvurular, başvuru detayı + mini harita + mükerrerler + onay/düzeltme/ret, geri bildirim listesi/detayı + ekran görüntüsü); Gezgin Keşifleri filtresi + mürdüm rozet; üst çubukta Ayarlar dişlisi
