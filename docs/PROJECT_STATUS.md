@@ -28,6 +28,7 @@ Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler, yerler ve yö
 - Testler: veritabanı 61/61, uygulama 47/47, paylaşılan 20/20; tarayıcıda işaret/küme çizimi ✅ (stil ikonlarıyla isim çakışması bulundu ve düzeltildi)
 - Değişiklik (proje sahibi geri bildirimi, 2026-12-01): harita altlığının kendi nokta ikonları (OpenStreetMap kamp alanı, kafe vb.) gizlendi; haritada yalnızca Gezgin'in doğrulanmış yerleri görünür
 - Cihaz geri bildirimi: iPhone'da uzun basma çalışmadı. Tarayıcıda (dokunma + parmak titremesi taklidi) çalışıyor; iOS WebView metin seçme/bağlantı önizleme hareketleri kapatıldı, süre 500 ms'ye indirildi ve yöneticiye ayrıca "Yer ekle" butonu + artı işaretiyle konum seçme modu eklendi
+- ❌→🔧 Android (Expo Go) harita ekranında anında kapanma: iOS için eklenen `dataDetectorTypes="none"` Android'de yerel bileşene metin olarak gidiyor (dizi bekleniyor) → çökme. Kaldırıldı, regresyon testi eklendi (2026-12-01). İlk "Hakkımda yazarken kapanma" şikâyeti de büyük olasılıkla profil kaydı sonrası haritaya geçişteki bu çökmeydi (profil veritabanında kayıtlı)
 - Yapılmadı: telefonda test (yer ekleme, kart, filtreler)
 
 ### 2a — Harita temeli: kod tamamlandı, cihazda test edildi

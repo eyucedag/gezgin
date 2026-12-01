@@ -138,9 +138,10 @@ export function MapView({
         allowFileAccess={false}
         applicationNameForUserAgent={MAP_USER_AGENT_SUFFIX}
         // iOS: no text selection / link preview gestures — they cancel the map's long press.
+        // (Do NOT pass `dataDetectorTypes` as a string: Android forwards it raw to a native prop that
+        // expects an array and crashes — happened 2026-12-01.)
         textInteractionEnabled={false}
         allowsLinkPreview={false}
-        dataDetectorTypes="none"
         bounces={false}
         overScrollMode="never"
         scrollEnabled={false}
