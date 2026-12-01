@@ -28,6 +28,45 @@ Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yö
 - Acil Durum kategorisi de ertelendi (veritabanında pasif)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
 
+### Yeni istek listesi (2026-12-01): plan ve kararlar
+Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + Acil → B: Sosyal profil → Aşama 3 (rota/yolculuk/çevrimdışı)**.
+- **Harita:** "Google Maps olsun" isteğinin sonuçları anlatıldı: kredi kartlı Google Cloud hesabı, iPhone'da Expo Go'da çalışmaması (development build + Apple Developer), Google'ın çevrimdışı haritaya izin vermemesi, OSM yerlerinin kaybı. Proje sahibi önce "ücretsiz ama uydu olsun" dedi, ardından **"harita şimdilik aynı kalsın"** kararını verdi.
+  - Ücretsiz uydu adayı: Esri ArcGIS Location Platform ücretsiz katmanı. Koşullar bu ortamdan doğrulanamadı (site erişilemiyor); ileride proje sahibinin hesap açmasıyla birlikte doğrulanacak.
+- **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
+- **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
+
+### Parça A — Araçlar + Acil durum: kod tamamlandı, cihaz testi bekleniyor
+- **Acil durum:** haritada kırmızı sabit düğme → "112'yi ara" (`tel:112`). Ekranda:
+  - 112 açıklaması (kaynak: https://www.112.gov.tr/hakkimizda, 2026-12-01)
+  - GPS koordinatları: yalnızca ekranda gösterilir, internetsiz çalışır
+  - Fener/SOS kısayolu
+  - "Resmî acil yardım hizmeti değildir" uyarısı
+- **Araçlar** (üst çubukta anahtar simgesi):
+  - Hava durumu özeti: bulunduğum yer ya da haritada gösterilen bölge seçilebilir
+  - GPS yüksekliği ve doğruluğu
+  - Basınç ölçer ve basınca göre yükseklik: hava tahminindeki deniz seviyesi basıncıyla ayarlanır; sensör yoksa açıkça yazar
+  - Pusula: gerçek kuzey, kalibrasyon uyarısı
+  - Fener, fenerle SOS (Mors, ekran açık kalır) ve tam ekran SOS (kamera izni gerekmez)
+- **Hava durumu ekranı:** şimdiki durum, 24 saatlik ve 7 günlük tahmin; ekran açıkken 15 dakikada bir yenilenir.
+- **Tahmine dayalı uyarılar** (önümüzdeki 24 saat): fırtına, kuvvetli rüzgâr, kuvvetli yağış, gök gürültüsü, kar/buz, don, aşırı sıcak.
+  - Ekranda "resmî uyarı değildir" notu var.
+  - Resmî uyarı kaynağı (MGM/AFAD) henüz bağlanmadı; bu ortamdan doğrulanamadı.
+- **Hava verisi:** MET Norway Locationforecast 2.0.
+  - Koşullar 2026-12-01'de okundu: ücretsiz, ticari kullanım serbest, CC BY 4.0 atıf zorunlu, uygulamayı tanıtan User-Agent ve iletişim bağlantısı zorunlu, toplam en fazla 20 istek/sn, önbellek zorunlu.
+  - MET'in önerdiği gibi kendi ara sunucumuzdan geçiyor: Supabase Edge Function `weather`, yalnızca giriş yapmış kullanıcılar.
+  - Konum ~1 km'ye yuvarlanıyor. Paylaşılan önbellek `weather_cache` tablosunda (migration 0011); istemci bu tabloya erişemiyor.
+  - User-Agent'ta iletişim bağlantısı olarak yönetim sitesinin adresi kullanılıyor (MET şartı).
+- **Yeni paketler** (ücretsiz, Expo SDK): `expo-sensors`, `expo-camera`, `expo-keep-awake`. İzin metinleri `app.json`'da; konum izni metni hava durumunu da kapsayacak şekilde güncellendi.
+- **Testler:**
+  - Yapılanlar:
+    - Veritabanı 149/149, uygulama 69/69, paylaşılan 22/22, web 3/3; typecheck ve lint temiz; Android paketleme başarılı.
+    - Gerçek MET verisiyle dönüştürme testi (`supabase/functions/weather/slim.test.mjs`).
+    - `weather` girişsiz isteği 401 ile reddediyor; misafir önbelleği okuyamıyor.
+  - Yapılmadı:
+    - Giriş yapmış kullanıcıyla `weather` çağrısı. Geçici test kullanıcısı açmak için sunucu gizli anahtarı gerekiyordu; izin verilmedi. Cihazda doğrulanacak.
+    - Sensörler, fener ve arama telefonda denenmedi.
+- **Yasal metin notu:** Gizlilik metnine hava durumu için yaklaşık konumun sunucumuz üzerinden MET Norway'e gönderildiği eklenmeli (taslak metinler hukuki incelemede).
+
 ### Proje sahibinin ilk 2c cihaz testinden sonra (2026-12-01): kod tamamlandı, cihaz testi bekleniyor
 **Düzeltilen hatalar**
 - Bildirimler ve yönetim listelerinde en üstteki kayıt başlığın altında kalıyordu. Sebep: iOS 26'da üst başlık varsayılan olarak saydam. Bütün yığınlarda başlık artık opak (`features/app/stackOptions.ts`).

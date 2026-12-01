@@ -97,6 +97,9 @@ function RootNavigator() {
         <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal' }} />
         <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal' }} />
         <Stack.Screen name="my-places" options={{ title: '' }} />
+        <Stack.Screen name="tools" options={{ title: tr('tools.title') }} />
+        <Stack.Screen name="weather" options={{ title: tr('weather.title') }} />
+        <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal' }} />
         <Stack.Screen name="admin" options={{ headerShown: false }} />
       </Stack.Protected>
       <Stack.Protected guard={needsProfile} redirectTo={home}>

@@ -24,3 +24,9 @@ export const useMapFocus = create<MapFocusState>()((set, get) => ({
 }));
 
 export const PLACE_FOCUS_ZOOM = 15;
+
+/** Last map centre, so other screens (weather) can offer "the area shown on the map". */
+export const useMapCenter = create<{ center: [number, number] | null; setCenter: (c: [number, number]) => void }>()((set) => ({
+  center: null,
+  setCenter: (center) => set({ center }),
+}));

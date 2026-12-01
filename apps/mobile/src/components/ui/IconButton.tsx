@@ -9,10 +9,12 @@ export interface IconButtonProps {
   busy?: boolean;
   disabled?: boolean;
   size?: number;
+  /** `danger`: filled red (emergency shortcut) */
+  tone?: 'default' | 'danger';
 }
 
 /** Round floating button for map controls. Always has an accessible label. */
-export function IconButton({ icon: Icon, label, onPress, busy = false, disabled = false, size = 48 }: IconButtonProps) {
+export function IconButton({ icon: Icon, label, onPress, busy = false, disabled = false, size = 48, tone = 'default' }: IconButtonProps) {
   const t = useTheme();
   return (
     <Pressable
@@ -26,9 +28,9 @@ export function IconButton({ icon: Icon, label, onPress, busy = false, disabled 
         width: size,
         height: size,
         borderRadius: size / 2,
-        backgroundColor: t.colors.surfaceRaised,
+        backgroundColor: tone === 'danger' ? t.colors.danger : t.colors.surfaceRaised,
         borderWidth: 1,
-        borderColor: t.colors.border,
+        borderColor: tone === 'danger' ? t.colors.danger : t.colors.border,
         alignItems: 'center',
         justifyContent: 'center',
         opacity: disabled ? 0.5 : pressed ? 0.85 : 1,
@@ -39,7 +41,7 @@ export function IconButton({ icon: Icon, label, onPress, busy = false, disabled 
         elevation: 3,
       })}
     >
-      {busy ? <ActivityIndicator color={t.colors.primary} /> : <Icon size={22} color={t.colors.textPrimary} />}
+      {busy ? <ActivityIndicator color={t.colors.primary} /> : <Icon size={22} color={tone === 'danger' ? '#FFFFFF' : t.colors.textPrimary} />}
     </Pressable>
   );
 }

@@ -58,9 +58,24 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Haritada nerede olduğunu gösterebilmek için konumuna, uygulamayı kullanırken erişiyoruz. Konumun sunucuya gönderilmez.",
+          "locationWhenInUsePermission": "Haritada nerede olduğunu göstermek, pusula, yükseklik ve hava durumu için konumuna uygulamayı kullanırken erişiyoruz. Hava durumu için yalnızca yaklaşık konum (~1 km) gönderilir; konum geçmişin tutulmaz.",
           "isAndroidBackgroundLocationEnabled": false,
           "isIosBackgroundLocationEnabled": false
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Fener ve SOS ışığı için telefonun flaşını kullanıyoruz. Kamera görüntüsü kaydedilmez.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Basınç ölçer ve yükseklik hesabı için telefonun basınç sensörünü kullanıyoruz."
         }
       ]
     ],

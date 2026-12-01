@@ -1,12 +1,12 @@
 import { subcategoryBySlug } from '@gezgin/shared';
 import { router, useIsFocused } from 'expo-router';
-import { Crosshair, LocateFixed, MapPinPlus, Minus, Plus, Search } from 'lucide-react-native';
+import { Crosshair, LocateFixed, MapPinPlus, Minus, Plus, Search, Siren } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
 import { Button, IconButton, InlineMessage, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
-import { useMapFocus, type MapFocus } from '../../features/map/focusStore';
+import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
 import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
 import { osmFilterFor } from '../../features/map/osmPois';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
@@ -82,6 +82,7 @@ export default function MapTab() {
 
   const onCameraChange = useCallback((c: { center: [number, number]; zoom: number; bounds: Bbox }) => {
     center.current = c.center;
+    useMapCenter.getState().setCenter(c.center);
     const next = quantizeBbox(c.bounds, c.zoom);
     setBbox((prev) => (prev && prev.every((v, i) => v === next[i]) ? prev : next));
   }, []);
@@ -158,6 +159,7 @@ export default function MapTab() {
           <CategoryRail top={t.spacing.sm} />
 
           <View style={[styles.controls, { left: t.spacing.md, bottom: t.spacing.lg, gap: t.spacing.sm, display: picking ? 'none' : 'flex' }]}>
+            <IconButton icon={Siren} tone="danger" label={tr('emergency.open')} onPress={() => router.push('/emergency')} />
             <IconButton
               icon={Search}
               label={tr('search.open')}

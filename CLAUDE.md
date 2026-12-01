@@ -6,7 +6,7 @@ Bu dosya, yapay zekâ destekli geliştirme oturumlarında proje bağlamının ko
 Harita merkezli gezgin platformu (iOS + Android). Tam gereksinimler: `docs/PRODUCT_REQUIREMENTS.md`. Güncel durum ve açık kararlar: `docs/PROJECT_STATUS.md`.
 
 ## Mevcut aşama
-Aşama 2 devam ediyor: harita, kategoriler/yerler, gezgin önerileri + moderasyon, bildirimler, hata bildirimi, fotoğraflar, web yönetim sitesi ve 2c (kaydetme, ziyaret, değerlendirme, güncel durum, hatalı bilgi, arama, yol tarifi) kodlandı. Sıradaki: proje sahibinin cihaz testi, ardından Aşama 2'nin kapanışı. Parça sırası ve kararlar: `docs/PROJECT_STATUS.md`. Her parçadan sonra cihaz testi; sıradaki parçaya geçmeden önce kapsamı kısaca açıkla. Kararlar ve test raporu: `docs/PROJECT_STATUS.md`.
+Aşama 2 kodlandı (harita, yerler, öneriler + moderasyon, bildirimler, fotoğraflar, web yönetim, 2c). Proje sahibinin yeni listesi: Parça A (Araçlar + Acil) kodlandı, cihaz testi bekliyor. Sıradaki: Parça B (sosyal profil: tek paylaşım kutusu, takip/beğenisiz, sınırlı + onaylı video), sonra Aşama 3. Harita şimdilik değişmeyecek (proje sahibi kararı). Parça sırası ve kararlar: `docs/PROJECT_STATUS.md`. Her parçadan sonra cihaz testi; sıradaki parçaya geçmeden önce kapsamı kısaca açıkla. Kararlar ve test raporu: `docs/PROJECT_STATUS.md`.
 
 ## Dil kuralları
 - Kullanıcıyla iletişim ve dokümanlar: **Türkçe**
@@ -42,7 +42,7 @@ Aşama 2 devam ediyor: harita, kategoriler/yerler, gezgin önerileri + moderasyo
 - Uzak veritabanı: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/apply-remote.sh` ve `.../gen-types.sh`
 - `pnpm mobile` — proje sahibinin bilgisayarında Expo Go + tünel; GitHub'dan otomatik `main` senkronu (`scripts/mobile-dev.mjs`). Proje sahibi yalnızca yeniden yükler: **commit + push her zaman Claude tarafından yapılır**
 - Test betiklerini her zaman scratchpad'deki ayrı bir klonda çalıştır; `cd` başarısız olursa sonraki komutlar asıl depoda çalışır (2026-12-01'de yaşandı)
-- Edge Function yayını: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/deploy-function.sh <ad>`. Şu an yayında fonksiyon yok. Photon ve Nominatim, Supabase sunucularından gelen istekleri engelliyor (403)
+- Edge Function yayını: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/deploy-function.sh <ad>`. Yayında: `weather` (MET Norway ara sunucusu, test: `node --experimental-strip-types supabase/functions/weather/slim.test.mjs <örnek.json>`). Photon ve Nominatim, Supabase sunucularından gelen istekleri engelliyor (403)
 - `bash supabase/tests/run-local.sh` — migration + RLS testleri (Docker gerekmez)
 - Yeni Expo paketi: `cd apps/mobile && npx expo install <paket>` (bulut ortamında `EXPO_OFFLINE=1` gerekir)
 

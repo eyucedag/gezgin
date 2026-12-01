@@ -4,6 +4,16 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Parça A — Araçlar ve acil durum (2026-12-01)
+#### Eklendi
+- Haritada Acil durum düğmesi (112, koordinatlar, uyarı)
+- Araçlar ekranı: hava durumu, yükseklik, basınç ölçer, pusula, fener ve SOS (fener / ekran)
+- Hava durumu ekranı (24 saat, 7 gün, tahmine dayalı uyarılar, 15 dk'da bir yenileme)
+- Supabase Edge Function `weather` (MET Norway ara sunucusu) ve `weather_cache` tablosu (migration 0011)
+- Paketler: `expo-sensors`, `expo-camera`, `expo-keep-awake`
+#### Değişti
+- `deploy-function.sh` artık klasördeki bütün `.ts` modüllerini yüklüyor
+
 ### Proje sahibinin geri bildirimi, 1. tur (2026-12-01)
 #### Düzeltildi
 - iOS 26'da içeriğin başlık altında kalması, tam ekran yer kartından dönülememesi, kaydedilenlerden/bildirimden haritada yere gidilememesi
