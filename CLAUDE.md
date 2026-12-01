@@ -45,6 +45,11 @@ Aşama 2 devam ediyor (2a cihazda test edildi, 2b kodlandı). Parça sırası ve
 - `bash supabase/tests/run-local.sh` — migration + RLS testleri (Docker gerekmez)
 - Yeni Expo paketi: `cd apps/mobile && npx expo install <paket>` (bulut ortamında `EXPO_OFFLINE=1` gerekir)
 
+## Web yönetim sitesi
+- `apps/admin` (Vite + React), GitHub Pages: https://eyucedag.github.io/gezgin/ — `.github/workflows/admin-pages.yml` ile otomatik yayın
+- Türkçe etiketler mobil `translation.json`'dan, siteye özel metinler `apps/admin/src/lib/strings.tr.json`
+- Veritabanı tipleri: `packages/shared/src/database.types.ts` (iki uygulama da kullanır)
+
 ## Uygulama yapısı
 - Rotalar: `apps/mobile/src/app` (yalnızca ekran kompozisyonu). Özellik kodu: `src/features/<özellik>`. UI: `src/components/ui`
 - Sekmeler `expo-router/js-tabs` ile (tasarım kontrolü için native tabs değil). Harita sekmesi `(tabs)/index`

@@ -1,4 +1,4 @@
-import { parseEwkbPoint, parseLocation } from '../api';
+import { parseEwkbPoint, parseLocation } from '@gezgin/shared';
 
 describe('geography decoding', () => {
   it('decodes the exact hex EWKB PostGIS returns', () => {

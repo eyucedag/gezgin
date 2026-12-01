@@ -1,4 +1,5 @@
 export * from './catalog';
 export * from './constants';
+export * from './geo';
 export * from './placeSchemas';
 export * from './schemas';

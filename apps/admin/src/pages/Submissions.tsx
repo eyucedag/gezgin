@@ -1,0 +1,147 @@
+import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
+import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissions, useUsernames } from '../lib/api';
+import { coord, dateTime, t } from '../lib/i18n';
+import { go } from '../lib/router';
+import { supabase } from '../lib/supabase';
+
+// MapLibre (~1 MB) is loaded only when a submission is opened.
+const MiniMap = lazy(() => import('../components/MiniMap').then((m) => ({ default: m.MiniMap })));
+
+export function Submissions({ status }: { status: 'pending' | 'changes' }) {
+  const list = useSubmissions(status === 'changes' ? ['changes_requested'] : ['pending_review', 'in_review']);
+  const names = useUsernames((list.data ?? []).map((s) => s.submitter_id));
+  return (
+    <>
+      <h1>{status === 'changes' ? t('admin.changes') : t('admin.pending')}</h1>
+      {list.isPending ? <Loading /> : null}
+      {list.isError ? <ErrorBox message={errorMessage(list.error)} onRetry={() => void list.refetch()} /> : null}
+      {list.data && list.data.length === 0 ? <Empty>{t('admin.queueEmpty')}</Empty> : null}
+      {list.data && list.data.length > 0 ? (
+        <div className="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Ad</th>
+                <th>Alt kategori</th>
+                <th>Öneren</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.data.map((s) => (
+                <tr key={s.id} className="clickable" tabIndex={0} onClick={() => go(`/submission/${s.id}`)} onKeyDown={(e) => e.key === 'Enter' && go(`/submission/${s.id}`)}>
+                  <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
+                  <td>{t(`subcategories.${s.subcategory}`)}</td>
+                  <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.unknownUser')}</td>
+                  <td>{dateTime.format(new Date(s.created_at))}</td>
+                  <td><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+export function SubmissionDetail({ id }: { id: string }) {
+  const sub = useSubmission(id);
+  const s = sub.data;
+  const dup = useDuplicates(s);
+  const names = useUsernames([s?.submitter_id]);
+  const claim = useClaim();
+  const review = useReview();
+  const [feedback, setFeedback] = useState('');
+  const [local, setLocal] = useState<string | null>(null);
+  const [me, setMe] = useState<string | null>(null);
+  const claimed = useRef(false);
+
+  useEffect(() => {
+    void supabase.auth.getUser().then(({ data }) => setMe(data.user?.id ?? null));
+  }, []);
+  useEffect(() => {
+    if (s && s.status === 'pending_review' && !claimed.current) {
+      claimed.current = true;
+      claim.mutate(s.id);
+    }
+  }, [s, claim]);
+
+  if (sub.isPending) return <Loading />;
+  if (sub.isError) return <ErrorBox message={errorMessage(sub.error)} />;
+  if (!s) return <Empty />;
+
+  const category = subcategoryBySlug(s.subcategory)?.category ?? '';
+  const awaiting = s.status === 'pending_review' || s.status === 'in_review';
+  const lockedByOther = !!s.locked_by && s.locked_by !== me && !!s.locked_until && new Date(s.locked_until) > new Date();
+  const attrs = attributesFor(s.subcategory).filter((d) => (s.attributes as Record<string, unknown>)[d.key] !== undefined);
+  const attrValue = (key: string, v: unknown) =>
+    ATTRIBUTE_DEFS.find((d) => d.key === key)?.type === 'text' ? String(v) : t(`attributes.${key}.options.${String(v)}`);
+
+  const act = (action: 'approve' | 'request_changes' | 'reject') => {
+    setLocal(null);
+    if (action !== 'approve' && feedback.trim().length < 3) return setLocal(t('admin.detail.feedbackRequired'));
+    if (action === 'approve' && !window.confirm(`${t('admin.detail.approve')}: ${s.name}?`)) return;
+    review.mutate({ id: s.id, action, feedback: feedback.trim() }, { onSuccess: () => go('/submissions') });
+  };
+
+  return (
+    <>
+      <BackLink to="/submissions" />
+      <h1><CategoryDot subcategory={s.subcategory} />{s.name}</h1>
+      <div className="grid">
+        <Suspense fallback={<div className="map" />}>
+          <MiniMap lng={s.lng} lat={s.lat} subcategory={s.subcategory} />
+        </Suspense>
+        <div className="card kv">
+          <span className="muted">Kategori</span><span>{t(`subcategories.${s.subcategory}`)} · {t(`categories.${category}`)}</span>
+          <span className="muted">Durum</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></span>
+          <span className="muted">Öneren</span><span>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(s.created_at))}</span>
+          <span className="muted">Konum</span><span>{coord.format(s.lat)}, {coord.format(s.lng)} {s.sensitivity === 'approximate' ? '(yaklaşık gösterilecek)' : ''}</span>
+          <span className="muted">Açıklama</span><span>{s.description || '—'}</span>
+          {attrs.map((d) => (
+            <span key={d.key} style={{ display: 'contents' }}>
+              <span className="muted">{t(`attributes.${d.key}.label`)}</span>
+              <span>{attrValue(d.key, (s.attributes as Record<string, unknown>)[d.key])}</span>
+            </span>
+          ))}
+          <span className="muted">Kaynak</span>
+          <span>
+            {t(`sourceKinds.${s.source_kind}`)} · {s.source_name}{' '}
+            {s.source_url?.startsWith('https://') ? <a href={s.source_url} target="_blank" rel="noopener noreferrer">bağlantı</a> : null}
+          </span>
+          {s.reviewer_feedback ? (<><span className="muted">Önceki not</span><span>{s.reviewer_feedback}</span></>) : null}
+        </div>
+
+        {dup.data && dup.data.length > 0 ? (
+          <div className="alert bad">
+            <strong>{t('admin.possibleDuplicates', { count: dup.data.length })}</strong>
+            <ul>{dup.data.map((d) => <li key={d.id}>{d.name} · {d.distance_m} m</li>)}</ul>
+          </div>
+        ) : null}
+
+        {!awaiting ? <div className="alert">{t('admin.detail.notAwaiting')}</div> : null}
+        {awaiting && lockedByOther ? <div className="alert bad">{t('admin.lockedByOther')}</div> : null}
+        {awaiting && !lockedByOther ? (
+          <div className="card grid">
+            <div className="field">
+              <label htmlFor="fb">{t('admin.detail.feedbackLabel')}</label>
+              <textarea id="fb" maxLength={1000} value={feedback} onChange={(e) => setFeedback(e.target.value)} />
+              <span className="muted small">{t('admin.detail.feedbackRequired')}</span>
+            </div>
+            {local ? <div className="alert bad">{local}</div> : null}
+            {review.error ? <div className="alert bad">{errorMessage(review.error)}</div> : null}
+            <div className="row">
+              <button className="btn primary" disabled={review.isPending} onClick={() => act('approve')}>{t('admin.detail.approve')}</button>
+              <button className="btn secondary" disabled={review.isPending} onClick={() => act('request_changes')}>{t('admin.detail.requestChanges')}</button>
+              <button className="btn danger" disabled={review.isPending} onClick={() => act('reject')}>{t('admin.detail.reject')}</button>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </>
+  );
+}

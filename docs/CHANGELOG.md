@@ -4,6 +4,14 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Web yönetim sitesi (2026-12-01)
+#### Eklendi
+- `apps/admin` (Vite + React): giriş, özet, başvurular, fotoğraflar, geri bildirimler, denetim kaydı; GitHub Pages yayın iş akışı
+- Yeni paketler (yalnızca web sitesi): `vite`, `@vitejs/plugin-react`, `react-dom`, `maplibre-gl` (hepsi ücretsiz/açık kaynak)
+#### Değişti
+- Veritabanı tipleri ve konum çözücü `packages/shared`'e taşındı (`gen-types.sh` artık oraya yazar)
+
+
 ### Fotoğraflar (2026-12-01)
 #### Eklendi
 - Migration 0007: `place_photos`, özel `place-photos` bucket'ı, fotoğraf onay RPC'leri ve bildirimleri (16 pgTAP testi)

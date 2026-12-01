@@ -1,0 +1,24 @@
+{
+  "appName": "Gezgin Yönetim",
+  "login": {
+    "title": "Yönetici girişi",
+    "email": "E-posta",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "invalid": "E-posta veya şifre hatalı.",
+    "notAdmin": "Bu hesap yönetici değil. Yalnızca yöneticiler giriş yapabilir.",
+    "note": "Bu site yalnızca Gezgin yöneticileri içindir."
+  },
+  "nav": {
+    "dashboard": "Özet",
+    "submissions": "Başvurular",
+    "changes": "Düzeltme bekleyen",
+    "photos": "Fotoğraflar",
+    "feedback": "Geri bildirimler",
+    "logs": "Son işlemler",
+    "signOut": "Çıkış yap"
+  },
+  "dashboard": { "title": "Özet", "open": "Aç" },
+  "common": { "loading": "Yükleniyor…", "error": "Bir hata oluştu: {{message}}", "retry": "Tekrar dene", "back": "← Geri", "empty": "Burada şu an bir şey yok." },
+  "logs": { "title": "Son işlemler (denetim kaydı)", "actor": "Yapan", "action": "İşlem", "entity": "Kayıt", "when": "Zaman", "system": "sistem" }
+}

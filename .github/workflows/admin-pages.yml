@@ -1,0 +1,54 @@
+name: Admin site (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/admin/**'
+      - 'packages/**'
+      - 'apps/mobile/src/locales/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/admin-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @gezgin/admin typecheck
+      - run: pnpm --filter @gezgin/admin test
+      - name: Build
+        run: pnpm --filter @gezgin/admin build
+        env:
+          # Public values (publishable key is designed to be exposed; data is protected by RLS).
+          VITE_SUPABASE_URL: https://spbilqgtgtrvhyfdcdma.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_75MSnkT5FgyDB3LcIOQfwA_LUQXEZov
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/admin/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -7,6 +7,7 @@ Seyahat eden insanların ihtiyaçlarını karşılamasını, güvenilir bilgi pa
 ## Depo yapısı
 ```
 apps/mobile/            Expo (SDK 58) + Expo Router uygulaması
+apps/admin/             Web yönetim sitesi (Vite + React, GitHub Pages)
 packages/shared/        Zod şemaları, sabitler (mobil + ileride web paneli)
 packages/design-tokens/ Renk, tipografi, boşluk token'ları + kontrast testleri
 supabase/               Migration'lar, RLS testleri (bkz. supabase/README.md)

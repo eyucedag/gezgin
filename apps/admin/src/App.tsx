@@ -1,0 +1,113 @@
+import type { Session } from '@supabase/supabase-js';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Loading } from './components/ui';
+import { useFeedbackList, usePendingPhotos, useRoles, useSubmissions } from './lib/api';
+import { t } from './lib/i18n';
+import { match, useRoute } from './lib/router';
+import { supabase } from './lib/supabase';
+import { Dashboard } from './pages/Dashboard';
+import { FeedbackDetail, FeedbackList } from './pages/Feedback';
+import { Logs } from './pages/Logs';
+import { PhotoDetail, Photos } from './pages/Photos';
+import { SubmissionDetail, Submissions } from './pages/Submissions';
+
+export function App() {
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  if (session === undefined) return <div className="login"><Loading /></div>;
+  if (!session) return <Login />;
+  return <AdminGate userId={session.user.id} />;
+}
+
+function Login({ notice }: { notice?: string }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(notice ?? null);
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const { error: err } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (err) setError(t('web.login.invalid'));
+    setBusy(false);
+  };
+  return (
+    <main className="login">
+      <form className="card" onSubmit={(e) => void submit(e)}>
+        <h1>{t('web.login.title')}</h1>
+        <p className="muted small">{t('web.login.note')}</p>
+        <div className="field">
+          <label htmlFor="email">{t('web.login.email')}</label>
+          <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="password">{t('web.login.password')}</label>
+          <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+        </div>
+        {error ? <div className="alert bad" role="alert">{error}</div> : null}
+        <button className="btn primary" type="submit" disabled={busy}>{t('web.login.submit')}</button>
+      </form>
+    </main>
+  );
+}
+
+function AdminGate({ userId }: { userId: string }) {
+  const roles = useRoles(userId);
+  useEffect(() => {
+    if (roles.data && !roles.data.includes('admin')) void supabase.auth.signOut();
+  }, [roles.data]);
+  if (roles.isPending) return <div className="login"><Loading /></div>;
+  if (!roles.data?.includes('admin')) return <Login notice={t('web.login.notAdmin')} />;
+  return <Shell />;
+}
+
+function Shell() {
+  const route = useRoute();
+  const pending = useSubmissions(['pending_review', 'in_review']);
+  const changes = useSubmissions(['changes_requested']);
+  const photos = usePendingPhotos();
+  const feedback = useFeedbackList('open');
+
+  const nav: { to: string; label: string; count?: number; active: boolean }[] = [
+    { to: '/', label: t('web.nav.dashboard'), active: route.path === '/' },
+    { to: '/submissions', label: t('web.nav.submissions'), count: pending.data?.length, active: route.path.startsWith('/submission') && route.query.get('status') !== 'changes' },
+    { to: '/submissions?status=changes', label: t('web.nav.changes'), count: changes.data?.length, active: route.query.get('status') === 'changes' },
+    { to: '/photos', label: t('web.nav.photos'), count: photos.data?.length, active: route.path.startsWith('/photo') },
+    { to: '/feedback', label: t('web.nav.feedback'), count: feedback.data?.length, active: route.path.startsWith('/feedback') },
+    { to: '/logs', label: t('web.nav.logs'), active: route.path === '/logs' },
+  ];
+
+  let page;
+  let p: Record<string, string> | null;
+  if ((p = match('/submission/:id', route.path))) page = <SubmissionDetail id={p.id ?? ''} />;
+  else if (route.path === '/submissions') page = <Submissions status={route.query.get('status') === 'changes' ? 'changes' : 'pending'} />;
+  else if ((p = match('/photo/:id', route.path))) page = <PhotoDetail id={p.id ?? ''} />;
+  else if (route.path === '/photos') page = <Photos />;
+  else if ((p = match('/feedback/:id', route.path))) page = <FeedbackDetail id={p.id ?? ''} />;
+  else if (route.path === '/feedback') page = <FeedbackList />;
+  else if (route.path === '/logs') page = <Logs />;
+  else page = <Dashboard />;
+
+  return (
+    <div className="layout">
+      <nav className="sidebar" aria-label="Menü">
+        <div className="brand">{t('web.appName')}</div>
+        {nav.map((n) => (
+          <a key={n.to} href={`#${n.to}`} className={`nav-link${n.active ? ' active' : ''}`} aria-current={n.active ? 'page' : undefined}>
+            <span>{n.label}</span>
+            {n.count ? <span className="count">{n.count}</span> : null}
+          </a>
+        ))}
+        <div className="spacer" />
+        <button className="btn ghost" onClick={() => void supabase.auth.signOut()}>{t('web.nav.signOut')}</button>
+      </nav>
+      <main className="main">{page}</main>
+    </div>
+  );
+}
