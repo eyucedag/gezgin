@@ -42,7 +42,7 @@ Aşama 2 devam ediyor: harita, kategoriler/yerler, gezgin önerileri + moderasyo
 - Uzak veritabanı: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/apply-remote.sh` ve `.../gen-types.sh`
 - `pnpm mobile` — proje sahibinin bilgisayarında Expo Go + tünel; GitHub'dan otomatik `main` senkronu (`scripts/mobile-dev.mjs`). Proje sahibi yalnızca yeniden yükler: **commit + push her zaman Claude tarafından yapılır**
 - Test betiklerini her zaman scratchpad'deki ayrı bir klonda çalıştır; `cd` başarısız olursa sonraki komutlar asıl depoda çalışır (2026-12-01'de yaşandı)
-- Edge Function yayını: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/deploy-function.sh <ad>` (JWT kontrolü fonksiyonun içinde; Photon bu ortamdan erişilemez)
+- Edge Function yayını: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/deploy-function.sh <ad>`. Şu an yayında fonksiyon yok. Photon ve Nominatim, Supabase sunucularından gelen istekleri engelliyor (403)
 - `bash supabase/tests/run-local.sh` — migration + RLS testleri (Docker gerekmez)
 - Yeni Expo paketi: `cd apps/mobile && npx expo install <paket>` (bulut ortamında `EXPO_OFFLINE=1` gerekir)
 

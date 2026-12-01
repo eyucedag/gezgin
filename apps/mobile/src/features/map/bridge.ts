@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { OsmPoiFilter } from './osmPois';
 
 /**
  * Message protocol between the app and the map page in the WebView.
@@ -12,6 +13,14 @@ export const mapEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ready') }),
   z.object({ type: z.literal('camera'), center: lngLat, zoom: z.number().min(0).max(24), bounds }),
   z.object({ type: z.literal('placePress'), id: z.uuid() }),
+  // Base-map (OpenStreetMap) point of interest: plain data, never rendered as HTML.
+  z.object({
+    type: z.literal('osmPress'),
+    name: z.string().max(200).nullable(),
+    cls: z.string().regex(/^[a-z0-9_]{1,60}$/),
+    sub: z.string().regex(/^[a-z0-9_]{1,60}$/).nullable(),
+    lngLat,
+  }),
   z.object({ type: z.literal('longPress'), lngLat }),
   z.object({ type: z.literal('error'), code: z.enum(['library', 'style', 'runtime']), message: z.string().max(300) }),
 ]);
@@ -40,6 +49,7 @@ export interface MapPlacePoint {
 }
 
 export type MapCommand =
+  | { type: 'setOsmFilter'; filter: OsmPoiFilter }
   | { type: 'flyTo'; center: [number, number]; zoom: number }
   | { type: 'setPlaces'; places: MapPlacePoint[] }
   | { type: 'setLongPress'; enabled: boolean }

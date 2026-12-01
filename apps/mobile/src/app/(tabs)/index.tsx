@@ -7,6 +7,8 @@ import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
 import { Button, IconButton, InlineMessage, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useMapFocus, type MapFocus } from '../../features/map/focusStore';
+import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
+import { osmFilterFor } from '../../features/map/osmPois';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
@@ -33,6 +35,7 @@ export default function MapTab() {
   const [mapState, setMapState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [bbox, setBbox] = useState<Bbox | null>(null);
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
+  const [osmPoi, setOsmPoi] = useState<OsmPoi | null>(null);
   const [picking, setPicking] = useState(false);
   const [areaHeight, setAreaHeight] = useState(0);
   const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
@@ -41,6 +44,9 @@ export default function MapTab() {
   const places = usePlacesInView(bbox);
   const { categories, subcategories, travelerOnly } = usePlaceFilters();
   const message = STATUS_MESSAGE[status];
+
+  // Base-map (OpenStreetMap) places for the chosen categories, drawn with the map's own icons.
+  const osmFilter = useMemo(() => osmFilterFor(categories), [categories]);
 
   const visiblePlaces = useMemo(
     () => applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory, travelerOnly),
@@ -116,7 +122,15 @@ export default function MapTab() {
           setMapState('error');
         }}
         onCameraChange={onCameraChange}
-        onPlacePress={setSelectedPlace}
+        onPlacePress={(id) => {
+          setOsmPoi(null);
+          setSelectedPlace(id);
+        }}
+        osmFilter={osmFilter}
+        onOsmPress={(poi) => {
+          setSelectedPlace(null);
+          setOsmPoi(poi);
+        }}
         onLongPress={onLongPress}
       />
 
@@ -213,6 +227,8 @@ export default function MapTab() {
           ) : null}
         </>
       ) : null}
+
+      {osmPoi && !selectedPlace && !picking ? <OsmPoiCard poi={osmPoi} onClose={() => setOsmPoi(null)} /> : null}
 
       <PlaceSheet placeId={selectedPlace} userLocation={location} isAdmin={isAdmin} availableHeight={areaHeight} onClose={() => setSelectedPlace(null)} />
       <LocationPermissionSheet visible={status === 'needsExplanation'} onAllow={() => void requestPermission().then(flyToLocation)} onClose={dismiss} />

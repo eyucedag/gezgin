@@ -5,6 +5,7 @@ import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type Ma
 import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
 import { buildMarkerImages } from './markers';
+import { EMPTY_OSM_FILTER, type OsmPoiFilter } from './osmPois';
 
 /**
  * react-native-webview's cross-platform typing declares a FunctionComponent without `ref`,
@@ -32,11 +33,14 @@ export interface MapViewProps {
   language: string;
   userLocation: UserLocation | null;
   places: MapPlacePoint[];
+  /** Base-map (OpenStreetMap) POIs to show */
+  osmFilter?: OsmPoiFilter;
   longPressEnabled: boolean;
   onReady?: () => void;
   onError?: (event: Extract<MapEvent, { type: 'error' }>) => void;
   onCameraChange?: (camera: { center: [number, number]; zoom: number; bounds: [number, number, number, number] }) => void;
   onPlacePress?: (id: string) => void;
+  onOsmPress?: (poi: Omit<Extract<MapEvent, { type: 'osmPress' }>, 'type'>) => void;
   onLongPress?: (lngLat: [number, number]) => void;
 }
 
@@ -52,11 +56,13 @@ export function MapView({
   language,
   userLocation,
   places,
+  osmFilter = EMPTY_OSM_FILTER,
   longPressEnabled,
   onReady,
   onError,
   onCameraChange,
   onPlacePress,
+  onOsmPress,
   onLongPress,
 }: MapViewProps) {
   const webRef = useRef<WebViewImperative>(null);
@@ -106,6 +112,10 @@ export function MapView({
   }, [ready, places, send]);
 
   useEffect(() => {
+    if (ready) send({ type: 'setOsmFilter', filter: osmFilter });
+  }, [ready, osmFilter, send]);
+
+  useEffect(() => {
     if (ready) send({ type: 'setLongPress', enabled: longPressEnabled });
   }, [ready, longPressEnabled, send]);
 
@@ -118,10 +128,11 @@ export function MapView({
         onReady?.();
       } else if (event.type === 'camera') onCameraChange?.({ center: event.center, zoom: event.zoom, bounds: event.bounds });
       else if (event.type === 'placePress') onPlacePress?.(event.id);
+      else if (event.type === 'osmPress') onOsmPress?.({ name: event.name, cls: event.cls, sub: event.sub, lngLat: event.lngLat });
       else if (event.type === 'longPress') onLongPress?.(event.lngLat);
       else onError?.(event);
     },
-    [onReady, onError, onCameraChange, onPlacePress, onLongPress],
+    [onReady, onError, onCameraChange, onPlacePress, onOsmPress, onLongPress],
   );
 
   return (

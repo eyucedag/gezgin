@@ -28,6 +28,37 @@ Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yö
 - Acil Durum kategorisi de ertelendi (veritabanında pasif)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
 
+### Proje sahibinin ilk 2c cihaz testinden sonra (2026-12-01): kod tamamlandı, cihaz testi bekleniyor
+**Düzeltilen hatalar**
+- Bildirimler ve yönetim listelerinde en üstteki kayıt başlığın altında kalıyordu. Sebep: iOS 26'da üst başlık varsayılan olarak saydam. Bütün yığınlarda başlık artık opak (`features/app/stackOptions.ts`).
+- Yer kartı tam ekrana açılınca haritaya dönülemiyordu. Sebep: kart ekranın %88'i kadar yüksekti, oysa harita alanı başlık ve sekme çubuğu yüzünden daha kısa; tutamak başlığın altında kalıyordu. Kart artık harita alanını ölçüyor ve üstte bir şerit bırakıyor.
+- Kaydedilenlerden veya hatalı bilgi bildiriminden haritaya gidilmiyordu. "Yere git" komutu artık harita sekmesi gerçekten ekrana geldiğinde uygulanıyor.
+
+**Proje sahibinin kararları ve değişiklikler**
+- Bölge araması kaldırıldı. Photon ve Nominatim, Supabase sunucularından gelen istekleri 403 ile engelliyor (geçici deneme fonksiyonuyla doğrulandı, sonra silindi). Seçenekler sunuldu: telefondan doğrudan Photon, Geoapify (ücretsiz katman + anahtar) veya kaldırmak. Proje sahibi "şimdilik kaldır" dedi. `geocode` fonksiyonu sunucudan silindi.
+- Durum bildirimi kaldırıldı. Tablo, proje sahibinin onayıyla migration 0010'da silindi.
+- Değerlendirmede "Adımı gizle" seçeneği eklendi; gizli değerlendirmeler "Bir gezgin" olarak görünüyor. Değerlendirmeler artık RPC ile listeleniyor ve yazanın kimliği istemciye hiç gitmiyor (önceden `user_id` okunabiliyordu).
+- Ad ve soyad ayrı ve zorunlu. Profil oluşturma formunda isteniyor; eski hesaplar bir kez dolduruyor (`name-setup`).
+  - Tam ad ayrı `profile_names` tablosunda; yalnızca kişinin kendisi ve yöneticiler okuyabiliyor.
+  - Herkese açık ad "Ece Y." biçiminde ve yalnızca sunucuda üretiliyor (`set_my_name`, Türkçe i/ı kuralıyla).
+- Yer eklerken 1–5 fotoğraf zorunlu (yöneticiler dahil). Yöneticinin fotoğrafları hemen yayınlanıyor. Öneri fotoğrafları öneriyle birlikte inceleniyor, onayda yere aktarılıyor, retle reddediliyor. Ayrı fotoğraf kuyruğunda yalnızca var olan yerlere eklenen fotoğraflar var.
+- Yer eklemede "kaynak adı" alanı kaldırıldı; kaynak türü kalıyor.
+- Haritanın kendi yerleri (OpenStreetMap), seçilen kategoriye göre haritanın kendi simgeleriyle görünüyor (yakınlaştırma 12+, adlar 14+). Dokununca küçük bir kart açılıyor: ad, tür, "OpenStreetMap verisi, doğrulanmadı" notu ve yol tarifi. Eşleştirme `features/map/osmPois.ts`'te:
+  - Konaklama → kamp, konaklama, barınak
+  - Gezgin ihtiyaçları → içme suyu (karta "doğrulanmadı" yazılıyor), tuvalet, çamaşırhane, çöp kutusu
+  - Doğa → seyir noktası, piknik alanı, zirveler
+  - Kültür → müze, kale, anıt, galeri, görülecek yer
+  - İş ve üretim: karşılığı yok
+  - Alt kategori seçimi OSM yerlerini daraltmıyor; kategori düzeyinde çalışıyor.
+- Yerel veritabanı testleri artık canlıdaki gibi UTF-8 veritabanında çalışıyor (önceden SQL_ASCII'ydi ve Türkçe harf hatalarını gizleyebilirdi).
+
+**Testler**
+- Yapılanlar:
+  - Veritabanı 147/147, uygulama 62/62, paylaşılan 22/22, web 3/3; typecheck ve lint temiz.
+  - iOS JS paketleme ve web derlemesi başarılı.
+  - Chromium'da OSM katmanı (Bodrum): simgeler göründü, dokununca ad geldi, filtre kaldırılınca simgeler kayboldu ✅.
+- Yapılmadı: telefonda test (başlık, kart, yere gitme ve fotoğraf yükleme özellikle cihazda doğrulanmalı).
+
 ### 2c — Kaydetme, ziyaret, değerlendirme, güncel durum, hatalı bilgi, arama, yol tarifi: kod tamamlandı, cihaz testi bekleniyor
 - Veritabanı (migration 0008 + 0009, canlıya uygulandı):
   - `saved_places` ve `visited_places`: yalnızca sahibi görür.
@@ -39,7 +70,7 @@ Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yö
   - `places_by_ids`
   - Hız sınırları: günde 30 değerlendirme, 20 durum bildirimi, 20 hatalı bilgi bildirimi.
 - **Gizlilik düzeltmesi (0009):** arama ve yakındaki yerler mesafeyi kesin konumdan hesaplıyordu. Yaklaşık konumlu yerlerde bu, gerçek noktanın üçgenlemeyle bulunmasına izin verirdi. Artık mesafe ve sıralama yuvarlanmış noktadan yapılıyor; pgTAP testi eklendi.
-- Bölge araması: Supabase Edge Function `geocode`, Photon'a ara sunucu olarak çalışıyor.
+- ~~Bölge araması: Supabase Edge Function `geocode`~~ (kaldırıldı, yukarıya bakın), Photon'a ara sunucu olarak çalışıyor.
   - Kullanıcının IP adresi ve arama metni doğrudan üçüncü tarafa gitmiyor.
   - Yalnızca giriş yapmış kullanıcılar kullanabiliyor.
   - Konum ~1 km yuvarlanarak gönderiliyor.

@@ -4,6 +4,21 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Proje sahibinin geri bildirimi, 1. tur (2026-12-01)
+#### Düzeltildi
+- iOS 26'da içeriğin başlık altında kalması, tam ekran yer kartından dönülememesi, kaydedilenlerden/bildirimden haritada yere gidilememesi
+#### Eklendi
+- Yer eklerken 1–5 fotoğraf zorunlu; öneri fotoğrafları öneriyle birlikte inceleniyor
+- Ad + soyad (gizli tutuluyor; herkese "Ece Y." görünüyor); eski hesaplar bir kez giriyor
+- Değerlendirmede "Adımı gizle"
+- Haritada seçilen kategorilere göre OpenStreetMap yerleri (haritanın kendi simgeleri, dokununca küçük kart)
+#### Kaldırıldı
+- Bölge araması ve `geocode` Edge Function (ücretsiz servisler bulut sunucularını engelliyor)
+- Durum bildirimi (tablo silindi, onaylı)
+- Yer eklemede kaynak adı alanı
+#### Güvenlik
+- Değerlendirme yazanların kimliği artık istemciye gönderilmiyor (RPC ile listeleme)
+
 ### Roller (2026-12-01)
 - `admin01` yönetici, `admin02` normal kullanıcı yapıldı (önce admin01'den kaldırılan rol, proje sahibi vazgeçince geri verildi); işlemler denetim kaydında
 

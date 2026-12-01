@@ -667,5 +667,39 @@
     "savedEmpty": "Henüz kaydettiğin yer yok. Yer kartındaki \"Kaydet\" ile ekleyebilirsin.",
     "visitedEmpty": "Henüz \"Gittim\" olarak işaretlediğin yer yok.",
     "openOnMap": "Haritada açar"
+  },
+  "osm": {
+    "note": "OpenStreetMap verisi. Gezgin tarafından doğrulanmadı.",
+    "kinds": {
+      "default": "Yer",
+      "campsite": "Kamp alanı",
+      "camp_site": "Kamp alanı",
+      "caravan_site": "Karavan alanı",
+      "lodging": "Konaklama",
+      "hotel": "Otel",
+      "hostel": "Hostel",
+      "guest_house": "Pansiyon",
+      "motel": "Motel",
+      "chalet": "Dağ evi",
+      "alpine_hut": "Dağ kulübesi",
+      "wilderness_hut": "Barınak kulübesi",
+      "shelter": "Barınak",
+      "drinking_water": "İçme suyu (doğrulanmadı)",
+      "toilets": "Tuvalet",
+      "laundry": "Çamaşırhane",
+      "waste_basket": "Çöp kutusu",
+      "picnic_site": "Piknik alanı",
+      "viewpoint": "Seyir noktası",
+      "peak": "Zirve",
+      "volcano": "Volkan",
+      "museum": "Müze",
+      "castle": "Kale",
+      "monument": "Anıt",
+      "memorial": "Anıt",
+      "art_gallery": "Sanat galerisi",
+      "attraction": "Görülecek yer",
+      "archaeological_site": "Ören yeri",
+      "ruins": "Kalıntı"
+    }
   }
 }
