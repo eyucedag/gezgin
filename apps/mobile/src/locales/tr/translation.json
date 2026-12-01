@@ -30,7 +30,9 @@
     "linkInvalid": "Bağlantı geçersiz veya süresi dolmuş. Yeni bir bağlantı iste.",
     "photoTooLarge": "Fotoğraf çok büyük. Lütfen başka bir fotoğraf seç.",
     "photoPermissionDenied": "Fotoğraflarına erişim izni verilmedi. İzni cihaz ayarlarından açabilirsin.",
-    "forbidden": "Bu işlem için yetkin yok."
+    "forbidden": "Bu işlem için yetkin yok.",
+    "rateLimitedDaily": "Bugünlük sınıra ulaştın. Yarın tekrar dene.",
+    "lockedByOther": "Bu başvuruyu başka bir yönetici inceliyor."
   },
   "validation": {
     "required": "Bu alan zorunlu.",
@@ -72,6 +74,9 @@
       "attributeUnknown": "Bu bilgi bu kategori için geçerli değil.",
       "attributeInvalid": "Geçersiz değer.",
       "officialSourceRequired": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir."
+    },
+    "feedback": {
+      "tooShort": "Lütfen en az 10 karakterle anlat."
     }
   },
   "auth": {
@@ -172,7 +177,9 @@
     "joined": "{{date}} tarihinde katıldı",
     "noBio": "Henüz bir şey yazılmamış.",
     "editButton": "Profili düzenle",
-    "settingsButton": "Ayarlar"
+    "settingsButton": "Ayarlar",
+    "submissionsButton": "Önerilerim",
+    "adminButton": "Yönetim paneli"
   },
   "travelStyles": {
     "tent": "Çadır",
@@ -237,15 +244,21 @@
     "messages": {
       "title": "Mesajlar yakında burada",
       "body": "Gezginlerle mesajlaşma ve mesaj istekleri Aşama 5'te bu ekrana gelecek."
-    },
-    "notifications": {
-      "title": "Henüz bildirimin yok",
-      "body": "Konum başvurularının sonuçları ve diğer bildirimler Aşama 2'den itibaren burada görünecek."
     }
   },
   "notifications": {
     "title": "Bildirimler",
-    "open": "Bildirimleri aç"
+    "open": "Bildirimleri aç",
+    "openWithCount": "Bildirimleri aç, {{count}} okunmamış",
+    "empty": "Henüz bildirimin yok.",
+    "markAllRead": "Tümünü okundu say",
+    "types": {
+      "submission_approved": "\"{{name}}\" önerin onaylandı ve haritada yayında.",
+      "submission_rejected": "\"{{name}}\" önerin reddedildi. Sebep: {{feedback}}",
+      "submission_changes_requested": "\"{{name}}\" önerin için düzeltme istendi: {{feedback}}",
+      "admin_new_submission": "Yeni yer önerisi: \"{{name}}\"",
+      "admin_new_feedback": "Yeni geri bildirim ({{kind}})"
+    }
   },
   "settings": {
     "title": "Ayarlar",
@@ -258,7 +271,10 @@
     "account": "Hesap",
     "signedInAs": "{{email}} olarak giriş yapıldı",
     "legal": "Yasal metinler",
-    "version": "Sürüm {{version}}"
+    "version": "Sürüm {{version}}",
+    "open": "Ayarları aç",
+    "feedback": "Hata bildir / geri bildirim gönder",
+    "help": "Yardım"
   },
   "map": {
     "loading": "Harita yükleniyor",
@@ -406,7 +422,9 @@
     "hide": "Filtreleri gizle",
     "clear": "Filtreleri temizle",
     "category": "{{name}} kategorisini göster",
-    "noResults": "Bu alanda seçili filtrelere uyan yer yok."
+    "noResults": "Bu alanda seçili filtrelere uyan yer yok.",
+    "travelerDiscoveries": "Gezgin Keşifleri",
+    "travelerHint": "Yalnızca gezginlerin önerip yöneticilerin onayladığı yerleri göster"
   },
   "place": {
     "close": "Kartı kapat",
@@ -443,12 +461,90 @@
       "submit": "Haritaya ekle",
       "saved": "Yer haritaya eklendi.",
       "notAdmin": "Bu işlem yalnızca yöneticiler içindir.",
-      "officialHint": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir."
+      "officialHint": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir.",
+      "titleSuggest": "Yer öner",
+      "titleFix": "Öneriyi düzelt",
+      "submitSuggest": "Öneriyi gönder",
+      "submitFix": "Düzeltip tekrar gönder",
+      "moderationNote": "Önerin yönetici onayından sonra haritada görünecek.",
+      "duplicatesTitle": "Bu yer zaten haritada olabilir:",
+      "duplicateItem": "{{name}} · {{distance}}",
+      "feedbackFromAdmin": "Yöneticinin notu: {{feedback}}"
     },
     "pick": {
       "start": "Yer ekle",
       "hint": "Haritayı kaydırarak artı işaretini eklemek istediğin noktaya getir.",
       "confirm": "Bu konuma ekle"
+    }
+  },
+  "submissions": {
+    "title": "Önerilerim",
+    "empty": "Henüz bir yer önermedin. Haritada sol alttaki butonla ya da uzun basarak yer önerebilirsin.",
+    "status": {
+      "pending_review": "İnceleme bekliyor",
+      "in_review": "İnceleniyor",
+      "changes_requested": "Düzeltme istendi",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi",
+      "archived": "Arşivlendi"
+    },
+    "fix": "Düzelt ve tekrar gönder",
+    "feedback": "Yönetici notu: {{feedback}}",
+    "sentAt": "{{date}} tarihinde gönderildi"
+  },
+  "feedback": {
+    "title": "Hata bildir",
+    "intro": "Bir hata, yanlış bilgi ya da önerin mi var? Yöneticilere iletilecek.",
+    "kind": "Tür",
+    "kinds": {
+      "bug": "Uygulama hatası",
+      "wrong_info": "Yanlış bilgi",
+      "suggestion": "Öneri"
+    },
+    "description": "Açıklama",
+    "descriptionHint": "Ne yaptığını ve ne olduğunu kısaca anlat (en az 10 karakter).",
+    "screenshot": "Ekran görüntüsü (isteğe bağlı)",
+    "addScreenshot": "Ekran görüntüsü ekle",
+    "removeScreenshot": "Kaldır",
+    "deviceNote": "Telefon modeli, işletim sistemi ve uygulama sürümü otomatik eklenir.",
+    "submit": "Gönder",
+    "sent": "Teşekkürler! Bildirimin yöneticilere iletildi."
+  },
+  "admin": {
+    "title": "Yönetim",
+    "notAdmin": "Bu bölüm yalnızca yöneticiler içindir.",
+    "pending": "Bekleyen başvurular",
+    "changes": "Düzeltme beklenenler",
+    "feedbackOpen": "Açık geri bildirimler",
+    "feedbackAll": "Tüm geri bildirimler",
+    "webNote": "Bilgisayardan yönetim için web paneli bir sonraki adımda eklenecek.",
+    "queueEmpty": "Bekleyen başvuru yok.",
+    "submittedBy": "{{user}} · {{date}}",
+    "unknownUser": "silinmiş kullanıcı",
+    "possibleDuplicates": "{{count}} olası mükerrer",
+    "lockedByOther": "Başka bir yönetici inceliyor.",
+    "detail": {
+      "title": "Başvuru",
+      "location": "Konum: {{lat}}, {{lng}}",
+      "approve": "Onayla ve yayınla",
+      "requestChanges": "Düzeltme iste",
+      "reject": "Reddet",
+      "feedbackLabel": "Öneren kişiye not",
+      "feedbackRequired": "Düzeltme ve ret için not zorunlu.",
+      "done": "İşlem kaydedildi.",
+      "notAwaiting": "Bu başvuru artık inceleme beklemiyor."
+    },
+    "feedbackDetail": {
+      "title": "Geri bildirim",
+      "device": "Cihaz: {{device}} · {{platform}} {{os}} · sürüm {{version}}",
+      "resolve": "Çözüldü olarak işaretle",
+      "dismiss": "Kapat (gerek yok)",
+      "reopen": "Yeniden aç",
+      "status": {
+        "open": "Açık",
+        "resolved": "Çözüldü",
+        "dismissed": "Kapatıldı"
+      }
     }
   }
 }

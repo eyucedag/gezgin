@@ -1,15 +1,16 @@
 import { LIMITS, type ProfileSetupOutput } from '@gezgin/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { File } from 'expo-file-system';
+import { uploadJpeg } from '../media/pickImage';
 import type { ProfileRow } from '../../lib/database.types';
 import { requireSupabase } from '../../lib/supabase';
 import { useAuthStore } from '../auth/authStore';
+
+export { PhotoTooLargeError } from '../media/pickImage';
 
 export const profileKeys = {
   mine: (userId: string | undefined) => ['profile', 'mine', userId] as const,
 };
 
-export class PhotoTooLargeError extends Error {}
 
 export function useMyProfile() {
   const userId = useAuthStore((s) => s.session?.user.id);
@@ -30,17 +31,7 @@ export function avatarPublicUrl(path: string | null | undefined): string | null 
 }
 
 /** Uploads a prepared JPEG to avatars/<uid>/<timestamp>.jpg and returns the storage path. */
-export async function uploadAvatar(userId: string, localUri: string): Promise<string> {
-  const body = await new File(localUri).arrayBuffer();
-  if (body.byteLength > LIMITS.avatarMaxBytes) throw new PhotoTooLargeError('avatar too large');
-  const path = `${userId}/${Date.now()}.jpg`;
-  const { error } = await requireSupabase().storage.from('avatars').upload(path, body, {
-    contentType: 'image/jpeg',
-    upsert: false,
-  });
-  if (error) throw error;
-  return path;
-}
+export const uploadAvatar = (userId: string, localUri: string) => uploadJpeg('avatars', userId, localUri, LIMITS.avatarMaxBytes);
 
 async function removeAvatar(path: string) {
   await requireSupabase().storage.from('avatars').remove([path]);

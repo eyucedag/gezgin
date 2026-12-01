@@ -1,6 +1,84 @@
+import { router, useFocusEffect } from 'expo-router';
 import { Bell } from 'lucide-react-native';
-import { ComingSoon } from '../features/app/ComingSoon';
+import { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import { FlatList, Pressable, View } from 'react-native';
+import { Button, EmptyState, ErrorState, LoadingState, Text } from '../components/ui';
+import { notificationParams, useMarkAllRead, useNotifications, type NotificationRow } from '../features/notifications/api';
+import { errorKey } from '../lib/errors';
+import { useTheme } from '../theme';
+
+function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
+  const p = notificationParams(n);
+  switch (n.type) {
+    case 'admin_new_submission':
+      return p.submissionId ? { pathname: '/admin/submission/[id]', params: { id: p.submissionId } } : '/admin/submissions';
+    case 'admin_new_feedback':
+      return p.feedbackId ? { pathname: '/admin/feedback/[id]', params: { id: p.feedbackId } } : '/admin/feedback';
+    default:
+      return '/submissions';
+  }
+}
 
 export default function Notifications() {
-  return <ComingSoon section="notifications" icon={Bell} />;
+  const t = useTheme();
+  const { t: tr, i18n } = useTranslation();
+  const list = useNotifications();
+  const markAll = useMarkAllRead();
+  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+
+  // Opening the screen marks everything read (after it was shown once as unread).
+  useFocusEffect(
+    useCallback(() => {
+      return () => markAll.mutate();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  );
+
+  if (list.isPending) return <LoadingState />;
+  if (list.isError) return <ErrorState messageKey={errorKey(list.error)} onRetry={() => void list.refetch()} />;
+  if (list.data.length === 0) return <EmptyState icon={Bell} title={tr('notifications.title')} body={tr('notifications.empty')} />;
+
+  return (
+    <FlatList
+      style={{ backgroundColor: t.colors.background }}
+      contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+      data={list.data}
+      keyExtractor={(n) => n.id}
+      ListHeaderComponent={
+        list.data.some((n) => !n.read_at) ? (
+          <Button label={tr('notifications.markAllRead')} variant="ghost" fullWidth={false} onPress={() => markAll.mutate()} />
+        ) : undefined
+      }
+      renderItem={({ item }) => {
+        const p = notificationParams(item);
+        const unread = !item.read_at;
+        const to = target(item);
+        return (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => to && router.push(to)}
+            style={{
+              padding: t.spacing.md,
+              borderRadius: t.radius.card,
+              backgroundColor: t.colors.surface,
+              borderWidth: 1,
+              borderColor: unread ? t.colors.primary : t.colors.border,
+              gap: t.spacing.xxs,
+            }}
+          >
+            <View style={{ flexDirection: 'row', gap: t.spacing.xs, alignItems: 'center' }}>
+              {unread ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: t.colors.primary }} /> : null}
+              <Text variant={unread ? 'bodyStrong' : 'body'} style={{ flex: 1 }}>
+                {tr(`notifications.types.${item.type}`, { ...p, kind: p.kind ? tr(`feedback.kinds.${p.kind}`) : '' })}
+              </Text>
+            </View>
+            <Text variant="caption" tone="secondary">
+              {fmt.format(new Date(item.created_at))}
+            </Text>
+          </Pressable>
+        );
+      }}
+    />
+  );
 }

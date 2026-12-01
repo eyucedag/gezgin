@@ -11,13 +11,16 @@ import {
   type PlaceCreateInput,
   type PlaceCreateOutput,
 } from '@gezgin/shared';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
-import { Button, Chip, InlineMessage, Screen, Text, TextField } from '../components/ui';
+import { Alert, View } from 'react-native';
+import { Button, Chip, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
 import { useCreatePlace, useIsAdmin } from '../features/places/api';
+import { formatDistance } from '../features/places/geo';
+import { useDuplicateCandidates, useResubmitPlace, useSubmission, useSubmitPlace } from '../features/submissions/api';
+import { useDebouncedValue } from '../lib/useDebouncedValue';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 
@@ -43,51 +46,113 @@ function ChipRow({ children }: { children: React.ReactNode }) {
   return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>{children}</View>;
 }
 
-/** Admin-only: add a real place directly to the map (no moderation queue). */
+type Mode = 'admin' | 'suggest' | 'fix';
+
+/**
+ * Add a place. Admins publish directly; everyone else sends a suggestion to the moderation queue.
+ * With `submissionId`, the submitter fixes a submission after "changes requested".
+ */
 export default function NewPlace() {
-  const t = useTheme();
-  const { t: tr, i18n } = useTranslation();
+  const { t: tr } = useTranslation();
   const isAdmin = useIsAdmin();
-  const params = useLocalSearchParams<{ lng: string; lat: string }>();
+  const params = useLocalSearchParams<{ lng?: string; lat?: string; submissionId?: string }>();
+  const submissionId = typeof params.submissionId === 'string' && params.submissionId ? params.submissionId : null;
+  const submission = useSubmission(submissionId ?? '');
+
+  if (submissionId) {
+    if (submission.isPending) return <LoadingState />;
+    const s = submission.data;
+    if (!s || s.status !== 'changes_requested') return <InlineMessage tone="danger" text={tr('errors.forbidden')} />;
+    return (
+      <PlaceForm
+        mode="fix"
+        submissionId={s.id}
+        feedback={s.reviewer_feedback}
+        initial={{
+          name: s.name,
+          subcategory: s.subcategory,
+          description: s.description,
+          lng: s.lng,
+          lat: s.lat,
+          sensitivity: s.sensitivity === 'restricted' ? 'public' : s.sensitivity,
+          attributes: s.attributes,
+          sourceKind: s.source_kind as PlaceCreateInput['sourceKind'],
+          sourceName: s.source_name,
+          sourceUrl: s.source_url ?? '',
+        }}
+      />
+    );
+  }
+
   const lng = num(params.lng);
   const lat = num(params.lat);
+  if (!Number.isFinite(lng) || !Number.isFinite(lat)) return <InlineMessage tone="danger" text={tr('errors.generic')} />;
+  return (
+    <PlaceForm
+      mode={isAdmin ? 'admin' : 'suggest'}
+      initial={{
+        name: '',
+        subcategory: '',
+        description: '',
+        lng,
+        lat,
+        sensitivity: 'public',
+        attributes: {},
+        sourceKind: isAdmin ? 'site_visit' : 'traveler',
+        sourceName: '',
+        sourceUrl: '',
+      }}
+    />
+  );
+}
+
+function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; initial: PlaceCreateInput; submissionId?: string; feedback?: string | null }) {
+  const t = useTheme();
+  const { t: tr, i18n } = useTranslation();
+  const lng = initial.lng;
+  const lat = initial.lat;
   const create = useCreatePlace();
-  const [category, setCategory] = useState<string | null>(null);
+  const suggest = useSubmitPlace();
+  const resubmit = useResubmitPlace();
+  const active = mode === 'admin' ? create : mode === 'suggest' ? suggest : resubmit;
+  const [category, setCategory] = useState<string | null>(() => subcategoryBySlug(initial.subcategory)?.category ?? null);
 
   const { control, handleSubmit, setValue, formState } = useForm<PlaceCreateInput, unknown, PlaceCreateOutput>({
     resolver: zodResolver(placeCreateSchema),
-    defaultValues: {
-      name: '',
-      subcategory: '',
-      description: '',
-      lng,
-      lat,
-      sensitivity: 'public',
-      attributes: {},
-      sourceKind: 'site_visit',
-      sourceName: '',
-      sourceUrl: '',
-    },
+    defaultValues: initial,
   });
   const subcategory = useWatch({ control, name: 'subcategory' });
   const sourceKind = useWatch({ control, name: 'sourceKind' });
   const attrDefs = useMemo(() => (subcategory ? attributesFor(subcategory) : []), [subcategory]);
   const fmt = useMemo(() => new Intl.NumberFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { maximumFractionDigits: 5 }), [i18n.language]);
 
-  if (!isAdmin) return <InlineMessage tone="danger" text={tr('place.new.notAdmin')} />;
-  if (!Number.isFinite(lng) || !Number.isFinite(lat)) return <InlineMessage tone="danger" text={tr('errors.generic')} />;
+  const name = useWatch({ control, name: 'name' });
+  const debouncedName = useDebouncedValue(name, 500);
+  const duplicates = useDuplicateCandidates(
+    subcategory ? { lng, lat, subcategory, name: mode === 'fix' ? '' : debouncedName } : null,
+  );
+  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
 
   const onSubmit = handleSubmit(async (values) => {
     try {
-      await create.mutateAsync(values);
+      if (mode === 'admin') await create.mutateAsync(values);
+      else if (mode === 'suggest') await suggest.mutateAsync(values);
+      else if (submissionId) await resubmit.mutateAsync({ id: submissionId, values });
+      if (mode !== 'admin') Alert.alert(tr('place.new.moderationNote'));
       router.back();
     } catch {
-      // shown below via create.error
+      // shown below via active.error
     }
   });
 
+  const title = mode === 'admin' ? tr('place.new.title') : mode === 'suggest' ? tr('place.new.titleSuggest') : tr('place.new.titleFix');
+  const submitLabel = mode === 'admin' ? tr('place.new.submit') : mode === 'suggest' ? tr('place.new.submitSuggest') : tr('place.new.submitFix');
+
   return (
     <Screen>
+      <Stack.Screen options={{ title }} />
+      {mode !== 'admin' ? <InlineMessage tone="secondary" text={tr('place.new.moderationNote')} /> : null}
+      {feedback ? <InlineMessage tone="danger" text={tr('place.new.feedbackFromAdmin', { feedback })} /> : null}
       <Text tone="secondary">{tr('place.new.coords', { lat: fmt.format(lat), lng: fmt.format(lng) })}</Text>
 
       <Controller
@@ -307,10 +372,20 @@ export default function NewPlace() {
         )}
       />
 
-      {create.error ? <InlineMessage tone="danger" text={tr(errorKey(create.error))} /> : null}
+      {duplicates.data && duplicates.data.length > 0 ? (
+        <View style={{ gap: t.spacing.xxs }}>
+          <InlineMessage tone="danger" text={tr('place.new.duplicatesTitle')} />
+          {duplicates.data.map((d) => (
+            <Text key={d.id} tone="secondary">
+              • {tr('place.new.duplicateItem', { name: d.name, distance: formatDistance(d.distance_m, locale) })}
+            </Text>
+          ))}
+        </View>
+      ) : null}
+      {active.error ? <InlineMessage tone="danger" text={tr(errorKey(active.error))} /> : null}
       <Button
-        label={tr('place.new.submit')}
-        loading={formState.isSubmitting || create.isPending}
+        label={submitLabel}
+        loading={formState.isSubmitting || active.isPending}
         disabled={!subcategoryBySlug(subcategory ?? '')}
         onPress={() => void onSubmit()}
       />

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Avatar, Button, ErrorState, LoadingState, Screen, Text } from '../../components/ui';
+import { useIsAdmin } from '../../features/places/api';
 import { avatarPublicUrl, useMyProfile } from '../../features/profile/api';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
@@ -32,6 +33,7 @@ export default function ProfileTab() {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
   const profile = useMyProfile();
+  const isAdmin = useIsAdmin();
   if (profile.isPending) return <LoadingState />;
   if (profile.isError || !profile.data) return <ErrorState messageKey={errorKey(profile.error)} onRetry={() => void profile.refetch()} />;
   const p = profile.data;
@@ -56,7 +58,8 @@ export default function ProfileTab() {
       <TagList title={tr('profile.fields.interests')} items={p.interests.map((s) => tr(`interests.${s}`))} />
       <View style={{ gap: t.spacing.sm, marginTop: t.spacing.sm }}>
         <Button label={tr('profile.editButton')} variant="secondary" onPress={() => router.push('/profile-edit')} />
-        <Button label={tr('profile.settingsButton')} variant="ghost" onPress={() => router.push('/settings')} />
+        <Button label={tr('profile.submissionsButton')} variant="secondary" onPress={() => router.push('/submissions')} />
+        {isAdmin ? <Button label={tr('profile.adminButton')} onPress={() => router.push('/admin')} /> : null}
       </View>
     </Screen>
   );

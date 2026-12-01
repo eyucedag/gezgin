@@ -6,7 +6,14 @@
 **Aşama 1 — Temel Altyapı: TAMAMLANDI (2026-12-01).** Cihazda (iPhone, Expo Go) proje sahibi tarafından test edildi.
 
 ## Aşama 2 — Harita ve Konumlar (devam ediyor)
-Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler, yerler ve yönetici yer ekleme (2f öne çekildi) → 2c etkileşim/arama → 2d gezgin konum önerisi → 2e moderatör paneli.
+Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yönetici yer ekleme → **2d+2e: gezgin önerileri + uygulama içi yönetim + bildirimler + hata bildirimi** → konaklayanlar için fotoğraf → web yönetim paneli (GitHub Pages) → 2c etkileşim/arama.
+
+**Kararlar (2026-12-01):**
+- Herkes yer ekleyebilir; yönetici olmayanların önerileri yönetici onayına düşer (günde 10 sınır)
+- Yönetim: hem uygulama içinde hem ayrı web sitesinde; web sitesi GitHub Pages'te (depo herkese açık)
+- Fotoğraf: bütün yerlere, yalnızca "Burada konakladım" beyanı veren kullanıcılar; fotoğraflar yönetici onayından geçer (sonraki adım)
+- Uygulama içi hata bildirimi (tür + açıklama + isteğe bağlı ekran görüntüsü + otomatik cihaz bilgisi) → yöneticilere
+- Ayarlar profilden kaldırıldı; üst çubukta dişli simgesi
 
 **Aşama 2 kararları (2026-12-01):**
 - Harita: **MapLibre GL JS, WebView içinde** (Expo Go'da çalışması için). Stil ve katmanlar MapLibre standardında; çevrimdışı harita (Aşama 3) için yerel MapLibre'ye geçilecek
@@ -18,6 +25,14 @@ Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler, yerler ve yö
 - Haritadaki "Yönetici: …" ipucu yazısı kaldırıldı (proje sahibi isteği)
 - Acil Durum kategorisi de ertelendi (veritabanında pasif)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
+
+### 2d+2e — Öneriler, uygulama içi yönetim, bildirimler, hata bildirimi: kod tamamlandı, cihaz testi bekleniyor
+- Veritabanı (migration 0006): `place_submissions` (inceleme kilidi, onay/düzeltme/ret, tekrar gönderme, mükerrer adayları), `notifications`, `feedback_reports` + özel `feedback` bucket'ı, `rate_limit_events`; 28 yeni pgTAP testi (toplam 89)
+- Uygulama: herkes için "Yer ekle" + uzun basma; öneri formu (mükerrer uyarısı); Önerilerim (durumlar, yönetici notu, düzelt-gönder); Bildirimler (okunmamış sayısı zilde); Hata bildir (ekran görüntüsü, EXIF temizlenir); Yönetim paneli (bekleyen/düzeltme bekleyen başvurular, başvuru detayı + mini harita + mükerrerler + onay/düzeltme/ret, geri bildirim listesi/detayı + ekran görüntüsü); Gezgin Keşifleri filtresi + mürdüm rozet; üst çubukta Ayarlar dişlisi
+- Bildirimler şimdilik dakikada bir yenileniyor (anlık bildirim/push sonraki aşamalarda)
+- Bilinen sınırlama: düzeltme isteğinde öneren kişi konumu değiştiremiyor (ad/kategori/bilgi/kaynak değişebilir)
+- Testler: uygulama 51/51, paylaşılan 20/20, veritabanı 89/89; tarayıcıda Gezgin Keşifleri rozeti ✅; konum (hex EWKB) çözümü gerçek PostGIS çıktısıyla test edildi
+- Yapılmadı: telefonda test
 
 ### 2b — Kategoriler, yerler, yönetici yer ekleme: kod tamamlandı, cihaz testi bekleniyor
 - Katalog: 4 aktif kategori, 32 aktif alt kategori (İş ve Üretim v2, Acil ertelendi), kategoriye özel bilgi alanları; tek kaynak `packages/shared/src/catalog.ts`, SQL bundan üretiliyor

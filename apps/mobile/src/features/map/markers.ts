@@ -13,6 +13,9 @@ export interface MarkerImage {
 
 const fallbackColor = '#5B6662';
 
+/** "Gezgin Keşifleri" badge (design system: travelerDiscovery). */
+export const TRAVELER_BADGE_COLOR = categoryColors.travelerDiscovery.base;
+
 export function categoryColor(category: string): string {
   return (categoryColors as Record<string, { base: string }>)[category]?.base ?? fallbackColor;
 }

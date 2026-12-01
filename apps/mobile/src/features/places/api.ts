@@ -23,7 +23,7 @@ export function usePlacesInView(bbox: Bbox | null) {
       const [w, s, e, n] = bbox;
       const { data, error } = await requireSupabase().rpc('places_in_view', { min_lng: w, min_lat: s, max_lng: e, max_lat: n });
       if (error) throw error;
-      return (data ?? []).map((p) => ({ id: p.id, lng: p.lng, lat: p.lat, c: p.category, s: p.subcategory }));
+      return (data ?? []).map((p) => ({ id: p.id, lng: p.lng, lat: p.lat, c: p.category, s: p.subcategory, t: p.origin === 'traveler' }));
     },
   });
 }
@@ -63,9 +63,9 @@ export function usePlaceDetail(id: string | null) {
   });
 }
 
-export function useIsAdmin(): boolean {
+export function useRoles() {
   const userId = useAuthStore((s) => s.session?.user.id);
-  const q = useQuery({
+  return useQuery({
     queryKey: ['roles', userId],
     enabled: userId !== undefined,
     staleTime: 10 * 60_000,
@@ -75,7 +75,10 @@ export function useIsAdmin(): boolean {
       return (data ?? []).map((r) => r.role);
     },
   });
-  return q.data?.includes('admin') ?? false;
+}
+
+export function useIsAdmin(): boolean {
+  return useRoles().data?.includes('admin') ?? false;
 }
 
 export function useCreatePlace() {

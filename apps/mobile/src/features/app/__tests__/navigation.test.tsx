@@ -93,6 +93,9 @@ const routes = {
   settings: stub('settings'),
   'profile-edit': stub('profile-edit'),
   'place-new': stub('place-new'),
+  submissions: stub('submissions'),
+  feedback: stub('feedback'),
+  'admin/index': stub('admin'),
   'auth/callback': CallbackStub,
   'legal/[doc]': stub('legal'),
 };

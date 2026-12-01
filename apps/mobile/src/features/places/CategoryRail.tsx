@@ -1,11 +1,11 @@
 import { activeCategories, subcategoriesOf } from '@gezgin/shared';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Chip } from '../../components/ui';
 import { useTheme } from '../../theme';
-import { categoryColor } from '../map/markers';
+import { TRAVELER_BADGE_COLOR, categoryColor } from '../map/markers';
 import { CatalogIcon } from './CatalogIcon';
 import { usePlaceFilters } from './filterStore';
 
@@ -16,8 +16,8 @@ export function CategoryRail({ top }: { top: number }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const [open, setOpen] = useState(true);
-  const { categories, subcategories, toggleCategory, clear } = usePlaceFilters();
-  const hasFilter = categories.length > 0 || subcategories.length > 0;
+  const { categories, subcategories, travelerOnly, toggleCategory, toggleTravelerOnly, clear } = usePlaceFilters();
+  const hasFilter = categories.length > 0 || subcategories.length > 0 || travelerOnly;
 
   const shadow = { shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 3 };
 
@@ -84,6 +84,26 @@ export function CategoryRail({ top }: { top: number }) {
               </Pressable>
             );
           })}
+          <Pressable
+            accessibilityRole="checkbox"
+            accessibilityLabel={tr('filters.travelerDiscoveries')}
+            accessibilityHint={tr('filters.travelerHint')}
+            accessibilityState={{ checked: travelerOnly }}
+            onPress={toggleTravelerOnly}
+            style={({ pressed }) => ({
+              width: RAIL_BUTTON,
+              height: RAIL_BUTTON,
+              borderRadius: t.radius.button,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: travelerOnly ? TRAVELER_BADGE_COLOR : 'transparent',
+              borderTopWidth: 1,
+              borderTopColor: t.colors.border,
+              opacity: pressed ? 0.8 : 1,
+            })}
+          >
+            <Sparkles size={24} color={travelerOnly ? '#FFFFFF' : TRAVELER_BADGE_COLOR} />
+          </Pressable>
           {hasFilter ? (
             <Pressable
               accessibilityRole="button"

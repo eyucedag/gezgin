@@ -35,7 +35,7 @@ describe('Turkish translations', () => {
       ...TRAVEL_STYLES.map((v) => `travelStyles.${v}`),
       ...INTERESTS.map((v) => `interests.${v}`),
       ...LANGUAGE_CODES.map((v) => `languages.${v}`),
-      ...(['routes', 'explore', 'messages', 'notifications'] as const).flatMap((s) => [`comingSoon.${s}.title`, `comingSoon.${s}.body`]),
+      ...(['routes', 'explore', 'messages'] as const).flatMap((s) => [`comingSoon.${s}.title`, `comingSoon.${s}.body`]),
       ...(['terms', 'privacy_notice', 'cross_border_transfer'] as const).flatMap((d) => [`legal.${d}.title`, `legal.${d}.body`]),
     ];
     expect(keys.filter((k) => typeof resolve(k) !== 'string')).toEqual([]);

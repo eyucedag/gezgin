@@ -37,12 +37,12 @@ export default function MapTab() {
   const { status, location, locate, requestPermission, dismiss } = useCurrentLocation();
   const isAdmin = useIsAdmin();
   const places = usePlacesInView(bbox);
-  const { categories, subcategories } = usePlaceFilters();
+  const { categories, subcategories, travelerOnly } = usePlaceFilters();
   const message = STATUS_MESSAGE[status];
 
   const visiblePlaces = useMemo(
-    () => applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory),
-    [places.data, categories, subcategories],
+    () => applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory, travelerOnly),
+    [places.data, categories, subcategories, travelerOnly],
   );
 
   useEffect(() => {
@@ -66,19 +66,15 @@ export default function MapTab() {
     router.push({ pathname: '/place-new', params: { lng: String(lng), lat: String(lat) } });
   }, []);
 
-  const onLongPress = useCallback(
-    (lngLat: [number, number]) => {
-      if (isAdmin) openNewPlace(lngLat);
-    },
-    [isAdmin, openNewPlace],
-  );
+  // Everyone signed in can add: admins publish directly, others send a suggestion for review.
+  const onLongPress = openNewPlace;
 
   const retry = () => {
     setMapState('loading');
     mapRef.current?.reload();
   };
 
-  const filterEmpty = mapState === 'ready' && categories.length > 0 && places.isSuccess && visiblePlaces.length === 0;
+  const filterEmpty = mapState === 'ready' && (categories.length > 0 || travelerOnly) && places.isSuccess && visiblePlaces.length === 0;
 
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.background }}>
@@ -93,7 +89,7 @@ export default function MapTab() {
         language={i18n.language}
         userLocation={location}
         places={visiblePlaces}
-        longPressEnabled={isAdmin}
+        longPressEnabled
         onReady={() => setMapState('ready')}
         onError={(e) => {
           if (e.code !== 'runtime') setMapState('error');
@@ -129,16 +125,14 @@ export default function MapTab() {
           <View style={[styles.controls, { left: t.spacing.md, bottom: t.spacing.lg, gap: t.spacing.sm, display: picking ? 'none' : 'flex' }]}>
             <IconButton icon={Plus} label={tr('map.zoomIn')} onPress={() => mapRef.current?.zoomBy(1)} />
             <IconButton icon={Minus} label={tr('map.zoomOut')} onPress={() => mapRef.current?.zoomBy(-1)} />
-            {isAdmin ? (
-              <IconButton
-                icon={MapPinPlus}
-                label={tr('place.pick.start')}
-                onPress={() => {
-                  setSelectedPlace(null);
-                  setPicking(true);
-                }}
-              />
-            ) : null}
+            <IconButton
+              icon={MapPinPlus}
+              label={tr('place.pick.start')}
+              onPress={() => {
+                setSelectedPlace(null);
+                setPicking(true);
+              }}
+            />
             <IconButton
               icon={LocateFixed}
               label={tr('map.locate')}

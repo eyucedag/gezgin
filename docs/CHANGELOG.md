@@ -4,6 +4,16 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 2d+2e — Öneriler, yönetim, bildirimler, hata bildirimi (2026-12-01)
+#### Eklendi
+- Migration 0006: yer önerileri + moderasyon RPC'leri, bildirimler, geri bildirim (ekran görüntüsü bucket'ı), hız sınırı
+- Uygulama: öneri formu (herkes), Önerilerim, Bildirimler, Hata bildir, Yönetim paneli (başvurular, geri bildirimler), Gezgin Keşifleri filtresi ve rozeti, üst çubukta Ayarlar
+- Ortak fotoğraf hazırlama/yükleme (`features/media`), PostGIS hex EWKB çözücü
+- Yeni paket: `expo-device` (cihaz modeli; Expo, ücretsiz)
+#### Değişti
+- Ayarlar butonu profilden kaldırıldı (üst çubuk dişlisi)
+
+
 ### Aşama 2b — Kategoriler, yerler, yönetici yer ekleme (2026-12-01)
 #### Eklendi
 - Kategori kataloğu (`packages/shared/src/catalog.ts`) + SQL üretici (`scripts/gen-catalog-sql.mjs`) + senkron testi

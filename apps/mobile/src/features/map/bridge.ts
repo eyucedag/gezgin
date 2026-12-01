@@ -29,13 +29,14 @@ export function parseMapEvent(raw: string): MapEvent | null {
 
 export type UserLocation = { lng: number; lat: number; accuracy: number | null };
 
-/** Compact point for the map: id, lng, lat, category (c), subcategory (s). */
+/** Compact point for the map: id, lng, lat, category (c), subcategory (s), traveler discovery flag (t). */
 export interface MapPlacePoint {
   id: string;
   lng: number;
   lat: number;
   c: string;
   s: string;
+  t?: boolean;
 }
 
 export type MapCommand =

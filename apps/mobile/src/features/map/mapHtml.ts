@@ -1,5 +1,5 @@
 import { MAPLIBRE_ASSETS, MAX_ZOOM, MIN_ZOOM } from './config';
-import { MARKER_IMAGE_PREFIX, type MarkerImage } from './markers';
+import { MARKER_IMAGE_PREFIX, TRAVELER_BADGE_COLOR, type MarkerImage } from './markers';
 
 export interface MapPageConfig {
   styleUrl: string;
@@ -16,7 +16,7 @@ export interface MapPageConfig {
 
 /** Serializes config for embedding in an HTML <script type="application/json"> block. */
 export function serializeConfig(config: MapPageConfig): string {
-  return JSON.stringify({ ...config, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM, markerPrefix: MARKER_IMAGE_PREFIX })
+  return JSON.stringify({ ...config, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM, markerPrefix: MARKER_IMAGE_PREFIX, travelerBadgeColor: TRAVELER_BADGE_COLOR })
     .replace(/</g, '\\u003c')
     .replace(/>/g, '\\u003e')
     .replace(/&/g, '\\u0026');
@@ -86,6 +86,11 @@ export function buildMapHtml(config: MapPageConfig): string {
         paint: { 'text-color': '#FFFFFF' } });
       map.addLayer({ id: 'places', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: {
         'icon-image': ['concat', cfg.markerPrefix, ['get', 's']], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+      // "Gezgin Keşifleri" badge: small dot at the marker's top-right.
+      map.addLayer({ id: 'places-traveler-badge', type: 'circle', source: 'places',
+        filter: ['all', ['!', ['has', 'point_count']], ['==', ['get', 't'], true]], paint: {
+        'circle-radius': 5, 'circle-color': cfg.travelerBadgeColor, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2,
+        'circle-translate': [11, -11] } });
     }
     if (!map.getSource('user')) {
       map.addSource('user', { type: 'geojson', data: userData });
@@ -148,7 +153,7 @@ export function buildMapHtml(config: MapPageConfig): string {
   });
 
   function toFeature(p) {
-    return { type: 'Feature', properties: { id: p.id, c: p.c, s: p.s }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
+    return { type: 'Feature', properties: { id: p.id, c: p.c, s: p.s, t: p.t === true }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
   }
 
   window.__gezgin = { handle: function (cmd) {

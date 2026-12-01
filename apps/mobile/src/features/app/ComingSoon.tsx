@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { EmptyState } from '../../components/ui';
 
 /** Honest placeholder for sections that arrive in a later phase. No fake actions. */
-export function ComingSoon({ section, icon }: { section: 'routes' | 'explore' | 'messages' | 'notifications'; icon: LucideIcon }) {
+export function ComingSoon({ section, icon }: { section: 'routes' | 'explore' | 'messages'; icon: LucideIcon }) {
   const { t } = useTranslation();
   return <EmptyState icon={icon} title={t(`comingSoon.${section}.title`)} body={t(`comingSoon.${section}.body`)} />;
 }

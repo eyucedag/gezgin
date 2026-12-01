@@ -53,6 +53,11 @@ export default function Settings() {
       <Text tone="secondary">{t('settings.languageOnlyTurkish')}</Text>
 
       <Text variant="heading" accessibilityRole="header">
+        {t('settings.help')}
+      </Text>
+      <Button label={t('settings.feedback')} variant="secondary" onPress={() => router.push('/feedback')} />
+
+      <Text variant="heading" accessibilityRole="header">
         {t('settings.legal')}
       </Text>
       {(['terms', 'privacy_notice', 'cross_border_transfer'] as const).map((doc) => (

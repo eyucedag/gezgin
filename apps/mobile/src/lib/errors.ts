@@ -25,6 +25,8 @@ export function errorKey(e: unknown): string {
     return 'errors.linkInvalid';
   if (code === '23505' && msg.includes('username')) return 'errors.usernameTaken';
   if (code === '42501') return 'errors.forbidden';
+  if (code === 'P0429') return 'errors.rateLimitedDaily';
+  if (code === 'P0409') return 'errors.lockedByOther';
   if (err.name === 'AuthRetryableFetchError' || msg.includes('network request failed') || msg.includes('failed to fetch'))
     return 'errors.network';
   return 'errors.generic';
