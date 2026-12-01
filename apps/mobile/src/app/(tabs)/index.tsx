@@ -150,7 +150,6 @@ export default function MapTab() {
           <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: t.spacing.lg, gap: t.spacing.xs }}>
             {places.isError ? <InlineMessage tone="danger" text={tr(errorKey(places.error))} /> : null}
             {filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
-            {isAdmin && !selectedPlace && !picking ? <InlineMessage tone="secondary" text={tr('place.addHint')} /> : null}
           </View>
 
           {picking ? (

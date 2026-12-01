@@ -424,7 +424,6 @@
     "archiveConfirmTitle": "Bu yer haritadan kaldırılsın mı?",
     "archiveConfirmBody": "Yer silinmez, arşivlenir. Kayıt denetim geçmişinde kalır.",
     "archiveConfirm": "Kaldır",
-    "addHint": "Yönetici: yer eklemek için soldaki konum-artı butonuna bas ya da haritaya uzun bas.",
     "new": {
       "title": "Yeni yer",
       "coords": "Konum: {{lat}}, {{lng}}",

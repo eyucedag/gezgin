@@ -14,7 +14,8 @@ Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler, yerler ve yö
 - Gerçek yerleri proje sahibi **yönetici olarak elle ekleyecek** (toplu OSM içe aktarma yok, pilot bölge kararı gerekmiyor)
 - Şifre sıfırlamada 6 haneli kod: şimdilik yapılmayacak
 - **Acil yardım kutusu ertelendi** (proje sahibi kararı). Doğrulanmış bilgiler hazır: 112, 81 ilde tek acil çağrı numarası (kaynak: https://www.112.gov.tr/hakkimizda, 2026-12-01); web ihbar: https://ihbar.ng112.gov.tr (kaynak: https://www.icisleri.gov.tr, 2026-12-01)
-- `admin01` hesabına yönetici rolü verildi (2026-12-01, denetim kaydıyla)
+- `admin01` ve `admin02` hesaplarına yönetici rolü verildi (2026-12-01, denetim kaydıyla)
+- Haritadaki "Yönetici: …" ipucu yazısı kaldırıldı (proje sahibi isteği)
 - Acil Durum kategorisi de ertelendi (veritabanında pasif)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
 
