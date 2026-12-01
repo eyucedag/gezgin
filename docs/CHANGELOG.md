@@ -5,7 +5,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 ## [Yayınlanmadı]
 
 ### Roller (2026-12-01)
-- `admin01` yönetici rolünden çıkarıldı (normal kullanıcı); işlem denetim kaydına yazıldı
+- `admin01` yönetici, `admin02` normal kullanıcı yapıldı (önce admin01'den kaldırılan rol, proje sahibi vazgeçince geri verildi); işlemler denetim kaydında
 
 ### Aşama 2c — Etkileşim ve arama (2026-12-01)
 #### Eklendi
