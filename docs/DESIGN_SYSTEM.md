@@ -20,7 +20,7 @@ Modern, minimalist, organik, premium, harita odaklı. Haritada arayüz "geri çe
 
 **Ek token önerileri:** `text.secondary` #5B6662, `border.subtle` #E6E0D3, `state.success` #2F7A4F, `state.warning` #B7791F, `state.danger` #B3261E (acil kategorisinden farklı bir ton), `state.info` #2F6690.
 
-**Koyu tema (öneri):** zemin #141A18, yüzey #1D2522, yükseltilmiş yüzey #26302C, metin #ECE8DF, birincil #8FB3A3 (koyu zeminde forest yeşili okunmadığı için açık tonu kullanılır), vurgu #D08B6E. Harita stili de koyu varyanta geçer.
+**Koyu tema (öneri):** zemin #141A18, yüzey #1D2522, yükseltilmiş yüzey #26302C, metin #ECE8DF, birincil #8FB3A3 (koyu zeminde forest yeşili okunmadığı için açık tonu kullanılır), vurgu #D08B6E. **Harita stili koyu temada da açık kalır** (proje sahibi kararı, 2026-12-01); yalnızca arayüz bileşenleri koyulaşır.
 
 ## 3. ⚠️ Kategori ve Arayüz Renk Çakışması
 

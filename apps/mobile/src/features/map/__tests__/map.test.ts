@@ -1,5 +1,5 @@
 import { commandToScript, parseMapEvent } from '../bridge';
-import { MAP_STYLE_URLS, MAPLIBRE_ASSETS } from '../config';
+import { MAP_STYLE_URL, MAPLIBRE_ASSETS } from '../config';
 import { buildMapHtml, serializeConfig } from '../mapHtml';
 
 const cfg = {
@@ -25,7 +25,8 @@ describe('map bridge (untrusted WebView messages)', () => {
     expect(parseMapEvent('x'.repeat(20_000))).toBeNull();
   });
   it('serializes commands as a safe script', () => {
-    const script = commandToScript({ type: 'setStyle', styleUrl: 'https://a/</script><script>alert(1)</script>' });
+    const script = commandToScript({ type: 'flyTo', center: [29, 41], zoom: 10 });
+    expect(commandToScript({ type: 'setUserLocation', location: { lng: 1, lat: 2, accuracy: null } })).not.toContain('<');
     expect(script).not.toContain('</script>');
     expect(script.startsWith('window.__gezgin')).toBe(true);
     expect(script.endsWith('true;')).toBe(true);
@@ -45,7 +46,7 @@ describe('map page', () => {
     expect(MAPLIBRE_ASSETS.js.url).toContain(`@${MAPLIBRE_ASSETS.version}/`);
   });
   it('never uses the OSM Foundation tile servers', () => {
-    expect(Object.values(MAP_STYLE_URLS).join(' ')).not.toContain('tile.openstreetmap.org');
+    expect(MAP_STYLE_URL).not.toContain('tile.openstreetmap.org');
     expect(buildMapHtml(cfg)).not.toContain('tile.openstreetmap.org');
   });
 });

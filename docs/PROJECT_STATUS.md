@@ -16,13 +16,14 @@ Plan onaylandı (2026-12-01): 2a harita temeli → 2b kategoriler ve yerler → 
 - **Acil yardım kutusu ertelendi** (proje sahibi kararı). Doğrulanmış bilgiler hazır: 112, 81 ilde tek acil çağrı numarası (kaynak: https://www.112.gov.tr/hakkimizda, 2026-12-01); web ihbar: https://ihbar.ng112.gov.tr (kaynak: https://www.icisleri.gov.tr, 2026-12-01)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
 
-### 2a — Harita temeli: kod tamamlandı, cihaz testi bekleniyor
-- Tam ekran harita (OpenFreeMap Liberty / koyu temada Dark), Türkçe yer adları (`name:tr` → yerel ad)
+### 2a — Harita temeli: kod tamamlandı, cihazda test edildi
+- Tam ekran harita (OpenFreeMap Liberty; koyu temada da açık kalır), Türkçe yer adları (`name:tr` → yerel ad)
 - Yakınlaştır / uzaklaştır, "konumuma git" (izin öncesi açıklama ekranı, yalnızca uygulama kullanılırken, konum sunucuya gönderilmez)
 - Harita yüklenemezse hata ekranı + tekrar dene
 - Güvenlik: MapLibre sabit sürüm + SRI bütünlük kontrolü; WebView'dan gelen mesajlar Zod ile doğrulanıyor
 - Testler: birim (36/36), gerçek tarayıcıda (Chromium) harita yükleme, İstanbul'a uçma, konum noktası, koyu tema geçişi ✅
-- Yapılmadı: iPhone/Android'de Expo Go ile test
+- Cihaz testi (iPhone, Expo Go, 2026-12-01): ✅ harita, kaydırma/yakınlaştırma, +/− butonları, konumuma git. Açıklama penceresi görünmedi çünkü konum izni Expo Go'ya daha önce verilmişti (beklenen davranış; gerçek uygulamada ilk istekte görünecek)
+- Değişiklik: koyu modda harita stili açık kalıyor (proje sahibi isteği); koyu stil geçişi kaldırıldı
 
 Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 

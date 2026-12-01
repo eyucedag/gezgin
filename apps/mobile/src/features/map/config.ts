@@ -1,5 +1,3 @@
-import type { ColorScheme } from '@gezgin/design-tokens';
-
 /**
  * Interim map renderer (decision 2026-12-01): MapLibre GL JS inside a WebView so the app keeps
  * running in Expo Go. Style URLs and GeoJSON layers use the MapLibre style spec, so they carry
@@ -8,10 +6,8 @@ import type { ColorScheme } from '@gezgin/design-tokens';
  * Tiles: OpenFreeMap public instance — free, commercial use allowed, no API key, attribution
  * required (https://openfreemap.org, ToS checked 2026-12-01). Never use tile.openstreetmap.org.
  */
-export const MAP_STYLE_URLS: Record<ColorScheme, string> = {
-  light: 'https://tiles.openfreemap.org/styles/liberty',
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-};
+/** The map keeps the light style in dark mode too (project owner decision, 2026-12-01). */
+export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 
 /** MapLibre GL JS UMD build (worker inlined). Pinned + Subresource Integrity: a modified file will not run. */
 export const MAPLIBRE_ASSETS = {

@@ -51,7 +51,6 @@ export function MapView({
   const webRef = useRef<WebViewImperative>(null);
   const [ready, setReady] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
-  const loadedStyle = useRef(styleUrl);
 
   // The page is built once per (re)load; later changes go through commands so the map is not reset.
   const [initial] = useState(() => ({ styleUrl, initialCenter, initialZoom, background, userDotColor, language }));
@@ -84,13 +83,6 @@ export function MapView({
     }),
     [send],
   );
-
-  // Theme change → switch map style.
-  useEffect(() => {
-    if (!ready || loadedStyle.current === styleUrl) return;
-    loadedStyle.current = styleUrl;
-    send({ type: 'setStyle', styleUrl });
-  }, [ready, styleUrl, send]);
 
   useEffect(() => {
     if (ready) send({ type: 'setUserLocation', location: userLocation });

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
 import { Button, IconButton, InlineMessage, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
-import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URLS } from '../../features/map/config';
+import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
 import { useTheme } from '../../theme';
@@ -46,7 +46,7 @@ export default function MapTab() {
     <View style={{ flex: 1, backgroundColor: t.colors.background }}>
       <MapView
         ref={mapRef}
-        styleUrl={MAP_STYLE_URLS[t.scheme]}
+        styleUrl={MAP_STYLE_URL}
         initialCenter={DEFAULT_CAMERA.center}
         initialZoom={DEFAULT_CAMERA.zoom}
         background={t.colors.background}

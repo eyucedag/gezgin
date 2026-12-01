@@ -28,7 +28,6 @@ export type UserLocation = { lng: number; lat: number; accuracy: number | null }
 export type MapCommand =
   | { type: 'flyTo'; center: [number, number]; zoom: number }
   | { type: 'zoomBy'; delta: number }
-  | { type: 'setStyle'; styleUrl: string }
   | { type: 'setUserLocation'; location: UserLocation | null };
 
 /** JavaScript to inject into the page. JSON.stringify output is a valid JS literal; `<` is escaped defensively. */

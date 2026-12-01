@@ -75,7 +75,6 @@ export function buildMapHtml(config: MapPageConfig): string {
     switch (cmd.type) {
       case 'flyTo': map.flyTo({ center: cmd.center, zoom: cmd.zoom, essential: true }); break;
       case 'zoomBy': map.easeTo({ zoom: map.getZoom() + cmd.delta, duration: 200 }); break;
-      case 'setStyle': styleReady = false; map.setStyle(cmd.styleUrl); break;
       case 'setUserLocation':
         userData = cmd.location ? { type: 'FeatureCollection', features: [{ type: 'Feature',
           properties: { accuracy: cmd.location.accuracy }, geometry: { type: 'Point', coordinates: [cmd.location.lng, cmd.location.lat] } }] } : empty;
