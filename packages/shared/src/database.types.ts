@@ -226,6 +226,48 @@ export type Database = {
         }
         Relationships: []
       }
+      place_condition_reports: {
+        Row: {
+          condition: Database["public"]["Enums"]["place_condition"]
+          created_at: string
+          expires_at: string
+          id: string
+          note: string | null
+          observed_at: string
+          place_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          condition: Database["public"]["Enums"]["place_condition"]
+          created_at?: string
+          expires_at?: string
+          id?: string
+          note?: string | null
+          observed_at?: string
+          place_id: string
+          user_id?: string | null
+        }
+        Update: {
+          condition?: Database["public"]["Enums"]["place_condition"]
+          created_at?: string
+          expires_at?: string
+          id?: string
+          note?: string | null
+          observed_at?: string
+          place_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "place_condition_reports_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       place_photos: {
         Row: {
           caption: string | null
@@ -279,6 +321,93 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "place_photos_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      place_reports: {
+        Row: {
+          created_at: string
+          details: string | null
+          id: string
+          place_id: string
+          reason: Database["public"]["Enums"]["place_report_reason"]
+          reporter_id: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          status: Database["public"]["Enums"]["place_report_status"]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          place_id: string
+          reason: Database["public"]["Enums"]["place_report_reason"]
+          reporter_id?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: Database["public"]["Enums"]["place_report_status"]
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          place_id?: string
+          reason?: Database["public"]["Enums"]["place_report_reason"]
+          reporter_id?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          status?: Database["public"]["Enums"]["place_report_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "place_reports_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      place_reviews: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          place_id: string
+          rating: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          place_id: string
+          rating: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          place_id?: string
+          rating?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "place_reviews_place_id_fkey"
             columns: ["place_id"]
             isOneToOne: false
             referencedRelation: "places"
@@ -582,6 +711,33 @@ export type Database = {
         }
         Relationships: []
       }
+      saved_places: {
+        Row: {
+          created_at: string
+          place_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          place_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          place_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_places_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subcategories: {
         Row: {
           active: boolean
@@ -643,6 +799,36 @@ export type Database = {
         }
         Relationships: []
       }
+      visited_places: {
+        Row: {
+          created_at: string
+          place_id: string
+          user_id: string
+          visited_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          place_id: string
+          user_id: string
+          visited_on?: string
+        }
+        Update: {
+          created_at?: string
+          place_id?: string
+          user_id?: string
+          visited_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visited_places_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -683,6 +869,13 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_set_place_report_status: {
+        Args: {
+          p_report_id: string
+          p_status: Database["public"]["Enums"]["place_report_status"]
+        }
+        Returns: undefined
+      }
       admin_usernames: {
         Args: { p_ids: string[] }
         Returns: {
@@ -697,6 +890,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      delete_my_review: { Args: { p_place_id: string }; Returns: undefined }
       find_duplicate_candidates: {
         Args: {
           p_lat: number
@@ -713,7 +907,31 @@ export type Database = {
       }
       is_username_available: { Args: { candidate: string }; Returns: boolean }
       mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined }
+      nearby_places: {
+        Args: {
+          p_categories?: string[]
+          p_lat: number
+          p_limit?: number
+          p_lng: number
+        }
+        Returns: {
+          category: string
+          distance_m: number
+          id: string
+          lat: number
+          lng: number
+          name: string
+          subcategory: string
+        }[]
+      }
       place_detail: { Args: { place_id: string }; Returns: Json }
+      place_rating: {
+        Args: { p_place_id: string }
+        Returns: {
+          rating_avg: number
+          rating_count: number
+        }[]
+      }
       places_in_view: {
         Args: {
           max_lat: number
@@ -738,6 +956,22 @@ export type Database = {
         }
         Returns: undefined
       }
+      report_condition: {
+        Args: {
+          p_condition: Database["public"]["Enums"]["place_condition"]
+          p_note?: string
+          p_place_id: string
+        }
+        Returns: undefined
+      }
+      report_place: {
+        Args: {
+          p_details?: string
+          p_place_id: string
+          p_reason: Database["public"]["Enums"]["place_report_reason"]
+        }
+        Returns: undefined
+      }
       resubmit_place: {
         Args: {
           p_attributes?: Json
@@ -754,6 +988,14 @@ export type Database = {
         }
         Returns: undefined
       }
+      review_authors: {
+        Args: { p_ids: string[] }
+        Returns: {
+          display_name: string
+          id: string
+          username: string
+        }[]
+      }
       revoke_consent: {
         Args: { kind: Database["public"]["Enums"]["consent_type"] }
         Returns: undefined
@@ -764,6 +1006,23 @@ export type Database = {
           target_user: string
         }
         Returns: undefined
+      }
+      search_places: {
+        Args: {
+          p_lat?: number
+          p_limit?: number
+          p_lng?: number
+          p_query: string
+        }
+        Returns: {
+          category: string
+          distance_m: number
+          id: string
+          lat: number
+          lng: number
+          name: string
+          subcategory: string
+        }[]
       }
       submit_feedback: {
         Args: {
@@ -804,6 +1063,10 @@ export type Database = {
         }
         Returns: string
       }
+      upsert_review: {
+        Args: { p_body?: string; p_place_id: string; p_rating: number }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role:
@@ -831,8 +1094,25 @@ export type Database = {
         | "photo_approved"
         | "photo_rejected"
         | "admin_new_photo"
+        | "admin_new_place_report"
       photo_status: "pending" | "approved" | "rejected"
+      place_condition:
+        | "open"
+        | "closed"
+        | "dry"
+        | "crowded"
+        | "damaged"
+        | "unsafe"
+        | "other"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
+      place_report_reason:
+        | "closed_permanently"
+        | "wrong_location"
+        | "wrong_info"
+        | "duplicate"
+        | "dangerous"
+        | "other"
+      place_report_status: "open" | "resolved" | "dismissed"
       place_sensitivity: "public" | "approximate" | "restricted"
       place_status: "published" | "hidden" | "archived" | "merged"
       profile_visibility: "public" | "members" | "private"
@@ -1019,9 +1299,28 @@ export const Constants = {
         "photo_approved",
         "photo_rejected",
         "admin_new_photo",
+        "admin_new_place_report",
       ],
       photo_status: ["pending", "approved", "rejected"],
+      place_condition: [
+        "open",
+        "closed",
+        "dry",
+        "crowded",
+        "damaged",
+        "unsafe",
+        "other",
+      ],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],
+      place_report_reason: [
+        "closed_permanently",
+        "wrong_location",
+        "wrong_info",
+        "duplicate",
+        "dangerous",
+        "other",
+      ],
+      place_report_status: ["open", "resolved", "dismissed"],
       place_sensitivity: ["public", "approximate", "restricted"],
       place_status: ["published", "hidden", "archived", "merged"],
       profile_visibility: ["public", "members", "private"],

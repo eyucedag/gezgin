@@ -66,3 +66,30 @@ export const LIMITS = {
   avatarMaxBytes: 2 * 1024 * 1024,
   avatarMaxDimension: 1024,
 } as const;
+
+/** Place condition reports (active 14 days). Must match DB enum `place_condition`. Labels: `conditions.<key>`. */
+export const PLACE_CONDITIONS = ['open', 'closed', 'dry', 'crowded', 'damaged', 'unsafe', 'other'] as const;
+export type PlaceCondition = (typeof PLACE_CONDITIONS)[number];
+
+/** Wrong-info report reasons. Must match DB enum `place_report_reason`. Labels: `placeReport.reasons.<key>`. */
+export const PLACE_REPORT_REASONS = [
+  'closed_permanently',
+  'wrong_location',
+  'wrong_info',
+  'duplicate',
+  'dangerous',
+  'other',
+] as const;
+export type PlaceReportReason = (typeof PLACE_REPORT_REASONS)[number];
+
+/** Must match DB enum `place_report_status`. */
+export const PLACE_REPORT_STATUSES = ['open', 'resolved', 'dismissed'] as const;
+export type PlaceReportStatus = (typeof PLACE_REPORT_STATUSES)[number];
+
+export const INTERACTION_LIMITS = {
+  reviewBodyMax: 1000,
+  conditionNoteMax: 300,
+  reportDetailsMax: 1000,
+  searchQueryMin: 2,
+  searchQueryMax: 100,
+} as const;
