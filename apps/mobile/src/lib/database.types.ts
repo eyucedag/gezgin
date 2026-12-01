@@ -16,6 +16,68 @@ export type Database = {
   }
   public: {
     Tables: {
+      attribute_definitions: {
+        Row: {
+          categories: string[]
+          key: string
+          max_length: number | null
+          official_only_values: string[] | null
+          options: string[] | null
+          sort: number
+          subcategories: string[]
+          type: Database["public"]["Enums"]["attribute_type"]
+        }
+        ComputedFields: never
+        Insert: {
+          categories?: string[]
+          key: string
+          max_length?: number | null
+          official_only_values?: string[] | null
+          options?: string[] | null
+          sort: number
+          subcategories?: string[]
+          type: Database["public"]["Enums"]["attribute_type"]
+        }
+        Update: {
+          categories?: string[]
+          key?: string
+          max_length?: number | null
+          official_only_values?: string[] | null
+          options?: string[] | null
+          sort?: number
+          subcategories?: string[]
+          type?: Database["public"]["Enums"]["attribute_type"]
+        }
+        Relationships: []
+      }
+      categories: {
+        Row: {
+          active: boolean
+          created_at: string
+          icon: string
+          release_phase: string
+          slug: string
+          sort: number
+        }
+        ComputedFields: never
+        Insert: {
+          active: boolean
+          created_at?: string
+          icon: string
+          release_phase: string
+          slug: string
+          sort: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          icon?: string
+          release_phase?: string
+          slug?: string
+          sort?: number
+        }
+        Relationships: []
+      }
       consents: {
         Row: {
           consent_type: Database["public"]["Enums"]["consent_type"]
@@ -25,6 +87,7 @@ export type Database = {
           user_id: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           consent_type: Database["public"]["Enums"]["consent_type"]
           granted_at?: string
@@ -52,11 +115,12 @@ export type Database = {
           entity_type: string
           from_status: string | null
           id: number
-          metadata: Json
+          metadata: NonNullable<Json>
           note: string | null
           reason_code: string | null
           to_status: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -65,7 +129,7 @@ export type Database = {
           entity_type: string
           from_status?: string | null
           id?: never
-          metadata?: Json
+          metadata?: NonNullable<Json>
           note?: string | null
           reason_code?: string | null
           to_status?: string | null
@@ -78,12 +142,140 @@ export type Database = {
           entity_type?: string
           from_status?: string | null
           id?: never
-          metadata?: Json
+          metadata?: NonNullable<Json>
           note?: string | null
           reason_code?: string | null
           to_status?: string | null
         }
         Relationships: []
+      }
+      place_sources: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database["public"]["Enums"]["source_kind"]
+          name: string
+          note: string | null
+          place_id: string
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: Database["public"]["Enums"]["source_kind"]
+          name: string
+          note?: string | null
+          place_id: string
+          url?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["source_kind"]
+          name?: string
+          note?: string | null
+          place_id?: string
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "place_sources_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      places: {
+        Row: {
+          address: string | null
+          attributes: NonNullable<Json>
+          business_id: string | null
+          category: string
+          created_at: string
+          created_by: string | null
+          description: string
+          id: string
+          last_verified_at: string | null
+          location: unknown
+          merged_into_id: string | null
+          name: string
+          origin: Database["public"]["Enums"]["place_origin"]
+          sensitivity: Database["public"]["Enums"]["place_sensitivity"]
+          status: Database["public"]["Enums"]["place_status"]
+          subcategory: string
+          updated_at: string
+          verification_level: Database["public"]["Enums"]["verification_level"]
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          attributes?: NonNullable<Json>
+          business_id?: string | null
+          category: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          last_verified_at?: string | null
+          location: unknown
+          merged_into_id?: string | null
+          name: string
+          origin: Database["public"]["Enums"]["place_origin"]
+          sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
+          status?: Database["public"]["Enums"]["place_status"]
+          subcategory: string
+          updated_at?: string
+          verification_level?: Database["public"]["Enums"]["verification_level"]
+        }
+        Update: {
+          address?: string | null
+          attributes?: NonNullable<Json>
+          business_id?: string | null
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          last_verified_at?: string | null
+          location?: unknown
+          merged_into_id?: string | null
+          name?: string
+          origin?: Database["public"]["Enums"]["place_origin"]
+          sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
+          status?: Database["public"]["Enums"]["place_status"]
+          subcategory?: string
+          updated_at?: string
+          verification_level?: Database["public"]["Enums"]["verification_level"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "places_category_fkey"
+            columns: ["category"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["slug"]
+          },
+          {
+            foreignKeyName: "places_merged_into_id_fkey"
+            columns: ["merged_into_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "places_subcategory_fkey"
+            columns: ["subcategory"]
+            isOneToOne: false
+            referencedRelation: "subcategories"
+            referencedColumns: ["slug"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -98,13 +290,14 @@ export type Database = {
           languages: string[]
           locale: string
           messaging_policy: Database["public"]["Enums"]["messaging_policy"]
-          stats_visibility: Json
+          stats_visibility: NonNullable<Json>
           travel_styles: Database["public"]["Enums"]["travel_style"][]
           trust_score: number
           updated_at: string
           username: string
           visibility: Database["public"]["Enums"]["profile_visibility"]
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           bio?: string
@@ -117,7 +310,7 @@ export type Database = {
           languages?: string[]
           locale?: string
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
-          stats_visibility?: Json
+          stats_visibility?: NonNullable<Json>
           travel_styles: Database["public"]["Enums"]["travel_style"][]
           trust_score?: number
           updated_at?: string
@@ -136,7 +329,7 @@ export type Database = {
           languages?: string[]
           locale?: string
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
-          stats_visibility?: Json
+          stats_visibility?: NonNullable<Json>
           travel_styles?: Database["public"]["Enums"]["travel_style"][]
           trust_score?: number
           updated_at?: string
@@ -145,6 +338,45 @@ export type Database = {
         }
         Relationships: []
       }
+      subcategories: {
+        Row: {
+          active: boolean
+          category: string
+          created_at: string
+          dedupe_radius_m: number
+          icon: string
+          slug: string
+          sort: number
+        }
+        ComputedFields: never
+        Insert: {
+          active: boolean
+          category: string
+          created_at?: string
+          dedupe_radius_m: number
+          icon: string
+          slug: string
+          sort: number
+        }
+        Update: {
+          active?: boolean
+          category?: string
+          created_at?: string
+          dedupe_radius_m?: number
+          icon?: string
+          slug?: string
+          sort?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subcategories_category_fkey"
+            columns: ["category"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -152,6 +384,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           granted_by?: string | null
@@ -171,6 +404,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_archive_place: { Args: { place_id: string }; Returns: undefined }
+      admin_create_place: {
+        Args: {
+          p_attributes?: Json
+          p_description?: string
+          p_lat: number
+          p_lng: number
+          p_name: string
+          p_sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
+          p_source_kind: Database["public"]["Enums"]["source_kind"]
+          p_source_name: string
+          p_source_url?: string
+          p_subcategory: string
+        }
+        Returns: string
+      }
       assign_role: {
         Args: {
           new_role: Database["public"]["Enums"]["app_role"]
@@ -179,6 +428,24 @@ export type Database = {
         Returns: undefined
       }
       is_username_available: { Args: { candidate: string }; Returns: boolean }
+      place_detail: { Args: { place_id: string }; Returns: Json }
+      places_in_view: {
+        Args: {
+          max_lat: number
+          max_lng: number
+          max_results?: number
+          min_lat: number
+          min_lng: number
+        }
+        Returns: {
+          category: string
+          id: string
+          lat: number
+          lng: number
+          origin: Database["public"]["Enums"]["place_origin"]
+          subcategory: string
+        }[]
+      }
       record_consent: {
         Args: {
           doc_version: string
@@ -205,6 +472,7 @@ export type Database = {
         | "moderator"
         | "admin"
         | "business_owner"
+      attribute_type: "enum" | "boolean" | "text"
       consent_type:
         | "terms"
         | "privacy_notice"
@@ -212,7 +480,21 @@ export type Database = {
         | "cross_border_transfer"
         | "marketing"
       messaging_policy: "everyone" | "verified_only" | "nobody"
+      place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
+      place_sensitivity: "public" | "approximate" | "restricted"
+      place_status: "published" | "hidden" | "archived" | "merged"
       profile_visibility: "public" | "members" | "private"
+      source_kind:
+        | "municipality"
+        | "ministry"
+        | "national_park"
+        | "tourism_authority"
+        | "cultural_institution"
+        | "public_agency"
+        | "open_data"
+        | "business"
+        | "site_visit"
+        | "traveler"
       travel_style:
         | "tent"
         | "caravan"
@@ -223,6 +505,7 @@ export type Database = {
         | "public_transport"
         | "hitchhiking"
         | "mixed"
+      verification_level: "unverified" | "community" | "moderator" | "official"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -357,6 +640,7 @@ export const Constants = {
         "admin",
         "business_owner",
       ],
+      attribute_type: ["enum", "boolean", "text"],
       consent_type: [
         "terms",
         "privacy_notice",
@@ -365,7 +649,22 @@ export const Constants = {
         "marketing",
       ],
       messaging_policy: ["everyone", "verified_only", "nobody"],
+      place_origin: ["official", "open_data", "business", "traveler", "staff"],
+      place_sensitivity: ["public", "approximate", "restricted"],
+      place_status: ["published", "hidden", "archived", "merged"],
       profile_visibility: ["public", "members", "private"],
+      source_kind: [
+        "municipality",
+        "ministry",
+        "national_park",
+        "tourism_authority",
+        "cultural_institution",
+        "public_agency",
+        "open_data",
+        "business",
+        "site_visit",
+        "traveler",
+      ],
       travel_style: [
         "tent",
         "caravan",
@@ -377,6 +676,7 @@ export const Constants = {
         "hitchhiking",
         "mixed",
       ],
+      verification_level: ["unverified", "community", "moderator", "official"],
     },
   },
 } as const
