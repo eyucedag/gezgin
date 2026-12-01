@@ -106,6 +106,55 @@ export type Database = {
         }
         Relationships: []
       }
+      feedback_reports: {
+        Row: {
+          app_version: string | null
+          created_at: string
+          description: string
+          device_model: string | null
+          id: string
+          kind: Database["public"]["Enums"]["feedback_kind"]
+          os_version: string | null
+          platform: string | null
+          reporter_id: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          screenshot_path: string | null
+          status: Database["public"]["Enums"]["feedback_status"]
+        }
+        ComputedFields: never
+        Insert: {
+          app_version?: string | null
+          created_at?: string
+          description: string
+          device_model?: string | null
+          id?: string
+          kind: Database["public"]["Enums"]["feedback_kind"]
+          os_version?: string | null
+          platform?: string | null
+          reporter_id?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          screenshot_path?: string | null
+          status?: Database["public"]["Enums"]["feedback_status"]
+        }
+        Update: {
+          app_version?: string | null
+          created_at?: string
+          description?: string
+          device_model?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["feedback_kind"]
+          os_version?: string | null
+          platform?: string | null
+          reporter_id?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          screenshot_path?: string | null
+          status?: Database["public"]["Enums"]["feedback_status"]
+        }
+        Relationships: []
+      }
       moderation_logs: {
         Row: {
           action: string
@@ -149,6 +198,34 @@ export type Database = {
         }
         Relationships: []
       }
+      notifications: {
+        Row: {
+          created_at: string
+          data: NonNullable<Json>
+          id: string
+          read_at: string | null
+          type: Database["public"]["Enums"]["notification_type"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          read_at?: string | null
+          type: Database["public"]["Enums"]["notification_type"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          read_at?: string | null
+          type?: Database["public"]["Enums"]["notification_type"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       place_sources: {
         Row: {
           created_at: string
@@ -188,6 +265,91 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "places"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      place_submissions: {
+        Row: {
+          attributes: NonNullable<Json>
+          created_at: string
+          description: string
+          id: string
+          location: unknown
+          locked_by: string | null
+          locked_until: string | null
+          name: string
+          resulting_place_id: string | null
+          reviewed_at: string | null
+          reviewer_feedback: string | null
+          reviewer_id: string | null
+          sensitivity: Database["public"]["Enums"]["place_sensitivity"]
+          source_kind: Database["public"]["Enums"]["source_kind"]
+          source_name: string
+          source_url: string | null
+          status: Database["public"]["Enums"]["submission_status"]
+          subcategory: string
+          submitter_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attributes?: NonNullable<Json>
+          created_at?: string
+          description?: string
+          id?: string
+          location: unknown
+          locked_by?: string | null
+          locked_until?: string | null
+          name: string
+          resulting_place_id?: string | null
+          reviewed_at?: string | null
+          reviewer_feedback?: string | null
+          reviewer_id?: string | null
+          sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
+          source_kind?: Database["public"]["Enums"]["source_kind"]
+          source_name: string
+          source_url?: string | null
+          status?: Database["public"]["Enums"]["submission_status"]
+          subcategory: string
+          submitter_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          attributes?: NonNullable<Json>
+          created_at?: string
+          description?: string
+          id?: string
+          location?: unknown
+          locked_by?: string | null
+          locked_until?: string | null
+          name?: string
+          resulting_place_id?: string | null
+          reviewed_at?: string | null
+          reviewer_feedback?: string | null
+          reviewer_id?: string | null
+          sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
+          source_kind?: Database["public"]["Enums"]["source_kind"]
+          source_name?: string
+          source_url?: string | null
+          status?: Database["public"]["Enums"]["submission_status"]
+          subcategory?: string
+          submitter_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "place_submissions_resulting_place_id_fkey"
+            columns: ["resulting_place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "place_submissions_subcategory_fkey"
+            columns: ["subcategory"]
+            isOneToOne: false
+            referencedRelation: "subcategories"
+            referencedColumns: ["slug"]
           },
         ]
       }
@@ -338,6 +500,28 @@ export type Database = {
         }
         Relationships: []
       }
+      rate_limit_events: {
+        Row: {
+          action: string
+          created_at: string
+          id: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          id?: never
+          user_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: never
+          user_id?: string
+        }
+        Relationships: []
+      }
       subcategories: {
         Row: {
           active: boolean
@@ -405,6 +589,10 @@ export type Database = {
     }
     Functions: {
       admin_archive_place: { Args: { place_id: string }; Returns: undefined }
+      admin_claim_submission: {
+        Args: { p_submission_id: string }
+        Returns: undefined
+      }
       admin_create_place: {
         Args: {
           p_attributes?: Json
@@ -420,6 +608,24 @@ export type Database = {
         }
         Returns: string
       }
+      admin_review_submission: {
+        Args: { p_action: string; p_feedback?: string; p_submission_id: string }
+        Returns: string
+      }
+      admin_set_feedback_status: {
+        Args: {
+          p_feedback_id: string
+          p_status: Database["public"]["Enums"]["feedback_status"]
+        }
+        Returns: undefined
+      }
+      admin_usernames: {
+        Args: { p_ids: string[] }
+        Returns: {
+          id: string
+          username: string
+        }[]
+      }
       assign_role: {
         Args: {
           new_role: Database["public"]["Enums"]["app_role"]
@@ -427,7 +633,22 @@ export type Database = {
         }
         Returns: undefined
       }
+      find_duplicate_candidates: {
+        Args: {
+          p_lat: number
+          p_lng: number
+          p_name?: string
+          p_subcategory: string
+        }
+        Returns: {
+          distance_m: number
+          id: string
+          name: string
+          subcategory: string
+        }[]
+      }
       is_username_available: { Args: { candidate: string }; Returns: boolean }
+      mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined }
       place_detail: { Args: { place_id: string }; Returns: Json }
       places_in_view: {
         Args: {
@@ -453,6 +674,22 @@ export type Database = {
         }
         Returns: undefined
       }
+      resubmit_place: {
+        Args: {
+          p_attributes?: Json
+          p_description?: string
+          p_lat: number
+          p_lng: number
+          p_name: string
+          p_sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
+          p_source_kind?: Database["public"]["Enums"]["source_kind"]
+          p_source_name: string
+          p_source_url?: string
+          p_subcategory: string
+          p_submission_id: string
+        }
+        Returns: undefined
+      }
       revoke_consent: {
         Args: { kind: Database["public"]["Enums"]["consent_type"] }
         Returns: undefined
@@ -463,6 +700,33 @@ export type Database = {
           target_user: string
         }
         Returns: undefined
+      }
+      submit_feedback: {
+        Args: {
+          p_app_version?: string
+          p_description: string
+          p_device_model?: string
+          p_kind: Database["public"]["Enums"]["feedback_kind"]
+          p_os_version?: string
+          p_platform?: string
+          p_screenshot_path?: string
+        }
+        Returns: string
+      }
+      submit_place: {
+        Args: {
+          p_attributes?: Json
+          p_description?: string
+          p_lat: number
+          p_lng: number
+          p_name: string
+          p_sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
+          p_source_kind?: Database["public"]["Enums"]["source_kind"]
+          p_source_name: string
+          p_source_url?: string
+          p_subcategory: string
+        }
+        Returns: string
       }
     }
     Enums: {
@@ -479,7 +743,15 @@ export type Database = {
         | "location"
         | "cross_border_transfer"
         | "marketing"
+      feedback_kind: "bug" | "wrong_info" | "suggestion"
+      feedback_status: "open" | "resolved" | "dismissed"
       messaging_policy: "everyone" | "verified_only" | "nobody"
+      notification_type:
+        | "submission_approved"
+        | "submission_rejected"
+        | "submission_changes_requested"
+        | "admin_new_submission"
+        | "admin_new_feedback"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_sensitivity: "public" | "approximate" | "restricted"
       place_status: "published" | "hidden" | "archived" | "merged"
@@ -495,6 +767,13 @@ export type Database = {
         | "business"
         | "site_visit"
         | "traveler"
+      submission_status:
+        | "pending_review"
+        | "in_review"
+        | "changes_requested"
+        | "approved"
+        | "rejected"
+        | "archived"
       travel_style:
         | "tent"
         | "caravan"
@@ -648,7 +927,16 @@ export const Constants = {
         "cross_border_transfer",
         "marketing",
       ],
+      feedback_kind: ["bug", "wrong_info", "suggestion"],
+      feedback_status: ["open", "resolved", "dismissed"],
       messaging_policy: ["everyone", "verified_only", "nobody"],
+      notification_type: [
+        "submission_approved",
+        "submission_rejected",
+        "submission_changes_requested",
+        "admin_new_submission",
+        "admin_new_feedback",
+      ],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],
       place_sensitivity: ["public", "approximate", "restricted"],
       place_status: ["published", "hidden", "archived", "merged"],
@@ -664,6 +952,14 @@ export const Constants = {
         "business",
         "site_visit",
         "traveler",
+      ],
+      submission_status: [
+        "pending_review",
+        "in_review",
+        "changes_requested",
+        "approved",
+        "rejected",
+        "archived",
       ],
       travel_style: [
         "tent",
