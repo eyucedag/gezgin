@@ -74,6 +74,7 @@ export default function MapTab() {
     mapRef.current?.reload();
   };
 
+  const nothingSelected = categories.length === 0 && !travelerOnly;
   const filterEmpty = mapState === 'ready' && (categories.length > 0 || travelerOnly) && places.isSuccess && visiblePlaces.length === 0;
 
   return (
@@ -144,6 +145,7 @@ export default function MapTab() {
           <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: t.spacing.lg, gap: t.spacing.xs }}>
             {places.isError ? <InlineMessage tone="danger" text={tr(errorKey(places.error))} /> : null}
             {filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
+            {nothingSelected && !picking && !selectedPlace ? <InlineMessage tone="secondary" text={tr('filters.chooseHint')} /> : null}
           </View>
 
           {picking ? (

@@ -30,8 +30,9 @@ export const usePlaceFilters = create<FilterState>()((set) => ({
 }));
 
 /**
- * No category selected → everything. Otherwise only selected categories; within a category that has
- * selected subcategories, only those subcategories.
+ * Nothing selected → nothing on the map (owner decision 2026-12-01: places appear only for chosen categories).
+ * Categories selected → only those; within a category that has selected subcategories, only those subcategories.
+ * "Gezgin Keşifleri" alone → every approved traveler discovery; with categories → traveler discoveries of those.
  */
 export function applyFilters(
   points: readonly MapPlacePoint[],
@@ -40,6 +41,7 @@ export function applyFilters(
   subcategoryCategory: (sub: string) => string | undefined,
   travelerOnly = false,
 ): MapPlacePoint[] {
+  if (categories.length === 0 && !travelerOnly) return [];
   const source = travelerOnly ? points.filter((p) => p.t === true) : points;
   return filterByCategory(source, categories, subcategories, subcategoryCategory);
 }

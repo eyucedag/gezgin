@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Harita filtresi (2026-12-01)
+#### Değişti
+- Kategori seçilmeden haritada yer gösterilmiyor; seçilen kategoriler gösteriliyor (proje sahibi kararı), ekranda ipucu
+
 ### Web yönetim sitesi (2026-12-01)
 #### Eklendi
 - `apps/admin` (Vite + React): giriş, özet, başvurular, fotoğraflar, geri bildirimler, denetim kaydı; GitHub Pages yayın iş akışı

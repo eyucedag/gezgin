@@ -9,6 +9,7 @@
 Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yönetici yer ekleme → **2d+2e: gezgin önerileri + uygulama içi yönetim + bildirimler + hata bildirimi** → konaklayanlar için fotoğraf → web yönetim paneli (GitHub Pages) → 2c etkileşim/arama.
 
 **Kararlar (2026-12-01):**
+- Harita filtresi: kategori seçilmeden hiçbir yer görünmez; yalnızca seçilen kategoriler (ve alt kategoriler) gösterilir; Gezgin Keşifleri tek başına tüm onaylı gezgin keşiflerini gösterir
 - Herkes yer ekleyebilir; yönetici olmayanların önerileri yönetici onayına düşer (günde 10 sınır)
 - Yönetim: hem uygulama içinde hem ayrı web sitesinde; web sitesi GitHub Pages'te (depo herkese açık)
 - Fotoğraf: bütün yerlere, yalnızca "Burada konakladım" beyanı veren kullanıcılar; fotoğraflar yönetici onayından geçer (sonraki adım)
