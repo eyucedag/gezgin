@@ -6,7 +6,7 @@ Bu dosya, yapay zekâ destekli geliştirme oturumlarında proje bağlamının ko
 Harita merkezli gezgin platformu (iOS + Android). Tam gereksinimler: `docs/PRODUCT_REQUIREMENTS.md`. Güncel durum ve açık kararlar: `docs/PROJECT_STATUS.md`.
 
 ## Mevcut aşama
-Aşama 1 kodu tamamlandı; Supabase bağlantısı + cihaz testi bekleniyor. Kararlar ve test raporu: `docs/PROJECT_STATUS.md`. Aşama 2'ye onay almadan başlama.
+Aşama 1 tamamlandı (2026-12-01). Aşama 2 planı onay bekliyor; onay almadan Aşama 2 koduna başlama. Kararlar ve test raporu: `docs/PROJECT_STATUS.md`.
 
 ## Dil kuralları
 - Kullanıcıyla iletişim ve dokümanlar: **Türkçe**

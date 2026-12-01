@@ -4,7 +4,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
-### Aşama 1 — Temel Altyapı (2026-11-29)
+### Aşama 1 — Temel Altyapı (2026-11-29 → tamamlandı 2026-12-01)
 #### Eklendi
 - pnpm monorepo (`apps/mobile`, `packages/shared`, `packages/design-tokens`, `supabase/`)
 - Expo SDK 58 uygulaması: Expo Router, tema (açık/koyu), Türkçe i18n, temel UI bileşenleri

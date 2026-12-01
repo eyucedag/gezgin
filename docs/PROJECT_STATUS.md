@@ -3,7 +3,9 @@
 > Son güncelleme: 2026-11-29
 
 ## Mevcut aşama
-**Aşama 1 — Temel Altyapı: kod tamamlandı, Supabase bağlantısı ve cihaz testi bekleniyor.**
+**Aşama 1 — Temel Altyapı: TAMAMLANDI (2026-12-01).** Cihazda (iPhone, Expo Go) proje sahibi tarafından test edildi.
+
+**Sıradaki:** Aşama 2 (Harita ve Konumlar) planı sunuldu, onay bekliyor.
 
 Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 
