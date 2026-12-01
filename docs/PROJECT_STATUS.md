@@ -43,7 +43,8 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 
 **Cihaz testi (proje sahibi, iPhone + Expo Go, 2026-11-29):**
 - ✅ Kayıt + KVKK onayları → doğrulama e-postası → bağlantıyla uygulamaya dönüş → profil oluşturma (veritabanında doğrulandı: profil, 3 onay, traveler rolü)
-- ❌→🔧 Profil kaydından sonra yönlendirme döngüsü. Düzeltildi, cihazda yeniden test bekleniyor
+- ✅ Profil kaydından sonraki yönlendirme döngüsü düzeltildi; uygulama profil varken doğrudan Harita sekmesiyle açılıyor (iPhone, Expo Go, 2026-12-01)
+- ⏳ Profil görüntüleme/düzenleme, koyu tema, çıkış/giriş: cihazda test ediliyor
 
 **Yapılmamış testler:**
 - Uçtan uca kayıt → e-posta → profil akışı (gerçek e-posta adresi ve cihaz gerekli; sahte adresle deneme, Supabase'in e-posta limitlerini harcadığı için yapılmadı)
