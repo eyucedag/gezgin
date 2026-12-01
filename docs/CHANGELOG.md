@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Roller (2026-12-01)
+- `admin01` yönetici rolünden çıkarıldı (normal kullanıcı); işlem denetim kaydına yazıldı
+
 ### Aşama 2c — Etkileşim ve arama (2026-12-01)
 #### Eklendi
 - Migration 0008: kaydedilenler, gidilenler, değerlendirmeler, güncel durum bildirimleri (14 gün), hatalı bilgi bildirimleri (+ yönetici bildirimi), arama ve yakındaki yerler RPC'leri (23 pgTAP testi)

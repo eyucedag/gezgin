@@ -23,6 +23,7 @@ Plan (güncel, 2026-12-01): 2a harita temeli ✅ → 2b kategoriler, yerler, yö
 - Şifre sıfırlamada 6 haneli kod: şimdilik yapılmayacak
 - **Acil yardım kutusu ertelendi** (proje sahibi kararı). Doğrulanmış bilgiler hazır: 112, 81 ilde tek acil çağrı numarası (kaynak: https://www.112.gov.tr/hakkimizda, 2026-12-01); web ihbar: https://ihbar.ng112.gov.tr (kaynak: https://www.icisleri.gov.tr, 2026-12-01)
 - `admin01` ve `admin02` hesaplarına yönetici rolü verildi (2026-12-01, denetim kaydıyla)
+- `admin01` hesabının yönetici rolü proje sahibinin isteğiyle kaldırıldı; artık normal kullanıcı (2026-12-01, denetim kaydıyla). Tek yönetici: `admin02`
 - Haritadaki "Yönetici: …" ipucu yazısı kaldırıldı (proje sahibi isteği)
 - Acil Durum kategorisi de ertelendi (veritabanında pasif)
 - Git commit kimliği: `eyucedag <eyucedag@users.noreply.github.com>` (kişisel e-posta commit'lere yazılmaz)
