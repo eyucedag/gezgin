@@ -4,6 +4,7 @@ import { Bell, Compass, Map, MessageCircle, Route, Settings, UserRound, type Luc
 import { useTranslation } from 'react-i18next';
 import { Pressable, View, type ColorValue } from 'react-native';
 import { Text } from '../../components/ui';
+import { useUnreadMessages } from '../../features/messages/api';
 import { useUnreadCount } from '../../features/notifications/api';
 import { useTheme } from '../../theme';
 
@@ -60,6 +61,7 @@ function icon(Icon: LucideIcon) {
 export default function TabsLayout() {
   const t = useTheme();
   const { t: tr } = useTranslation();
+  const unreadMessages = useUnreadMessages();
   return (
     <Tabs
       screenOptions={{
@@ -74,7 +76,10 @@ export default function TabsLayout() {
       <Tabs.Screen name="index" options={{ title: tr('tabs.map'), tabBarIcon: icon(Map) }} />
       <Tabs.Screen name="routes" options={{ title: tr('tabs.routes'), tabBarIcon: icon(Route) }} />
       <Tabs.Screen name="explore" options={{ title: tr('tabs.explore'), tabBarIcon: icon(Compass) }} />
-      <Tabs.Screen name="messages" options={{ title: tr('tabs.messages'), tabBarIcon: icon(MessageCircle) }} />
+      <Tabs.Screen
+        name="messages"
+        options={{ title: tr('tabs.messages'), tabBarIcon: icon(MessageCircle), tabBarBadge: unreadMessages > 0 ? (unreadMessages > 99 ? '99+' : unreadMessages) : undefined }}
+      />
       <Tabs.Screen name="profile" options={{ title: tr('tabs.profile'), tabBarIcon: icon(UserRound) }} />
     </Tabs>
   );

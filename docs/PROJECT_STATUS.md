@@ -35,6 +35,17 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
 - **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
 
+## Aşama 5 — Mesajlaşma + bildirimler (başladı 2026-12-02)
+**Kararlar (proje sahibi, 2026-12-02):** karşılıklı takip doğrudan, diğerleri mesaj isteği (Ayarlar'dan kapatılabilir); mesajlarda yazı + fotoğraf + konum; telefon bildirimi şimdilik yalnızca iPhone (Android Expo Go'da uzak bildirim yok; APK kararı Aşama 6'da); "Görüldü" var, ayardan kapatılabilir. Yalnızca birebir sohbet (grup yok).
+**Parçalar:** 5a mesajlaşma temeli → 5b fotoğraf + konum mesajı → 5c telefon bildirimleri + tercihler → 5d şikâyet sistemi.
+
+### 5a — Mesajlaşma temeli: kod tamamlandı, cihaz testi bekleniyor
+- Tablolar: `conversations` (iki kişi, durum active/request/declined), `conversation_members` (okundu, "benden sil"), `messages` (cihazda üretilen id → tekrar gönderimde çift kayıt olmaz). Yazma yalnızca RPC ile; okuma RLS ile yalnızca üyeler.
+- İstek kuralı: kabul edilene kadar tek mesaj; reddetme gösterilmez; sonradan karşılıklı takipleşirlerse sohbet açılır. Hız sınırı: günde 1000 mesaj, 50 yeni sohbet.
+- Bilinen sınırlar: mesaj bildirimleri telefona henüz gitmiyor (5c); mesaj isteği için uygulama içi bildirim var. Hata kodu P0409 sunucuda gönderim kilidi için de kullanıldığından sohbet ekranı bunu kendi metniyle gösteriyor.
+- **Yapılan testler:** 24 pgTAP (karşılıklı takip/istek/kapalı istek izinleri, tekrar gönderim, boş mesaj, doğrudan yazma engeli, okunmamış sayısı ve rozet, "Görüldü" ve kapatılması, yabancıların okuyamaması, tek mesaj kuralı, istek bildirimi, reddetmenin gizlenmesi, silme yetkisi, engelleme); 5 mobil test (Görüldü, istek kabul ekranı, bekleyen istek, anında gönderim ve hata, yeni sohbette istek notu). Canlı veritabanında Realtime yayınına iki tablonun eklendiği doğrulandı.
+- **Yapılmayan testler:** İki gerçek hesap arasında anlık iletim (iPhone ↔ Android), klavye açıkken yazma kutusunun yeri (özellikle Android), okunmamış rozeti, "Görüldü"nün canlı değişmesi, istek kabul/ret akışı, uzun basarak silme.
+
 ## Aşama 4'ün kalanı — beceri kartları ve seyahat istatistikleri: kod tamamlandı, cihaz testi bekleniyor
 **Kararlar (proje sahibi, 2026-12-02):** hazır liste + serbest yazı; istatistikler yalnızca "Gittim" işaretli yerlerden; profilini görebilen herkes görür, Ayarlar'dan kapatılabilir; Türkiye il haritası da olsun.
 - Beceriler: 20 hazır beceri (en fazla 10) + en fazla 3 serbest beceri (2–40 karakter). Serbest beceriler "Hakkımda" metni gibi kullanıcı içeriğidir; ayrı moderasyon yok. Kendi beyanı olduğu profilde belirtilir.

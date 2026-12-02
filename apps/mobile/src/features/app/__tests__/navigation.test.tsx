@@ -30,6 +30,10 @@ jest.mock('../../social/api', () => ({
 jest.mock('../../sharing/api', () => ({
   useLocationSharer: () => undefined,
 }));
+jest.mock('../../messages/api', () => ({
+  useMessagesRealtime: () => undefined,
+  useUnreadMessages: () => 0,
+}));
 jest.mock('../../auth/useAuthBootstrap', () => ({ useAuthBootstrap: () => undefined }));
 jest.mock('../../../lib/env', () => ({
   env: { supabaseUrl: 'https://example.supabase.co', supabaseKey: 'sb_publishable_testtesttesttest', appEnv: 'development' },

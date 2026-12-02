@@ -14,6 +14,7 @@ import { useMyName, useMyProfile } from '../features/profile/api';
 import { usePresenceHeartbeat } from '../features/social/api';
 import { JourneyTracker } from '../features/journeys/JourneyTracker';
 import { useLocationSharer } from '../features/sharing/api';
+import { useMessagesRealtime } from '../features/messages/api';
 import { env } from '../lib/env';
 import { errorKey } from '../lib/errors';
 import { queryClient } from '../lib/queryClient';
@@ -75,6 +76,7 @@ function RootNavigator() {
   const name = useMyName();
   usePresenceHeartbeat(!!session && !!profile.data);
   useLocationSharer(!!session && !!profile.data);
+  useMessagesRealtime(!!session && !!profile.data);
 
   if (!env) return <ConfigMissing />;
   if (!initialized || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
@@ -143,6 +145,8 @@ function RootNavigator() {
           <Stack.Screen name="weather" options={{ title: tr('weather.title') }} />
           <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="sos-light" options={{ title: tr('tools.sosTitle') }} />
+          <Stack.Screen name="chat/[id]" options={{ title: '' }} />
+          <Stack.Screen name="message-requests" options={{ title: tr('chat.requestsTitle') }} />
           <Stack.Screen name="admin" options={{ headerShown: false }} />
         </Stack.Protected>
         <Stack.Protected guard={needsProfile} redirectTo={home}>

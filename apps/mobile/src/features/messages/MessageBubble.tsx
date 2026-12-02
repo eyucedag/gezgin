@@ -1,0 +1,77 @@
+import { useTranslation } from 'react-i18next';
+import { Pressable, View } from 'react-native';
+import { Text } from '../../components/ui';
+import { useTheme } from '../../theme';
+
+export type BubbleState = 'sent' | 'sending' | 'failed';
+
+/** One message. Mine on the right (brand colour), theirs on the left. Long-press on mine offers delete. */
+export function MessageBubble({
+  mine,
+  body,
+  deleted,
+  time,
+  state,
+  footer,
+  onLongPress,
+  onRetry,
+}: {
+  mine: boolean;
+  body: string;
+  deleted: boolean;
+  time: string;
+  state: BubbleState;
+  footer?: string;
+  onLongPress?: () => void;
+  onRetry?: () => void;
+}) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const bg = deleted ? 'transparent' : mine ? t.colors.primary : t.colors.surface;
+  return (
+    <View style={{ alignItems: mine ? 'flex-end' : 'flex-start', marginVertical: 2 }}>
+      <Pressable
+        accessibilityRole={state === 'failed' ? 'button' : undefined}
+        onLongPress={onLongPress}
+        onPress={state === 'failed' ? onRetry : undefined}
+        delayLongPress={350}
+        style={{
+          maxWidth: '82%',
+          paddingHorizontal: t.spacing.sm,
+          paddingVertical: t.spacing.xs,
+          borderRadius: 16,
+          borderBottomRightRadius: mine ? 4 : 16,
+          borderBottomLeftRadius: mine ? 16 : 4,
+          backgroundColor: bg,
+          borderWidth: mine && !deleted ? 0 : 1,
+          borderColor: t.colors.border,
+          opacity: state === 'sending' ? 0.7 : 1,
+        }}
+      >
+        {deleted ? (
+          <Text tone="secondary" style={{ fontStyle: 'italic' }}>
+            {tr('chat.deleted')}
+          </Text>
+        ) : (
+          <Text tone={mine ? 'onPrimary' : 'primary'}>{body}</Text>
+        )}
+        <Text variant="caption" tone={mine && !deleted ? 'onPrimary' : 'secondary'} align="right" style={{ fontSize: 11, lineHeight: 14, opacity: 0.85 }}>
+          {time}
+        </Text>
+      </Pressable>
+      {state === 'failed' ? (
+        <Text variant="caption" tone="danger">
+          {tr('chat.failed')}
+        </Text>
+      ) : state === 'sending' ? (
+        <Text variant="caption" tone="secondary">
+          {tr('chat.sending')}
+        </Text>
+      ) : footer ? (
+        <Text variant="caption" tone="secondary">
+          {footer}
+        </Text>
+      ) : null}
+    </View>
+  );
+}

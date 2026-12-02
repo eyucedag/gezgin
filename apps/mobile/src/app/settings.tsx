@@ -66,6 +66,18 @@ export default function Settings() {
           <Checkbox label={t('settings.showOnline')} checked={p.show_online} onChange={(v) => privacy.mutate({ show_online: v })} />
           <Checkbox label={t('settings.showAge')} checked={p.show_age} onChange={(v) => privacy.mutate({ show_age: v })} />
           <Checkbox label={t('settings.showTravelStats')} checked={p.show_travel_stats} onChange={(v) => privacy.mutate({ show_travel_stats: v })} />
+          <Text variant="label" tone="secondary">
+            {t('settings.messages')}
+          </Text>
+          <Checkbox
+            label={t('settings.messageRequestsAllowed')}
+            checked={p.messaging_policy === 'everyone'}
+            onChange={(v) => privacy.mutate({ messaging_policy: v ? 'everyone' : 'nobody' })}
+          />
+          <Checkbox label={t('settings.readReceipts')} checked={p.show_read_receipts} onChange={(v) => privacy.mutate({ show_read_receipts: v })} />
+          <Text variant="caption" tone="secondary">
+            {t('settings.readReceiptsHint')}
+          </Text>
           {privacy.error ? <InlineMessage tone="danger" text={t(errorKey(privacy.error))} /> : null}
           <Button label={t('settings.blocked')} variant="secondary" onPress={() => router.push('/blocked')} />
         </View>

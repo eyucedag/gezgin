@@ -2,6 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
+import { useConversationWith, useMessagePermission } from '../../features/messages/api';
 import { useProfileView, useSocialAction, type ProfileView } from '../../features/social/api';
 import { ProfileHeader } from '../../features/social/ProfileHeader';
 import { ProfileTabs } from '../../features/social/ProfileTabs';
@@ -88,7 +89,28 @@ function Actions({ view }: { view: ProfileView }) {
           {tr('profile.followsYou')}
         </Text>
       ) : null}
+      <MessageButton view={view} />
       <Button label={tr('profile.block')} variant="ghost" onPress={confirmBlock} />
     </View>
+  );
+}
+
+/** "Mesaj gönder": opens the existing chat, or a new one (direct or as a request) when the server allows it. */
+function MessageButton({ view }: { view: ProfileView }) {
+  const { t: tr } = useTranslation();
+  const permission = useMessagePermission(view.id);
+  const existing = useConversationWith(view.id);
+  const can = permission.data === 'direct' || permission.data === 'request' || permission.data === 'waiting';
+  if (!existing.data && !can) return null;
+  return (
+    <Button
+      label={tr('chat.messageButton')}
+      variant="secondary"
+      onPress={() =>
+        existing.data
+          ? router.push({ pathname: '/chat/[id]', params: { id: existing.data } })
+          : router.push({ pathname: '/chat/[id]', params: { id: 'new', user: view.id, name: view.display_name } })
+      }
+    />
   );
 }

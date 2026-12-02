@@ -259,6 +259,10 @@ Kısaltmalar: **PK** birincil anahtar · **FK** yabancı anahtar · **IX** indek
 - `admin_areas` (code, level 0 ülke / 1 il, country_code, name_tr, geom MultiPolygon 4326): Natural Earth'ten üretilir, doğrudan okunamaz.
 - RPC: `profile_skills(uuid)`, `profile_travel_stats(uuid)` (yalnızca "Gittim" yerleri; sahibi her zaman, diğerleri profil görünürlüğü + `show_travel_stats` ile).
 
+### 3.13 Mesajlaşma (migration 0024)
+- `conversations` (user_a < user_b, status active/request/declined, requested_by, last_message_at, read_tick), `conversation_members` (last_read_at, cleared_at; doğrudan okunamaz), `messages` (id cihazdan, kind, body ≤4000, deleted_at).
+- RPC: `message_permission`, `send_message`, `respond_message_request`, `mark_conversation_read`, `delete_message`, `clear_conversation`, `my_conversations`, `conversation_detail`, `conversation_with`, `unread_message_count`. `profiles.show_read_receipts`; istek izni `profiles.messaging_policy` (everyone = istek açık, nobody = kapalı).
+
 ## 4. Storage Bucket'ları
 
 | Bucket | Erişim | Limit | Not |

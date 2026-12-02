@@ -149,7 +149,14 @@ export function useUpdatePrivacy() {
   const qc = useQueryClient();
   const userId = useAuthStore((s) => s.session?.user.id);
   return useMutation({
-    mutationFn: async (patch: { visibility?: 'public' | 'private'; show_online?: boolean; show_age?: boolean; show_travel_stats?: boolean }) => {
+    mutationFn: async (patch: {
+      visibility?: 'public' | 'private';
+      show_online?: boolean;
+      show_age?: boolean;
+      show_travel_stats?: boolean;
+      messaging_policy?: 'everyone' | 'nobody';
+      show_read_receipts?: boolean;
+    }) => {
       const { error } = await requireSupabase().from('profiles').update(patch).eq('id', userId ?? '');
       if (error) throw error;
     },

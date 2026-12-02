@@ -370,18 +370,44 @@
     "messages": "Mesajlar",
     "profile": "Profil"
   },
-  "comingSoon": {
-    "routes": {
-      "title": "Rotaların yakında burada",
-      "body": "Rota planlama, yolculuk takibi ve çevrimdışı rotalar Aşama 3'te bu ekrana gelecek."
-    },
-    "explore": {
-      "title": "Keşfet yakında burada",
-      "body": "Gezginlerin keşifleri, blog yazıları ve paylaşılan rotalar Aşama 4'te bu ekrana gelecek."
-    },
-    "messages": {
-      "title": "Mesajlar yakında burada",
-      "body": "Gezginlerle mesajlaşma ve mesaj istekleri Aşama 5'te bu ekrana gelecek."
+  "chat": {
+    "listEmptyTitle": "Henüz mesajın yok",
+    "listEmptyBody": "Bir gezginin profilinden \"Mesaj gönder\"e dokunarak yazışmaya başlayabilirsin.",
+    "requests": "Mesaj istekleri ({{count}})",
+    "requestsTitle": "Mesaj istekleri",
+    "requestsEmpty": "Bekleyen mesaj isteğin yok.",
+    "requestsNote": "Karşılıklı takipleşmediğin kişilerin ilk mesajları burada bekler. Reddedersen karşı taraf bunu görmez.",
+    "you": "Sen: {{text}}",
+    "deleted": "Mesaj silindi",
+    "waitingBadge": "Yanıt bekliyor",
+    "unread": "{{count}} okunmamış mesaj",
+    "open": "{{name}} ile sohbeti aç",
+    "sendLabel": "Mesaj yaz",
+    "placeholder": "Mesaj…",
+    "send": "Gönder",
+    "sending": "Gönderiliyor…",
+    "failed": "Gönderilemedi. Tekrar denemek için dokun.",
+    "seen": "Görüldü",
+    "sent": "Gönderildi",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "loadOlder": "Daha eski mesajlar",
+    "deleteMessage": "Mesajı sil",
+    "deleteConfirm": "Mesaj herkes için silinsin mi?",
+    "menu": "Sohbet seçenekleri",
+    "viewProfile": "Profili gör",
+    "clearChat": "Sohbeti sil (yalnızca benden)",
+    "clearConfirm": "Sohbet senden silinsin mi? Karşı taraftaki mesajlar silinmez.",
+    "requestBanner": "{{name}} sana mesaj göndermek istiyor. Kabul edersen yazışabilirsiniz.",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "declineConfirm": "İstek reddedilsin mi? Karşı taraf bunu görmez ve sana tekrar yazamaz.",
+    "waiting": "Mesaj isteğin yanıt bekliyor. Kabul edilene kadar başka mesaj gönderemezsin.",
+    "requestNote": "Karşılıklı takipleşmiyorsunuz; ilk mesajın istek olarak gider ve kabul edilene kadar tek mesaj gönderebilirsin.",
+    "cannotMessage": "Bu kişiye mesaj gönderemezsin.",
+    "messageButton": "Mesaj gönder",
+    "errors": {
+      "waiting": "Mesaj isteğin henüz yanıtlanmadı."
     }
   },
   "notifications": {
@@ -408,6 +434,7 @@
       "video_approved": "Videolu paylaşımın onaylandı ve yayında.",
       "video_rejected": "Videolu paylaşımın yayınlanmadı. Sebep: {{feedback}}",
       "location_shared": "@{{username}} konumunu seninle paylaşıyor.",
+      "message_request": "@{{username}} sana mesaj göndermek istiyor.",
       "mentioned": "@{{username}} seni etiketledi.",
       "comment_reply": "@{{username}} yorumuna yanıt verdi."
     }
@@ -435,6 +462,10 @@
     "showOnline": "Çevrimiçi olduğumu göster",
     "showAge": "Yaşımı profilimde göster",
     "showTravelStats": "Seyahat istatistiklerimi göster",
+    "messages": "Mesajlar",
+    "messageRequestsAllowed": "Karşılıklı takipleşmediğim kişiler mesaj isteği gönderebilsin",
+    "readReceipts": "\"Görüldü\" bilgisini göster",
+    "readReceiptsHint": "Kapatırsan başkalarının \"Görüldü\" bilgisini de göremezsin.",
     "blocked": "Engellenenler"
   },
   "map": {

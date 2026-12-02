@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'rea
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../theme';
 import { KeyboardAccessory } from './KeyboardDismiss';
-import { Text, withColorEmoji } from './Text';
+import { Text, inputText } from './Text';
 
 export interface TextFieldProps extends TextInputProps {
   label: string;
@@ -70,7 +70,7 @@ export function TextField({
           ]}
           {...rest}
           // Multi-line fields (posts, comments) render their text as children so emoji keep their colours.
-          {...(multiline && typeof value === 'string' ? { children: withColorEmoji(value) } : { value })}
+          {...(multiline && typeof value === 'string' ? { children: inputText(value) } : { value })}
         />
         {secureToggle ? (
           <Pressable

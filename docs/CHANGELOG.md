@@ -4,6 +4,16 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 5a — Mesajlaşma temeli (2026-12-02)
+- Birebir mesajlaşma: Mesajlar sekmesinde sohbet listesi (son mesaj, saat, okunmamış sayısı), sohbet ekranı (gün ayraçları, eski mesajları yükleme), anında görünen gönderim, "Gönderiliyor…" / "Gönderilemedi, tekrar dene", kendi mesajını herkes için silme (uzun bas), "Sohbeti sil (yalnızca benden)".
+- Anlık iletim: Supabase Realtime (`messages`, `conversations` tabloları; satırlar RLS ile süzülür). Sekmede okunmamış mesaj rozeti.
+- Mesaj istekleri: karşılıklı takipleşenler doğrudan yazar; diğerlerinin ilk mesajı "Mesaj istekleri"ne düşer (bildirim gelir), kabul edilene kadar tek mesaj. Reddedilen istek karşı tarafa gösterilmez. Ayarlar: "Karşılıklı takipleşmediğim kişiler mesaj isteği gönderebilsin" (kapalıysa yalnızca karşılıklı takip).
+- "Görüldü": iki taraf da açıksa gösterilir; Ayarlar'dan kapatılabilir (kapatan başkalarınınkini de göremez).
+- Profilde "Mesaj gönder" düğmesi (izin varsa ya da sohbet zaten varsa).
+- Engelleme: engellenen kişiyle yazışılamaz, sohbet listeden kalkar.
+- Migration 0024, 24 pgTAP testi, 5 mobil test. "Yakında" yer tutucusu (ComingSoon) kaldırıldı.
+- Metin kutuları içeriğini her zaman tek bir Text içinde verir (renkli emoji düzeltmesinin React Native beklentisine uygun hâli).
+
 ### Aşama 4'ün kalanı: beceri kartları ve seyahat istatistikleri (2026-12-02)
 - Beceri kartları: profil düzenlemede 20 hazır beceriden en fazla 10'u ve en fazla 3 serbest beceri (2–40 karakter); profilin "Hakkımda" sekmesinde ikonlu kartlar, "kişinin kendi beyanıdır" notuyla. Görünürlük profil kuralına bağlı (`profile_skills`).
 - Seyahat istatistikleri: profilde "İstatistik" sekmesi — ülke / il / yer sayısı, gezilen illerin boyandığı Türkiye haritası, ülke ve il listeleri. Yalnızca "Gittim" işaretli yerlerden, sunucuda hesaplanır (`profile_travel_stats`); tarih ve konum dışarı çıkmaz. Ayarlar'da "Seyahat istatistiklerimi göster" ile başkalarına kapatılabilir.

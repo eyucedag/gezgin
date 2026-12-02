@@ -199,6 +199,99 @@ export type Database = {
         }
         Relationships: []
       }
+      conversation_members: {
+        Row: {
+          cleared_at: string | null
+          conversation_id: string
+          last_read_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cleared_at?: string | null
+          conversation_id: string
+          last_read_at?: string | null
+          user_id: string
+        }
+        Update: {
+          cleared_at?: string | null
+          conversation_id?: string
+          last_read_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversation_members_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversation_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversations: {
+        Row: {
+          created_at: string
+          id: string
+          last_message_at: string
+          read_tick: string | null
+          requested_by: string | null
+          status: string
+          user_a: string
+          user_b: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          read_tick?: string | null
+          requested_by?: string | null
+          status: string
+          user_a: string
+          user_b: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          read_tick?: string | null
+          requested_by?: string | null
+          status?: string
+          user_a?: string
+          user_b?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_requested_by_fkey"
+            columns: ["requested_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_user_a_fkey"
+            columns: ["user_a"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_user_b_fkey"
+            columns: ["user_b"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       feedback_reports: {
         Row: {
           app_version: string | null
@@ -449,6 +542,52 @@ export type Database = {
           {
             foreignKeyName: "location_shares_viewer_id_fkey"
             columns: ["viewer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          deleted_at: string | null
+          id: string
+          kind: string
+          sender_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          conversation_id: string
+          created_at?: string
+          deleted_at?: string | null
+          id: string
+          kind?: string
+          sender_id?: string | null
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          kind?: string
+          sender_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -1143,6 +1282,7 @@ export type Database = {
           messaging_policy: Database["public"]["Enums"]["messaging_policy"]
           show_age: boolean
           show_online: boolean
+          show_read_receipts: boolean
           show_travel_stats: boolean
           skills: string[]
           stats_visibility: NonNullable<Json>
@@ -1174,6 +1314,7 @@ export type Database = {
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
           show_age?: boolean
           show_online?: boolean
+          show_read_receipts?: boolean
           show_travel_stats?: boolean
           skills?: string[]
           stats_visibility?: NonNullable<Json>
@@ -1204,6 +1345,7 @@ export type Database = {
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
           show_age?: boolean
           show_online?: boolean
+          show_read_receipts?: boolean
           show_travel_stats?: boolean
           skills?: string[]
           stats_visibility?: NonNullable<Json>
@@ -1605,6 +1747,26 @@ export type Database = {
       }
       block_user: { Args: { p_target: string }; Returns: undefined }
       change_username: { Args: { p_new: string }; Returns: undefined }
+      clear_conversation: {
+        Args: { p_conversation: string }
+        Returns: undefined
+      }
+      conversation_detail: {
+        Args: { p_conversation: string }
+        Returns: {
+          can_send: boolean
+          id: string
+          is_request: boolean
+          other_avatar: string
+          other_id: string
+          other_name: string
+          other_read_at: string
+          other_username: string
+          status: string
+          waiting: boolean
+        }[]
+      }
+      conversation_with: { Args: { p_user: string }; Returns: string }
       create_post: {
         Args: {
           p_body: string
@@ -1619,6 +1781,7 @@ export type Database = {
         Args: { p_id: string; p_track_only?: boolean }
         Returns: undefined
       }
+      delete_message: { Args: { p_id: string }; Returns: undefined }
       delete_my_review: { Args: { p_place_id: string }; Returns: undefined }
       delete_post: { Args: { p_post: string }; Returns: string[] }
       delete_post_photo: { Args: { p_media: string }; Returns: string[] }
@@ -1668,7 +1831,12 @@ export type Database = {
         }[]
       }
       is_username_available: { Args: { candidate: string }; Returns: boolean }
+      mark_conversation_read: {
+        Args: { p_conversation: string }
+        Returns: undefined
+      }
       mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined }
+      message_permission: { Args: { p_user: string }; Returns: string }
       my_blocked_people: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1677,6 +1845,25 @@ export type Database = {
           id: string
           is_private: boolean
           username: string
+        }[]
+      }
+      my_conversations: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          is_request: boolean
+          last_body: string
+          last_deleted: boolean
+          last_is_mine: boolean
+          last_kind: string
+          last_message_at: string
+          other_avatar: string
+          other_id: string
+          other_name: string
+          other_username: string
+          status: string
+          unread: number
+          waiting: boolean
         }[]
       }
       my_follow_requests: {
@@ -1916,6 +2103,10 @@ export type Database = {
         Args: { p_accept: boolean; p_follower: string }
         Returns: undefined
       }
+      respond_message_request: {
+        Args: { p_accept: boolean; p_conversation: string }
+        Returns: undefined
+      }
       resubmit_place: {
         Args: {
           p_attributes?: Json
@@ -1980,6 +2171,15 @@ export type Database = {
           name: string
           subcategory: string
         }[]
+      }
+      send_message: {
+        Args: {
+          p_body: string
+          p_conversation?: string
+          p_id: string
+          p_to?: string
+        }
+        Returns: string
       }
       set_my_name: {
         Args: { p_first: string; p_last: string }
@@ -2057,6 +2257,10 @@ export type Database = {
       touch_presence: { Args: Record<PropertyKey, never>; Returns: undefined }
       unblock_user: { Args: { p_target: string }; Returns: undefined }
       unfollow_user: { Args: { p_target: string }; Returns: undefined }
+      unread_message_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       update_journey: {
         Args: {
           p_distance_m: number
@@ -2119,6 +2323,7 @@ export type Database = {
         | "location_shared"
         | "mentioned"
         | "comment_reply"
+        | "message_request"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
@@ -2335,6 +2540,7 @@ export const Constants = {
         "location_shared",
         "mentioned",
         "comment_reply",
+        "message_request",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

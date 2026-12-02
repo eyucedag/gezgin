@@ -36,6 +36,8 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
       return '/location-sharing';
     case 'follow_request':
       return '/follow-requests';
+    case 'message_request':
+      return '/message-requests';
     case 'admin_new_feedback':
       return p.feedbackId ? { pathname: '/admin/feedback/[id]', params: { id: p.feedbackId } } : '/admin/feedback';
     default:
