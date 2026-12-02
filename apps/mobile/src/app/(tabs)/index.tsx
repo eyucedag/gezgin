@@ -46,7 +46,9 @@ export default function MapTab() {
   const stopCount = useRouteDraft((s) => s.draft.stops.length);
   const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
   const isFocused = useIsFocused();
-  const { status, location, locate, requestPermission, dismiss } = useCurrentLocation(isFocused);
+  const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
+  // First map load: go to my location (once per app start; a search / saved-place focus takes priority).
+  const autoLocated = useRef(false);
   const isAdmin = useIsAdmin();
   const places = usePlacesInView(bbox);
   const { categories, subcategories, travelerOnly } = usePlaceFilters();
@@ -128,7 +130,14 @@ export default function MapTab() {
         userLocation={location}
         places={visiblePlaces}
         longPressEnabled
-        onReady={() => setMapState('ready')}
+        onReady={() => {
+          setMapState('ready');
+          if (autoLocated.current) return;
+          autoLocated.current = true;
+          void autoLocate().then((loc) => {
+            if (!useMapFocus.getState().pending) flyToLocation(loc);
+          });
+        }}
         onError={(e) => {
           if (e.code === 'runtime') return;
           setMapState('error');

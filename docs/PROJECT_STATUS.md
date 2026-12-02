@@ -47,6 +47,7 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 ### Proje sahibi istekleri (2026-12-02): kod tamamlandı, cihaz testi bekleniyor
 - **Keşfet:** Arama kutusu boşken takip edilen kişilerin paylaşımları en yeniden eskiye listeleniyor (`following_feed`, migration 0018, 4 pgTAP testi). Gizli profiller yalnızca kabul edilmiş takipte, engellenenler hiç görünmüyor. Kişi araması aynı ekranda.
 - **Aşağı çekip yenileme:** `Screen` kullanan bütün ekranlarda ve bütün listelerde. Yenileme, ekranda görünen bütün verileri yeniden çekiyor (`useRefreshControl`).
+- **Açılışta konum (proje sahibi isteği):** Harita ilk yüklendiğinde konum izni varsa konuma gidiyor. İzin yoksa açıklama ekranı kurulum başına bir kez gösteriliyor; kalıcı olarak kapalıysa hiçbir şey gösterilmiyor ve harita Türkiye görünümünde açılıyor. Arama ya da kaydedilenlerden gelen "yere git" isteği varsa o öncelikli.
 - **Hareket halinde konum:** Ana haritadaki konum noktası yalnızca "konumum" düğmesine basınca bir kez alınıyordu, sonra güncellenmiyordu. Artık harita ekrandayken ve izin varken sürekli izleniyor (orta doğruluk, 10 m / 5 sn). İzin istemiyor; izin akışı aynı.
 - **Testler:**
   - Yapılanlar: veritabanı 256/256, uygulama 94/94; typecheck ve lint temiz; iOS paketleme başarılı.

@@ -1,6 +1,9 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Location from 'expo-location';
 import { useCallback, useEffect, useState } from 'react';
 import type { UserLocation } from './bridge';
+
+const PROMPT_SHOWN_KEY = 'gezgin.locationPromptShown.v1';
 
 export type LocationStatus = 'idle' | 'needsExplanation' | 'locating' | 'denied' | 'blocked' | 'unavailable' | 'ok';
 
@@ -71,7 +74,22 @@ export function useCurrentLocation(live = false) {
     return null;
   }, [fix]);
 
+  /**
+   * On app start: with permission, get a fix; without it, show our explanation once per install
+   * (never the system prompt directly, never a "blocked" message unasked).
+   */
+  const autoLocate = useCallback(async (): Promise<UserLocation | null> => {
+    const perm = await Location.getForegroundPermissionsAsync();
+    if (perm.granted) return fix();
+    if (!perm.canAskAgain) return null;
+    const shown = await AsyncStorage.getItem(PROMPT_SHOWN_KEY).catch(() => null);
+    if (shown) return null;
+    await AsyncStorage.setItem(PROMPT_SHOWN_KEY, '1').catch(() => undefined);
+    setStatus('needsExplanation');
+    return null;
+  }, [fix]);
+
   const dismiss = useCallback(() => setStatus((s) => (s === 'locating' ? s : 'idle')), []);
 
-  return { status, location, locate, requestPermission, dismiss };
+  return { status, location, locate, autoLocate, requestPermission, dismiss };
 }
