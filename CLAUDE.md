@@ -40,6 +40,7 @@ Aşama 2 kodlandı (harita, yerler, öneriler + moderasyon, bildirimler, fotoğr
 - `pnpm check` — tüm paketlerde typecheck + lint + test
 - Katalog değişirse: `node --experimental-strip-types scripts/gen-catalog-sql.mjs` (yeni migration'a yapıştır) ve `node --experimental-strip-types scripts/gen-marker-icons.mjs`
 - Uzak veritabanı: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/apply-remote.sh` ve `.../gen-types.sh`
+- **Her push'tan sonra yayın (proje sahibi onayı, 2026-12-02):** `EXPO_TOKEN=proxy-injected bash scripts/publish-update.sh "<mesaj>"` (EAS Update, dal ve kanal `main`). Proje sahibi uygulamayı bilgisayarsız, Expo Go'dan bu yayınla açıyor (iPhone + uzaktaki Android). Ayrıntılar: `docs/EXPO_GO_UPDATES.md`
 - `pnpm mobile` — proje sahibinin bilgisayarında Expo Go + tünel; GitHub'dan otomatik `main` senkronu (`scripts/mobile-dev.mjs`). Proje sahibi yalnızca yeniden yükler: **commit + push her zaman Claude tarafından yapılır**
 - Test betiklerini her zaman scratchpad'deki ayrı bir klonda çalıştır; `cd` başarısız olursa sonraki komutlar asıl depoda çalışır (2026-12-01'de yaşandı)
 - Edge Function yayını: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/deploy-function.sh <ad>`. Yayında: `weather` (MET Norway ara sunucusu, test: `node --experimental-strip-types supabase/functions/weather/slim.test.mjs <örnek.json>`). Photon ve Nominatim, Supabase sunucularından gelen istekleri engelliyor (403)
