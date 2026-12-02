@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { Footprints } from 'lucide-react-native';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 import { EmptyState, ErrorState, InlineMessage, LoadingState, Text, useRefreshControl } from '../components/ui';
@@ -15,7 +16,9 @@ export default function Journeys() {
   const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const list = useMyJourneys();
-  const local = useJourneys((s) => s.pending.filter((j) => !j.discarded));
+  // Select the stable array and filter outside the selector (a new array per render loops forever).
+  const pending = useJourneys((s) => s.pending);
+  const local = useMemo(() => pending.filter((j) => !j.discarded), [pending]);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
   if (list.isPending) return <LoadingState />;
