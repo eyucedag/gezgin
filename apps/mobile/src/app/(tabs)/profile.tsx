@@ -25,13 +25,14 @@ export default function ProfileTab() {
   return (
     <Screen edges={[]}>
       <ProfileHeader view={view.data} />
-      <View style={{ gap: t.spacing.sm }}>
-        <Button label={tr('profile.editButton')} variant="secondary" onPress={() => router.push('/profile-edit')} />
-        {pending > 0 ? <Button label={tr('profile.requests.button', { count: pending })} onPress={() => router.push('/follow-requests')} /> : null}
-        <Button label={tr('journeys.historyTitle')} variant="secondary" onPress={() => router.push('/journeys')} />
-        <Button label={tr('sharing.title')} variant="secondary" onPress={() => router.push('/location-sharing')} />
-        <Button label={tr('profile.submissionsButton')} variant="secondary" onPress={() => router.push('/submissions')} />
-        {isAdmin ? <Button label={tr('profile.adminButton')} onPress={() => router.push('/admin')} /> : null}
+      {/* Compact action buttons that wrap, instead of full-width rows. */}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
+        <Button label={tr('profile.editButton')} variant="secondary" fullWidth={false} onPress={() => router.push('/profile-edit')} />
+        {pending > 0 ? <Button label={tr('profile.requests.button', { count: pending })} fullWidth={false} onPress={() => router.push('/follow-requests')} /> : null}
+        <Button label={tr('journeys.historyTitle')} variant="secondary" fullWidth={false} onPress={() => router.push('/journeys')} />
+        <Button label={tr('sharing.title')} variant="secondary" fullWidth={false} onPress={() => router.push('/location-sharing')} />
+        <Button label={tr('profile.submissionsButton')} variant="secondary" fullWidth={false} onPress={() => router.push('/submissions')} />
+        {isAdmin ? <Button label={tr('profile.adminButton')} variant="secondary" fullWidth={false} onPress={() => router.push('/admin')} /> : null}
       </View>
       <ProfileTabs view={view.data} />
     </Screen>

@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Profil sekmesi: tam genişlikteki düğmeler yerine yan yana dizilen küçük düğmeler (proje sahibi isteği 2026-12-02).
+
 - Tema: "Sakin doğa" — yumuşatılmış palet (kâğıt tonlu yüzeyler, adaçayına yakın yeşil, koyu modda sıcak koyu gri). Proje sahibi onayı 2026-12-02; beğenilmezse bu commit geri alınır. Kontrast testleri geçti.
 
 - Görsel tutarlılık: kişi listeleri (Sosyal araması, takipçiler, istekler, engellenenler) Mesajlar listesiyle aynı satır yüksekliği ve ayırıcı çizgiyi kullanıyor; fotoğraf görüntüleyici zemini her yerde aynı.
