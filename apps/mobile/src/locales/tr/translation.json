@@ -340,7 +340,10 @@
       "new_follower": "@{{username}} seni takip etmeye başladı.",
       "follow_request": "@{{username}} seni takip etmek istiyor.",
       "follow_accepted": "@{{username}} takip isteğini kabul etti.",
-      "new_comment": "@{{username}} gönderine yorum yaptı."
+      "new_comment": "@{{username}} gönderine yorum yaptı.",
+      "admin_new_video": "Yeni video onay bekliyor (@{{username}})",
+      "video_approved": "Videolu paylaşımın onaylandı ve yayında.",
+      "video_rejected": "Videolu paylaşımın yayınlanmadı. Sebep: {{feedback}}"
     }
   },
   "settings": {
@@ -669,7 +672,15 @@
       "showOnMap": "Yeri haritada göster",
       "placeGone": "Bu yer artık haritada değil (arşivlenmiş olabilir).",
       "howTo": "Konum hatalıysa yeri arşivleyip doğru konumla yeniden ekleyebilirsin. İşin bitince bildirimi \"Çözüldü\" olarak işaretle."
-    }
+    },
+    "videos": {
+      "title": "Bekleyen videolar",
+      "approve": "Onayla ve yayınla",
+      "reject": "Reddet",
+      "reason": "Ret sebebi (paylaşan kişiye gider)",
+      "reasonRequired": "Reddetmek için sebep yaz."
+    },
+    "storage": "Depolama: {{used}} MB kullanılıyor (videolar {{videos}} MB). Ücretsiz katman sınırı 1 GB."
   },
   "photos": {
     "title": "Fotoğraflar",
@@ -943,7 +954,17 @@
       "tooLong": "Yazı çok uzun.",
       "titleRequired": "Blog yazısı için en az 3 harflik bir başlık yaz.",
       "titleTooLong": "Başlık en fazla 140 karakter olabilir.",
-      "tooManyPhotos": "En fazla 5 fotoğraf ekleyebilirsin."
-    }
+      "tooManyPhotos": "En fazla 5 fotoğraf ekleyebilirsin.",
+      "videoTooLong": "Video en fazla 30 saniye olabilir. Kırpıp tekrar dene.",
+      "videoTooLarge": "Video en fazla 25 MB olabilir."
+    },
+    "addVideo": "Video ekle",
+    "removeVideo": "Videoyu kaldır",
+    "videoChosen": "Video seçildi ({{seconds}} sn)",
+    "video": "Video",
+    "videoReviewNote": "Videolu paylaşımlar yönetici onayından sonra yayınlanır (en fazla 30 saniye, 25 MB).",
+    "videoSent": "Paylaşımın onaya gönderildi. Onaylanınca bildirim alacaksın.",
+    "pendingNote": "Onay bekliyor: yalnızca sen görüyorsun.",
+    "rejectedNote": "Yönetici bu paylaşımı yayınlamadı. Sebep: {{reason}}"
   }
 }

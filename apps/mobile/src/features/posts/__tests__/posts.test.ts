@@ -1,4 +1,4 @@
-import { postSchema, validatePost } from '../api';
+import { VideoTooLargeError, VideoTooLongError, checkVideo, postSchema, validatePost } from '../api';
 
 jest.mock('../../../lib/supabase', () => ({ requireSupabase: jest.fn() }));
 
@@ -28,6 +28,7 @@ describe('postSchema', () => {
       title: null,
       body: 'Merhaba',
       status: 'published',
+      reject_reason: null,
       edited_at: null,
       created_at: '2026-12-02T10:00:00Z',
       media: [],
@@ -36,5 +37,15 @@ describe('postSchema', () => {
     };
     expect(postSchema.safeParse(base).success).toBe(true);
     expect(postSchema.safeParse({ ...base, status: 'deleted' }).success).toBe(false);
+  });
+});
+
+describe('checkVideo (owner limits: 30 s, 25 MB)', () => {
+  it('accepts a short small video', () => {
+    expect(() => checkVideo({ durationMs: 29_800, sizeBytes: 10 * 1024 * 1024 })).not.toThrow();
+  });
+  it('rejects long or large videos before uploading', () => {
+    expect(() => checkVideo({ durationMs: 31_000, sizeBytes: 1000 })).toThrow(VideoTooLongError);
+    expect(() => checkVideo({ durationMs: 10_000, sizeBytes: 26 * 1024 * 1024 })).toThrow(VideoTooLargeError);
   });
 });

@@ -1,13 +1,14 @@
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Loading } from './components/ui';
-import { useFeedbackList, usePendingPhotos, usePlaceReports, useRoles, useSubmissions } from './lib/api';
+import { useFeedbackList, usePendingPhotos, usePendingVideos, usePlaceReports, useRoles, useSubmissions } from './lib/api';
 import { t } from './lib/i18n';
 import { match, useRoute } from './lib/router';
 import { supabase } from './lib/supabase';
 import { Dashboard } from './pages/Dashboard';
 import { FeedbackDetail, FeedbackList } from './pages/Feedback';
 import { PlaceReportDetail, PlaceReportList } from './pages/PlaceReports';
+import { Videos } from './pages/Videos';
 import { Logs } from './pages/Logs';
 import { PhotoDetail, Photos } from './pages/Photos';
 import { SubmissionDetail, Submissions } from './pages/Submissions';
@@ -75,12 +76,14 @@ function Shell() {
   const photos = usePendingPhotos();
   const feedback = useFeedbackList('open');
   const reports = usePlaceReports('open');
+  const videos = usePendingVideos();
 
   const nav: { to: string; label: string; count?: number; active: boolean }[] = [
     { to: '/', label: t('web.nav.dashboard'), active: route.path === '/' },
     { to: '/submissions', label: t('web.nav.submissions'), count: pending.data?.length, active: route.path.startsWith('/submission') && route.query.get('status') !== 'changes' },
     { to: '/submissions?status=changes', label: t('web.nav.changes'), count: changes.data?.length, active: route.query.get('status') === 'changes' },
     { to: '/photos', label: t('web.nav.photos'), count: photos.data?.length, active: route.path.startsWith('/photo') },
+    { to: '/videos', label: t('web.nav.videos'), count: videos.data?.length, active: route.path === '/videos' },
     { to: '/reports', label: t('web.nav.reports'), count: reports.data?.length, active: route.path.startsWith('/report') },
     { to: '/feedback', label: t('web.nav.feedback'), count: feedback.data?.length, active: route.path.startsWith('/feedback') },
     { to: '/logs', label: t('web.nav.logs'), active: route.path === '/logs' },
@@ -94,6 +97,7 @@ function Shell() {
   else if (route.path === '/photos') page = <Photos />;
   else if ((p = match('/report/:id', route.path))) page = <PlaceReportDetail id={p.id ?? ''} />;
   else if (route.path === '/reports') page = <PlaceReportList />;
+  else if (route.path === '/videos') page = <Videos />;
   else if ((p = match('/feedback/:id', route.path))) page = <FeedbackDetail id={p.id ?? ''} />;
   else if (route.path === '/feedback') page = <FeedbackList />;
   else if (route.path === '/logs') page = <Logs />;

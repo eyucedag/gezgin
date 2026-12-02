@@ -9,7 +9,8 @@ import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useIsAdmin } from '../places/api';
 import { avatarPublicUrl } from '../profile/api';
-import { useDeletePost, useMediaUrls, useSetPostStatus, type Post } from './api';
+import { useDeletePost, useMediaUrls, useSetPostStatus, useVideoUrl, type Post } from './api';
+import { VideoView, useVideoPlayer } from 'expo-video';
 
 export const useDateTime = () => {
   const { i18n } = useTranslation();
@@ -20,14 +21,17 @@ export const useDateTime = () => {
 export function PostPhotos({ post }: { post: Post }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  const urls = useMediaUrls(post.media.flatMap((m) => [m.thumb_path, m.storage_path]));
+  const photos = post.media.filter((m) => m.kind === 'photo');
+  const urls = useMediaUrls(photos.flatMap((m) => [m.thumb_path ?? m.storage_path, m.storage_path]));
   const [open, setOpen] = useState<string | null>(null);
-  if (post.media.length === 0) return null;
-  const single = post.media.length === 1;
+  const video = post.media.find((m) => m.kind === 'video');
+  if (video) return <PostVideo path={video.storage_path} width={video.width} height={video.height} />;
+  if (photos.length === 0) return null;
+  const single = photos.length === 1;
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
-      {post.media.map((m, i) => {
-        const thumb = urls.data?.[single ? m.storage_path : m.thumb_path];
+      {photos.map((m, i) => {
+        const thumb = urls.data?.[single ? m.storage_path : (m.thumb_path ?? m.storage_path)];
         return (
           <Pressable
             key={m.id}
@@ -49,6 +53,23 @@ export function PostPhotos({ post }: { post: Post }) {
           {open ? <Image source={{ uri: open }} style={{ width: '100%', height: '80%' }} contentFit="contain" /> : null}
         </Pressable>
       </Modal>
+    </View>
+  );
+}
+
+/** Short video with native controls; nothing plays until the viewer taps play. */
+export function PostVideo({ path, width, height }: { path: string; width: number; height: number }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const url = useVideoUrl(path);
+  const player = useVideoPlayer(url.data ?? null, (p) => {
+    p.loop = false;
+  });
+  const ratio = Math.max(0.56, Math.min(1.78, width / height));
+  if (url.isError) return <InlineMessage tone="danger" text={tr(errorKey(url.error))} />;
+  return (
+    <View style={{ width: '100%', aspectRatio: ratio, borderRadius: t.radius.button, overflow: 'hidden', backgroundColor: '#000000' }} accessibilityLabel={tr('posts.video')}>
+      {url.data ? <VideoView player={player} style={{ flex: 1 }} nativeControls contentFit="contain" /> : null}
     </View>
   );
 }
@@ -114,6 +135,8 @@ export function PostHeader({ post }: { post: Post }) {
         ) : null}
       </View>
       {post.status === 'hidden' ? <InlineMessage tone="danger" text={tr('posts.hiddenNote')} /> : null}
+      {post.status === 'pending' ? <InlineMessage tone="secondary" text={tr('posts.pendingNote')} /> : null}
+      {post.status === 'rejected' ? <InlineMessage tone="danger" text={tr('posts.rejectedNote', { reason: post.reject_reason ?? '' })} /> : null}
       {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
     </View>
   );

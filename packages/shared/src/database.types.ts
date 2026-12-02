@@ -719,39 +719,45 @@ export type Database = {
       post_media: {
         Row: {
           created_at: string
+          duration_ms: number | null
           height: number
           id: string
           kind: string
           owner_id: string
           post_id: string
+          size_bytes: number | null
           sort: number
           storage_path: string
-          thumb_path: string
+          thumb_path: string | null
           width: number
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          duration_ms?: number | null
           height: number
           id?: string
           kind?: string
           owner_id: string
           post_id: string
+          size_bytes?: number | null
           sort?: number
           storage_path: string
-          thumb_path: string
+          thumb_path?: string | null
           width: number
         }
         Update: {
           created_at?: string
+          duration_ms?: number | null
           height?: number
           id?: string
           kind?: string
           owner_id?: string
           post_id?: string
+          size_bytes?: number | null
           sort?: number
           storage_path?: string
-          thumb_path?: string
+          thumb_path?: string | null
           width?: number
         }
         Relationships: [
@@ -778,6 +784,7 @@ export type Database = {
           created_at: string
           edited_at: string | null
           id: string
+          reject_reason: string | null
           status: string
           title: string | null
         }
@@ -788,6 +795,7 @@ export type Database = {
           created_at?: string
           edited_at?: string | null
           id?: string
+          reject_reason?: string | null
           status?: string
           title?: string | null
         }
@@ -797,6 +805,7 @@ export type Database = {
           created_at?: string
           edited_at?: string | null
           id?: string
+          reject_reason?: string | null
           status?: string
           title?: string | null
         }
@@ -1128,6 +1137,25 @@ export type Database = {
         }
         Returns: string
       }
+      admin_pending_video_posts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          author_avatar: string
+          author_id: string
+          author_name: string
+          author_username: string
+          body: string
+          comment_count: number
+          created_at: string
+          edited_at: string
+          id: string
+          is_mine: boolean
+          media: Json
+          reject_reason: string
+          status: string
+          title: string
+        }[]
+      }
       admin_review_photo: {
         Args: { p_approve: boolean; p_photo_id: string; p_reason?: string }
         Returns: undefined
@@ -1135,6 +1163,10 @@ export type Database = {
       admin_review_submission: {
         Args: { p_action: string; p_feedback?: string; p_submission_id: string }
         Returns: string
+      }
+      admin_review_video_post: {
+        Args: { p_approve: boolean; p_post: string; p_reason?: string }
+        Returns: undefined
       }
       admin_set_feedback_status: {
         Args: {
@@ -1154,6 +1186,14 @@ export type Database = {
         Args: { p_post: string; p_status: string }
         Returns: undefined
       }
+      admin_storage_usage: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          bucket: string
+          megabytes: number
+          objects: number
+        }[]
+      }
       admin_usernames: {
         Args: { p_ids: string[] }
         Returns: {
@@ -1170,7 +1210,12 @@ export type Database = {
       }
       block_user: { Args: { p_target: string }; Returns: undefined }
       create_post: {
-        Args: { p_body: string; p_photos?: Json; p_title?: string }
+        Args: {
+          p_body: string
+          p_photos?: Json
+          p_title?: string
+          p_video?: Json
+        }
         Returns: string
       }
       delete_comment: { Args: { p_comment: string }; Returns: undefined }
@@ -1314,6 +1359,7 @@ export type Database = {
           id: string
           is_mine: boolean
           media: Json
+          reject_reason: string
           status: string
           title: string
         }[]
@@ -1342,6 +1388,7 @@ export type Database = {
           id: string
           is_mine: boolean
           media: Json
+          reject_reason: string
           status: string
           title: string
         }[]
@@ -1545,6 +1592,9 @@ export type Database = {
         | "follow_request"
         | "follow_accepted"
         | "new_comment"
+        | "admin_new_video"
+        | "video_approved"
+        | "video_rejected"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
@@ -1746,6 +1796,9 @@ export const Constants = {
         "follow_request",
         "follow_accepted",
         "new_comment",
+        "admin_new_video",
+        "video_approved",
+        "video_rejected",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

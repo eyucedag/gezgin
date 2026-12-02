@@ -77,7 +77,8 @@
         {
           "motionPermission": "Basınç ölçer ve yükseklik hesabı için telefonun basınç sensörünü kullanıyoruz."
         }
-      ]
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true

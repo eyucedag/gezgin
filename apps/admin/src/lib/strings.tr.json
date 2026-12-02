@@ -15,11 +15,12 @@
     "changes": "Düzeltme bekleyen",
     "photos": "Fotoğraflar",
     "reports": "Hatalı bilgi",
+    "videos": "Videolar",
     "feedback": "Geri bildirimler",
     "logs": "Son işlemler",
     "signOut": "Çıkış yap"
   },
-  "dashboard": { "title": "Özet", "open": "Aç" },
+  "dashboard": { "title": "Özet", "open": "Aç", "storage": "Depolama: {{mb}} MB / 1 GB (ücretsiz katman)" },
   "common": { "loading": "Yükleniyor…", "error": "Bir hata oluştu: {{message}}", "retry": "Tekrar dene", "back": "← Geri", "empty": "Burada şu an bir şey yok." },
   "logs": { "title": "Son işlemler (denetim kaydı)", "actor": "Yapan", "action": "İşlem", "entity": "Kayıt", "when": "Zaman", "system": "sistem" }
 }

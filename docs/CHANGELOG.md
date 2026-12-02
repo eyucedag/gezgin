@@ -4,6 +4,14 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Parça B3 — Kısa video (2026-12-02)
+#### Eklendi
+- Paylaşım kutusunda video (30 sn, 25 MB), yönetici onayı, oynatıcı
+- Yönetim: Bekleyen videolar (uygulama + web), depolama kullanımı
+- Migration 0014 ve 14 pgTAP testi; paket: `expo-video`
+#### Düzeltildi
+- Web panelinin içerik güvenliği kuralına `media-src` eklendi
+
 ### Parça B2 — Paylaşımlar ve yorumlar (2026-12-02)
 #### Eklendi
 - Tek paylaşım kutusu (metin, fotoğraf, blog), gönderi ekranı, yorumlar (düzenle / sil), gönderi düzenleme

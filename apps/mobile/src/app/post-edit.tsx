@@ -22,7 +22,8 @@ function EditForm({ post }: { post: Post }) {
   const { t: tr } = useTranslation();
   const edit = useEditPost();
   const removePhoto = useDeletePostPhoto();
-  const urls = useMediaUrls(post.media.map((m) => m.thumb_path));
+  const photos = post.media.filter((m) => m.kind === 'photo');
+  const urls = useMediaUrls(photos.map((m) => m.thumb_path ?? m.storage_path));
   const isBlog = post.title !== null;
   const [title, setTitle] = useState(post.title ?? '');
   const [body, setBody] = useState(post.body);
@@ -44,15 +45,15 @@ function EditForm({ post }: { post: Post }) {
     <Screen>
       {isBlog ? <TextField label={tr('posts.title')} value={title} onChangeText={setTitle} maxLength={POST_LIMITS.titleMax} /> : null}
       <TextField label={tr(isBlog ? 'posts.blogBody' : 'posts.placeholder')} value={body} onChangeText={setBody} multiline maxLength={isBlog ? POST_LIMITS.blogMax : POST_LIMITS.shortMax} />
-      {post.media.length > 0 ? (
+      {photos.length > 0 ? (
         <View style={{ gap: t.spacing.xs }}>
           <Text variant="label" tone="secondary">
             {tr('posts.photos')}
           </Text>
-          {post.media.map((m, i) => (
+          {photos.map((m, i) => (
             <View key={m.id} style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}>
-              {urls.data?.[m.thumb_path] ? (
-                <Image source={{ uri: urls.data[m.thumb_path] }} style={{ width: 64, height: 64, borderRadius: t.radius.button }} contentFit="cover" />
+              {urls.data?.[m.thumb_path ?? m.storage_path] ? (
+                <Image source={{ uri: urls.data[m.thumb_path ?? m.storage_path] }} style={{ width: 64, height: 64, borderRadius: t.radius.button }} contentFit="cover" />
               ) : (
                 <View style={{ width: 64, height: 64, borderRadius: t.radius.button, backgroundColor: t.colors.surfaceMuted }} />
               )}

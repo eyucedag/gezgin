@@ -1,3 +1,5 @@
+import { randomUUID } from 'expo-crypto';
+import { File } from 'expo-file-system';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { requireSupabase } from '../../lib/supabase';
@@ -5,7 +7,76 @@ import { useAuthStore } from '../auth/authStore';
 import type { PickedAsset } from '../media/pickImage';
 import { uploadPhotoSet } from '../photos/api';
 
+const isVideoPath = (p: string) => /\.(mp4|mov)$/i.test(p);
+
+export interface PickedVideo {
+  uri: string;
+  width: number;
+  height: number;
+  durationMs: number;
+  sizeBytes: number;
+  mimeType: 'video/mp4' | 'video/quicktime';
+}
+
+export class VideoTooLongError extends Error {}
+export class VideoTooLargeError extends Error {}
+
+/** Checks the owner's limits (≤ 30 s, ≤ 25 MB) before anything is uploaded. */
+export function checkVideo(v: Pick<PickedVideo, 'durationMs' | 'sizeBytes'>): void {
+  if (v.durationMs > VIDEO_LIMITS.maxMs + 500) throw new VideoTooLongError('video too long');
+  if (v.sizeBytes > VIDEO_LIMITS.maxBytes) throw new VideoTooLargeError('video too large');
+}
+
+async function uploadVideo(userId: string, v: PickedVideo): Promise<string> {
+  checkVideo(v);
+  const body = await new File(v.uri).arrayBuffer();
+  if (body.byteLength > VIDEO_LIMITS.maxBytes) throw new VideoTooLargeError('video too large');
+  const path = `${userId}/${randomUUID()}.${v.mimeType === 'video/quicktime' ? 'mov' : 'mp4'}`;
+  const { error } = await requireSupabase().storage.from(POST_VIDEO_BUCKET).upload(path, body, { contentType: v.mimeType, upsert: false });
+  if (error) throw error;
+  return path;
+}
+
+/** Signed URL for one video (private bucket; admins can open pending ones to review). */
+export function useVideoUrl(path: string | null) {
+  return useQuery({
+    queryKey: ['posts', 'video', path],
+    enabled: !!path,
+    staleTime: 45 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await requireSupabase().storage.from(POST_VIDEO_BUCKET).createSignedUrl(path ?? '', 3600);
+      if (error) throw error;
+      return data.signedUrl;
+    },
+  });
+}
+
+export function usePendingVideoPosts() {
+  return useQuery({
+    queryKey: ['posts', 'pending-videos'],
+    refetchInterval: 60_000,
+    queryFn: async (): Promise<Post[]> => {
+      const { data, error } = await requireSupabase().rpc('admin_pending_video_posts');
+      if (error) throw error;
+      return z.array(postSchema).parse(data ?? []);
+    },
+  });
+}
+
+export function useReviewVideoPost() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, approve, reason }: { id: string; approve: boolean; reason?: string }) => {
+      const { error } = await requireSupabase().rpc('admin_review_video_post', { p_post: id, p_approve: approve, p_reason: reason?.trim() || undefined });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: postKeys.all }),
+  });
+}
+
 export const POST_MEDIA_BUCKET = 'post-media';
+export const POST_VIDEO_BUCKET = 'post-videos';
+export const VIDEO_LIMITS = { maxMs: 30_000, maxBytes: 25 * 1024 * 1024 } as const;
 export const POST_LIMITS = { shortMax: 2000, blogMax: 20000, titleMin: 3, titleMax: 140, photosMax: 5, commentMax: 1000 } as const;
 
 export const postKeys = {
@@ -16,7 +87,15 @@ export const postKeys = {
   urls: (paths: string) => ['posts', 'urls', paths] as const,
 };
 
-const mediaSchema = z.object({ id: z.uuid(), storage_path: z.string(), thumb_path: z.string(), width: z.number(), height: z.number() });
+const mediaSchema = z.object({
+  id: z.uuid(),
+  kind: z.enum(['photo', 'video']),
+  storage_path: z.string(),
+  thumb_path: z.string().nullable(),
+  width: z.number(),
+  height: z.number(),
+  duration_ms: z.number().nullable().optional(),
+});
 export const postSchema = z.object({
   id: z.uuid(),
   author_id: z.uuid(),
@@ -25,7 +104,8 @@ export const postSchema = z.object({
   author_avatar: z.string().nullable(),
   title: z.string().nullable(),
   body: z.string(),
-  status: z.enum(['published', 'hidden']),
+  status: z.enum(['published', 'hidden', 'pending', 'rejected']),
+  reject_reason: z.string().nullable(),
   edited_at: z.string().nullable(),
   created_at: z.string(),
   media: z.array(mediaSchema).max(5),
@@ -128,12 +208,22 @@ export function useCreatePost() {
   const userId = useAuthStore((s) => s.session?.user.id);
   const invalidate = useInvalidatePosts();
   return useMutation({
-    mutationFn: async ({ body, title, photos }: { body: string; title: string | null; photos: PickedAsset[] }) => {
+    mutationFn: async ({ body, title, photos, video }: { body: string; title: string | null; photos: PickedAsset[]; video?: PickedVideo | null }) => {
       if (!userId) throw new Error('not signed in');
       const uploaded = photos.length > 0 ? await uploadPhotoSet(POST_MEDIA_BUCKET, userId, photos) : { photos: [], cleanup: async () => undefined };
-      const { data, error } = await requireSupabase().rpc('create_post', { p_body: body.trim(), p_title: title?.trim() || undefined, p_photos: uploaded.photos });
+      const videoPath = video ? await uploadVideo(userId, video) : null;
+      const { data, error } = await requireSupabase().rpc('create_post', {
+        p_body: body.trim(),
+        p_title: title?.trim() || undefined,
+        p_photos: uploaded.photos,
+        p_video:
+          video && videoPath
+            ? { storage_path: videoPath, width: video.width, height: video.height, duration_ms: Math.round(video.durationMs), size_bytes: video.sizeBytes }
+            : undefined,
+      });
       if (error) {
         await uploaded.cleanup();
+        if (videoPath) await requireSupabase().storage.from(POST_VIDEO_BUCKET).remove([videoPath]);
         throw error;
       }
       return data;
@@ -161,7 +251,11 @@ export function useDeletePost() {
       const sb = requireSupabase();
       const { data, error } = await sb.rpc('delete_post', { p_post: id });
       if (error) throw error;
-      if (data && data.length > 0) await sb.storage.from(POST_MEDIA_BUCKET).remove(data);
+      const paths = data ?? [];
+      const videos = paths.filter(isVideoPath);
+      const photos = paths.filter((p) => !isVideoPath(p));
+      if (photos.length > 0) await sb.storage.from(POST_MEDIA_BUCKET).remove(photos);
+      if (videos.length > 0) await sb.storage.from(POST_VIDEO_BUCKET).remove(videos);
     },
     onSuccess: invalidate,
   });

@@ -5,6 +5,8 @@ import { Pressable, View } from 'react-native';
 import { InlineMessage, Screen, Text } from '../../components/ui';
 import { useFeedbackList } from '../../features/feedback/api';
 import { usePlaceReports } from '../../features/places/interactions';
+import { usePendingVideoPosts } from '../../features/posts/api';
+import { useStorageUsage } from '../../features/admin/storage';
 import { usePendingPhotos } from '../../features/photos/api';
 import { useSubmissionQueue } from '../../features/submissions/api';
 import { useTheme } from '../../theme';
@@ -50,13 +52,22 @@ export default function AdminHome() {
   const feedback = useFeedbackList('open');
   const photos = usePendingPhotos();
   const reports = usePlaceReports('open');
+  const videos = usePendingVideoPosts();
+  const storage = useStorageUsage();
   return (
     <Screen>
       <Row label={tr('admin.pending')} count={pending.data?.length ?? null} to={{ pathname: '/admin/submissions', params: { status: 'pending' } }} />
       <Row label={tr('admin.changes')} count={changes.data?.length ?? null} to={{ pathname: '/admin/submissions', params: { status: 'changes' } }} />
       <Row label={tr('admin.photosPending')} count={photos.data?.length ?? null} to="/admin/photos" />
+      <Row label={tr('admin.videos.title')} count={videos.data?.length ?? null} to="/admin/videos" />
       <Row label={tr('admin.placeReports.open')} count={reports.data?.length ?? null} to="/admin/place-reports" />
       <Row label={tr('admin.feedbackOpen')} count={feedback.data?.length ?? null} to="/admin/feedback" />
+      {storage.data ? (
+        <InlineMessage
+          tone={storage.data.totalMb > 800 ? 'danger' : 'secondary'}
+          text={tr('admin.storage', { used: storage.data.totalMb.toFixed(1), videos: storage.data.videoMb.toFixed(1) })}
+        />
+      ) : null}
       <InlineMessage tone="secondary" text={tr('admin.webNote')} />
     </Screen>
   );

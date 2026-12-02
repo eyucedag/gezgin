@@ -3,11 +3,13 @@ import { X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { Button, Checkbox, InlineMessage, TextField } from '../../components/ui';
+import { Button, Checkbox, InlineMessage, Text, TextField } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { PhotoPermissionError, PhotoTooLargeError, pickImageAsset, type PickedAsset } from '../media/pickImage';
-import { POST_LIMITS, useCreatePost, validatePost } from './api';
+import * as ImagePicker from 'expo-image-picker';
+import { File } from 'expo-file-system';
+import { POST_LIMITS, VideoTooLargeError, VideoTooLongError, checkVideo, useCreatePost, validatePost, type PickedVideo } from './api';
 
 /** The one share box: text (status), photos and — with "blog post" ticked — a titled long post. */
 export function Composer() {
@@ -18,8 +20,10 @@ export function Composer() {
   const [title, setTitle] = useState('');
   const [isBlog, setIsBlog] = useState(false);
   const [photos, setPhotos] = useState<PickedAsset[]>([]);
+  const [video, setVideo] = useState<PickedVideo | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const addPhoto = async () => {
     setError(null);
@@ -31,22 +35,61 @@ export function Composer() {
     }
   };
 
+  const addVideo = async () => {
+    setError(null);
+    try {
+      const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) throw new PhotoPermissionError('permission');
+      const res = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['videos'],
+        videoMaxDuration: 30,
+        // iOS re-encodes to medium quality (smaller upload); Android keeps the file, the size limit still applies.
+        videoQuality: ImagePicker.UIImagePickerControllerQualityType.Medium,
+        allowsEditing: true,
+      });
+      const a = res.canceled ? undefined : res.assets[0];
+      if (!a) return;
+      const v: PickedVideo = {
+        uri: a.uri,
+        width: a.width,
+        height: a.height,
+        durationMs: a.duration ?? 0,
+        sizeBytes: a.fileSize ?? new File(a.uri).size,
+        mimeType: a.mimeType === 'video/quicktime' || a.uri.toLowerCase().endsWith('.mov') ? 'video/quicktime' : 'video/mp4',
+      };
+      checkVideo(v);
+      setVideo(v);
+    } catch (e) {
+      setError(
+        e instanceof VideoTooLongError
+          ? 'posts.errors.videoTooLong'
+          : e instanceof VideoTooLargeError
+            ? 'posts.errors.videoTooLarge'
+            : e instanceof PhotoPermissionError
+              ? 'errors.photoPermissionDenied'
+              : 'errors.generic',
+      );
+    }
+  };
+
   const share = () => {
-    const invalid = validatePost({ body, title, isBlog, photoCount: photos.length });
+    const invalid = validatePost({ body, title, isBlog, photoCount: photos.length + (video ? 1 : 0) });
     if (invalid) {
       setError(invalid);
       return;
     }
     setError(null);
     create.mutate(
-      { body, title: isBlog ? title : null, photos },
+      { body, title: isBlog ? title : null, photos, video },
       {
         onSuccess: () => {
           setBody('');
           setTitle('');
           setIsBlog(false);
           setPhotos([]);
+          setVideo(null);
           setOpen(false);
+          if (video) setNotice('posts.videoSent');
         },
         onError: (e) => setError(e instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(e)),
       },
@@ -83,20 +126,33 @@ export function Composer() {
           ))}
         </View>
       ) : null}
-      {open || photos.length > 0 || body.length > 0 ? (
+      {video ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}>
+          <Text style={{ flex: 1 }}>{tr('posts.videoChosen', { seconds: Math.round(video.durationMs / 1000) })}</Text>
+          <Button label={tr('posts.removeVideo')} variant="ghost" fullWidth={false} onPress={() => setVideo(null)} />
+        </View>
+      ) : null}
+      {open || photos.length > 0 || body.length > 0 || video ? (
         <>
           <Checkbox label={tr('posts.asBlog')} checked={isBlog} onChange={setIsBlog} />
-          <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
-            {photos.length < POST_LIMITS.photosMax ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
+            {!video && photos.length < POST_LIMITS.photosMax ? (
               <Button label={tr('posts.addPhoto')} variant="secondary" fullWidth={false} onPress={() => void addPhoto()} />
             ) : null}
-            <View style={{ flex: 1 }}>
-              <Button label={tr('posts.share')} loading={create.isPending} onPress={share} />
-            </View>
+            {!video && photos.length === 0 ? (
+              <Button label={tr('posts.addVideo')} variant="secondary" fullWidth={false} onPress={() => void addVideo()} />
+            ) : null}
           </View>
+          <Button label={tr('posts.share')} loading={create.isPending} onPress={share} />
         </>
       ) : null}
+      {video ? (
+        <Text variant="caption" tone="secondary">
+          {tr('posts.videoReviewNote')}
+        </Text>
+      ) : null}
       {error ? <InlineMessage tone="danger" text={tr(error)} /> : null}
+      {notice ? <InlineMessage tone="success" text={tr(notice)} /> : null}
     </View>
   );
 }

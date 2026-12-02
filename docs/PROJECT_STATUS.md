@@ -35,6 +35,27 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
 - **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
 
+### Parça B3 — Kısa video: kod tamamlandı, cihaz testi bekleniyor
+- **Kurallar** (karar 2026-12-01):
+  - En fazla 30 saniye ve 25 MB; bir gönderide fotoğraflar ya da tek video olur.
+  - Videolu gönderi "onay bekliyor" durumunda başlar; yalnızca sahibi ve yöneticiler görür.
+  - Yönetici onaylar (yayınlanır) ya da gerekçeyle reddeder; sahibine bildirim gider.
+  - Günde en fazla 5 video.
+- **Veritabanı** (migration 0014):
+  - Özel `post-videos` bucket'ı: 25 MB, yalnızca mp4/mov.
+  - Gönderi durumları: yayında / gizli / onay bekliyor / reddedildi; ret gerekçesi yalnızca sahibine döner.
+  - RPC'ler: `admin_review_video_post`, `admin_pending_video_posts`, `admin_storage_usage` (kota takibi).
+- **Uygulama:**
+  - Paylaşım kutusunda "Video ekle": iPhone'da orta kaliteye sıkıştırılır ve kırpılabilir; 30 sn / 25 MB yüklemeden önce kontrol edilir.
+  - Oynatıcı `expo-video` (yeni paket, ücretsiz, Expo SDK); otomatik oynatmaz.
+  - Gönderide "onay bekliyor" / "reddedildi" notları.
+  - Yönetimde "Bekleyen videolar" (izle, onayla, gerekçeyle reddet) ve depolama kullanımı (800 MB'ı geçince kırmızı).
+- **Web paneli:** "Videolar" sayfası, özette depolama tablosu. İçerik güvenliği kuralına (CSP) `media-src` eklendi; eklenmeseydi video web panelinde oynamazdı.
+- **Sınırlama:** Android'de video sıkıştırılmıyor (Expo Go'da sıkıştırma kütüphanesi yok); 25 MB üstü reddediliyor.
+- **Testler:**
+  - Yapılanlar: veritabanı 215/215 (yeni 14 test), uygulama 77/77, paylaşılan 27/27, web 3/3; typecheck ve lint temiz; iOS paketleme ve web derlemesi başarılı.
+  - Yapılmadı: telefonda video seçme / yükleme / oynatma; web panelinde gerçek video oynatma.
+
 ### Parça B2 — Paylaşım kutusu, yorumlar, profil sekmeleri: kod tamamlandı, cihaz testi bekleniyor
 - **Veritabanı** (migration 0013):
   - Tablolar `posts`, `post_media`, `post_comments`; özel `post-media` bucket'ı (imzalı bağlantı; okuma izni gönderiyi görebilme kuralına bağlı).
