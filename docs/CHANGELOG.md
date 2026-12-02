@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Klavyeyi kapatma düğmesinde okun yanında küçük klavye simgesi.
+
 - Paylaşım kutusu (açık hâl) toparlandı: başlık "Yeni paylaşım", soru yazı alanının içinde; fotoğraf / video / blog tek satırda simge, Vazgeç ve Paylaş sağda küçük düğmeler.
 
 - Klavyeyi kapatma düğmesi yalnızca aşağı ok simgesi (yazısız, küçük; proje sahibi isteği).

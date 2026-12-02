@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react-native';
+import { ChevronDown, Keyboard as KeyboardIcon } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { InputAccessoryView, Keyboard, Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -14,7 +14,9 @@ function DismissButton() {
       onPress={() => Keyboard.dismiss()}
       hitSlop={6}
       style={({ pressed }) => ({
-        width: t.minTouchTarget,
+        flexDirection: 'row',
+        gap: 2,
+        paddingHorizontal: t.spacing.xs,
         height: 36,
         alignItems: 'center',
         justifyContent: 'center',
@@ -25,7 +27,8 @@ function DismissButton() {
         opacity: pressed ? 0.6 : 1,
       })}
     >
-      <ChevronDown size={22} color={t.colors.textPrimary} />
+      <KeyboardIcon size={16} color={t.colors.textSecondary} />
+      <ChevronDown size={20} color={t.colors.textPrimary} />
     </Pressable>
   );
 }
