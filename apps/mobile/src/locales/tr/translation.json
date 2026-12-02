@@ -371,6 +371,11 @@
     "profile": "Profil"
   },
   "chat": {
+    "searchLabel": "Takip ettiklerinde ara",
+    "searchPlaceholder": "Ad veya kullanıcı adı",
+    "searchEmpty": "Takip ettiklerin arasında bu isimde kimse yok.",
+    "searchNoFollowing": "Henüz kimseyi takip etmiyorsun. Keşfet'ten gezgin arayıp takip edebilirsin.",
+    "startChat": "{{name}} ile mesajlaş",
     "listEmptyTitle": "Henüz mesajın yok",
     "listEmptyBody": "Bir gezginin profilinden \"Mesaj gönder\"e dokunarak yazışmaya başlayabilirsin.",
     "requests": "Mesaj istekleri ({{count}})",

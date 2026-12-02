@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Mesajlar sekmesinde "Takip ettiklerinde ara": ad veya kullanıcı adıyla (Türkçe harf ve büyük/küçük harf duyarsız) takip ettiğin kişileri bulup sohbet başlatma; daha önce yazıştıysanız mevcut sohbet açılır (proje sahibi isteği 2026-12-02). 3 yeni test.
+
 ### Aşama 5a — Mesajlaşma temeli (2026-12-02)
 - Birebir mesajlaşma: Mesajlar sekmesinde sohbet listesi (son mesaj, saat, okunmamış sayısı), sohbet ekranı (gün ayraçları, eski mesajları yükleme), anında görünen gönderim, "Gönderiliyor…" / "Gönderilemedi, tekrar dene", kendi mesajını herkes için silme (uzun bas), "Sohbeti sil (yalnızca benden)".
 - Anlık iletim: Supabase Realtime (`messages`, `conversations` tabloları; satırlar RLS ile süzülür). Sekmede okunmamış mesaj rozeti.
