@@ -263,6 +263,10 @@ Kısaltmalar: **PK** birincil anahtar · **FK** yabancı anahtar · **IX** indek
 - `conversations` (user_a < user_b, status active/request/declined, requested_by, last_message_at, read_tick), `conversation_members` (last_read_at, cleared_at; doğrudan okunamaz), `messages` (id cihazdan, kind, body ≤4000, deleted_at).
 - RPC: `message_permission`, `send_message`, `respond_message_request`, `mark_conversation_read`, `delete_message`, `clear_conversation`, `my_conversations`, `conversation_detail`, `conversation_with`, `unread_message_count`. `profiles.show_read_receipts`; istek izni `profiles.messaging_policy` (everyone = istek açık, nobody = kapalı).
 
+### 3.14 Mesaj ekleri (migration 0025)
+- `messages.kind` text/photo/location; `photo_path` (gönderenin klasörü), `photo_width/height`, `lng/lat`, `place_id`, `location_label`. Kova: `message-photos` (özel, 5 MB, JPEG; okuma `private.can_read_message_object`).
+- RPC: `send_photo_message`, `send_location_message`; ortak yol `private.conversation_for_send` + `private.after_send`.
+
 ## 4. Storage Bucket'ları
 
 | Bucket | Erişim | Limit | Not |

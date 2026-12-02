@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { Text } from '../../components/ui';
@@ -15,6 +16,7 @@ export function MessageBubble({
   footer,
   onLongPress,
   onRetry,
+  attachment,
 }: {
   mine: boolean;
   body: string;
@@ -24,6 +26,8 @@ export function MessageBubble({
   footer?: string;
   onLongPress?: () => void;
   onRetry?: () => void;
+  /** Photo or location shown above the (optional) text. */
+  attachment?: ReactNode;
 }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
@@ -53,7 +57,10 @@ export function MessageBubble({
             {tr('chat.deleted')}
           </Text>
         ) : (
-          <Text tone={mine ? 'onPrimary' : 'primary'}>{body}</Text>
+          <View style={{ gap: t.spacing.xxs }}>
+            {attachment}
+            {body ? <Text tone={mine ? 'onPrimary' : 'primary'}>{body}</Text> : null}
+          </View>
         )}
         <Text variant="caption" tone={mine && !deleted ? 'onPrimary' : 'secondary'} align="right" style={{ fontSize: 11, lineHeight: 14, opacity: 0.85 }}>
           {time}

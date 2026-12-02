@@ -12,6 +12,7 @@ const mockState = {
   messages: [] as unknown[],
   permission: undefined as string | undefined,
   send: jest.fn(),
+  sendLocation: jest.fn(),
   act: jest.fn(),
 };
 
@@ -21,6 +22,12 @@ jest.mock('expo-router', () => ({
   useIsFocused: () => true,
   useLocalSearchParams: () => mockState.params,
 }));
+jest.mock('expo-location', () => ({
+  requestForegroundPermissionsAsync: jest.fn(() => Promise.resolve({ granted: true })),
+  getCurrentPositionAsync: jest.fn(() => Promise.resolve({ coords: { longitude: 29.03, latitude: 41.0 } })),
+  Accuracy: { Balanced: 3 },
+}));
+jest.mock('../../media/pickImage', () => ({ pickAndPrepareImage: jest.fn(), PhotoPermissionError: class extends Error {}, PhotoTooLargeError: class extends Error {} }));
 jest.mock('expo-crypto', () => ({ randomUUID: () => '00000000-0000-4000-8000-0000000000f1' }));
 jest.mock('../../auth/authStore', () => ({ useAuthStore: (sel: (s: unknown) => unknown) => sel({ session: { user: { id: ME } } }) }));
 jest.mock('../api', () => ({
@@ -30,6 +37,9 @@ jest.mock('../api', () => ({
   useThread: () => ({ data: { pages: [mockState.messages] }, isPending: false, isError: false, hasNextPage: false, isFetchingNextPage: false }),
   useMessagePermission: () => ({ data: mockState.permission }),
   useSendMessage: () => ({ mutate: mockState.send }),
+  useSendPhoto: () => ({ mutate: jest.fn() }),
+  useSendLocation: () => ({ mutate: mockState.sendLocation }),
+  useMessagePhotoUrls: () => ({ data: { 'u/p.jpg': 'https://example.invalid/p.jpg' } }),
   useMessageAction: () => ({ mutate: mockState.act, isPending: false, error: null }),
   useMarkRead: () => ({ mutate: jest.fn() }),
 }));
@@ -47,7 +57,23 @@ const detail = (over: Record<string, unknown> = {}) => ({
   other_read_at: null,
   ...over,
 });
-const msg = (id: string, sender: string, body: string, at: string) => ({ id, conversation_id: CONV, sender_id: sender, kind: 'text', body, deleted_at: null, created_at: at });
+const msg = (id: string, sender: string, body: string, at: string, extra: Record<string, unknown> = {}) => ({
+  id,
+  conversation_id: CONV,
+  sender_id: sender,
+  kind: 'text',
+  body,
+  deleted_at: null,
+  created_at: at,
+  photo_path: null,
+  photo_width: null,
+  photo_height: null,
+  lng: null,
+  lat: null,
+  place_id: null,
+  location_label: null,
+  ...extra,
+});
 
 beforeEach(() => {
   mockState.params = { id: CONV };
@@ -95,6 +121,35 @@ describe('chat screen', () => {
     // Failure keeps the message with a retry hint.
     await act(async () => mockState.send.mock.calls[0]?.[1]?.onError?.(new Error('x')));
     expect(screen.getByText(/Gönderilemedi/)).toBeTruthy();
+  });
+
+  it('renders photo and location messages; a location opens the map', async () => {
+    const { router } = jest.requireMock<{ router: { navigate?: jest.Mock } }>('expo-router');
+    router.navigate = jest.fn();
+    mockState.detail = detail();
+    mockState.messages = [
+      msg('00000000-0000-4000-8000-000000000005', OTHER, '', '2026-12-02T10:01:00Z', { kind: 'location', lng: 30.5, lat: 36.5, location_label: 'Yayla Evi' }),
+      msg('00000000-0000-4000-8000-000000000004', ME, 'Kamp yeri', '2026-12-02T10:00:00Z', { kind: 'photo', photo_path: 'u/p.jpg', photo_width: 800, photo_height: 600 }),
+    ];
+    await render(<Chat />);
+    expect(screen.getByText('Kamp yeri')).toBeTruthy();
+    expect(screen.getByLabelText('Fotoğrafı büyüt')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Yayla Evi, Haritada göster'));
+    expect(router.navigate).toHaveBeenCalledWith('/');
+  });
+
+  it('"Şu anki konumum" sends the current position', async () => {
+    const rn = jest.requireActual<typeof import('react-native')>('react-native');
+    const sheet = jest.spyOn(rn.ActionSheetIOS, 'showActionSheetWithOptions').mockImplementation((_o, cb) => cb(1));
+    const alert = jest.spyOn(rn.Alert, 'alert').mockImplementation((_t, _m, buttons) => buttons?.[1]?.onPress?.());
+    mockState.detail = detail();
+    mockState.messages = [];
+    await render(<Chat />);
+    await fireEvent.press(screen.getByLabelText('Fotoğraf veya konum ekle'));
+    await act(async () => {});
+    expect(mockState.sendLocation.mock.calls[0]?.[0]).toMatchObject({ lng: 29.03, lat: 41.0, conversationId: CONV });
+    sheet.mockRestore();
+    alert.mockRestore();
   });
 
   it('new chat with a stranger explains the request rule', async () => {

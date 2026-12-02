@@ -250,6 +250,7 @@ function PlaceBody({
         variant="secondary"
         onPress={() => router.push({ pathname: '/route-pick', params: { placeId: place.id, name: place.name, lng: String(place.lng), lat: String(place.lat) } })}
       />
+      <Button label={tr('chat.sendPlace')} variant="secondary" onPress={() => router.push({ pathname: '/send-place', params: { placeId: place.id, name: place.name } })} />
 
       {place.approximate ? <InlineMessage tone="secondary" text={tr('place.approximate')} /> : null}
 

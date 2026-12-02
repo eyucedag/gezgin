@@ -4,6 +4,14 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 5b — Fotoğraf ve konum mesajları (2026-12-02)
+- Sohbette "+" düğmesi: Fotoğraf, Şu anki konumum, Haritadan konum seç.
+- Fotoğraf: en fazla 1600 px, yeniden kodlanır (EXIF/GPS silinir); özel `message-photos` kovasında gönderenin klasöründe, yalnızca sohbetin iki üyesi okuyabilir (1 saatlik imzalı bağlantı). Dokununca tam ekran. Silinen mesajın fotoğraf dosyası da silinir.
+- Konum: kart (yer adı ya da "Konum" + koordinat); dokununca haritada açılır. Haritadan seçimde harita sekmesinde artı işareti ve "Bu konumu gönder" çubuğu çıkar, gönderince sohbete dönülür.
+- Yer kartında "Mesajla gönder": sohbetlerden ya da takip ettiklerinden birini seçip yeri gönderme. Yaklaşık konumlu yer yaklaşık noktasıyla gönderilir; gizli yerler gönderilemez.
+- Sohbet listesinde "📷 Fotoğraf" / "📍 Konum" önizlemesi.
+- Migration 0025 (mesaj türü kuralı genişletildi, ek alanlar, `send_photo_message`, `send_location_message`, ortak gönderim yolu), 13 pgTAP testi, 2 yeni mobil test.
+
 - "Keşfet" sekmesinin adı "Sosyal" oldu (proje sahibi isteği 2026-12-02; kodda `explore` adı korunuyor).
 - Ayarlar: "Karşılıklı takipleşmediğim kişiler mesaj isteği gönderebilsin" seçeneğinin altında, açık ve kapalı durumda ne olduğunu anlatan açıklama.
 

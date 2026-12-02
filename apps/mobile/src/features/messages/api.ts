@@ -2,10 +2,13 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { useEffect } from 'react';
 import { z } from 'zod';
 import { requireSupabase } from '../../lib/supabase';
+import { uploadJpeg, type PreparedImage } from '../media/pickImage';
 import { useAuthStore } from '../auth/authStore';
 
 export const MESSAGE_MAX = 4000;
 const PAGE = 50;
+const MESSAGE_COLUMNS = 'id, conversation_id, sender_id, kind, body, deleted_at, created_at, photo_path, photo_width, photo_height, lng, lat, place_id, location_label';
+export const MESSAGE_PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 
 export const messageKeys = {
   all: ['messages'] as const,
@@ -57,6 +60,13 @@ const messageSchema = z.object({
   body: z.string(),
   deleted_at: z.string().nullable(),
   created_at: z.string(),
+  photo_path: z.string().nullable(),
+  photo_width: z.number().nullable(),
+  photo_height: z.number().nullable(),
+  lng: z.number().nullable(),
+  lat: z.number().nullable(),
+  place_id: z.uuid().nullable(),
+  location_label: z.string().nullable(),
 });
 export type Message = z.infer<typeof messageSchema>;
 
@@ -112,7 +122,7 @@ export function useThread(id: string | undefined) {
     enabled: !!id,
     initialPageParam: null as string | null,
     queryFn: async ({ pageParam }): Promise<Message[]> => {
-      let q = requireSupabase().from('messages').select('id, conversation_id, sender_id, kind, body, deleted_at, created_at').eq('conversation_id', id ?? '');
+      let q = requireSupabase().from('messages').select(MESSAGE_COLUMNS).eq('conversation_id', id ?? '');
       if (pageParam) q = q.lt('created_at', pageParam);
       const { data, error } = await q.order('created_at', { ascending: false }).limit(PAGE);
       if (error) throw error;
@@ -170,11 +180,78 @@ export function useSendMessage() {
   });
 }
 
+type Target = { conversationId?: string; to?: string };
+const targetArgs = (v: Target) => ({ ...(v.conversationId ? { p_conversation: v.conversationId } : {}), ...(v.to ? { p_to: v.to } : {}) });
+
+/** Photo message: uploads the prepared JPEG (EXIF/GPS already removed) to my folder, then sends it. */
+export function useSendPhoto() {
+  const invalidate = useInvalidateMessages();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useMutation({
+    mutationFn: async (v: Target & { id: string; image: PreparedImage; caption?: string }): Promise<string> => {
+      if (!userId) throw new Error('not signed in');
+      const path = `${userId}/${v.id}.jpg`;
+      const sb = requireSupabase();
+      // A retry after a failed send finds the file already uploaded.
+      const exists = await sb.storage.from('message-photos').exists(path);
+      if (!exists.data) await uploadJpeg('message-photos', userId, v.image.uri, MESSAGE_PHOTO_MAX_BYTES, v.id);
+      const { data, error } = await sb.rpc('send_photo_message', {
+        p_id: v.id,
+        p_photo_path: path,
+        p_width: v.image.width,
+        p_height: v.image.height,
+        p_caption: v.caption ?? '',
+        ...targetArgs(v),
+      });
+      if (error) throw error;
+      return z.uuid().parse(data);
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Location message: a point, or a Gezgin place (the server stores its public point and name). */
+export function useSendLocation() {
+  const invalidate = useInvalidateMessages();
+  return useMutation({
+    mutationFn: async (v: Target & { id: string; lng?: number; lat?: number; placeId?: string }): Promise<string> => {
+      const { data, error } = await requireSupabase().rpc('send_location_message', {
+        p_id: v.id,
+        ...(v.placeId ? { p_place: v.placeId } : { p_lng: v.lng, p_lat: v.lat }),
+        ...targetArgs(v),
+      });
+      if (error) throw error;
+      return z.uuid().parse(data);
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Signed URLs (1 h) for message photos; cached for 50 min. */
+export function useMessagePhotoUrls(paths: string[]) {
+  const key = [...new Set(paths)].sort();
+  return useQuery({
+    queryKey: ['messages', 'photo-urls', key],
+    enabled: key.length > 0,
+    staleTime: 50 * 60_000,
+    queryFn: async (): Promise<Record<string, string>> => {
+      const { data, error } = await requireSupabase().storage.from('message-photos').createSignedUrls(key, 3600);
+      if (error) throw error;
+      const out: Record<string, string> = {};
+      for (const r of data ?? []) if (r.path && r.signedUrl) out[r.path] = r.signedUrl;
+      return out;
+    },
+  });
+}
+
 export function useMessageAction() {
   const invalidate = useInvalidateMessages();
   return useMutation({
     mutationFn: async (
-      a: { kind: 'delete'; id: string } | { kind: 'clear'; conversationId: string } | { kind: 'respond'; conversationId: string; accept: boolean },
+      a:
+        | { kind: 'delete'; id: string; photoPath?: string | null }
+        | { kind: 'clear'; conversationId: string }
+        | { kind: 'respond'; conversationId: string; accept: boolean },
     ) => {
       const sb = requireSupabase();
       const { error } =
@@ -184,6 +261,8 @@ export function useMessageAction() {
             ? await sb.rpc('clear_conversation', { p_conversation: a.conversationId })
             : await sb.rpc('respond_message_request', { p_conversation: a.conversationId, p_accept: a.accept });
       if (error) throw error;
+      // The message no longer points at the photo; remove the file too (best effort, it is in my own folder).
+      if (a.kind === 'delete' && a.photoPath) await sb.storage.from('message-photos').remove([a.photoPath]);
     },
     onSuccess: invalidate,
   });

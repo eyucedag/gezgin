@@ -12,7 +12,13 @@ export function ConversationRow({ c }: { c: Conversation }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const time = useShortTime();
-  const preview = c.last_deleted ? tr('chat.deleted') : (c.last_body ?? '');
+  const preview = c.last_deleted
+    ? tr('chat.deleted')
+    : c.last_kind === 'photo'
+      ? tr('chat.previewPhoto')
+      : c.last_kind === 'location'
+        ? tr('chat.previewLocation', { label: tr('chat.location') })
+        : (c.last_body ?? '');
   const shown = c.last_is_mine ? tr('chat.you', { text: preview }) : preview;
   return (
     <Pressable

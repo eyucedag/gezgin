@@ -556,6 +556,13 @@ export type Database = {
           deleted_at: string | null
           id: string
           kind: string
+          lat: number | null
+          lng: number | null
+          location_label: string | null
+          photo_height: number | null
+          photo_path: string | null
+          photo_width: number | null
+          place_id: string | null
           sender_id: string | null
         }
         ComputedFields: never
@@ -566,6 +573,13 @@ export type Database = {
           deleted_at?: string | null
           id: string
           kind?: string
+          lat?: number | null
+          lng?: number | null
+          location_label?: string | null
+          photo_height?: number | null
+          photo_path?: string | null
+          photo_width?: number | null
+          place_id?: string | null
           sender_id?: string | null
         }
         Update: {
@@ -575,6 +589,13 @@ export type Database = {
           deleted_at?: string | null
           id?: string
           kind?: string
+          lat?: number | null
+          lng?: number | null
+          location_label?: string | null
+          photo_height?: number | null
+          photo_path?: string | null
+          photo_width?: number | null
+          place_id?: string | null
           sender_id?: string | null
         }
         Relationships: [
@@ -583,6 +604,13 @@ export type Database = {
             columns: ["conversation_id"]
             isOneToOne: false
             referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
             referencedColumns: ["id"]
           },
           {
@@ -2172,12 +2200,35 @@ export type Database = {
           subcategory: string
         }[]
       }
+      send_location_message: {
+        Args: {
+          p_conversation?: string
+          p_id: string
+          p_lat?: number
+          p_lng?: number
+          p_place?: string
+          p_to?: string
+        }
+        Returns: string
+      }
       send_message: {
         Args: {
           p_body: string
           p_conversation?: string
           p_id: string
           p_to?: string
+        }
+        Returns: string
+      }
+      send_photo_message: {
+        Args: {
+          p_caption?: string
+          p_conversation?: string
+          p_height: number
+          p_id: string
+          p_photo_path: string
+          p_to?: string
+          p_width: number
         }
         Returns: string
       }

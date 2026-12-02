@@ -22,6 +22,8 @@ import { quantizeBbox, type Bbox } from '../../features/places/geo';
 import { PlaceSheet } from '../../features/places/PlaceSheet';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
+import { ChatPickBar } from '../../features/messages/ChatPickBar';
+import { useChatLocationPick } from '../../features/messages/pickStore';
 
 const STATUS_MESSAGE: Partial<Record<LocationStatus, string>> = {
   denied: 'map.location.denied',
@@ -45,6 +47,8 @@ export default function MapTab() {
   // Picking a stop for the route being edited (set by the route editor).
   const routePicking = useRouteDraft((s) => s.picking);
   const stopCount = useRouteDraft((s) => s.draft.stops.length);
+  // A chat waiting for a location picked on the map.
+  const chatPick = useChatLocationPick((s) => s.target);
   const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
   const isFocused = useIsFocused();
   const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
@@ -181,7 +185,7 @@ export default function MapTab() {
           <SubcategoryChips top={t.spacing.sm} />
           <CategoryRail top={t.spacing.sm} />
 
-          <View style={[styles.controls, { left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: picking || routePicking ? 'none' : 'flex' }]}>
+          <View style={[styles.controls, { left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: picking || routePicking || chatPick ? 'none' : 'flex' }]}>
             {bearing !== 0 ? (
               <Pressable
                 accessibilityRole="button"
@@ -228,6 +232,10 @@ export default function MapTab() {
             {filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
             {nothingSelected && !picking && !selectedPlace ? <InlineMessage tone="secondary" text={tr('filters.chooseHint')} /> : null}
           </View>
+
+          {chatPick && !picking && !routePicking ? (
+            <ChatPickBar target={chatPick} getCenter={() => center.current} bottom={INFO_STRIP_HEIGHT + t.spacing.lg} />
+          ) : null}
 
           {routePicking && !picking ? (
             <>

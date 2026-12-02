@@ -39,6 +39,12 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 **Kararlar (proje sahibi, 2026-12-02):** karşılıklı takip doğrudan, diğerleri mesaj isteği (Ayarlar'dan kapatılabilir); mesajlarda yazı + fotoğraf + konum; telefon bildirimi şimdilik yalnızca iPhone (Android Expo Go'da uzak bildirim yok; APK kararı Aşama 6'da); "Görüldü" var, ayardan kapatılabilir. Yalnızca birebir sohbet (grup yok).
 **Parçalar:** 5a mesajlaşma temeli → 5b fotoğraf + konum mesajı → 5c telefon bildirimleri + tercihler → 5d şikâyet sistemi.
 
+### 5b — Fotoğraf ve konum mesajları: kod tamamlandı, cihaz testi bekleniyor
+- Fotoğraf: gönderenin klasörüne yüklenir (yeni sohbetin ilk mesajı da fotoğraf olabilir), sonra RPC mesaja bağlar; dosya yüklenmeden mesaj gönderilemez, başkasının dosyası gönderilemez. Okuma: sohbetin iki üyesi. Gönderim başarısız olursa dosya kalabilir (yeniden denemede tekrar yüklenmez); yetim dosya temizliği Aşama 6'da.
+- Konum: nokta (anlık konum ya da haritadan) veya Gezgin yeri (sunucu adını ve herkese açık noktasını yazar). Yer kartından "Mesajla gönder".
+- **Yapılan testler:** 13 pgTAP (yüklenmemiş/başkasının fotoğrafı, fotoğraf mesajı ve açıklaması, üyenin okuyabilmesi, yabancının okuyamaması, başkasının klasörüne yükleme engeli, nokta ve yer konumu, yaklaşık yerin yaklaşık noktayla gitmesi, gizli yerin engellenmesi, silmede fotoğraf bağının kalkması); 2 mobil test (fotoğraf + konum görünümü ve haritaya geçiş, "Şu anki konumum" gönderimi). Canlıda kova ve erişim kuralları doğrulandı.
+- **Yapılmayan testler:** Telefonda fotoğraf seçip gönderme ve karşı tarafta görünmesi, tam ekran açma, anlık konum gönderme, haritadan seçip gönderme ve sohbete dönüş, yer kartından "Mesajla gönder", fotoğraflı mesajı silme.
+
 ### 5a — Mesajlaşma temeli: kod tamamlandı, cihaz testi bekleniyor
 - Tablolar: `conversations` (iki kişi, durum active/request/declined), `conversation_members` (okundu, "benden sil"), `messages` (cihazda üretilen id → tekrar gönderimde çift kayıt olmaz). Yazma yalnızca RPC ile; okuma RLS ile yalnızca üyeler.
 - İstek kuralı: kabul edilene kadar tek mesaj; reddetme gösterilmez; sonradan karşılıklı takipleşirlerse sohbet açılır. Hız sınırı: günde 1000 mesaj, 50 yeni sohbet.

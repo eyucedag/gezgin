@@ -1,4 +1,5 @@
 import { randomUUID } from 'expo-crypto';
+import * as Location from 'expo-location';
 import { Stack, router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { MoreHorizontal } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
@@ -13,18 +14,48 @@ import {
   useMarkRead,
   useMessageAction,
   useMessagePermission,
+  useMessagePhotoUrls,
+  useSendLocation,
   useSendMessage,
+  useSendPhoto,
   useThread,
   type Message,
 } from '../../features/messages/api';
+import { LocationAttachment, PhotoAttachment } from '../../features/messages/Attachments';
+import { useChatLocationPick } from '../../features/messages/pickStore';
+import { PLACE_FOCUS_ZOOM, useMapFocus } from '../../features/map/focusStore';
+import { PhotoPermissionError, PhotoTooLargeError, pickAndPrepareImage, type PreparedImage } from '../../features/media/pickImage';
 import { ChatInput } from '../../features/messages/ChatInput';
 import { MessageBubble, type BubbleState } from '../../features/messages/MessageBubble';
 import { isSameDay, useDayLabel } from '../../features/messages/time';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 
-type Pending = { id: string; body: string; created_at: string; state: 'sending' | 'failed' };
-type Row = (Message & { state: BubbleState }) | (Pending & { kind: 'text'; sender_id: string | null; deleted_at: null; conversation_id: string });
+type Pending = { id: string; created_at: string; state: 'sending' | 'failed' } & (
+  | { kind: 'text'; body: string }
+  | { kind: 'photo'; image: PreparedImage }
+  | { kind: 'location'; lng: number; lat: number }
+);
+type Row = Message & { state: BubbleState; localUri?: string };
+
+const pendingRow = (p: Pending, me: string | null, conversationId: string): Row => ({
+  id: p.id,
+  conversation_id: conversationId,
+  sender_id: me,
+  kind: p.kind,
+  body: p.kind === 'text' ? p.body : '',
+  deleted_at: null,
+  created_at: p.created_at,
+  photo_path: null,
+  photo_width: p.kind === 'photo' ? p.image.width : null,
+  photo_height: p.kind === 'photo' ? p.image.height : null,
+  lng: p.kind === 'location' ? p.lng : null,
+  lat: p.kind === 'location' ? p.lat : null,
+  place_id: null,
+  location_label: null,
+  state: p.state,
+  ...(p.kind === 'photo' ? { localUri: p.image.uri } : {}),
+});
 
 /** One chat. `id` is a conversation id, or "new" with `user` (and `name`) when starting from a profile. */
 export default function Chat() {
@@ -57,6 +88,10 @@ function ChatView({
   const thread = useThread(conversationId);
   const permission = useMessagePermission(conversationId ? undefined : newWith);
   const send = useSendMessage();
+  const sendPhoto = useSendPhoto();
+  const sendLocation = useSendLocation();
+  const startPick = useChatLocationPick((s) => s.start);
+  const focusMap = useMapFocus((s) => s.focus);
   const act = useMessageAction();
   const markRead = useMarkRead();
   const dayLabel = useDayLabel();
@@ -73,10 +108,12 @@ function ChatView({
     const ids = new Set(server.map((m) => m.id));
     const local = pending
       .filter((p) => !ids.has(p.id))
-      .map((p) => ({ ...p, kind: 'text' as const, sender_id: me ?? null, deleted_at: null, conversation_id: conversationId ?? '' }))
+      .map((p) => pendingRow(p, me ?? null, conversationId ?? ''))
       .reverse();
     return [...local, ...server.map((m) => ({ ...m, state: 'sent' as const }))];
   }, [server, pending, me, conversationId]);
+
+  const photoUrls = useMessagePhotoUrls(server.flatMap((m) => (m.photo_path ? [m.photo_path] : [])));
 
   // Mark as read while the chat is on screen and something new from the other person arrived.
   const newestFromOther = server.find((m) => m.sender_id !== me)?.id;
@@ -88,34 +125,85 @@ function ChatView({
   const deliver = (p: Pending) => {
     setError(null);
     setPending((all) => all.map((x) => (x.id === p.id ? { ...x, state: 'sending' } : x)));
-    send.mutate(
-      { id: p.id, body: p.body, ...(conversationId ? { conversationId } : newWith ? { to: newWith } : {}) },
-      {
-        onSuccess: (cid) => {
-          if (!conversationId) onCreated(cid);
-        },
-        onError: (e) => {
-          setPending((all) => all.map((x) => (x.id === p.id ? { ...x, state: 'failed' } : x)));
-          const code = (e as { code?: unknown }).code;
-          setError(code === 'P0409' ? 'chat.errors.waiting' : errorKey(e));
-        },
+    const target = conversationId ? { conversationId } : newWith ? { to: newWith } : {};
+    const callbacks = {
+      onSuccess: (cid: string) => {
+        if (!conversationId) onCreated(cid);
       },
-    );
+      onError: (e: Error) => {
+        setPending((all) => all.map((x) => (x.id === p.id ? { ...x, state: 'failed' } : x)));
+        const code = (e as { code?: unknown }).code;
+        setError(code === 'P0409' ? 'chat.errors.waiting' : e instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(e));
+      },
+    };
+    if (p.kind === 'text') send.mutate({ id: p.id, body: p.body, ...target }, callbacks);
+    else if (p.kind === 'photo') sendPhoto.mutate({ id: p.id, image: p.image, ...target }, callbacks);
+    else sendLocation.mutate({ id: p.id, lng: p.lng, lat: p.lat, ...target }, callbacks);
+  };
+
+  const enqueue = (p: Pending) => {
+    setPending((all) => [...all, p]);
+    deliver(p);
   };
 
   const submit = () => {
     const body = text.trim();
     if (!body) return;
-    const p: Pending = { id: randomUUID(), body, created_at: new Date().toISOString(), state: 'sending' };
-    setPending((all) => [...all, p]);
     setText('');
-    deliver(p);
+    enqueue({ id: randomUUID(), kind: 'text', body, created_at: new Date().toISOString(), state: 'sending' });
+  };
+
+  const attachPhoto = async () => {
+    setError(null);
+    try {
+      const image = await pickAndPrepareImage({ maxDimension: 1600, quality: 0.75 });
+      if (image) enqueue({ id: randomUUID(), kind: 'photo', image, created_at: new Date().toISOString(), state: 'sending' });
+    } catch (e) {
+      setError(e instanceof PhotoPermissionError ? 'errors.photoPermissionDenied' : 'errors.generic');
+    }
+  };
+
+  const attachMyLocation = async () => {
+    setError(null);
+    try {
+      const perm = await Location.requestForegroundPermissionsAsync();
+      if (!perm.granted) return setError('chat.locationPermission');
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      enqueue({ id: randomUUID(), kind: 'location', lng: pos.coords.longitude, lat: pos.coords.latitude, created_at: new Date().toISOString(), state: 'sending' });
+    } catch (e) {
+      setError(errorKey(e));
+    }
+  };
+
+  // The map tab shows a "send this location" bar for this chat; it sends and comes back here.
+  const pickOnMap = () => {
+    startPick({ ...(conversationId ? { conversationId } : newWith ? { to: newWith } : {}), name: otherName });
+    router.navigate('/');
+  };
+
+  const openAttach = () => {
+    const actions = [
+      { label: tr('chat.attachPhoto'), run: () => void attachPhoto() },
+      { label: tr('chat.attachMyLocation'), run: () => void attachMyLocation() },
+      { label: tr('chat.attachPickLocation'), run: pickOnMap },
+    ];
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions({ options: [...actions.map((a) => a.label), tr('common.cancel')], cancelButtonIndex: actions.length }, (i) => actions[i]?.run());
+    } else {
+      Alert.alert(tr('chat.attach'), undefined, [...actions.map((a) => ({ text: a.label, onPress: a.run })), { text: tr('common.cancel'), style: 'cancel' as const }]);
+    }
+  };
+
+  const showOnMap = (m: Row) => {
+    if (m.lng === null || m.lat === null) return;
+    focusMap({ center: [m.lng, m.lat], zoom: PLACE_FOCUS_ZOOM, ...(m.place_id ? { placeId: m.place_id } : {}) });
+    router.navigate('/');
   };
 
   const confirmDelete = (m: Row) =>
     Alert.alert(tr('chat.deleteConfirm'), undefined, [
       { text: tr('common.cancel'), style: 'cancel' },
-      { text: tr('chat.deleteMessage'), style: 'destructive', onPress: () => act.mutate({ kind: 'delete', id: m.id }, { onError: (e) => setError(errorKey(e)) }) },
+      { text: tr('chat.deleteMessage'), style: 'destructive', onPress: () => act.mutate({ kind: 'delete', id: m.id, photoPath: m.photo_path }, { onError: (e) => setError(errorKey(e)) }) },
     ]);
 
   const otherName = d?.other_name ?? newName ?? '';
@@ -229,7 +317,21 @@ function ChatView({
                     state={item.state}
                     footer={mine ? seenFooter(item) : undefined}
                     onLongPress={mine && item.state === 'sent' && !item.deleted_at ? () => confirmDelete(item) : undefined}
-                    onRetry={item.state === 'failed' ? () => deliver({ id: item.id, body: item.body, created_at: item.created_at, state: 'failed' }) : undefined}
+                    onRetry={
+                      item.state === 'failed'
+                        ? () => {
+                            const p = pending.find((x) => x.id === item.id);
+                            if (p) deliver(p);
+                          }
+                        : undefined
+                    }
+                    attachment={
+                      item.kind === 'photo' ? (
+                        <PhotoAttachment uri={item.localUri ?? (item.photo_path ? (photoUrls.data?.[item.photo_path] ?? null) : null)} width={item.photo_width} height={item.photo_height} />
+                      ) : item.kind === 'location' && item.lng !== null && item.lat !== null ? (
+                        <LocationAttachment label={item.location_label} lng={item.lng} lat={item.lat} mine={mine} onOpen={() => showOnMap(item)} />
+                      ) : undefined
+                    }
                   />
                 </View>
               );
@@ -269,7 +371,7 @@ function ChatView({
             {mode === 'none' ? <InlineMessage tone="secondary" text={tr('chat.cannotMessage')} /> : null}
             {mode === 'input' && perm === 'request' && rows.length === 0 ? <InlineMessage tone="secondary" text={tr('chat.requestNote')} /> : null}
           </View>
-          {mode === 'input' ? <ChatInput value={text} onChange={setText} onSend={submit} busy={false} /> : null}
+          {mode === 'input' ? <ChatInput value={text} onChange={setText} onSend={submit} onAttach={openAttach} busy={false} /> : null}
         </KeyboardAvoidingView>
       </View>
     </SafeAreaView>

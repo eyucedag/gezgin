@@ -1,4 +1,4 @@
-import { SendHorizontal } from 'lucide-react-native';
+import { Plus, SendHorizontal } from 'lucide-react-native';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, TextInput, View } from 'react-native';
@@ -7,7 +7,19 @@ import { useTheme } from '../../theme';
 import { MESSAGE_MAX } from './api';
 
 /** Bottom bar of a chat: growing text box and a send button. */
-export function ChatInput({ value, onChange, onSend, busy }: { value: string; onChange: (v: string) => void; onSend: () => void; busy: boolean }) {
+export function ChatInput({
+  value,
+  onChange,
+  onSend,
+  onAttach,
+  busy,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  onSend: () => void;
+  onAttach: () => void;
+  busy: boolean;
+}) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const accessoryId = `chat-${useId()}`;
@@ -25,6 +37,15 @@ export function ChatInput({ value, onChange, onSend, busy }: { value: string; on
         backgroundColor: t.colors.background,
       }}
     >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={tr('chat.attach')}
+        onPress={onAttach}
+        hitSlop={4}
+        style={({ pressed }) => ({ width: t.minTouchTarget, height: t.minTouchTarget, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+      >
+        <Plus size={24} color={t.colors.primary} />
+      </Pressable>
       <TextInput
         accessibilityLabel={tr('chat.sendLabel')}
         placeholder={tr('chat.placeholder')}
