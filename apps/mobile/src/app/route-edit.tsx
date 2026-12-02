@@ -4,10 +4,10 @@ import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { Button, Chip, InlineMessage, Screen, Text, TextField } from '../components/ui';
+import { Button, Chip, InlineMessage, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
 import { formatDistance } from '../features/places/geo';
 import { useSaveRoute } from '../features/routes/api';
-import { useRouteDraft } from '../features/routes/draftStore';
+import { draftSignature, useRouteDraft } from '../features/routes/draftStore';
 import { legDistances, totalDistance } from '../features/routes/routeGeo';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
@@ -16,10 +16,11 @@ import { useTheme } from '../theme';
 export default function RouteEdit() {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
-  const { draft, patch, updateStop, removeStop, moveStop, setPicking } = useRouteDraft();
+  const { draft, baseline, patch, updateStop, removeStop, moveStop, setPicking } = useRouteDraft();
   const save = useSaveRoute();
   const [startText, setStartText] = useState(formatBirthDate(draft.startsOn));
   const [endText, setEndText] = useState(formatBirthDate(draft.endsOn));
+  const [initialDates] = useState(() => [startText, endText].join('|'));
   const [error, setError] = useState<string | null>(null);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const legs = legDistances(draft.stops);
@@ -32,13 +33,17 @@ export default function RouteEdit() {
     if (s.iso && e.iso && e.iso < s.iso) return setError('routes.errors.dates');
     if (draft.stops.some((x) => x.name.trim().length === 0)) return setError('routes.errors.stopName');
     setError(null);
-    save.mutate({ ...draft, startsOn: s.iso, endsOn: e.iso }, { onSuccess: () => router.back() });
+    save.mutate({ ...draft, startsOn: s.iso, endsOn: e.iso }, { onSuccess: () => leave(() => router.back()) });
   };
+  const dirty = draftSignature(draft) !== baseline || [startText, endText].join('|') !== initialDates;
+  const leave = useUnsavedChanges({ dirty, onSave: submit });
 
-  const pickOnMap = () => {
-    setPicking(true);
-    router.navigate('/');
-  };
+  // Picking on the map keeps the draft in the store, so leaving this screen for it is not "losing changes".
+  const pickOnMap = () =>
+    leave(() => {
+      setPicking(true);
+      router.navigate('/');
+    });
 
   return (
     <Screen>

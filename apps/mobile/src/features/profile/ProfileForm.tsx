@@ -17,7 +17,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'expo-image';
 import { Pressable, View } from 'react-native';
-import { Avatar, Button, ChipGroup, InlineMessage, Text, TextField } from '../../components/ui';
+import { Avatar, Button, ChipGroup, InlineMessage, Text, TextField, useUnsavedChanges } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useTheme } from '../../theme';
@@ -102,12 +102,16 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
     }
     try {
       await save.mutateAsync({ values, avatarLocalUri: avatarLocal, coverLocalUri: coverLocal });
-      onSaved?.();
+      leave(() => onSaved?.());
     } catch (e) {
       const key = e instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(e);
       if (key === 'errors.usernameTaken') setError('username', { message: key });
     }
   });
+
+  // Editing an existing profile: ask before leaving with unsaved changes (first setup cannot be left anyway).
+  const dirty = mode === 'update' && (formState.isDirty || avatarLocal !== undefined || coverLocal !== undefined);
+  const leave = useUnsavedChanges({ dirty, onSave: () => void onSubmit() });
 
   const usernameStatusText =
     usernameStatus === 'checking'

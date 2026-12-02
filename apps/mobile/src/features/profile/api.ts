@@ -134,6 +134,9 @@ export function useSaveProfile(mode: 'create' | 'update') {
       return Promise.all([
         qc.invalidateQueries({ queryKey: profileKeys.mine(userId) }),
         qc.invalidateQueries({ queryKey: profileKeys.name(userId) }),
+        // The profile tab and post cards read the public profile view; without this they showed the old cover/avatar.
+        qc.invalidateQueries({ queryKey: ['social'] }),
+        qc.invalidateQueries({ queryKey: ['posts'] }),
       ]);
     },
   });

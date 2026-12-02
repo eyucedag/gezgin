@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Düzeltme: Profil düzenlemede kapak (ve profil) fotoğrafı kaydediliyordu ama profil sekmesi önbellekteki eski görünümü gösterdiği için kaydedilmemiş gibi görünüyordu. Kayıttan sonra profil görünümü ve paylaşım kartları yenileniyor.
+- Kaydedilmemiş değişiklik sorusu: Kaydetme düğmesi olan sayfalardan (profil düzenleme, yer ekleme/önerme/düzeltme, rota düzenleme, paylaşım düzenleme, değerlendirme, hatalı bilgi bildirimi, geri bildirim) değişiklik yapıp çıkarken "Kaydet / Kaydetme / Sayfada kal" soruluyor (`useUnsavedChanges`, 4 test).
+
 - Keşfet akışında kendi paylaşımların da görünüyor (yayında olanlar ve onay bekleyen videolu paylaşımlar; gizlenen/reddedilenler yalnızca profilde). Migration 0020, pgTAP testi güncellendi.
 
 ### Proje sahibi istekleri, 2. tur (2026-12-02)

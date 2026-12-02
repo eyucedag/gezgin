@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, Checkbox, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
+import { Button, Checkbox, InlineMessage, LoadingState, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
 import { useDeleteReview, useMyPlaceState, useUpsertReview } from '../features/places/interactions';
 import { StarInput } from '../features/places/Stars';
 import { errorKey } from '../lib/errors';
@@ -27,11 +27,16 @@ function ReviewForm({ placeId, placeName, initial }: { placeId: string; placeNam
   const [anonymous, setAnonymous] = useState(initial?.is_anonymous ?? false);
   const error = upsert.error ?? remove.error;
 
-  const save = () => upsert.mutate({ placeId, rating, body: body.trim(), anonymous }, { onSuccess: () => router.back() });
+  const save = () => {
+    if (rating === 0) return;
+    upsert.mutate({ placeId, rating, body: body.trim(), anonymous }, { onSuccess: () => leave(() => router.back()) });
+  };
+  const dirty = rating !== (initial?.rating ?? 0) || body !== (initial?.body ?? '') || anonymous !== (initial?.is_anonymous ?? false);
+  const leave = useUnsavedChanges({ dirty, onSave: save, saveLabelKey: 'reviews.submit' });
   const confirmDelete = () =>
     Alert.alert(tr('reviews.deleteConfirm'), undefined, [
       { text: tr('common.cancel'), style: 'cancel' },
-      { text: tr('reviews.delete'), style: 'destructive', onPress: () => remove.mutate(placeId, { onSuccess: () => router.back() }) },
+      { text: tr('reviews.delete'), style: 'destructive', onPress: () => remove.mutate(placeId, { onSuccess: () => leave(() => router.back()) }) },
     ]);
 
   return (

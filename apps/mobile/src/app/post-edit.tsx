@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
+import { Button, InlineMessage, LoadingState, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
 import { POST_LIMITS, useDeletePostPhoto, useEditPost, useMediaUrls, usePost, validatePost, type Post } from '../features/posts/api';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
@@ -34,8 +34,9 @@ function EditForm({ post }: { post: Post }) {
       setError(invalid);
       return;
     }
-    edit.mutate({ id: post.id, body, title: isBlog ? title : null }, { onSuccess: () => router.back(), onError: (e) => setError(errorKey(e)) });
+    edit.mutate({ id: post.id, body, title: isBlog ? title : null }, { onSuccess: () => leave(() => router.back()), onError: (e) => setError(errorKey(e)) });
   };
+  const leave = useUnsavedChanges({ dirty: title !== (post.title ?? '') || body !== post.body, onSave: save });
   const confirmRemove = (mediaId: string) =>
     Alert.alert(tr('posts.removePhotoConfirm'), undefined, [
       { text: tr('common.cancel'), style: 'cancel' },

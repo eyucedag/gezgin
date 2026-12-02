@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, Chip, InlineMessage, Screen, Text, TextField } from '../components/ui';
+import { Button, Chip, InlineMessage, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
 import { useReportPlace } from '../features/places/interactions';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
@@ -20,17 +20,19 @@ export default function PlaceReport() {
   const canSend = reason !== null && (!needsDetails || details.trim().length >= 10);
 
   const send = () => {
-    if (!reason) return;
+    if (!canSend || !reason) return;
     report.mutate(
       { placeId: id, reason, details },
       {
         onSuccess: () => {
           Alert.alert(tr('placeReport.sent'));
-          router.back();
+          leave(() => router.back());
         },
       },
     );
   };
+
+  const leave = useUnsavedChanges({ dirty: reason !== null || details.trim().length > 0, onSave: send, saveLabelKey: 'placeReport.submit' });
 
   return (
     <Screen>

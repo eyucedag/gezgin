@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { Image } from 'expo-image';
 import { X } from 'lucide-react-native';
 import { Alert, Pressable, View } from 'react-native';
-import { Button, Chip, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
+import { Button, Chip, InlineMessage, LoadingState, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
 import { PhotoPermissionError, PhotoTooLargeError, pickImageAsset, type PickedAsset } from '../features/media/pickImage';
 import { useCreatePlace, useIsAdmin } from '../features/places/api';
 import { formatDistance } from '../features/places/geo';
@@ -153,13 +153,14 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
       else if (mode === 'suggest') await suggest.mutateAsync({ values, photos });
       else if (submissionId) await resubmit.mutateAsync({ id: submissionId, values });
       if (mode !== 'admin') Alert.alert(tr('place.new.moderationNote'));
-      router.back();
+      leave(() => router.back());
     } catch {
       // shown below via active.error
     }
   });
 
   const title = mode === 'admin' ? tr('place.new.title') : mode === 'suggest' ? tr('place.new.titleSuggest') : tr('place.new.titleFix');
+  const leave = useUnsavedChanges({ dirty: formState.isDirty || photos.length > 0, onSave: () => void onSubmit() });
   const submitLabel = mode === 'admin' ? tr('place.new.submit') : mode === 'suggest' ? tr('place.new.submitSuggest') : tr('place.new.submitFix');
 
   return (

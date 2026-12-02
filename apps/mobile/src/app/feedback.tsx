@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, Chip, InlineMessage, Screen, Text, TextField } from '../components/ui';
+import { Button, Chip, InlineMessage, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
 import { FEEDBACK_KINDS, useSubmitFeedback, type FeedbackKind } from '../features/feedback/api';
 import { PhotoPermissionError, PhotoTooLargeError, pickAndPrepareImage } from '../features/media/pickImage';
 import { errorKey } from '../lib/errors';
@@ -34,11 +34,18 @@ export default function Feedback() {
     try {
       await submit.mutateAsync({ kind, description: description.trim(), screenshotUri: screenshot });
       Alert.alert(tr('feedback.sent'));
-      router.back();
+      leave(() => router.back());
     } catch (e) {
       setError(e instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(e));
     }
   };
+
+  const leave = useUnsavedChanges({
+    dirty: description.trim().length > 0 || screenshot !== null,
+    // Too short to send: the button is disabled, so the dialog only offers staying or discarding the text.
+    onSave: () => (tooShort ? setError('validation.feedback.tooShort') : void send()),
+    saveLabelKey: 'feedback.submit',
+  });
 
   return (
     <Screen>

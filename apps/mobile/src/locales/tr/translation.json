@@ -14,6 +14,12 @@
     "selected": "Seçili",
     "notSelected": "Seçili değil"
   },
+  "unsaved": {
+    "title": "Değişiklikler kaydedilsin mi?",
+    "body": "Bu sayfada kaydetmediğin değişiklikler var.",
+    "discard": "Kaydetme",
+    "stay": "Sayfada kal"
+  },
   "config": {
     "missingTitle": "Uygulama yapılandırması eksik",
     "missingBody": "Sunucu bağlantı bilgileri bulunamadı. Geliştirici için: apps/mobile/.env.local dosyasında EXPO_PUBLIC_SUPABASE_URL ve EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY değerlerini tanımlayın."

@@ -17,8 +17,13 @@ export const draftFromRoute = (r: RouteRow): RouteDraft => ({
   stops: r.route_stops.map((s) => ({ key: key(), name: s.name, stopType: s.stop_type, placeId: s.place_id, lng: s.lng, lat: s.lat, note: s.note })),
 });
 
+/** Comparable form of a draft (stop keys are local and ignored). */
+export const draftSignature = (d: RouteDraft): string => JSON.stringify({ ...d, stops: d.stops.map(({ key: _k, ...rest }) => rest) });
+
 interface DraftState {
   draft: RouteDraft;
+  /** Signature of the saved version (an empty draft for a new route), to tell whether there are unsaved changes. */
+  baseline: string;
   /** true while the map is picking a point for this draft */
   picking: boolean;
   start: (d: RouteDraft) => void;
@@ -33,8 +38,10 @@ interface DraftState {
 /** The route being edited. Lives outside the screen so the map can add a picked point and the editor keeps it. */
 export const useRouteDraft = create<DraftState>()((set) => ({
   draft: emptyDraft(),
+  baseline: draftSignature(emptyDraft()),
   picking: false,
-  start: (draft) => set({ draft, picking: false }),
+  // A new route counts as changed as soon as it has any content (e.g. a place it was started with).
+  start: (draft) => set({ draft, picking: false, baseline: draftSignature(draft.id ? draft : emptyDraft()) }),
   patch: (p) => set((s) => ({ draft: { ...s.draft, ...p } })),
   addStop: (stop) => set((s) => ({ draft: { ...s.draft, stops: [...s.draft.stops, { ...stop, key: key() }].slice(0, 100) } })),
   updateStop: (k, p) => set((s) => ({ draft: { ...s.draft, stops: s.draft.stops.map((x) => (x.key === k ? { ...x, ...p } : x)) } })),
