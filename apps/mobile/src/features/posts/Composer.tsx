@@ -97,6 +97,31 @@ export function Composer() {
     );
   };
 
+  // Collapsed: one slim line; tapping it opens the full share box with the keyboard.
+  if (!open && body.length === 0 && photos.length === 0 && !video && !isBlog)
+    return (
+      <View style={{ gap: t.spacing.xs }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tr('posts.placeholder')}
+          onPress={() => setOpen(true)}
+          style={({ pressed }) => ({
+            minHeight: t.minTouchTarget,
+            justifyContent: 'center',
+            paddingHorizontal: t.spacing.md,
+            borderRadius: t.radius.chip,
+            borderWidth: 1,
+            borderColor: t.colors.border,
+            backgroundColor: t.colors.surface,
+            opacity: pressed ? 0.7 : 1,
+          })}
+        >
+          <Text tone="secondary">{tr('posts.placeholder')}</Text>
+        </Pressable>
+        {notice ? <InlineMessage tone="success" text={tr(notice)} /> : null}
+      </View>
+    );
+
   return (
     <View style={{ gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border }}>
       {isBlog ? (
@@ -107,6 +132,7 @@ export function Composer() {
         value={body}
         onChangeText={setBody}
         onFocus={() => setOpen(true)}
+        autoFocus={body.length === 0 && photos.length === 0 && !isBlog}
         multiline
         maxLength={isBlog ? POST_LIMITS.blogMax : POST_LIMITS.shortMax}
       />
@@ -145,6 +171,18 @@ export function Composer() {
             ) : null}
           </View>
           <Button label={tr('posts.share')} loading={create.isPending} onPress={share} />
+          {body.length === 0 && photos.length === 0 && !video ? (
+            <Button
+              label={tr('common.cancel')}
+              variant="ghost"
+              onPress={() => {
+                setIsBlog(false);
+                setTitle('');
+                setError(null);
+                setOpen(false);
+              }}
+            />
+          ) : null}
         </>
       ) : null}
       {video ? (

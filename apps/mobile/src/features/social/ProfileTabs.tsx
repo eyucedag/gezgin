@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, View } from 'react-native';
-import { Button, Chip, InlineMessage, Text } from '../../components/ui';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
+import { Button, InlineMessage, Text } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../map/focusStore';
@@ -32,11 +32,22 @@ export function ProfileTabs({ view }: { view: ProfileView }) {
   const tabs: Tab[] = [...(view.is_me ? (['posts', 'visited', 'saved'] as const) : (['posts', 'visited'] as const)), ...(showStats ? (['stats'] as const) : []), 'about'];
   return (
     <View style={{ gap: t.spacing.md }}>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }} accessibilityRole="tablist">
+      {/* Slim underlined tabs, scrollable sideways. */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist" style={{ borderBottomWidth: 1, borderBottomColor: t.colors.border }}>
         {tabs.map((k) => (
-          <Chip key={k} label={tr(`profile.tabs.${k}`)} selected={tab === k} onToggle={() => setTab(k)} />
+          <Pressable
+            key={k}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: tab === k }}
+            onPress={() => setTab(k)}
+            style={{ paddingHorizontal: t.spacing.sm, paddingVertical: t.spacing.xs, borderBottomWidth: 2, borderBottomColor: tab === k ? t.colors.primary : 'transparent' }}
+          >
+            <Text variant="label" tone={tab === k ? 'primary' : 'secondary'}>
+              {tr(`profile.tabs.${k}`)}
+            </Text>
+          </Pressable>
         ))}
-      </View>
+      </ScrollView>
       {tab === 'posts' ? <PostsTab view={view} /> : null}
       {tab === 'visited' ? <VisitedTab userId={view.id} /> : null}
       {tab === 'saved' && view.is_me ? <SavedTab /> : null}

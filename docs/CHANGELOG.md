@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Profil: "Ne paylaşmak istersin?" kutusu kapalıyken tek satırlık ince alan, dokununca açılır (Vazgeç ile kapanır); profil sekmeleri büyük etiketler yerine altı çizili ince sekme çubuğu (proje sahibi isteği 2026-12-02).
+
 - Profil sekmesi: işlemler simge satırı oldu (Düzenle · Yolculuklar · Konum · Öneriler · Yönetim); takip istekleri varsa altında küçük düğme (proje sahibi seçimi 2026-12-02).
 
 - Profil sekmesi: tam genişlikteki düğmeler yerine yan yana dizilen küçük düğmeler (proje sahibi isteği 2026-12-02).
