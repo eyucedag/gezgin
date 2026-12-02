@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Görsel tutarlılık: kişi listeleri (Sosyal araması, takipçiler, istekler, engellenenler) Mesajlar listesiyle aynı satır yüksekliği ve ayırıcı çizgiyi kullanıyor; fotoğraf görüntüleyici zemini her yerde aynı.
+
 ### Aşama 5c — Telefon bildirimleri (2026-12-02)
 - `expo-notifications` eklendi (Expo paketi, ücretsiz). Gönderim Expo Push servisiyle (ücretsiz).
 - Akış: bildirim satırı ya da yeni mesaj → `push_outbox` → `pg_net` → `push` Edge Function (Vault'taki ortak gizli anahtar) → tercih kontrolü → Türkçe metin → Expo Push. Kayıtsız (DeviceNotRegistered) jetonlar silinir.

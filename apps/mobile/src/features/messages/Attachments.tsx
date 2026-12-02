@@ -25,7 +25,7 @@ export function PhotoAttachment({ uri, width, height }: { uri: string | null; wi
       </Pressable>
       {uri ? (
         <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-          <Pressable accessibilityRole="button" accessibilityLabel={tr('chat.closePhoto')} onPress={() => setOpen(false)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.92)', justifyContent: 'center' }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('chat.closePhoto')} onPress={() => setOpen(false)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.95)', justifyContent: 'center' }}>
             <Image source={{ uri }} style={{ width: '100%', height: '80%' }} contentFit="contain" />
           </Pressable>
         </Modal>
