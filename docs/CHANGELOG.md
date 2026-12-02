@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Düzeltme: Bazı emojiler (❤️ ☀️ ⚠️ ▶️ ™️ …) koyu/açık modda yazı rengine boyanıyordu; sebebi uygulama yazı tipinin (Inter) bu karakterlerin tek renkli hâllerini içermesi. Emojiler artık telefonun renkli emoji yazı tipiyle çiziliyor: tüm `Text` bileşenlerinde ve çok satırlı metin kutularında (paylaşım, yorum). `src/lib/emoji.ts`, 5 test.
+
 - Düzeltme: Profil düzenlemede kapak (ve profil) fotoğrafı kaydediliyordu ama profil sekmesi önbellekteki eski görünümü gösterdiği için kaydedilmemiş gibi görünüyordu. Kayıttan sonra profil görünümü ve paylaşım kartları yenileniyor.
 - Kaydedilmemiş değişiklik sorusu: Kaydetme düğmesi olan sayfalardan (profil düzenleme, yer ekleme/önerme/düzeltme, rota düzenleme, paylaşım düzenleme, değerlendirme, hatalı bilgi bildirimi, geri bildirim) değişiklik yapıp çıkarken "Kaydet / Kaydetme / Sayfada kal" soruluyor (`useUnsavedChanges`, 4 test).
 
