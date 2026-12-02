@@ -219,6 +219,13 @@
     "joined": "{{date}} tarihinde katıldı",
     "noBio": "Henüz bir şey yazılmamış.",
     "editButton": "Profili düzenle",
+    "quick": {
+      "edit": "Düzenle",
+      "journeys": "Yolculuklar",
+      "sharing": "Konum",
+      "submissions": "Öneriler",
+      "admin": "Yönetim"
+    },
     "settingsButton": "Ayarlar",
     "submissionsButton": "Önerilerim",
     "adminButton": "Yönetim paneli",

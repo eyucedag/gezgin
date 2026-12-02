@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Profil sekmesi: işlemler simge satırı oldu (Düzenle · Yolculuklar · Konum · Öneriler · Yönetim); takip istekleri varsa altında küçük düğme (proje sahibi seçimi 2026-12-02).
+
 - Profil sekmesi: tam genişlikteki düğmeler yerine yan yana dizilen küçük düğmeler (proje sahibi isteği 2026-12-02).
 
 - Tema: "Sakin doğa" — yumuşatılmış palet (kâğıt tonlu yüzeyler, adaçayına yakın yeşil, koyu modda sıcak koyu gri). Proje sahibi onayı 2026-12-02; beğenilmezse bu commit geri alınır. Kontrast testleri geçti.

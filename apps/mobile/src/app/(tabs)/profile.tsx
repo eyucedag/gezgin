@@ -1,7 +1,8 @@
+import { Footprints, Lightbulb, MapPinned, Pencil, ShieldCheck, type LucideIcon } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
-import { Button, ErrorState, LoadingState, Screen } from '../../components/ui';
+import { Pressable, View } from 'react-native';
+import { Button, ErrorState, LoadingState, Screen, Text } from '../../components/ui';
 import { useIsAdmin } from '../../features/places/api';
 import { useMyProfile } from '../../features/profile/api';
 import { useFollowRequests, useProfileView } from '../../features/social/api';
@@ -25,16 +26,30 @@ export default function ProfileTab() {
   return (
     <Screen edges={[]}>
       <ProfileHeader view={view.data} />
-      {/* Compact action buttons that wrap, instead of full-width rows. */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
-        <Button label={tr('profile.editButton')} variant="secondary" fullWidth={false} onPress={() => router.push('/profile-edit')} />
-        {pending > 0 ? <Button label={tr('profile.requests.button', { count: pending })} fullWidth={false} onPress={() => router.push('/follow-requests')} /> : null}
-        <Button label={tr('journeys.historyTitle')} variant="secondary" fullWidth={false} onPress={() => router.push('/journeys')} />
-        <Button label={tr('sharing.title')} variant="secondary" fullWidth={false} onPress={() => router.push('/location-sharing')} />
-        <Button label={tr('profile.submissionsButton')} variant="secondary" fullWidth={false} onPress={() => router.push('/submissions')} />
-        {isAdmin ? <Button label={tr('profile.adminButton')} variant="secondary" fullWidth={false} onPress={() => router.push('/admin')} /> : null}
+      <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+        <QuickAction icon={Pencil} label={tr('profile.quick.edit')} onPress={() => router.push('/profile-edit')} />
+        <QuickAction icon={Footprints} label={tr('profile.quick.journeys')} onPress={() => router.push('/journeys')} />
+        <QuickAction icon={MapPinned} label={tr('profile.quick.sharing')} onPress={() => router.push('/location-sharing')} />
+        <QuickAction icon={Lightbulb} label={tr('profile.quick.submissions')} onPress={() => router.push('/submissions')} />
+        {isAdmin ? <QuickAction icon={ShieldCheck} label={tr('profile.quick.admin')} onPress={() => router.push('/admin')} /> : null}
       </View>
+      {pending > 0 ? <Button label={tr('profile.requests.button', { count: pending })} fullWidth={false} onPress={() => router.push('/follow-requests')} /> : null}
       <ProfileTabs view={view.data} />
     </Screen>
+  );
+}
+
+/** Round icon with a short label underneath (profile quick actions). */
+function QuickAction({ icon: Icon, label, onPress }: { icon: LucideIcon; label: string; onPress: () => void }) {
+  const t = useTheme();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => ({ alignItems: 'center', gap: 4, minWidth: 60, opacity: pressed ? 0.6 : 1 })}>
+      <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border }}>
+        <Icon size={20} color={t.colors.primary} />
+      </View>
+      <Text variant="caption" tone="secondary" numberOfLines={1}>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
