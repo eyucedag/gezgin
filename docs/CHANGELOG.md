@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Paylaşım kutusu (açık hâl) toparlandı: başlık "Yeni paylaşım", soru yazı alanının içinde; fotoğraf / video / blog tek satırda simge, Vazgeç ve Paylaş sağda küçük düğmeler.
+
 - Klavyeyi kapatma düğmesi yalnızca aşağı ok simgesi (yazısız, küçük; proje sahibi isteği).
 
 - Sade düzen (proje sahibi isteği 2026-12-02): başka profilde "Takip et" + "Mesaj gönder" yan yana, "Engelle" sağ üst ••• menüsünde; yer kartında Rota ve Gönder simge satırına katıldı (tam genişlik düğmeler kalktı); rota ayrıntısında Düzenle/Sil, yolculuk ayrıntısında İzi sil/Yolculuğu sil ••• menüsünde; Mesaj istekleri, Hata bildir ve Engellenenler düğmeleri küçültüldü. Ortak `MoreMenu` bileşeni.

@@ -1077,6 +1077,7 @@
   },
   "posts": {
     "placeholder": "Ne paylaşmak istersin?",
+    "composeLabel": "Yeni paylaşım",
     "blogBody": "Yazın",
     "title": "Başlık",
     "asBlog": "Blog yazısı olarak paylaş (başlıklı, uzun)",

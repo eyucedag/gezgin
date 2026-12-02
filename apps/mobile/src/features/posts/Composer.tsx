@@ -1,9 +1,9 @@
 import { Image } from 'expo-image';
-import { X } from 'lucide-react-native';
+import { Clapperboard, FileText, ImagePlus, X, type LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { Button, Checkbox, InlineMessage, Text, TextField } from '../../components/ui';
+import { Button, InlineMessage, Text, TextField } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { PhotoPermissionError, PhotoTooLargeError, pickImageAsset, type PickedAsset } from '../media/pickImage';
@@ -128,7 +128,8 @@ export function Composer() {
         <TextField label={tr('posts.title')} value={title} onChangeText={setTitle} maxLength={POST_LIMITS.titleMax} />
       ) : null}
       <MentionInput
-        label={tr(isBlog ? 'posts.blogBody' : 'posts.placeholder')}
+        label={tr(isBlog ? 'posts.blogBody' : 'posts.composeLabel')}
+        placeholder={isBlog ? undefined : tr('posts.placeholder')}
         value={body}
         onChangeText={setBody}
         onFocus={() => setOpen(true)}
@@ -159,32 +160,27 @@ export function Composer() {
           <Button label={tr('posts.removeVideo')} variant="ghost" fullWidth={false} onPress={() => setVideo(null)} />
         </View>
       ) : null}
-      {open || photos.length > 0 || body.length > 0 || video ? (
-        <>
-          <Checkbox label={tr('posts.asBlog')} checked={isBlog} onChange={setIsBlog} />
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
-            {!video && photos.length < POST_LIMITS.photosMax ? (
-              <Button label={tr('posts.addPhoto')} variant="secondary" fullWidth={false} onPress={() => void addPhoto()} />
-            ) : null}
-            {!video && photos.length === 0 ? (
-              <Button label={tr('posts.addVideo')} variant="secondary" fullWidth={false} onPress={() => void addVideo()} />
-            ) : null}
-          </View>
-          <Button label={tr('posts.share')} loading={create.isPending} onPress={share} />
-          {body.length === 0 && photos.length === 0 && !video ? (
-            <Button
-              label={tr('common.cancel')}
-              variant="ghost"
-              onPress={() => {
-                setIsBlog(false);
-                setTitle('');
-                setError(null);
-                setOpen(false);
-              }}
-            />
-          ) : null}
-        </>
-      ) : null}
+      {/* One toolbar: photo / video / blog on the left, cancel + share on the right. */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs }}>
+        {!video && photos.length < POST_LIMITS.photosMax ? <Tool icon={ImagePlus} label={tr('posts.addPhoto')} onPress={() => void addPhoto()} /> : null}
+        {!video && photos.length === 0 ? <Tool icon={Clapperboard} label={tr('posts.addVideo')} onPress={() => void addVideo()} /> : null}
+        <Tool icon={FileText} label={tr('posts.asBlog')} active={isBlog} onPress={() => setIsBlog((v) => !v)} />
+        <View style={{ flex: 1 }} />
+        {body.length === 0 && photos.length === 0 && !video ? (
+          <Button
+            label={tr('common.cancel')}
+            variant="ghost"
+            fullWidth={false}
+            onPress={() => {
+              setIsBlog(false);
+              setTitle('');
+              setError(null);
+              setOpen(false);
+            }}
+          />
+        ) : null}
+        <Button label={tr('posts.share')} fullWidth={false} loading={create.isPending} onPress={share} />
+      </View>
       {video ? (
         <Text variant="caption" tone="secondary">
           {tr('posts.videoReviewNote')}
@@ -193,5 +189,29 @@ export function Composer() {
       {error ? <InlineMessage tone="danger" text={tr(error)} /> : null}
       {notice ? <InlineMessage tone="success" text={tr(notice)} /> : null}
     </View>
+  );
+}
+
+function Tool({ icon: Icon, label, active, onPress }: { icon: LucideIcon; label: string; active?: boolean; onPress: () => void }) {
+  const t = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={active === undefined ? undefined : { selected: active }}
+      onPress={onPress}
+      hitSlop={4}
+      style={({ pressed }) => ({
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: active ? t.colors.primary : 'transparent',
+        opacity: pressed ? 0.6 : 1,
+      })}
+    >
+      <Icon size={22} color={active ? t.colors.textOnPrimary : t.colors.primary} />
+    </Pressable>
   );
 }
