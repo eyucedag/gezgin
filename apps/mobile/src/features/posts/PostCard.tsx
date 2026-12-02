@@ -1,0 +1,148 @@
+import { Image } from 'expo-image';
+import { router } from 'expo-router';
+import { MessageCircle, MoreHorizontal } from 'lucide-react-native';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActionSheetIOS, Alert, Modal, Platform, Pressable, View } from 'react-native';
+import { Avatar, InlineMessage, Text } from '../../components/ui';
+import { errorKey } from '../../lib/errors';
+import { useTheme } from '../../theme';
+import { useIsAdmin } from '../places/api';
+import { avatarPublicUrl } from '../profile/api';
+import { useDeletePost, useMediaUrls, useSetPostStatus, type Post } from './api';
+
+export const useDateTime = () => {
+  const { i18n } = useTranslation();
+  return new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+};
+
+/** Photo grid with a full-screen viewer. */
+export function PostPhotos({ post }: { post: Post }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const urls = useMediaUrls(post.media.flatMap((m) => [m.thumb_path, m.storage_path]));
+  const [open, setOpen] = useState<string | null>(null);
+  if (post.media.length === 0) return null;
+  const single = post.media.length === 1;
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
+      {post.media.map((m, i) => {
+        const thumb = urls.data?.[single ? m.storage_path : m.thumb_path];
+        return (
+          <Pressable
+            key={m.id}
+            accessibilityRole="imagebutton"
+            accessibilityLabel={tr('posts.photoN', { n: i + 1 })}
+            onPress={() => setOpen(urls.data?.[m.storage_path] ?? null)}
+            style={single ? { width: '100%', aspectRatio: Math.max(0.6, Math.min(2, m.width / m.height)) } : { width: '32.5%', aspectRatio: 1 }}
+          >
+            {thumb ? (
+              <Image source={{ uri: thumb }} style={{ flex: 1, borderRadius: t.radius.button }} contentFit="cover" />
+            ) : (
+              <View style={{ flex: 1, borderRadius: t.radius.button, backgroundColor: t.colors.surfaceMuted }} />
+            )}
+          </Pressable>
+        );
+      })}
+      <Modal visible={open !== null} transparent animationType="fade" onRequestClose={() => setOpen(null)}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tr('common.close')} onPress={() => setOpen(null)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.95)', justifyContent: 'center' }}>
+          {open ? <Image source={{ uri: open }} style={{ width: '100%', height: '80%' }} contentFit="contain" /> : null}
+        </Pressable>
+      </Modal>
+    </View>
+  );
+}
+
+/** Author line + owner / admin menu (edit, delete, hide). */
+export function PostHeader({ post }: { post: Post }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const fmt = useDateTime();
+  const isAdmin = useIsAdmin();
+  const del = useDeletePost();
+  const setStatus = useSetPostStatus();
+  const confirmDelete = () =>
+    Alert.alert(tr('posts.deleteConfirm'), undefined, [
+      { text: tr('common.cancel'), style: 'cancel' },
+      { text: tr('posts.delete'), style: 'destructive', onPress: () => del.mutate(post.id) },
+    ]);
+  const actions: { label: string; destructive?: boolean; run: () => void }[] = [
+    ...(post.is_mine
+      ? [
+          { label: tr('posts.edit'), run: () => router.push({ pathname: '/post-edit', params: { id: post.id } }) },
+          { label: tr('posts.delete'), destructive: true, run: confirmDelete },
+        ]
+      : []),
+    ...(isAdmin && !post.is_mine
+      ? [{ label: post.status === 'hidden' ? tr('posts.unhide') : tr('posts.hide'), destructive: post.status !== 'hidden', run: () => setStatus.mutate({ id: post.id, status: post.status === 'hidden' ? 'published' : 'hidden' }) }]
+      : []),
+  ];
+  const openMenu = () => {
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        { options: [...actions.map((a) => a.label), tr('common.cancel')], cancelButtonIndex: actions.length, destructiveButtonIndex: actions.findIndex((a) => a.destructive) },
+        (i) => actions[i]?.run(),
+      );
+    } else {
+      Alert.alert(tr('posts.menu'), undefined, [...actions.map((a) => ({ text: a.label, style: a.destructive ? ('destructive' as const) : ('default' as const), onPress: a.run })), { text: tr('common.cancel'), style: 'cancel' as const }]);
+    }
+  };
+  const error = del.error ?? setStatus.error;
+  return (
+    <View style={{ gap: t.spacing.xxs }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push({ pathname: '/u/[username]', params: { username: post.author_username } })}
+          style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}
+        >
+          <Avatar uri={avatarPublicUrl(post.author_avatar)} name={post.author_name} size={40} />
+          <View style={{ flex: 1 }}>
+            <Text variant="bodyStrong" numberOfLines={1}>
+              {post.author_name}
+            </Text>
+            <Text variant="caption" tone="secondary">
+              {fmt.format(new Date(post.created_at))}
+              {post.edited_at ? ` · ${tr('posts.edited')}` : ''}
+            </Text>
+          </View>
+        </Pressable>
+        {actions.length > 0 ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('posts.menu')} onPress={openMenu} hitSlop={8} style={{ padding: t.spacing.xs }}>
+            <MoreHorizontal size={22} color={t.colors.textSecondary} />
+          </Pressable>
+        ) : null}
+      </View>
+      {post.status === 'hidden' ? <InlineMessage tone="danger" text={tr('posts.hiddenNote')} /> : null}
+      {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
+    </View>
+  );
+}
+
+/** Post in a list: blogs show the title and a short excerpt; tap opens the post with comments. */
+export function PostCard({ post }: { post: Post }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const open = () => router.push({ pathname: '/post/[id]', params: { id: post.id } });
+  return (
+    <View style={{ gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border }}>
+      <PostHeader post={post} />
+      <Pressable accessibilityRole="button" onPress={open} style={{ gap: t.spacing.xs }}>
+        {post.title ? (
+          <>
+            <Text variant="label" tone="brand">
+              {tr('posts.blogBadge')}
+            </Text>
+            <Text variant="heading">{post.title}</Text>
+          </>
+        ) : null}
+        {post.body ? <Text numberOfLines={post.title ? 4 : 12}>{post.body}</Text> : null}
+      </Pressable>
+      <PostPhotos post={post} />
+      <Pressable accessibilityRole="button" onPress={open} style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs, minHeight: t.minTouchTarget }}>
+        <MessageCircle size={18} color={t.colors.textSecondary} />
+        <Text tone="secondary">{post.comment_count > 0 ? tr('posts.comments', { count: post.comment_count }) : tr('posts.writeComment')}</Text>
+      </Pressable>
+    </View>
+  );
+}

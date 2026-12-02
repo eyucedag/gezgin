@@ -4,6 +4,7 @@ import { Alert, View } from 'react-native';
 import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
 import { useProfileView, useSocialAction, type ProfileView } from '../../features/social/api';
 import { ProfileHeader } from '../../features/social/ProfileHeader';
+import { ProfileTabs } from '../../features/social/ProfileTabs';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 
@@ -26,6 +27,7 @@ export default function UserProfile() {
       <Stack.Screen options={{ title: `@${view.data.username}` }} />
       <ProfileHeader view={view.data} />
       <Actions view={view.data} />
+      <ProfileTabs view={view.data} />
     </Screen>
   );
 }

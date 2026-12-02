@@ -102,6 +102,8 @@ function RootNavigator() {
         <Stack.Screen name="tools" options={{ title: tr('tools.title') }} />
         <Stack.Screen name="u/[username]" options={{ title: '' }} />
         <Stack.Screen name="people" options={{ title: '' }} />
+        <Stack.Screen name="post/[id]" options={{ title: '' }} />
+        <Stack.Screen name="post-edit" options={{ title: tr('posts.editTitle'), presentation: 'modal' }} />
         <Stack.Screen name="follow-requests" options={{ title: tr('profile.requests.title') }} />
         <Stack.Screen name="blocked" options={{ title: tr('profile.blockedTitle') }} />
         <Stack.Screen name="weather" options={{ title: tr('weather.title') }} />

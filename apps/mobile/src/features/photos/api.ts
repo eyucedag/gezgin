@@ -89,10 +89,13 @@ export type NewPlacePhoto = {
  * Uploads photos for a place that is being added (before the place / suggestion exists). Returns the JSON the
  * `admin_add_place` / `suggest_place` RPCs expect, plus a cleanup that removes the files if the RPC fails.
  */
-export async function uploadNewPlacePhotos(userId: string, assets: PickedAsset[]): Promise<{ photos: NewPlacePhoto[]; cleanup: () => Promise<void> }> {
+export const uploadNewPlacePhotos = (userId: string, assets: PickedAsset[]) => uploadPhotoSet(BUCKET, userId, assets);
+
+/** Resizes (full + thumbnail, EXIF removed) and uploads photos to `<bucket>/<userId>/`; cleanup removes them again. */
+export async function uploadPhotoSet(bucket: string, userId: string, assets: PickedAsset[]): Promise<{ photos: NewPlacePhoto[]; cleanup: () => Promise<void> }> {
   const uploaded: string[] = [];
   const cleanup = async () => {
-    if (uploaded.length > 0) await requireSupabase().storage.from(BUCKET).remove(uploaded);
+    if (uploaded.length > 0) await requireSupabase().storage.from(bucket).remove(uploaded);
   };
   try {
     const photos: NewPlacePhoto[] = [];
@@ -100,9 +103,9 @@ export async function uploadNewPlacePhotos(userId: string, assets: PickedAsset[]
       const id = randomUUID();
       const full = await prepareImage(asset, PHOTO_FULL_PX, 0.8);
       const thumb = await prepareImage(asset, PHOTO_THUMB_PX, 0.7);
-      const fullPath = await uploadJpeg(BUCKET, userId, full.uri, PHOTO_MAX_BYTES, id);
+      const fullPath = await uploadJpeg(bucket, userId, full.uri, PHOTO_MAX_BYTES, id);
       uploaded.push(fullPath);
-      const thumbPath = await uploadJpeg(BUCKET, userId, thumb.uri, PHOTO_MAX_BYTES, `${id}_t`);
+      const thumbPath = await uploadJpeg(bucket, userId, thumb.uri, PHOTO_MAX_BYTES, `${id}_t`);
       uploaded.push(thumbPath);
       photos.push({ storage_path: fullPath, thumb_path: thumbPath, width: full.width, height: full.height });
     }

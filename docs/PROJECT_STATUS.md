@@ -35,6 +35,29 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
 - **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
 
+### Parça B2 — Paylaşım kutusu, yorumlar, profil sekmeleri: kod tamamlandı, cihaz testi bekleniyor
+- **Veritabanı** (migration 0013):
+  - Tablolar `posts`, `post_media`, `post_comments`; özel `post-media` bucket'ı (imzalı bağlantı; okuma izni gönderiyi görebilme kuralına bağlı).
+  - Yazma RPC'leri: `create_post`, `edit_post`, `delete_post`, `delete_post_photo`, `add_comment`, `edit_comment`, `delete_comment`, `admin_set_post_status`.
+  - Okuma RPC'leri: `profile_posts` (sayfalı), `post_detail`, `post_comment_list`, `profile_visited_places`.
+  - Tablolara doğrudan erişim yok.
+- **Kurallar:**
+  - Gönderiler profil gizliliğine ve engellere uyar.
+  - Kısa gönderi en fazla 2.000 karakter; başlıklı blog en fazla 20.000. En fazla 5 fotoğraf, yalnızca kendi klasöründen.
+  - Günde en fazla 30 gönderi, 100 yorum.
+  - Yorumu yazan düzenler; yazan, gönderi sahibi ve yönetici siler. Gönderi sahibine yorum bildirimi gider.
+  - Yönetici gönderiyi gizleyip yeniden yayınlayabilir (denetim kaydına yazılır).
+  - Fotoğraflar önceden onaylanmıyor (onay kararı yalnızca video için).
+- **Uygulama:**
+  - Tek paylaşım kutusu: metin, fotoğraf, "blog yazısı olarak paylaş" seçeneği ve başlık.
+  - Gönderi kartı: blog rozeti, fotoğraf ızgarası, tam ekran fotoğraf, yorum sayısı, sahip / yönetici menüsü.
+  - Gönderi ekranı: yorum yazma, düzenleme, silme. Gönderi düzenleme: metin, başlık, tek tek fotoğraf silme.
+  - Profil sekmeleri: Gönderiler / Gidilen yerler / Kaydedilenler (yalnızca sahibine) / Hakkımda; hem kendi profilinde hem başkasınınkinde.
+- **Karar notu:** Gidilen yerler, profili görebilen herkese açık; kaydedilenler yalnızca sahibine.
+- **Testler:**
+  - Yapılanlar: veritabanı 201/201 (yeni 25 test), uygulama 75/75, paylaşılan 27/27, web 3/3; typecheck ve lint temiz; Android paketleme başarılı.
+  - Yapılmadı: telefonda test (fotoğraf yükleme ve imzalı bağlantılar özellikle cihazda doğrulanmalı).
+
 ### Parça B1 — Sosyal profil temeli: kod tamamlandı, cihaz testi bekleniyor
 Parça A'nın cihaz testleri proje sahibinin isteğiyle sonraya bırakıldı (2026-12-02).
 - **Veritabanı** (migration 0012):

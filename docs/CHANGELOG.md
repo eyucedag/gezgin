@@ -4,6 +4,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Parça B2 — Paylaşımlar ve yorumlar (2026-12-02)
+#### Eklendi
+- Tek paylaşım kutusu (metin, fotoğraf, blog), gönderi ekranı, yorumlar (düzenle / sil), gönderi düzenleme
+- Profil sekmeleri: Gönderiler, Gidilen yerler, Kaydedilenler, Hakkımda
+- Yönetici: gönderi gizleme / yeniden yayınlama
+- Migration 0013 (`posts`, `post_media`, `post_comments`, `post-media` bucket'ı) ve 25 pgTAP testi
+
 ### Parça B1 — Sosyal profil temeli (2026-12-02)
 #### Eklendi
 - Şehir, yaş (doğum tarihinden), kapak, profil rengi, çevrimiçi ibaresi, herkese açık / gizli profil

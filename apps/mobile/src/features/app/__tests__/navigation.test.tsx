@@ -117,6 +117,8 @@ const routes = {
   tools: stub('tools'),
   'u/[username]': stub('user'),
   people: stub('people'),
+  'post/[id]': stub('post'),
+  'post-edit': stub('post-edit'),
   'follow-requests': stub('follow-requests'),
   blocked: stub('blocked'),
   weather: stub('weather'),

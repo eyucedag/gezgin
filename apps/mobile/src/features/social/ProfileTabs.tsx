@@ -1,0 +1,157 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Pressable, View } from 'react-native';
+import { Button, Chip, InlineMessage, Text } from '../../components/ui';
+import { errorKey } from '../../lib/errors';
+import { useTheme } from '../../theme';
+import { PLACE_FOCUS_ZOOM, useMapFocus } from '../map/focusStore';
+import { categoryColor } from '../map/markers';
+import { CatalogIcon } from '../places/CatalogIcon';
+import { useMyPlaces } from '../places/interactions';
+import { Composer } from '../posts/Composer';
+import { PostCard } from '../posts/PostCard';
+import { useProfilePosts, useProfileVisitedPlaces } from '../posts/api';
+import type { ProfileView } from './api';
+
+type Tab = 'posts' | 'visited' | 'saved' | 'about';
+
+/** Profile tabs: posts (with the share box on my own profile), visited places, saved places (mine only), about. */
+export function ProfileTabs({ view }: { view: ProfileView }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const [tab, setTab] = useState<Tab>('posts');
+  if (!view.can_see) return null;
+  const tabs: Tab[] = view.is_me ? ['posts', 'visited', 'saved', 'about'] : ['posts', 'visited', 'about'];
+  return (
+    <View style={{ gap: t.spacing.md }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }} accessibilityRole="tablist">
+        {tabs.map((k) => (
+          <Chip key={k} label={tr(`profile.tabs.${k}`)} selected={tab === k} onToggle={() => setTab(k)} />
+        ))}
+      </View>
+      {tab === 'posts' ? <PostsTab view={view} /> : null}
+      {tab === 'visited' ? <VisitedTab userId={view.id} /> : null}
+      {tab === 'saved' && view.is_me ? <SavedTab /> : null}
+      {tab === 'about' ? <AboutTab view={view} /> : null}
+    </View>
+  );
+}
+
+function PostsTab({ view }: { view: ProfileView }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const posts = useProfilePosts(view.id);
+  const all = posts.data?.pages.flat() ?? [];
+  return (
+    <View style={{ gap: t.spacing.sm }}>
+      {view.is_me ? <Composer /> : null}
+      {posts.isPending ? <ActivityIndicator color={t.colors.primary} /> : null}
+      {posts.isError ? <InlineMessage tone="danger" text={tr(errorKey(posts.error))} /> : null}
+      {posts.isSuccess && all.length === 0 ? <Text tone="secondary">{tr(view.is_me ? 'posts.emptyMine' : 'posts.empty')}</Text> : null}
+      {all.map((p) => (
+        <PostCard key={p.id} post={p} />
+      ))}
+      {posts.hasNextPage ? (
+        <Button label={tr('posts.more')} variant="ghost" loading={posts.isFetchingNextPage} onPress={() => void posts.fetchNextPage()} />
+      ) : null}
+    </View>
+  );
+}
+
+function PlaceRows({ items }: { items: { id: string; name: string; category: string; subcategory: string; lng: number; lat: number }[] }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const focus = useMapFocus((s) => s.focus);
+  return (
+    <View style={{ gap: t.spacing.xs }}>
+      {items.map((p) => (
+        <Pressable
+          key={p.id}
+          accessibilityRole="button"
+          accessibilityHint={tr('myPlaces.openOnMap')}
+          onPress={() => {
+            focus({ center: [p.lng, p.lat], zoom: PLACE_FOCUS_ZOOM, placeId: p.id });
+            router.navigate('/');
+          }}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 52 }}
+        >
+          <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: categoryColor(p.category), alignItems: 'center', justifyContent: 'center' }}>
+            <CatalogIcon subcategory={p.subcategory} size={16} color="#FFFFFF" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text variant="bodyStrong" numberOfLines={1}>
+              {p.name}
+            </Text>
+            <Text variant="caption" tone="secondary">
+              {tr(`subcategories.${p.subcategory}`)}
+            </Text>
+          </View>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+function VisitedTab({ userId }: { userId: string }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const list = useProfileVisitedPlaces(userId);
+  if (list.isPending) return <ActivityIndicator color={t.colors.primary} />;
+  if (list.isError) return <InlineMessage tone="danger" text={tr(errorKey(list.error))} />;
+  if (list.data.length === 0) return <Text tone="secondary">{tr('myPlaces.visitedEmpty')}</Text>;
+  return <PlaceRows items={list.data} />;
+}
+
+function SavedTab() {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const list = useMyPlaces('saved');
+  if (list.isPending) return <ActivityIndicator color={t.colors.primary} />;
+  if (list.isError) return <InlineMessage tone="danger" text={tr(errorKey(list.error))} />;
+  if (list.data.length === 0) return <Text tone="secondary">{tr('myPlaces.savedEmpty')}</Text>;
+  return (
+    <View style={{ gap: t.spacing.xs }}>
+      <Text variant="caption" tone="secondary">
+        {tr('profile.savedPrivate')}
+      </Text>
+      <PlaceRows items={list.data} />
+    </View>
+  );
+}
+
+function Tags({ title, items }: { title: string; items: string[] }) {
+  const t = useTheme();
+  if (items.length === 0) return null;
+  return (
+    <View style={{ gap: t.spacing.xs }}>
+      <Text variant="label" tone="secondary">
+        {title}
+      </Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
+        {items.map((label) => (
+          <View key={label} style={{ borderRadius: t.radius.chip, borderWidth: 1, borderColor: t.colors.border, paddingHorizontal: t.spacing.sm, paddingVertical: t.spacing.xxs }}>
+            <Text variant="caption">{label}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+function AboutTab({ view }: { view: ProfileView }) {
+  const t = useTheme();
+  const { t: tr, i18n } = useTranslation();
+  const joined = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { month: 'long', year: 'numeric' }).format(new Date(view.created_at));
+  return (
+    <View style={{ gap: t.spacing.md }}>
+      <Text tone={view.bio ? 'primary' : 'secondary'}>{view.bio || tr('profile.noBio')}</Text>
+      <Tags title={tr('profile.fields.travelStyles')} items={(view.travel_styles ?? []).map((s) => tr(`travelStyles.${s}`))} />
+      <Tags title={tr('profile.fields.languages')} items={(view.languages ?? []).map((s) => tr(`languages.${s}`))} />
+      <Tags title={tr('profile.fields.interests')} items={(view.interests ?? []).map((s) => tr(`interests.${s}`))} />
+      <Text variant="caption" tone="secondary">
+        {tr('profile.joined', { date: joined })}
+      </Text>
+    </View>
+  );
+}

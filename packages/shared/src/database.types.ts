@@ -673,6 +673,143 @@ export type Database = {
           },
         ]
       }
+      post_comments: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          edited_at: string | null
+          id: string
+          post_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          edited_at?: string | null
+          id?: string
+          post_id: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          edited_at?: string | null
+          id?: string
+          post_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_comments_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "post_comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      post_media: {
+        Row: {
+          created_at: string
+          height: number
+          id: string
+          kind: string
+          owner_id: string
+          post_id: string
+          sort: number
+          storage_path: string
+          thumb_path: string
+          width: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          height: number
+          id?: string
+          kind?: string
+          owner_id: string
+          post_id: string
+          sort?: number
+          storage_path: string
+          thumb_path: string
+          width: number
+        }
+        Update: {
+          created_at?: string
+          height?: number
+          id?: string
+          kind?: string
+          owner_id?: string
+          post_id?: string
+          sort?: number
+          storage_path?: string
+          thumb_path?: string
+          width?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_media_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "post_media_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      posts: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          edited_at: string | null
+          id: string
+          status: string
+          title: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          body?: string
+          created_at?: string
+          edited_at?: string | null
+          id?: string
+          status?: string
+          title?: string | null
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          edited_at?: string | null
+          id?: string
+          status?: string
+          title?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "posts_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profile_names: {
         Row: {
           first_name: string
@@ -955,6 +1092,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_comment: { Args: { p_body: string; p_post: string }; Returns: string }
       admin_add_place: {
         Args: {
           p_attributes?: Json
@@ -1012,6 +1150,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_set_post_status: {
+        Args: { p_post: string; p_status: string }
+        Returns: undefined
+      }
       admin_usernames: {
         Args: { p_ids: string[] }
         Returns: {
@@ -1027,7 +1169,22 @@ export type Database = {
         Returns: undefined
       }
       block_user: { Args: { p_target: string }; Returns: undefined }
+      create_post: {
+        Args: { p_body: string; p_photos?: Json; p_title?: string }
+        Returns: string
+      }
+      delete_comment: { Args: { p_comment: string }; Returns: undefined }
       delete_my_review: { Args: { p_place_id: string }; Returns: undefined }
+      delete_post: { Args: { p_post: string }; Returns: string[] }
+      delete_post_photo: { Args: { p_media: string }; Returns: string[] }
+      edit_comment: {
+        Args: { p_body: string; p_comment: string }
+        Returns: undefined
+      }
+      edit_post: {
+        Args: { p_body: string; p_post: string; p_title?: string }
+        Returns: undefined
+      }
       find_duplicate_candidates: {
         Args: {
           p_lat: number
@@ -1129,6 +1286,38 @@ export type Database = {
           subcategory: string
         }[]
       }
+      post_comment_list: {
+        Args: { p_post: string }
+        Returns: {
+          author_avatar: string
+          author_name: string
+          author_username: string
+          body: string
+          can_delete: boolean
+          created_at: string
+          edited_at: string
+          id: string
+          is_mine: boolean
+        }[]
+      }
+      post_detail: {
+        Args: { p_post: string }
+        Returns: {
+          author_avatar: string
+          author_id: string
+          author_name: string
+          author_username: string
+          body: string
+          comment_count: number
+          created_at: string
+          edited_at: string
+          id: string
+          is_mine: boolean
+          media: Json
+          status: string
+          title: string
+        }[]
+      }
       profile_people: {
         Args: { p_kind: string; p_user: string }
         Returns: {
@@ -1137,6 +1326,24 @@ export type Database = {
           id: string
           is_private: boolean
           username: string
+        }[]
+      }
+      profile_posts: {
+        Args: { p_before?: string; p_limit?: number; p_user: string }
+        Returns: {
+          author_avatar: string
+          author_id: string
+          author_name: string
+          author_username: string
+          body: string
+          comment_count: number
+          created_at: string
+          edited_at: string
+          id: string
+          is_mine: boolean
+          media: Json
+          status: string
+          title: string
         }[]
       }
       profile_view: {
@@ -1165,6 +1372,18 @@ export type Database = {
           online: boolean
           travel_styles: string[]
           username: string
+        }[]
+      }
+      profile_visited_places: {
+        Args: { p_user: string }
+        Returns: {
+          category: string
+          id: string
+          lat: number
+          lng: number
+          name: string
+          subcategory: string
+          visited_on: string
         }[]
       }
       record_consent: {
@@ -1325,6 +1544,7 @@ export type Database = {
         | "new_follower"
         | "follow_request"
         | "follow_accepted"
+        | "new_comment"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
@@ -1525,6 +1745,7 @@ export const Constants = {
         "new_follower",
         "follow_request",
         "follow_accepted",
+        "new_comment",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

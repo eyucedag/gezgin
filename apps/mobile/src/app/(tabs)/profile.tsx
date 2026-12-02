@@ -6,6 +6,7 @@ import { useIsAdmin } from '../../features/places/api';
 import { useMyProfile } from '../../features/profile/api';
 import { useFollowRequests, useProfileView } from '../../features/social/api';
 import { ProfileHeader } from '../../features/social/ProfileHeader';
+import { ProfileTabs } from '../../features/social/ProfileTabs';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 
@@ -27,11 +28,10 @@ export default function ProfileTab() {
       <View style={{ gap: t.spacing.sm }}>
         <Button label={tr('profile.editButton')} variant="secondary" onPress={() => router.push('/profile-edit')} />
         {pending > 0 ? <Button label={tr('profile.requests.button', { count: pending })} onPress={() => router.push('/follow-requests')} /> : null}
-        <Button label={tr('myPlaces.saved')} variant="secondary" onPress={() => router.push({ pathname: '/my-places', params: { kind: 'saved' } })} />
-        <Button label={tr('myPlaces.visited')} variant="secondary" onPress={() => router.push({ pathname: '/my-places', params: { kind: 'visited' } })} />
         <Button label={tr('profile.submissionsButton')} variant="secondary" onPress={() => router.push('/submissions')} />
         {isAdmin ? <Button label={tr('profile.adminButton')} onPress={() => router.push('/admin')} /> : null}
       </View>
+      <ProfileTabs view={view.data} />
     </Screen>
   );
 }

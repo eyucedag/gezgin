@@ -55,6 +55,7 @@ export function notificationParams(n: NotificationRow): Record<string, string> {
     photoId: str(d.photo_id),
     reportId: str(d.report_id),
     username: str(d.username),
+    postId: str(d.post_id),
     kind: str(d.kind),
   };
 }

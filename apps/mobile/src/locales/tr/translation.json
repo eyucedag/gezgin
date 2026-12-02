@@ -247,7 +247,14 @@
       "button": "Takip istekleri ({{count}})"
     },
     "mutualSummary": "Ortak arkadaşlar: {{names}}",
-    "mutualSummaryMore": "Ortak arkadaşlar: {{names}} ve {{count}} kişi daha"
+    "mutualSummaryMore": "Ortak arkadaşlar: {{names}} ve {{count}} kişi daha",
+    "tabs": {
+      "posts": "Gönderiler",
+      "visited": "Gidilen yerler",
+      "saved": "Kaydedilenler",
+      "about": "Hakkımda"
+    },
+    "savedPrivate": "Kaydettiğin yerleri yalnızca sen görürsün."
   },
   "travelStyles": {
     "tent": "Çadır",
@@ -332,7 +339,8 @@
       "admin_new_place_report": "Hatalı bilgi bildirimi: \"{{name}}\"",
       "new_follower": "@{{username}} seni takip etmeye başladı.",
       "follow_request": "@{{username}} seni takip etmek istiyor.",
-      "follow_accepted": "@{{username}} takip isteğini kabul etti."
+      "follow_accepted": "@{{username}} takip isteğini kabul etti.",
+      "new_comment": "@{{username}} gönderine yorum yaptı."
     }
   },
   "settings": {
@@ -896,5 +904,46 @@
     "searchPlaceholder": "Örn. ece veya dag_gezgini",
     "hint": "Arkadaşlarını kullanıcı adıyla ya da adıyla bul.",
     "noResults": "Kimse bulunamadı."
+  },
+  "posts": {
+    "placeholder": "Ne paylaşmak istersin?",
+    "blogBody": "Yazın",
+    "title": "Başlık",
+    "asBlog": "Blog yazısı olarak paylaş (başlıklı, uzun)",
+    "addPhoto": "Fotoğraf ekle",
+    "share": "Paylaş",
+    "removePhoto": "{{n}}. fotoğrafı kaldır",
+    "removePhotoConfirm": "Bu fotoğraf gönderiden silinsin mi?",
+    "photos": "Fotoğraflar",
+    "photoN": "Fotoğraf {{n}}",
+    "blogBadge": "Blog yazısı",
+    "postTitle": "Gönderi",
+    "editTitle": "Gönderiyi düzenle",
+    "edited": "düzenlendi",
+    "menu": "Gönderi seçenekleri",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteConfirm": "Gönderi silinsin mi? Fotoğrafları ve yorumları da silinir.",
+    "hide": "Gizle (yönetici)",
+    "unhide": "Yeniden yayınla (yönetici)",
+    "hiddenNote": "Bu gönderi yönetici tarafından gizlendi; yalnızca sen görüyorsun.",
+    "comments": "{{count}} yorum",
+    "writeComment": "Yorum yaz",
+    "commentsTitle": "Yorumlar",
+    "noComments": "Henüz yorum yok.",
+    "commentLabel": "Yorumun",
+    "send": "Gönder",
+    "deleteCommentConfirm": "Yorum silinsin mi?",
+    "empty": "Henüz paylaşım yok.",
+    "emptyMine": "İlk paylaşımını yukarıdaki kutudan yapabilirsin.",
+    "more": "Daha fazla göster",
+    "notFound": "Bu gönderi görüntülenemiyor.",
+    "errors": {
+      "empty": "Bir şey yaz ya da fotoğraf ekle.",
+      "tooLong": "Yazı çok uzun.",
+      "titleRequired": "Blog yazısı için en az 3 harflik bir başlık yaz.",
+      "titleTooLong": "Başlık en fazla 140 karakter olabilir.",
+      "tooManyPhotos": "En fazla 5 fotoğraf ekleyebilirsin."
+    }
   }
 }
