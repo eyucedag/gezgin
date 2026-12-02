@@ -22,6 +22,8 @@ export const mapEventSchema = z.discriminatedUnion('type', [
     lngLat,
   }),
   z.object({ type: z.literal('longPress'), lngLat }),
+  // The map page asks the app for an offline package file; the app checks the path against OFFLINE_PATH.
+  z.object({ type: z.literal('offlineRequest'), id: z.number().int().positive(), path: z.string().max(200) }),
   z.object({ type: z.literal('error'), code: z.enum(['library', 'style', 'runtime']), message: z.string().max(300) }),
 ]);
 export type MapEvent = z.infer<typeof mapEventSchema>;
@@ -58,6 +60,7 @@ export interface MapPlacePoint {
 export type MapCommand =
   | { type: 'setOsmFilter'; filter: OsmPoiFilter }
   | { type: 'setRoute'; route: MapRoute | null }
+  | { type: 'offlineResponse'; id: number; data: string | null }
   | { type: 'fitBounds'; bounds: [number, number, number, number]; padding: number }
   | { type: 'flyTo'; center: [number, number]; zoom: number }
   | { type: 'setPlaces'; places: MapPlacePoint[] }

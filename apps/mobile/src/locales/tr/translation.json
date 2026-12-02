@@ -1073,5 +1073,22 @@
     "deleteTrackConfirm": "Konum izi silinsin mi?",
     "delete": "Yolculuğu sil",
     "deleteConfirm": "Yolculuk tamamen silinsin mi?"
+  },
+  "offline": {
+    "title": "Çevrimdışı harita",
+    "explain": "Rotanın çevresindeki haritayı (her yöne yaklaşık 2 km) telefona indir; internet yokken rota, harita ve konumun görünür. Uydu görüntüsü yok.",
+    "download": "Çevrimdışı kullanım için indir",
+    "preparing": "Hazırlanıyor…",
+    "progress": "İndiriliyor: {{done}}/{{total}} parça",
+    "ready": "İndirildi: {{mb}} MB, {{date}}. Bu rotanın haritası internetsiz açılır.",
+    "lessDetail": "Rota uzun olduğu için en yakın ayrıntı düzeyi indirilmedi.",
+    "outdated": "Rota indirmeden sonra değişti; yeni duraklar haritada olmayabilir.",
+    "update": "Yeniden indir",
+    "delete": "Çevrimdışı haritayı sil",
+    "deleteConfirm": "Çevrimdışı harita silinsin mi?",
+    "errors": {
+      "tooLarge": "Bu rota tek pakete sığmıyor (en fazla 3.000 parça / 50 MB). Rotayı bölerek dene.",
+      "failed": "İndirme tamamlanamadı. İnternet bağlantını kontrol edip tekrar dene."
+    }
   }
 }

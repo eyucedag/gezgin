@@ -10,6 +10,7 @@ import { useDeleteRoute, useRoute } from '../../features/routes/api';
 import { draftFromRoute, useRouteDraft } from '../../features/routes/draftStore';
 import { boundsOf, legDistances, toMapRoute, totalDistance } from '../../features/routes/routeGeo';
 import { errorKey } from '../../lib/errors';
+import { OfflineSection, useOfflineMeta } from '../../features/offline/OfflineSection';
 import { useTheme } from '../../theme';
 
 export default function RouteDetail() {
@@ -21,6 +22,7 @@ export default function RouteDetail() {
   const start = useRouteDraft((s) => s.start);
   const mapRef = useRef<MapViewHandle>(null);
   const stops = useMemo(() => route.data?.route_stops ?? [], [route.data]);
+  const offline = useOfflineMeta(id);
   const mapRoute = useMemo(() => toMapRoute(stops), [stops]);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const fmtDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
@@ -48,6 +50,8 @@ export default function RouteDetail() {
       <Stack.Screen options={{ title: r.title }} />
       <View style={{ height: 260, borderRadius: t.radius.card, overflow: 'hidden', borderWidth: 1, borderColor: t.colors.border }}>
         <MapView
+          key={offline ? 'offline' : 'online'}
+          offlineRouteId={offline ? r.id : null}
           ref={mapRef}
           styleUrl={MAP_STYLE_URL}
           initialCenter={stops[0] ? [stops[0].lng, stops[0].lat] : [35, 39]}
@@ -93,6 +97,7 @@ export default function RouteDetail() {
           {tr('routes.straightLineNote')}
         </Text>
       </View>
+      <OfflineSection routeId={r.id} stops={stops} />
       {stops.length > 0 ? (
         <Button label={tr('journeys.startOnRoute')} onPress={() => router.push({ pathname: '/journey-start', params: { routeId: r.id } })} />
       ) : null}

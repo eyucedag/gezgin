@@ -44,6 +44,20 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - Parçalar: 3a rotalar → 3b yolculuk → 3c çevrimdışı → 3d konum paylaşımı.
 - Rotalar şimdilik yalnızca sahibine görünür; paylaşım Keşfet ile gelecek.
 
+### 3c — Çevrimdışı harita: kod tamamlandı, cihaz testi bekleniyor
+- **İndirme:** Rota ekranında "Çevrimdışı kullanım için indir". Rotanın çevresi (her yöne ~2 km, yakınlaştırma 6–14) iniyor: stil, simgeler, yazı tipleri (Latin, Türkçe harfler, noktalama) ve harita parçaları. Paketler cihazda `document/offline/<rota>/` altında.
+- **OpenFreeMap kuralları uygulanıyor:** indirme başına en fazla 3.000 parça ve 50 MB, 4 paralel istek, uygulamaya özel tanıtım bilgisi (User-Agent).
+  - Parça sayısı sınırı aşarsa ayrıntı düzeyi 14'ten 11'e kadar otomatik düşüyor; yine sığmazsa indirme başlamadan uyarı veriliyor.
+  - Hesaplanan örnekler: 650 km tam ayrıntıyla, 1.500 km 13. düzeyde sığıyor.
+- **Kullanım:** Paket varsa rota ve yolculuk haritaları her şeyi telefondan okuyor (MapLibre `gzoff://` protokolü). Uygulama yalnızca beyaz listedeki dosya yollarını cevaplıyor (`OFFLINE_PATH`); başka dosya okunamıyor. Paket dışındaki parçalar boş çiziliyor, hata vermiyor.
+- **Rota değişince:** "Rota indirmeden sonra değişti" uyarısı ve "Yeniden indir". Paket silinebiliyor; yarım kalan indirmeler temizleniyor.
+- **Yeni paket yok** (expo-file-system zaten vardı).
+- **Testler:**
+  - Yapılanlar:
+    - Parça planlama, yol beyaz listesi (dizin dışına çıkma denemeleri reddediliyor), base64; uygulama testlerinin tamamı; typecheck ve lint temiz; iOS paketleme başarılı.
+    - **Chromium'da internetsiz uçtan uca deneme:** gerçek bir paket indirildi (51 parça, 0,9 MB). Harita, OpenFreeMap'e giden bütün istekler engelliyken paketten çizildi; dış istek 0, hata 0 ✅.
+  - Yapılmadı: telefonda indirme ve uçak modunda açma.
+
 ### 3b — Yolculuk takibi: kod tamamlandı, cihaz testi bekleniyor
 - **Veritabanı** (migration 0016):
   - Tablolar `journeys`, `journey_points`.

@@ -6,6 +6,8 @@ import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
 import { buildMarkerImages } from './markers';
 import { EMPTY_OSM_FILTER, type OsmPoiFilter } from './osmPois';
+import { readPackageFile } from '../offline/packages';
+import { OFFLINE_PATH } from '../offline/tiles';
 
 /**
  * react-native-webview's cross-platform typing declares a FunctionComponent without `ref`,
@@ -36,6 +38,8 @@ export interface MapViewProps {
   places: MapPlacePoint[];
   /** Base-map (OpenStreetMap) POIs to show */
   osmFilter?: OsmPoiFilter;
+  /** offline package (route id) to read the whole map from; fixed for the life of the view */
+  offlineRouteId?: string | null;
   /** planned route (and recorded track) to draw */
   route?: MapRoute | null;
   longPressEnabled: boolean;
@@ -61,6 +65,7 @@ export function MapView({
   places,
   osmFilter = EMPTY_OSM_FILTER,
   route = null,
+  offlineRouteId = null,
   longPressEnabled,
   onReady,
   onError,
@@ -74,11 +79,12 @@ export function MapView({
   const [reloadKey, setReloadKey] = useState(0);
 
   // The page is built once per (re)load; later changes go through commands so the map is not reset.
-  const [initial] = useState(() => ({ styleUrl, initialCenter, initialZoom, background, userDotColor, clusterColor, language }));
+  const [initial] = useState(() => ({ styleUrl, initialCenter, initialZoom, background, userDotColor, clusterColor, language, offlineRouteId }));
   const html = useMemo(
     () =>
       buildMapHtml({
-        styleUrl: initial.styleUrl,
+        styleUrl: initial.offlineRouteId ? 'gzoff://style.json' : initial.styleUrl,
+        offline: !!initial.offlineRouteId,
         center: initial.initialCenter,
         zoom: initial.initialZoom,
         background: initial.background,
@@ -139,9 +145,16 @@ export function MapView({
       else if (event.type === 'placePress') onPlacePress?.(event.id);
       else if (event.type === 'osmPress') onOsmPress?.({ name: event.name, cls: event.cls, sub: event.sub, lngLat: event.lngLat });
       else if (event.type === 'longPress') onLongPress?.(event.lngLat);
+      else if (event.type === 'offlineRequest') {
+        const routeId = initial.offlineRouteId;
+        const ok = routeId && OFFLINE_PATH.test(event.path);
+        void (ok ? readPackageFile(routeId, event.path) : Promise.resolve(null))
+          .catch(() => null)
+          .then((data) => send({ type: 'offlineResponse', id: event.id, data }));
+      }
       else onError?.(event);
     },
-    [onReady, onError, onCameraChange, onPlacePress, onOsmPress, onLongPress],
+    [onReady, onError, onCameraChange, onPlacePress, onOsmPress, onLongPress, initial.offlineRouteId, send],
   );
 
   return (

@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 3c — Çevrimdışı harita (2026-12-02)
+#### Eklendi
+- Rota için çevrimdışı harita paketi (indir / güncelle / sil), rota ve yolculuk haritalarının internetsiz açılması
+
 ### Aşama 3b — Yolculuk takibi (2026-12-02)
 #### Eklendi
 - Yolculuk başlat / duraklat / devam / bitir (uygulama açıkken), GPS filtresi, cihazda kayıt ve sonradan gönderim, Yolculuklarım, iz silme

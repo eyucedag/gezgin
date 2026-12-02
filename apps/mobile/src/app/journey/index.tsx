@@ -11,6 +11,7 @@ import { formatDistance } from '../../features/places/geo';
 import { useJourneys } from '../../features/journeys/store';
 import { formatDuration } from '../../features/journeys/track';
 import { toMapRoute } from '../../features/routes/routeGeo';
+import { useOfflineMeta } from '../../features/offline/OfflineSection';
 import { useTheme } from '../../theme';
 import { Footprints } from 'lucide-react-native';
 
@@ -27,6 +28,7 @@ export default function JourneyScreen() {
   const syncError = useJourneys((s) => s.lastSyncError);
   const { setStatus, finish } = useJourneys.getState();
   const [awake, setAwake] = useState(true);
+  const offline = useOfflineMeta(j?.routeId);
   const mapRef = useRef<MapViewHandle>(null);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const track = useMemo(() => (j?.points ?? []).map((p) => [p.lng, p.lat] as [number, number]), [j?.points]);
@@ -54,6 +56,8 @@ export default function JourneyScreen() {
       <Text variant="heading">{j.routeTitle ?? tr('journeys.free')}</Text>
       <View style={{ height: 300, borderRadius: t.radius.card, overflow: 'hidden', borderWidth: 1, borderColor: t.colors.border }}>
         <MapView
+          key={offline ? 'offline' : 'online'}
+          offlineRouteId={offline && j.routeId ? j.routeId : null}
           ref={mapRef}
           styleUrl={MAP_STYLE_URL}
           initialCenter={last ? [last.lng, last.lat] : j.stops[0] ? [j.stops[0].lng, j.stops[0].lat] : [35, 39]}
