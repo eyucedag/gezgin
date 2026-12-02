@@ -99,7 +99,8 @@ function RootNavigator() {
         <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal' }} />
         <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal' }} />
         <Stack.Screen name="my-places" options={{ title: '' }} />
-        <Stack.Screen name="tools" options={{ title: tr('tools.title') }} />
+        <Stack.Screen name="altitude" options={{ title: tr('tools.altitudeTitle') }} />
+        <Stack.Screen name="compass" options={{ title: tr('tools.compassTitle') }} />
         <Stack.Screen name="u/[username]" options={{ title: '' }} />
         <Stack.Screen name="people" options={{ title: '' }} />
         <Stack.Screen name="post/[id]" options={{ title: '' }} />

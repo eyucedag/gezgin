@@ -35,6 +35,12 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
 - **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
 
+### Haritada bilgi şeridi (2026-12-02)
+- Proje sahibi isteği: fener ve SOS yalnızca Acil durum ekranında. Diğer araçlar ana ekranda.
+- Seçilen yerleşim: haritanın altında ince şerit — hava (simge, sıcaklık, uyarı işareti), yükseklik, yön. Dokununca hava durumu, yükseklik/basınç ve pusula ekranları açılıyor. Araçlar ekranı ve anahtar simgesi kaldırıldı.
+- Şerit konumu ve pusulayı yalnızca harita sekmesi ekrandayken, orta doğrulukta dinliyor (pil). Kendisi izin istemiyor; izin yoksa "İzin ver" yazıyor ve ayrıntı ekranı açıklama gösterip izin istiyor. İzin yoksa hava durumu haritada görünen bölge için.
+- Yapılmadı: telefonda test.
+
 ### Bilgisayarsız kullanım: EAS Update (2026-12-02)
 - Proje sahibi uygulamayı bilgisayar açık olmadan, iPhone'dan ve uzaktaki bir Android'den kullanmak istedi.
 - Çözüm: EAS Update (ücretsiz plan). `expo-updates` eklendi (ücretsiz, Expo SDK); `runtimeVersion` = `exposdk:58.0.0` (Expo Go uyumu); dal ve kanal `main`.

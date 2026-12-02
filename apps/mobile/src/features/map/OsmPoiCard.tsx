@@ -4,6 +4,7 @@ import { Linking, Platform, Pressable, View } from 'react-native';
 import { Button, Text } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { directionsUrl } from '../places/directions';
+import { INFO_STRIP_HEIGHT } from '../tools/MapInfoStrip';
 
 export interface OsmPoi {
   name: string | null;
@@ -32,7 +33,7 @@ export function OsmPoiCard({ poi, onClose }: { poi: OsmPoi; onClose: () => void 
         position: 'absolute',
         left: t.spacing.md,
         right: t.spacing.md,
-        bottom: t.spacing.lg,
+        bottom: INFO_STRIP_HEIGHT + t.spacing.lg,
         padding: t.spacing.md,
         gap: t.spacing.sm,
         borderRadius: t.radius.card,

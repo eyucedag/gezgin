@@ -8,6 +8,7 @@ import { Button, IconButton, InlineMessage, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
 import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
+import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
 import { osmFilterFor } from '../../features/map/osmPois';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
@@ -158,7 +159,7 @@ export default function MapTab() {
           <SubcategoryChips top={t.spacing.sm} />
           <CategoryRail top={t.spacing.sm} />
 
-          <View style={[styles.controls, { left: t.spacing.md, bottom: t.spacing.lg, gap: t.spacing.sm, display: picking ? 'none' : 'flex' }]}>
+          <View style={[styles.controls, { left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: picking ? 'none' : 'flex' }]}>
             <IconButton icon={Siren} tone="danger" label={tr('emergency.open')} onPress={() => router.push('/emergency')} />
             <IconButton
               icon={Search}
@@ -187,7 +188,7 @@ export default function MapTab() {
             />
           </View>
 
-          <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: t.spacing.lg, gap: t.spacing.xs }}>
+          <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.xs }}>
             {places.isError ? <InlineMessage tone="danger" text={tr(errorKey(places.error))} /> : null}
             {filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
             {nothingSelected && !picking && !selectedPlace ? <InlineMessage tone="secondary" text={tr('filters.chooseHint')} /> : null}
@@ -203,7 +204,7 @@ export default function MapTab() {
                   position: 'absolute',
                   left: t.spacing.md,
                   right: t.spacing.md,
-                  bottom: t.spacing.lg,
+                  bottom: INFO_STRIP_HEIGHT + t.spacing.lg,
                   padding: t.spacing.md,
                   gap: t.spacing.sm,
                   borderRadius: t.radius.card,
@@ -229,6 +230,8 @@ export default function MapTab() {
           ) : null}
         </>
       ) : null}
+
+      {mapState === 'ready' ? <MapInfoStrip active={isFocused} /> : null}
 
       {osmPoi && !selectedPlace && !picking ? <OsmPoiCard poi={osmPoi} onClose={() => setOsmPoi(null)} /> : null}
 

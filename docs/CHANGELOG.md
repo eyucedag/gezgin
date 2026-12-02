@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Haritada bilgi şeridi (2026-12-02)
+#### Değişti
+- Araçlar ekranı ve üst çubuktaki anahtar simgesi kaldırıldı. Hava durumu, yükseklik ve yön haritanın altındaki şeritte; dokununca hava durumu, yükseklik/basınç ve pusula ekranları açılıyor (proje sahibi seçimi)
+- Fener ve SOS yalnızca Acil durum ekranında
+
 ### Acil durum (2026-12-02)
 #### Değişti
 - Acil durum ekranındaki "Fener ve SOS ışığı" artık yalnızca fener ve SOS'un olduğu ayrı ekranı açıyor; Araçlar ekranı aynı kaldı (proje sahibi isteği)

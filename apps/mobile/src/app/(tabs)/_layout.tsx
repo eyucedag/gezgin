@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
-import { Bell, Compass, Map, MessageCircle, Route, Settings, UserRound, Wrench, type LucideIcon } from 'lucide-react-native';
+import { Bell, Compass, Map, MessageCircle, Route, Settings, UserRound, type LucideIcon } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View, type ColorValue } from 'react-native';
 import { Text } from '../../components/ui';
@@ -42,9 +42,6 @@ function HeaderButtons() {
             </Text>
           </View>
         ) : null}
-      </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel={tr('tools.open')} onPress={() => router.push('/tools')} hitSlop={4} style={box}>
-        <Wrench size={22} color={t.colors.textPrimary} />
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={tr('settings.open')} onPress={() => router.push('/settings')} hitSlop={4} style={box}>
         <Settings size={22} color={t.colors.textPrimary} />

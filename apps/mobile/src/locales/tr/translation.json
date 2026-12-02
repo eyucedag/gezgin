@@ -791,12 +791,8 @@
     }
   },
   "tools": {
-    "title": "Araçlar",
-    "open": "Araçları aç",
-    "locationTitle": "Konum izni",
     "locationWhy": "Yükseklik, pusula ve bulunduğun yerin hava durumu için konum izni gerekir. Konumun yalnızca bu ekranlarda kullanılır; hava durumu için yaklaşık konum (~1 km) gönderilir.",
     "locationAllow": "Konum izni ver",
-    "needLocation": "Bunun için konum izni gerekli.",
     "altitudeTitle": "Yükseklik ve basınç",
     "gpsAltitude": "GPS yüksekliği",
     "accuracy": "Doğruluk: ±{{value}} m",
@@ -966,5 +962,12 @@
     "videoSent": "Paylaşımın onaya gönderildi. Onaylanınca bildirim alacaksın.",
     "pendingNote": "Onay bekliyor: yalnızca sen görüyorsun.",
     "rejectedNote": "Yönetici bu paylaşımı yayınlamadı. Sebep: {{reason}}"
+  },
+  "infoStrip": {
+    "weatherA11y": "Hava durumu {{temp}} {{warn}}. Ayrıntılar",
+    "hasWarnings": "uyarı var",
+    "altitudeA11y": "Yükseklik {{value}}. Yükseklik ve basınç",
+    "headingA11y": "Yön {{value}}. Pusula",
+    "noLocation": "İzin ver"
   }
 }
