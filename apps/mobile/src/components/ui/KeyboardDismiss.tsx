@@ -1,9 +1,8 @@
-import { KeyboardOff } from 'lucide-react-native';
+import { ChevronDown } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { InputAccessoryView, Keyboard, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '../../theme';
-import { Text } from './Text';
 
 function DismissButton() {
   const t = useTheme();
@@ -15,20 +14,18 @@ function DismissButton() {
       onPress={() => Keyboard.dismiss()}
       hitSlop={6}
       style={({ pressed }) => ({
-        flexDirection: 'row',
+        width: t.minTouchTarget,
+        height: 36,
         alignItems: 'center',
-        gap: t.spacing.xs,
-        minHeight: t.minTouchTarget,
-        paddingHorizontal: t.spacing.md,
+        justifyContent: 'center',
         borderRadius: t.radius.button,
         backgroundColor: t.colors.surfaceRaised,
         borderWidth: 1,
         borderColor: t.colors.border,
-        opacity: pressed ? 0.8 : 1,
+        opacity: pressed ? 0.6 : 1,
       })}
     >
-      <KeyboardOff size={18} color={t.colors.textPrimary} />
-      <Text variant="label">{tr('common.hideKeyboard')}</Text>
+      <ChevronDown size={22} color={t.colors.textPrimary} />
     </Pressable>
   );
 }
@@ -61,7 +58,7 @@ export function AndroidKeyboardDismiss() {
   }, []);
   if (Platform.OS !== 'android' || top === null) return null;
   return (
-    <View pointerEvents="box-none" style={[styles.floating, { top: top - t.minTouchTarget - t.spacing.xs, right: t.spacing.md }]}>
+    <View pointerEvents="box-none" style={[styles.floating, { top: top - 36 - t.spacing.xs, right: t.spacing.md }]}>
       <DismissButton />
     </View>
   );
