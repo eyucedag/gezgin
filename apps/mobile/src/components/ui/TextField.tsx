@@ -1,9 +1,10 @@
 import { Eye, EyeOff } from 'lucide-react-native';
-import { useId, useState } from 'react';
+import { useContext, useId, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../theme';
 import { KeyboardAccessory } from './KeyboardDismiss';
+import { ScrollToInputContext } from './Screen';
 import { Text, inputText } from './Text';
 
 export interface TextFieldProps extends TextInputProps {
@@ -25,15 +26,18 @@ export function TextField({
   multiline,
   style,
   value,
+  onFocus,
   ...rest
 }: TextFieldProps) {
+  const scrollToInput = useContext(ScrollToInputContext);
+  const boxRef = useRef<ComponentRef<typeof View>>(null);
   const t = useTheme();
   const { t: tr } = useTranslation();
   const [hidden, setHidden] = useState(secureTextEntry ?? secureToggle);
   const accessoryId = `kb-${useId()}`;
   const describe = error ? tr(error) : (status ?? hint);
   return (
-    <View style={{ gap: t.spacing.xxs }}>
+    <View ref={boxRef} style={{ gap: t.spacing.xxs }}>
       <Text variant="label" tone="secondary">
         {label}
       </Text>
@@ -56,6 +60,10 @@ export function TextField({
           multiline={multiline}
           maxFontSizeMultiplier={2}
           inputAccessoryViewID={accessoryId}
+          onFocus={(e) => {
+            onFocus?.(e);
+            scrollToInput?.(boxRef.current);
+          }}
           style={[
             styles.input,
             {
