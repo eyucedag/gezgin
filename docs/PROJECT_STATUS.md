@@ -35,6 +35,14 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
 - **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
 
+## Aşama 4'ün kalanı — beceri kartları ve seyahat istatistikleri: kod tamamlandı, cihaz testi bekleniyor
+**Kararlar (proje sahibi, 2026-12-02):** hazır liste + serbest yazı; istatistikler yalnızca "Gittim" işaretli yerlerden; profilini görebilen herkes görür, Ayarlar'dan kapatılabilir; Türkiye il haritası da olsun.
+- Beceriler: 20 hazır beceri (en fazla 10) + en fazla 3 serbest beceri (2–40 karakter). Serbest beceriler "Hakkımda" metni gibi kullanıcı içeriğidir; ayrı moderasyon yok. Kendi beyanı olduğu profilde belirtilir.
+- İstatistik: ülke/il/yer sayısı, il haritası, listeler. Gizli (restricted) yerler sayılmaz; yaklaşık konumlu yerler yaklaşık noktalarıyla hesaplanır. Sahibi gizlediyse başkaları sekmeyi hiç görmez; sahibi görür ve "gizledin" notu çıkar.
+- Sınır verisi Natural Earth (kamu malı, atıf gerekmez ama kaynak belirtildi). Sadeleştirme nedeniyle sınıra çok yakın noktalar en yakın bölgeye atanır (ülke ~20 km, il ~10 km). Bilinen sınır: Monako gibi çok küçük ülkelerde nokta komşu ülkeye düşebilir.
+- **Yapılan testler:** 14 pgTAP (sayım, ülke/il, gizli yer hariç, herkese açık/gizli profil, kapatma ayarı, misafir, doğrudan tablo erişimi, beceri listesi ve serbest beceri kuralları, gizli profilin becerileri); 4 mobil test (beceri kartları, serbest beceri doğrulama, istatistik görünümü, 81 il). Canlı veritabanında İstanbul, İzmir, Midilli (Yunanistan) ve Lefkoşa noktalarıyla bölge eşleşmesi doğrulandı. Harita çizimi tarayıcıda görsel olarak kontrol edildi.
+- **Yapılmayan testler:** Telefonda profil düzenlemede beceri seçme/ekleme, profilde kartlar, İstatistik sekmesi ve haritanın görünümü (açık/koyu mod), Ayarlar'daki kapatma ve başka hesaptan sekmenin kaybolması.
+
 ## Aşama 3 — Rota, yolculuk, çevrimdışı, konum paylaşımı (başladı 2026-12-02)
 **Kararlar (proje sahibi, 2026-12-02):**
 - Yolculuk takibi şimdilik yalnızca uygulama açıkken (Expo Go). Arka plan takibi yayın öncesi derlenmiş sürümde.

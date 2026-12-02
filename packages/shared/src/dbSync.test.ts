@@ -13,6 +13,7 @@ import {
   PLACE_REPORT_STATUSES,
   RESERVED_USERNAME_PARTS,
   RESERVED_USERNAMES,
+  SKILLS,
   TRAVEL_STYLES,
 } from './constants';
 
@@ -53,6 +54,7 @@ describe('DB ↔ shared constants', () => {
   it('allowed languages, interests and reserved usernames match', () => {
     expect(arrayAfter('constraint profiles_languages_allowed')).toEqual([...LANGUAGE_CODES]);
     expect(arrayAfter('constraint profiles_interests_allowed')).toEqual([...INTERESTS]);
+    expect(arrayAfter('constraint profiles_skills_allowed')).toEqual([...SKILLS]);
     expect(arrayAfter('function private.is_reserved_username')).toEqual([...RESERVED_USERNAMES]);
   });
 });

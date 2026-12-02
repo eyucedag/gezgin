@@ -55,6 +55,11 @@
     "consents": {
       "required": "Devam etmek için zorunlu onayları vermelisin."
     },
+    "customSkill": {
+      "tooShort": "Beceri en az 2 karakter olmalı.",
+      "tooLong": "Beceri en fazla 40 karakter olabilir.",
+      "duplicate": "Bu beceri zaten ekli."
+    },
     "username": {
       "tooShort": "Kullanıcı adı en az 3 karakter olmalı.",
       "tooLong": "Kullanıcı adı en fazla 30 karakter olabilir.",
@@ -194,6 +199,12 @@
       "travelStyles": "Seyahat biçimin",
       "languages": "Konuştuğun diller",
       "interests": "İlgi alanların",
+      "skills": "Becerilerin",
+      "skillsHint": "En fazla 10 beceri seçebilirsin. Beceriler senin beyanındır, doğrulanmaz.",
+      "customSkills": "Listede olmayan bir beceri",
+      "customSkillsHint": "En fazla 3 kısa beceri (2–40 karakter), ör. \"Arıcılık\".",
+      "customSkillAdd": "Ekle",
+      "customSkillRemove": "{{skill}} becerisini kaldır",
       "firstName": "Ad",
       "lastName": "Soyad",
       "nameHint": "Diğer gezginler adını ve soyadının baş harfini görür (ör. \"Ece Y.\"). Tam soyadını yalnızca sen ve yöneticiler görür.",
@@ -268,7 +279,21 @@
       "posts": "Gönderiler",
       "visited": "Gidilen yerler",
       "saved": "Kaydedilenler",
-      "about": "Hakkımda"
+      "about": "Hakkımda",
+      "stats": "İstatistik"
+    },
+    "skillsTitle": "Beceriler",
+    "skillsNote": "Beceriler kişinin kendi beyanıdır, doğrulanmamıştır.",
+    "stats": {
+      "countries": "Ülke",
+      "provinces": "İl",
+      "places": "Yer",
+      "countryList": "Gezilen ülkeler",
+      "provinceList": "Gezilen iller ({{count}}/81)",
+      "mapLabel": "Türkiye haritası: {{count}} il gezildi",
+      "source": "\"Gittim\" olarak işaretlenen yerlerden hesaplanır. Sınırlar: Natural Earth.",
+      "empty": "Henüz \"Gittim\" olarak işaretlenmiş yer yok.",
+      "hiddenForOthers": "İstatistiklerini ayarlardan gizledin; yalnızca sen görüyorsun."
     },
     "savedPrivate": "Kaydettiğin yerleri yalnızca sen görürsün."
   },
@@ -282,6 +307,28 @@
     "public_transport": "Toplu taşıma",
     "hitchhiking": "Otostop",
     "mixed": "Karma"
+  },
+  "skills": {
+    "first_aid": "İlk yardım",
+    "bicycle_repair": "Bisiklet tamiri",
+    "motorcycle_repair": "Motosiklet tamiri",
+    "car_repair": "Araç tamiri",
+    "navigation": "Yön bulma ve harita okuma",
+    "camping": "Kamp kurma",
+    "mountaineering": "Dağcılık",
+    "climbing": "Tırmanış",
+    "diving": "Dalış",
+    "swimming": "Yüzme",
+    "sailing": "Yelken",
+    "kayaking": "Kano",
+    "fishing": "Balıkçılık",
+    "foraging": "Doğadan toplama",
+    "cooking": "Yemek yapma",
+    "photography": "Fotoğrafçılık",
+    "carpentry": "Marangozluk",
+    "electrical": "Elektrik işleri",
+    "sewing": "Dikiş",
+    "tour_guiding": "Rehberlik"
   },
   "interests": {
     "nature": "Doğa",
@@ -387,6 +434,7 @@
     "profilePrivateHint": "Adın, kullanıcı adın, fotoğrafın ve hakkında yazın görünür. Şehrin, yaşın ve paylaşımların yalnızca onayladığın takipçilere görünür.",
     "showOnline": "Çevrimiçi olduğumu göster",
     "showAge": "Yaşımı profilimde göster",
+    "showTravelStats": "Seyahat istatistiklerimi göster",
     "blocked": "Engellenenler"
   },
   "map": {

@@ -254,6 +254,11 @@ Kısaltmalar: **PK** birincil anahtar · **FK** yabancı anahtar · **IX** indek
 
 ---
 
+### 3.12 Beceriler ve seyahat istatistikleri (migration 0021–0023)
+- `profiles.skills` (hazır liste, ≤10, `profiles_skills_allowed`), `profiles.custom_skills` (≤3, 2–40 karakter), `profiles.show_travel_stats`.
+- `admin_areas` (code, level 0 ülke / 1 il, country_code, name_tr, geom MultiPolygon 4326): Natural Earth'ten üretilir, doğrudan okunamaz.
+- RPC: `profile_skills(uuid)`, `profile_travel_stats(uuid)` (yalnızca "Gittim" yerleri; sahibi her zaman, diğerleri profil görünürlüğü + `show_travel_stats` ile).
+
 ## 4. Storage Bucket'ları
 
 | Bucket | Erişim | Limit | Not |

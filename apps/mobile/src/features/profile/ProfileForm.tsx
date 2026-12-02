@@ -4,6 +4,7 @@ import {
   INTERESTS,
   PROFILE_ACCENTS,
   LANGUAGE_CODES,
+  SKILLS,
   LIMITS,
   TRAVEL_STYLES,
   profileSetupSchema,
@@ -21,6 +22,7 @@ import { Avatar, Button, ChipGroup, InlineMessage, Text, TextField, useUnsavedCh
 import { errorKey } from '../../lib/errors';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useTheme } from '../../theme';
+import { CustomSkillsField } from './CustomSkillsField';
 import { PhotoPermissionError, pickAndPrepareAvatar, pickAndPrepareCover } from './avatar';
 import { PhotoTooLargeError, avatarPublicUrl, isUsernameAvailable, useSaveProfile } from './api';
 
@@ -43,7 +45,20 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
 
   const { control, handleSubmit, setError, formState } = useForm<ProfileSetupInput, unknown, ProfileSetupOutput>({
     resolver: zodResolver(profileSetupSchema),
-    defaultValues: initial ?? { username: '', firstName: '', lastName: '', city: '', birthDate: '', accent: 'forest', bio: '', travelStyles: [], languages: ['tr'], interests: [] },
+    defaultValues: initial ?? {
+      username: '',
+      firstName: '',
+      lastName: '',
+      city: '',
+      birthDate: '',
+      accent: 'forest',
+      bio: '',
+      travelStyles: [],
+      languages: ['tr'],
+      interests: [],
+      skills: [],
+      customSkills: [],
+    },
   });
 
   const username = useWatch({ control, name: 'username' });
@@ -321,6 +336,33 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
           />
         )}
       />
+
+      {mode === 'update' ? (
+        <View style={{ gap: t.spacing.sm }}>
+          <Controller
+            control={control}
+            name="skills"
+            render={({ field }) => (
+              <ChipGroup
+                label={`${tr('profile.fields.skills')} (${tr('common.optional')})`}
+                options={SKILLS}
+                value={field.value ?? []}
+                onChange={field.onChange}
+                max={LIMITS.maxSkills}
+                getLabel={(o) => tr(`skills.${o}`)}
+              />
+            )}
+          />
+          <Text variant="caption" tone="secondary">
+            {tr('profile.fields.skillsHint')}
+          </Text>
+          <Controller
+            control={control}
+            name="customSkills"
+            render={({ field }) => <CustomSkillsField value={field.value ?? []} onChange={field.onChange} />}
+          />
+        </View>
+      ) : null}
 
       <Controller
         control={control}

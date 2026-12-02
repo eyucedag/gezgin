@@ -29,6 +29,31 @@ export const INTERESTS = [
 ] as const;
 export type Interest = (typeof INTERESTS)[number];
 
+/** Skill cards (self-declared). Must match DB check `profiles_skills_allowed`. Labels: `skills.<key>`. */
+export const SKILLS = [
+  'first_aid',
+  'bicycle_repair',
+  'motorcycle_repair',
+  'car_repair',
+  'navigation',
+  'camping',
+  'mountaineering',
+  'climbing',
+  'diving',
+  'swimming',
+  'sailing',
+  'kayaking',
+  'fishing',
+  'foraging',
+  'cooking',
+  'photography',
+  'carpentry',
+  'electrical',
+  'sewing',
+  'tour_guiding',
+] as const;
+export type Skill = (typeof SKILLS)[number];
+
 /** Languages offered in the picker (ISO 639-1). Labels live in i18n (`languages.<code>`). */
 export const LANGUAGE_CODES = [
   'tr', 'en', 'de', 'fr', 'es', 'it', 'nl', 'pt', 'ru', 'ar', 'fa', 'ku', 'el', 'bg', 'ka', 'ja', 'zh',
@@ -85,6 +110,10 @@ export const LIMITS = {
   passwordMin: 10,
   passwordMax: 72,
   maxInterests: 12,
+  maxSkills: 10,
+  maxCustomSkills: 3,
+  customSkillMin: 2,
+  customSkillMax: 40,
   maxLanguages: 10,
   avatarMaxBytes: 2 * 1024 * 1024,
   avatarMaxDimension: 1024,

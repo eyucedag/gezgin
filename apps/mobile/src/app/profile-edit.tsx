@@ -1,4 +1,4 @@
-import { PROFILE_ACCENTS, formatBirthDate, type Interest, type LanguageCode, type ProfileAccentKey, type TravelStyle } from '@gezgin/shared';
+import { PROFILE_ACCENTS, formatBirthDate, type Interest, type LanguageCode, type ProfileAccentKey, type Skill, type TravelStyle } from '@gezgin/shared';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Button, ErrorState, LoadingState, Screen } from '../components/ui';
@@ -31,6 +31,8 @@ export default function ProfileEdit() {
           travelStyles: p.travel_styles as TravelStyle[],
           languages: p.languages as LanguageCode[],
           interests: p.interests as Interest[],
+          skills: p.skills as Skill[],
+          customSkills: p.custom_skills,
           avatarPath: p.avatar_path,
         }}
         onSaved={() => router.back()}

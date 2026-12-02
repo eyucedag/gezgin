@@ -16,6 +16,31 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_areas: {
+        Row: {
+          code: string
+          country_code: string
+          geom: unknown
+          level: number
+          name_tr: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          country_code: string
+          geom: unknown
+          level: number
+          name_tr: string
+        }
+        Update: {
+          code?: string
+          country_code?: string
+          geom?: unknown
+          level?: number
+          name_tr?: string
+        }
+        Relationships: []
+      }
       attribute_definitions: {
         Row: {
           categories: string[]
@@ -1106,6 +1131,7 @@ export type Database = {
           city: string | null
           cover_path: string | null
           created_at: string
+          custom_skills: string[]
           deleted_at: string | null
           display_name: string
           id: string
@@ -1117,6 +1143,8 @@ export type Database = {
           messaging_policy: Database["public"]["Enums"]["messaging_policy"]
           show_age: boolean
           show_online: boolean
+          show_travel_stats: boolean
+          skills: string[]
           stats_visibility: NonNullable<Json>
           travel_styles: Database["public"]["Enums"]["travel_style"][]
           trust_score: number
@@ -1134,6 +1162,7 @@ export type Database = {
           city?: string | null
           cover_path?: string | null
           created_at?: string
+          custom_skills?: string[]
           deleted_at?: string | null
           display_name: string
           id: string
@@ -1145,6 +1174,8 @@ export type Database = {
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
           show_age?: boolean
           show_online?: boolean
+          show_travel_stats?: boolean
+          skills?: string[]
           stats_visibility?: NonNullable<Json>
           travel_styles: Database["public"]["Enums"]["travel_style"][]
           trust_score?: number
@@ -1161,6 +1192,7 @@ export type Database = {
           city?: string | null
           cover_path?: string | null
           created_at?: string
+          custom_skills?: string[]
           deleted_at?: string | null
           display_name?: string
           id?: string
@@ -1172,6 +1204,8 @@ export type Database = {
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
           show_age?: boolean
           show_online?: boolean
+          show_travel_stats?: boolean
+          skills?: string[]
           stats_visibility?: NonNullable<Json>
           travel_styles?: Database["public"]["Enums"]["travel_style"][]
           trust_score?: number
@@ -1806,6 +1840,21 @@ export type Database = {
           reject_reason: string
           status: string
           title: string
+        }[]
+      }
+      profile_skills: {
+        Args: { p_user: string }
+        Returns: {
+          custom_skills: string[]
+          skills: string[]
+        }[]
+      }
+      profile_travel_stats: {
+        Args: { p_user: string }
+        Returns: {
+          countries: Json
+          place_count: number
+          provinces: Json
         }[]
       }
       profile_view: {

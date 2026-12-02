@@ -2,6 +2,7 @@ import { z } from 'zod';
 import {
   CONSENT_TYPES,
   INTERESTS,
+  SKILLS,
   LANGUAGE_CODES,
   LIMITS,
   REQUIRED_CONSENTS,
@@ -161,6 +162,17 @@ export const profileSetupSchema = personNameSchema.extend({
   travelStyles: z.array(z.enum(TRAVEL_STYLES)).min(1, 'validation.travelStyles.required'),
   languages: z.array(z.enum(LANGUAGE_CODES)).max(LIMITS.maxLanguages).default([]),
   interests: z.array(z.enum(INTERESTS)).max(LIMITS.maxInterests).default([]),
+  skills: z.array(z.enum(SKILLS)).max(LIMITS.maxSkills).default([]),
+  customSkills: z
+    .array(
+      z
+        .string()
+        .trim()
+        .min(LIMITS.customSkillMin, 'validation.customSkill.tooShort')
+        .max(LIMITS.customSkillMax, 'validation.customSkill.tooLong'),
+    )
+    .max(LIMITS.maxCustomSkills)
+    .default([]),
 });
 export type ProfileSetupInput = z.input<typeof profileSetupSchema>;
 export type ProfileSetupOutput = z.output<typeof profileSetupSchema>;

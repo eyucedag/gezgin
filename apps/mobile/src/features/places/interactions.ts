@@ -57,6 +57,8 @@ export function useToggleMyPlace(kind: MyListKind) {
       Promise.all([
         qc.invalidateQueries({ queryKey: interactionKeys.mine(placeId) }),
         qc.invalidateQueries({ queryKey: interactionKeys.myList(kind) }),
+        // Profile "visited" tab and travel statistics are computed from the same rows.
+        ...(kind === 'visited' ? [qc.invalidateQueries({ queryKey: ['posts', 'visited'] }), qc.invalidateQueries({ queryKey: ['social', 'stats'] })] : []),
       ]),
   });
 }

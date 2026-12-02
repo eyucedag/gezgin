@@ -12,17 +12,24 @@ import { useMyPlaces } from '../places/interactions';
 import { Composer } from '../posts/Composer';
 import { PostCard } from '../posts/PostCard';
 import { useProfilePosts, useProfileVisitedPlaces } from '../posts/api';
-import type { ProfileView } from './api';
+import { useMyProfile } from '../profile/api';
+import { TravelStatsView } from '../stats/TravelStatsView';
+import { SkillCards } from './SkillCards';
+import { useProfileSkills, useTravelStats, type ProfileView } from './api';
 
-type Tab = 'posts' | 'visited' | 'saved' | 'about';
+type Tab = 'posts' | 'visited' | 'saved' | 'stats' | 'about';
 
-/** Profile tabs: posts (with the share box on my own profile), visited places, saved places (mine only), about. */
+/** Profile tabs: posts (with the share box on my own profile), visited places, saved places (mine only), statistics, about. */
 export function ProfileTabs({ view }: { view: ProfileView }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const [tab, setTab] = useState<Tab>('posts');
+  // The statistics tab is offered only when the server returns them (hidden by the owner → no tab for others).
+  const stats = useTravelStats(view.can_see ? view.id : undefined);
+  const me = useMyProfile();
   if (!view.can_see) return null;
-  const tabs: Tab[] = view.is_me ? ['posts', 'visited', 'saved', 'about'] : ['posts', 'visited', 'about'];
+  const showStats = view.is_me || !!stats.data;
+  const tabs: Tab[] = [...(view.is_me ? (['posts', 'visited', 'saved'] as const) : (['posts', 'visited'] as const)), ...(showStats ? (['stats'] as const) : []), 'about'];
   return (
     <View style={{ gap: t.spacing.md }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }} accessibilityRole="tablist">
@@ -33,6 +40,7 @@ export function ProfileTabs({ view }: { view: ProfileView }) {
       {tab === 'posts' ? <PostsTab view={view} /> : null}
       {tab === 'visited' ? <VisitedTab userId={view.id} /> : null}
       {tab === 'saved' && view.is_me ? <SavedTab /> : null}
+      {tab === 'stats' && showStats ? <TravelStatsView userId={view.id} isMe={view.is_me} hiddenForOthers={me.data?.show_travel_stats === false} /> : null}
       {tab === 'about' ? <AboutTab view={view} /> : null}
     </View>
   );
@@ -142,6 +150,7 @@ function Tags({ title, items }: { title: string; items: string[] }) {
 function AboutTab({ view }: { view: ProfileView }) {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
+  const skills = useProfileSkills(view.id);
   const joined = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { month: 'long', year: 'numeric' }).format(new Date(view.created_at));
   return (
     <View style={{ gap: t.spacing.md }}>
@@ -149,6 +158,7 @@ function AboutTab({ view }: { view: ProfileView }) {
       <Tags title={tr('profile.fields.travelStyles')} items={(view.travel_styles ?? []).map((s) => tr(`travelStyles.${s}`))} />
       <Tags title={tr('profile.fields.languages')} items={(view.languages ?? []).map((s) => tr(`languages.${s}`))} />
       <Tags title={tr('profile.fields.interests')} items={(view.interests ?? []).map((s) => tr(`interests.${s}`))} />
+      {skills.data ? <SkillCards skills={skills.data} /> : null}
       <Text variant="caption" tone="secondary">
         {tr('profile.joined', { date: joined })}
       </Text>

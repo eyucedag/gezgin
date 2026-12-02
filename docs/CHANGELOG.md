@@ -4,6 +4,14 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 4'ün kalanı: beceri kartları ve seyahat istatistikleri (2026-12-02)
+- Beceri kartları: profil düzenlemede 20 hazır beceriden en fazla 10'u ve en fazla 3 serbest beceri (2–40 karakter); profilin "Hakkımda" sekmesinde ikonlu kartlar, "kişinin kendi beyanıdır" notuyla. Görünürlük profil kuralına bağlı (`profile_skills`).
+- Seyahat istatistikleri: profilde "İstatistik" sekmesi — ülke / il / yer sayısı, gezilen illerin boyandığı Türkiye haritası, ülke ve il listeleri. Yalnızca "Gittim" işaretli yerlerden, sunucuda hesaplanır (`profile_travel_stats`); tarih ve konum dışarı çıkmaz. Ayarlar'da "Seyahat istatistiklerimi göster" ile başkalarına kapatılabilir.
+- Sınır verisi: Natural Earth (kamu malı) 242 ülke + 81 il, sadeleştirilmiş (`scripts/gen-admin-areas.mjs`, migration 0022, ~730 KB). Uygulamadaki il haritası aynı veriden üretildi (51 KB, yeni paket yok; `react-native-svg` zaten vardı).
+- Migration 0021 (beceriler, `show_travel_stats`, `admin_areas`), 0022 (sınır verisi), 0023 (iç içe sınırlarda küçük alan önceliği). 14 yeni pgTAP testi, 4 yeni mobil test.
+- "Gittim" işaretlenince profildeki "Gidilen yerler" ve istatistikler hemen yenileniyor (önceden bir dakikaya kadar eski kalabiliyordu).
+- `supabase/scripts/apply-remote.sh`: büyük migration'lar için istek gövdesi standart girdiden gönderiliyor.
+
 ### Kullanılabilirlik denetimi (proje sahibi isteği 2026-12-02)
 - Çıkış yap ve takibi bırak / takip isteğini geri al artık onay soruyor (gizli hesapta yeniden istek gerektiği belirtiliyor).
 - Sessizce başarısız olan işlemler artık hata gösteriyor: konum paylaşımını durdurma, beğeni (beğeni anında görünür, hata olursa geri alınır), tümünü okundu yap.

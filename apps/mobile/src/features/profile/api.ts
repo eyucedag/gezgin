@@ -109,6 +109,8 @@ export function useSaveProfile(mode: 'create' | 'update') {
         travel_styles: values.travelStyles,
         languages: values.languages,
         interests: values.interests,
+        skills: values.skills,
+        custom_skills: values.customSkills,
         ...(avatarPath !== undefined ? { avatar_path: avatarPath } : {}),
       };
       const { error } =
@@ -147,7 +149,7 @@ export function useUpdatePrivacy() {
   const qc = useQueryClient();
   const userId = useAuthStore((s) => s.session?.user.id);
   return useMutation({
-    mutationFn: async (patch: { visibility?: 'public' | 'private'; show_online?: boolean; show_age?: boolean }) => {
+    mutationFn: async (patch: { visibility?: 'public' | 'private'; show_online?: boolean; show_age?: boolean; show_travel_stats?: boolean }) => {
       const { error } = await requireSupabase().from('profiles').update(patch).eq('id', userId ?? '');
       if (error) throw error;
     },

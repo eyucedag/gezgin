@@ -13,9 +13,10 @@ DRY_RUN="${1:-}"
 query() { # $1 = SQL; prints JSON result, fails on HTTP error
   local body out code
   body="$(python3 -c 'import json,sys; print(json.dumps({"query": sys.stdin.read()}))' <<<"$1")"
-  out="$(curl -sS -m 120 -X POST "https://api.supabase.com/v1/projects/$REF/database/query" \
+  # The body goes through stdin: large migrations (boundary data) exceed the argument size limit.
+  out="$(printf '%s' "$body" | curl -sS -m 300 -X POST "https://api.supabase.com/v1/projects/$REF/database/query" \
     -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-    --data-binary "$body" -w $'\n%{http_code}')"
+    --data-binary @- -w $'\n%{http_code}')"
   code="${out##*$'\n'}"; out="${out%$'\n'*}"
   if [[ "$code" != 2* ]]; then echo "HTTP $code: $out" >&2; return 1; fi
   printf '%s' "$out"
