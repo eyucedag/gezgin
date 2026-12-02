@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Acil durum (2026-12-02)
+#### Değişti
+- Acil durum ekranındaki "Fener ve SOS ışığı" artık yalnızca fener ve SOS'un olduğu ayrı ekranı açıyor; Araçlar ekranı aynı kaldı (proje sahibi isteği)
+
 ### Bilgisayarsız kullanım (2026-12-02)
 #### Eklendi
 - EAS Update ile yayın (`expo-updates`, kanal `main`), `scripts/publish-update.sh`, `docs/EXPO_GO_UPDATES.md`

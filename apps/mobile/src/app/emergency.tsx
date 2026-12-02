@@ -74,7 +74,7 @@ export default function Emergency() {
         )}
       </View>
 
-      <Button label={tr('emergency.sosLight')} variant="secondary" onPress={() => router.push('/tools')} />
+      <Button label={tr('emergency.sosLight')} variant="secondary" onPress={() => router.push('/sos-light')} />
       <InlineMessage tone="secondary" text={tr('emergency.disclaimer')} />
     </Screen>
   );

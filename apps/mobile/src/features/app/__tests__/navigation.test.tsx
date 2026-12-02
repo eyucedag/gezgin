@@ -123,6 +123,7 @@ const routes = {
   blocked: stub('blocked'),
   weather: stub('weather'),
   emergency: stub('emergency'),
+  'sos-light': stub('sos-light'),
   submissions: stub('submissions'),
   feedback: stub('feedback'),
   'admin/index': stub('admin'),

@@ -108,6 +108,7 @@ function RootNavigator() {
         <Stack.Screen name="blocked" options={{ title: tr('profile.blockedTitle') }} />
         <Stack.Screen name="weather" options={{ title: tr('weather.title') }} />
         <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal' }} />
+        <Stack.Screen name="sos-light" options={{ title: tr('tools.sosTitle') }} />
         <Stack.Screen name="admin" options={{ headerShown: false }} />
       </Stack.Protected>
       <Stack.Protected guard={needsProfile} redirectTo={home}>
