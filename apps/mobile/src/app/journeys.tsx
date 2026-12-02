@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Footprints } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
 import { EmptyState, ErrorState, InlineMessage, LoadingState, Text, useRefreshControl } from '../components/ui';
 import { formatDistance } from '../features/places/geo';
 import { useMyJourneys } from '../features/journeys/api';
@@ -15,7 +15,7 @@ export default function Journeys() {
   const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const list = useMyJourneys();
-  const pending = useJourneys((s) => s.pending.length);
+  const local = useJourneys((s) => s.pending.filter((j) => !j.discarded));
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
   if (list.isPending) return <LoadingState />;
@@ -28,7 +28,21 @@ export default function Journeys() {
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
       data={finished}
       keyExtractor={(j) => j.id}
-      ListHeaderComponent={pending > 0 ? <InlineMessage tone="secondary" text={tr('journeys.pendingUpload', { count: pending })} /> : undefined}
+      ListHeaderComponent={
+        local.length > 0 ? (
+          <View style={{ gap: t.spacing.sm }}>
+            <InlineMessage tone="secondary" text={tr('journeys.pendingUpload', { count: local.length })} />
+            {local.map((j) => (
+              <View key={j.id} style={{ padding: t.spacing.md, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, opacity: 0.8 }}>
+                <Text variant="bodyStrong">{j.routeTitle ?? tr('journeys.free')}</Text>
+                <Text variant="caption" tone="secondary">
+                  {fmt.format(new Date(j.startedAt))} · {formatDistance(j.distanceM, locale)} · {formatDuration(j.movingS, { h: tr('journeys.h'), m: tr('journeys.m') })} · {tr('journeys.uploading')}
+                </Text>
+              </View>
+            ))}
+          </View>
+        ) : undefined
+      }
       ListEmptyComponent={<EmptyState icon={Footprints} title={tr('journeys.historyTitle')} body={tr('journeys.historyEmpty')} />}
       renderItem={({ item }) => (
         <Pressable

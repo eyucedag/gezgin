@@ -23,6 +23,8 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
     case 'new_follower':
     case 'follow_accepted':
       return p.username ? { pathname: '/u/[username]', params: { username: p.username } } : null;
+    case 'mentioned':
+    case 'comment_reply':
     case 'new_comment':
       return p.postId ? { pathname: '/post/[id]', params: { id: p.postId } } : null;
     case 'admin_new_video':

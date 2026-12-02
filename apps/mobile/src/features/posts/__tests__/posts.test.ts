@@ -34,6 +34,8 @@ describe('postSchema', () => {
       media: [],
       comment_count: 0,
       is_mine: true,
+      like_count: 0,
+      liked_by_me: false,
     };
     expect(postSchema.safeParse(base).success).toBe(true);
     expect(postSchema.safeParse({ ...base, status: 'deleted' }).success).toBe(false);

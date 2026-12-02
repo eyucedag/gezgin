@@ -4,6 +4,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({ setItem: jest.fn
 jest.mock('expo-crypto', () => ({ randomUUID: () => '10000000-0000-4000-8000-000000000001' }));
 const mockRpc = jest.fn(() => Promise.resolve({ error: null }));
 jest.mock('../../../lib/supabase', () => ({ requireSupabase: () => ({ rpc: mockRpc }) }));
+jest.mock('../../../lib/queryClient', () => ({ queryClient: { invalidateQueries: jest.fn(() => Promise.resolve()) } }));
 
 const fix = (t: number, lat: number) => ({ t, lng: 29, lat, acc: 5 });
 
@@ -41,5 +42,30 @@ describe('journey store', () => {
     expect(names).toContain('append_journey_points');
     expect(names).toContain('update_journey');
     expect(useJourneys.getState().pending).toHaveLength(0);
+  });
+});
+
+describe('discarding a journey', () => {
+  beforeEach(() => {
+    mockRpc.mockClear();
+    useJourneys.setState({ active: null, pending: [], syncing: false });
+  });
+  it('deletes an already uploaded journey on the server and keeps nothing locally', async () => {
+    useJourneys.getState().start({ routeId: null, routeTitle: null, stops: [], keepTrack: true });
+    await useJourneys.getState().sync(); // uploaded (start_journey)
+    useJourneys.getState().discard();
+    await new Promise((r) => setTimeout(r, 0));
+    await useJourneys.getState().sync();
+    const names = mockRpc.mock.calls.map((c) => (c as unknown[])[0]);
+    expect(names).toContain('delete_journey');
+    expect(useJourneys.getState().active).toBeNull();
+    expect(useJourneys.getState().pending).toHaveLength(0);
+  });
+  it('keeps the raw last fix even when it is too inaccurate to record', () => {
+    useJourneys.getState().start({ routeId: null, routeTitle: null, stops: [], keepTrack: true });
+    useJourneys.getState().addFix({ t: 0, lng: 29, lat: 41, acc: 120 });
+    const j = useJourneys.getState().active;
+    expect(j?.points).toHaveLength(0);
+    expect(j?.lastFix).toEqual({ lng: 29, lat: 41, acc: 120, t: 0 });
   });
 });

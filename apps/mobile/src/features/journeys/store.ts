@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { randomUUID } from 'expo-crypto';
 import { create } from 'zustand';
+import { queryClient } from '../../lib/queryClient';
 import { requireSupabase } from '../../lib/supabase';
 import { acceptFix, passedStops, type TrackPoint } from './track';
 
@@ -30,6 +31,10 @@ export interface LocalJourney {
   totalsDirty: boolean;
   /** after a pause the next fix starts a new segment (no distance across the pause) */
   breakNext?: boolean;
+  /** latest raw GPS fix (also when it is too inaccurate to keep): drives the "you are here" dot */
+  lastFix?: { lng: number; lat: number; acc: number | null; t: number };
+  /** the user chose "don't save": delete it on the server once online */
+  discarded?: boolean;
 }
 
 interface JourneyState {
@@ -44,6 +49,7 @@ interface JourneyState {
   addFix: (fix: Omit<TrackPoint, 'seq'>) => void;
   setStatus: (s: 'active' | 'paused') => void;
   finish: () => void;
+  /** Stop without saving: nothing stays on the device; anything already uploaded is deleted. */
   discard: () => void;
   sync: () => Promise<void>;
 }
@@ -61,6 +67,11 @@ function persist(state: Pick<JourneyState, 'active' | 'pending'>, immediate = fa
 async function flushJourney(j: LocalJourney): Promise<LocalJourney> {
   const sb = requireSupabase();
   let cur = j;
+  if (cur.discarded) {
+    const { error } = await sb.rpc('delete_journey', { p_id: cur.id, p_track_only: false });
+    if (error && error.code !== 'P0002') throw error;
+    return { ...cur, serverStarted: false };
+  }
   if (!cur.serverStarted) {
     const { error } = await sb.rpc('start_journey', {
       p_id: cur.id,
@@ -99,7 +110,11 @@ async function flushJourney(j: LocalJourney): Promise<LocalJourney> {
   return cur;
 }
 
-const isDone = (j: LocalJourney) => j.serverStarted && !j.totalsDirty && (!j.keepTrack || j.points.every((p) => p.seq <= j.sentSeq));
+/** Nothing left to upload (a discarded journey: its server copy is gone). */
+const isDone = (j: LocalJourney): boolean => {
+  if (j.discarded) return !j.serverStarted;
+  return j.serverStarted && !j.totalsDirty && (!j.keepTrack || j.points.every((p) => p.seq <= j.sentSeq));
+};
 
 export const useJourneys = create<JourneyState>()((set, get) => ({
   loaded: false,
@@ -143,11 +158,15 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
   },
 
   addFix: (fix) => {
-    const j = get().active;
-    if (!j || j.status !== 'active') return;
+    const j0 = get().active;
+    if (!j0 || j0.status !== 'active') return;
+    const j = { ...j0, lastFix: { lng: fix.lng, lat: fix.lat, acc: fix.acc, t: fix.t } };
     const last = j.breakNext ? null : (j.points[j.points.length - 1] ?? null);
     const r = acceptFix(last, fix);
-    if (!r.keep) return;
+    if (!r.keep) {
+      set({ active: j });
+      return;
+    }
     const point: TrackPoint = { ...fix, seq: j.nextSeq };
     const points = [...j.points, point];
     const passed = j.stops.length > 0 ? passedStops([...points.slice(-1)], j.stops).filter((i) => !j.passed.includes(i)) : [];
@@ -185,8 +204,13 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
   },
 
   discard: () => {
-    set({ active: null });
+    const j = get().active;
+    if (!j) return;
+    // Always queue a tombstone: an upload of this journey may be in flight right now. Deleting a journey the
+    // server never got is harmless (not found counts as done), uploads and deletions run one after another.
+    set({ active: null, pending: [...get().pending, { ...j, points: [], discarded: true, serverStarted: true }] });
     persist(get(), true);
+    void get().sync();
   },
 
   sync: async () => {
@@ -216,6 +240,8 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
       // journeys finished while uploading are kept
       const ids = new Set(snapshot.map((j) => j.id));
       set({ pending: [...left, ...get().pending.filter((j) => !ids.has(j.id))], lastSyncError: pendingError });
+      // finished journeys reached the server: refresh the lists
+      if (snapshot.length > left.length) void queryClient.invalidateQueries({ queryKey: ['journeys'] });
     } catch (e) {
       set({ lastSyncError: e instanceof Error ? e.message : 'sync failed' });
     } finally {

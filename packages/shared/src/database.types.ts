@@ -112,6 +112,40 @@ export type Database = {
         }
         Relationships: []
       }
+      comment_likes: {
+        Row: {
+          comment_id: string
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment_id: string
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          comment_id?: string
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comment_likes_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "post_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comment_likes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       consents: {
         Row: {
           consent_type: Database["public"]["Enums"]["consent_type"]
@@ -850,6 +884,7 @@ export type Database = {
           created_at: string
           edited_at: string | null
           id: string
+          parent_id: string | null
           post_id: string
         }
         ComputedFields: never
@@ -859,6 +894,7 @@ export type Database = {
           created_at?: string
           edited_at?: string | null
           id?: string
+          parent_id?: string | null
           post_id: string
         }
         Update: {
@@ -867,6 +903,7 @@ export type Database = {
           created_at?: string
           edited_at?: string | null
           id?: string
+          parent_id?: string | null
           post_id?: string
         }
         Relationships: [
@@ -878,10 +915,51 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "post_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "post_comments"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "post_comments_post_id_fkey"
             columns: ["post_id"]
             isOneToOne: false
             referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      post_likes: {
+        Row: {
+          created_at: string
+          post_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_likes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "post_likes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1044,6 +1122,7 @@ export type Database = {
           trust_score: number
           updated_at: string
           username: string
+          username_changed_at: string | null
           visibility: Database["public"]["Enums"]["profile_visibility"]
         }
         ComputedFields: never
@@ -1071,6 +1150,7 @@ export type Database = {
           trust_score?: number
           updated_at?: string
           username: string
+          username_changed_at?: string | null
           visibility?: Database["public"]["Enums"]["profile_visibility"]
         }
         Update: {
@@ -1097,6 +1177,7 @@ export type Database = {
           trust_score?: number
           updated_at?: string
           username?: string
+          username_changed_at?: string | null
           visibility?: Database["public"]["Enums"]["profile_visibility"]
         }
         Relationships: []
@@ -1368,7 +1449,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      add_comment: { Args: { p_body: string; p_post: string }; Returns: string }
+      add_comment: {
+        Args: { p_body: string; p_parent?: string; p_post: string }
+        Returns: string
+      }
       add_route_stop: {
         Args: { p_place: string; p_route: string }
         Returns: undefined
@@ -1421,6 +1505,8 @@ export type Database = {
           edited_at: string
           id: string
           is_mine: boolean
+          like_count: number
+          liked_by_me: boolean
           media: Json
           reject_reason: string
           status: string
@@ -1484,6 +1570,7 @@ export type Database = {
         Returns: undefined
       }
       block_user: { Args: { p_target: string }; Returns: undefined }
+      change_username: { Args: { p_new: string }; Returns: undefined }
       create_post: {
         Args: {
           p_body: string
@@ -1538,6 +1625,8 @@ export type Database = {
           edited_at: string
           id: string
           is_mine: boolean
+          like_count: number
+          liked_by_me: boolean
           media: Json
           reject_reason: string
           status: string
@@ -1662,6 +1751,9 @@ export type Database = {
           edited_at: string
           id: string
           is_mine: boolean
+          like_count: number
+          liked_by_me: boolean
+          parent_id: string
         }[]
       }
       post_detail: {
@@ -1677,6 +1769,8 @@ export type Database = {
           edited_at: string
           id: string
           is_mine: boolean
+          like_count: number
+          liked_by_me: boolean
           media: Json
           reject_reason: string
           status: string
@@ -1706,6 +1800,8 @@ export type Database = {
           edited_at: string
           id: string
           is_mine: boolean
+          like_count: number
+          liked_by_me: boolean
           media: Json
           reject_reason: string
           status: string
@@ -1907,6 +2003,8 @@ export type Database = {
         }
         Returns: string
       }
+      toggle_comment_like: { Args: { p_comment: string }; Returns: boolean }
+      toggle_post_like: { Args: { p_post: string }; Returns: boolean }
       touch_presence: { Args: Record<PropertyKey, never>; Returns: undefined }
       unblock_user: { Args: { p_target: string }; Returns: undefined }
       unfollow_user: { Args: { p_target: string }; Returns: undefined }
@@ -1970,6 +2068,8 @@ export type Database = {
         | "video_approved"
         | "video_rejected"
         | "location_shared"
+        | "mentioned"
+        | "comment_reply"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
@@ -2184,6 +2284,8 @@ export const Constants = {
         "video_approved",
         "video_rejected",
         "location_shared",
+        "mentioned",
+        "comment_reply",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

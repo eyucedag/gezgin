@@ -1,7 +1,7 @@
 import { PROFILE_ACCENTS, formatBirthDate, type Interest, type LanguageCode, type ProfileAccentKey, type TravelStyle } from '@gezgin/shared';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ErrorState, LoadingState, Screen } from '../components/ui';
+import { Button, ErrorState, LoadingState, Screen } from '../components/ui';
 import { useMyName, useMyProfile } from '../features/profile/api';
 import { ProfileForm } from '../features/profile/ProfileForm';
 import { errorKey } from '../lib/errors';
@@ -15,6 +15,7 @@ export default function ProfileEdit() {
   const p = profile.data;
   return (
     <Screen>
+      <Button label={t('usernameChange.title')} variant="secondary" onPress={() => router.push('/username-change')} />
       <ProfileForm
         mode="update"
         submitLabel={t('profile.edit.submit')}

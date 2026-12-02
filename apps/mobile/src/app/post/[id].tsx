@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
 import { Avatar, Button, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField } from '../../components/ui';
 import { POST_LIMITS, useCommentAction, useComments, usePost, type Comment } from '../../features/posts/api';
-import { PostHeader, PostPhotos, useDateTime } from '../../features/posts/PostCard';
+import { LikeButton, PostHeader, PostPhotos, useDateTime } from '../../features/posts/PostCard';
+import { MentionInput } from '../../features/mentions/MentionInput';
+import { MentionText } from '../../features/mentions/MentionText';
 import { avatarPublicUrl } from '../../features/profile/api';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
@@ -17,6 +19,7 @@ export default function PostDetail() {
   const comments = useComments(id);
   const act = useCommentAction();
   const [text, setText] = useState('');
+  const [replyTo, setReplyTo] = useState<Comment | null>(null);
   if (post.isPending) return <LoadingState />;
   if (post.isError) return <ErrorState messageKey={errorKey(post.error)} onRetry={() => void post.refetch()} />;
   const p = post.data;
@@ -26,25 +29,57 @@ export default function PostDetail() {
         <InlineMessage tone="secondary" text={tr('posts.notFound')} />
       </Screen>
     );
-  const send = () => act.mutate({ kind: 'add', postId: p.id, body: text }, { onSuccess: () => setText('') });
+  const send = () =>
+    act.mutate(
+      { kind: 'add', postId: p.id, body: text, parentId: replyTo?.id ?? null },
+      {
+        onSuccess: () => {
+          setText('');
+          setReplyTo(null);
+        },
+      },
+    );
+  const all = comments.data ?? [];
+  const top = all.filter((c) => c.parent_id === null);
+  const repliesOf = (id: string) => all.filter((c) => c.parent_id === id);
+  const startReply = (c: Comment) => {
+    setReplyTo(c);
+    setText((v) => (v.includes(`@${c.author_username}`) ? v : `@${c.author_username} ${v}`));
+  };
   return (
     <Screen>
       <Stack.Screen options={{ title: p.title ? tr('posts.blogBadge') : tr('posts.postTitle') }} />
       <PostHeader post={p} />
       {p.title ? <Text variant="title">{p.title}</Text> : null}
-      {p.body ? <Text selectable>{p.body}</Text> : null}
+      {p.body ? <MentionText selectable>{p.body}</MentionText> : null}
       <PostPhotos post={p} />
+      <LikeButton liked={p.liked_by_me} count={p.like_count} target={{ postId: p.id }} disabled={p.status !== 'published'} />
 
       <View style={{ gap: t.spacing.sm, marginTop: t.spacing.sm }}>
         <Text variant="heading">{tr('posts.commentsTitle')}</Text>
         {comments.isError ? <InlineMessage tone="danger" text={tr(errorKey(comments.error))} /> : null}
         {comments.data?.length === 0 ? <Text tone="secondary">{tr('posts.noComments')}</Text> : null}
-        {comments.data?.map((c) => (
-          <CommentRow key={c.id} comment={c} />
+        {top.map((c) => (
+          <View key={c.id}>
+            <CommentRow comment={c} onReply={p.status === 'published' ? () => startReply(c) : undefined} />
+            {repliesOf(c.id).map((r) => (
+              <View key={r.id} style={{ marginLeft: 40 }}>
+                <CommentRow comment={r} onReply={p.status === 'published' ? () => startReply(c) : undefined} />
+              </View>
+            ))}
+          </View>
         ))}
         {p.status === 'published' ? (
           <>
-            <TextField label={tr('posts.commentLabel')} value={text} onChangeText={setText} multiline maxLength={POST_LIMITS.commentMax} />
+            {replyTo ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
+                <Text tone="secondary" style={{ flex: 1 }}>
+                  {tr('posts.replyingTo', { name: replyTo.author_name })}
+                </Text>
+                <Button label={tr('common.cancel')} variant="ghost" fullWidth={false} onPress={() => setReplyTo(null)} />
+              </View>
+            ) : null}
+            <MentionInput label={tr(replyTo ? 'posts.replyLabel' : 'posts.commentLabel')} value={text} onChangeText={setText} multiline maxLength={POST_LIMITS.commentMax} />
             {act.error ? <InlineMessage tone="danger" text={tr(errorKey(act.error))} /> : null}
             <Button label={tr('posts.send')} disabled={text.trim().length === 0} loading={act.isPending} onPress={send} />
           </>
@@ -54,7 +89,7 @@ export default function PostDetail() {
   );
 }
 
-function CommentRow({ comment: c }: { comment: Comment }) {
+function CommentRow({ comment: c, onReply }: { comment: Comment; onReply?: () => void }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const fmt = useDateTime();
@@ -88,10 +123,18 @@ function CommentRow({ comment: c }: { comment: Comment }) {
             </View>
           </>
         ) : (
-          <Text>{c.body}</Text>
+          <MentionText>{c.body}</MentionText>
         )}
-        {!editing && (c.is_mine || c.can_delete) ? (
-          <View style={{ flexDirection: 'row', gap: t.spacing.md }}>
+        {!editing ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.md }}>
+            <LikeButton liked={c.liked_by_me} count={c.like_count} target={{ commentId: c.id }} small />
+            {onReply ? (
+              <Pressable accessibilityRole="button" onPress={onReply} style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}>
+                <Text variant="caption" tone="brand">
+                  {tr('posts.reply')}
+                </Text>
+              </Pressable>
+            ) : null}
             {c.is_mine ? (
               <Pressable accessibilityRole="button" onPress={() => setEditing(true)} style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}>
                 <Text variant="caption" tone="brand">

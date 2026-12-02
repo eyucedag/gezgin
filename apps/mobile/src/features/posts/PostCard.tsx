@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { MessageCircle, MoreHorizontal } from 'lucide-react-native';
+import { Heart, MessageCircle, MoreHorizontal } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActionSheetIOS, Alert, Modal, Platform, Pressable, View } from 'react-native';
@@ -9,7 +9,8 @@ import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useIsAdmin } from '../places/api';
 import { avatarPublicUrl } from '../profile/api';
-import { useDeletePost, useMediaUrls, useSetPostStatus, useVideoUrl, type Post } from './api';
+import { useDeletePost, useMediaUrls, useSetPostStatus, useToggleLike, useVideoUrl, type Post } from './api';
+import { MentionText } from '../mentions/MentionText';
 import { VideoView, useVideoPlayer } from 'expo-video';
 
 export const useDateTime = () => {
@@ -71,6 +72,27 @@ export function PostVideo({ path, width, height }: { path: string; width: number
     <View style={{ width: '100%', aspectRatio: ratio, borderRadius: t.radius.button, overflow: 'hidden', backgroundColor: '#000000' }} accessibilityLabel={tr('posts.video')}>
       {url.data ? <VideoView player={player} style={{ flex: 1 }} nativeControls contentFit="contain" /> : null}
     </View>
+  );
+}
+
+/** Heart + count. Second tap removes the like. */
+export function LikeButton({ liked, count, target, disabled, small }: { liked: boolean; count: number; target: { postId: string } | { commentId: string }; disabled?: boolean; small?: boolean }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const like = useToggleLike();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={liked ? tr('posts.unlike') : tr('posts.like')}
+      accessibilityState={{ selected: liked, disabled: disabled || like.isPending }}
+      disabled={disabled || like.isPending}
+      onPress={() => like.mutate(target)}
+      hitSlop={6}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs, minHeight: small ? 32 : t.minTouchTarget }}
+    >
+      <Heart size={small ? 15 : 18} color={liked ? t.colors.danger : t.colors.textSecondary} fill={liked ? t.colors.danger : 'transparent'} />
+      {count > 0 ? <Text variant={small ? 'caption' : 'body'} tone="secondary">{String(count)}</Text> : null}
+    </Pressable>
   );
 }
 
@@ -159,13 +181,16 @@ export function PostCard({ post }: { post: Post }) {
             <Text variant="heading">{post.title}</Text>
           </>
         ) : null}
-        {post.body ? <Text numberOfLines={post.title ? 4 : 12}>{post.body}</Text> : null}
+        {post.body ? <MentionText numberOfLines={post.title ? 4 : 12}>{post.body}</MentionText> : null}
       </Pressable>
       <PostPhotos post={post} />
-      <Pressable accessibilityRole="button" onPress={open} style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs, minHeight: t.minTouchTarget }}>
-        <MessageCircle size={18} color={t.colors.textSecondary} />
-        <Text tone="secondary">{post.comment_count > 0 ? tr('posts.comments', { count: post.comment_count }) : tr('posts.writeComment')}</Text>
-      </Pressable>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.lg }}>
+        <LikeButton liked={post.liked_by_me} count={post.like_count} target={{ postId: post.id }} disabled={post.status !== 'published'} />
+        <Pressable accessibilityRole="button" onPress={open} style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs, minHeight: t.minTouchTarget }}>
+          <MessageCircle size={18} color={t.colors.textSecondary} />
+          <Text tone="secondary">{post.comment_count > 0 ? tr('posts.comments', { count: post.comment_count }) : tr('posts.writeComment')}</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }

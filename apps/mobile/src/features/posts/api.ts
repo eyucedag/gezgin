@@ -111,6 +111,8 @@ export const postSchema = z.object({
   media: z.array(mediaSchema).max(5),
   comment_count: z.number(),
   is_mine: z.boolean(),
+  like_count: z.number(),
+  liked_by_me: z.boolean(),
 });
 export type Post = z.infer<typeof postSchema>;
 export type PostMedia = z.infer<typeof mediaSchema>;
@@ -176,6 +178,7 @@ export function useMediaUrls(paths: string[]) {
 
 export const commentSchema = z.object({
   id: z.uuid(),
+  parent_id: z.uuid().nullable(),
   author_username: z.string(),
   author_name: z.string(),
   author_avatar: z.string().nullable(),
@@ -184,6 +187,8 @@ export const commentSchema = z.object({
   created_at: z.string(),
   is_mine: z.boolean(),
   can_delete: z.boolean(),
+  like_count: z.number(),
+  liked_by_me: z.boolean(),
 });
 export type Comment = z.infer<typeof commentSchema>;
 
@@ -288,7 +293,7 @@ export function useDeletePostPhoto() {
   });
 }
 
-type CommentAction = { kind: 'add'; postId: string; body: string } | { kind: 'edit'; id: string; body: string } | { kind: 'delete'; id: string };
+type CommentAction = { kind: 'add'; postId: string; body: string; parentId?: string | null } | { kind: 'edit'; id: string; body: string } | { kind: 'delete'; id: string };
 
 export function useCommentAction() {
   const invalidate = useInvalidatePosts();
@@ -297,10 +302,23 @@ export function useCommentAction() {
       const sb = requireSupabase();
       const { error } =
         a.kind === 'add'
-          ? await sb.rpc('add_comment', { p_post: a.postId, p_body: a.body.trim() })
+          ? await sb.rpc('add_comment', { p_post: a.postId, p_body: a.body.trim(), p_parent: a.parentId ?? undefined })
           : a.kind === 'edit'
             ? await sb.rpc('edit_comment', { p_comment: a.id, p_body: a.body.trim() })
             : await sb.rpc('delete_comment', { p_comment: a.id });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Like / unlike a post or a comment (second tap removes the like). */
+export function useToggleLike() {
+  const invalidate = useInvalidatePosts();
+  return useMutation({
+    mutationFn: async (target: { postId: string } | { commentId: string }) => {
+      const sb = requireSupabase();
+      const { error } = 'postId' in target ? await sb.rpc('toggle_post_like', { p_post: target.postId }) : await sb.rpc('toggle_comment_like', { p_comment: target.commentId });
       if (error) throw error;
     },
     onSuccess: invalidate,

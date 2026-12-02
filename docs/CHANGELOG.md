@@ -4,6 +4,14 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Proje sahibi istekleri, 2. tur (2026-12-02)
+#### Eklendi
+- Gönderi ve yorum beğenme, yorumlara yanıt, @etiketleme (öneri listesi ve bildirim), 10 günde bir kullanıcı adı değiştirme (migration 0019)
+- Yolculuk bitirirken Kaydet / Kaydetmeden sil; Yolculuklarım Profil'de
+#### Düzeltildi
+- Yolculuk haritası konumu göstermiyor ve takip etmiyordu
+- Bitirilen yolculuklar listede hemen görünmüyordu
+
 ### Proje sahibi istekleri (2026-12-02)
 #### Eklendi
 - Keşfet'te takip edilenlerin paylaşımları (migration 0018)

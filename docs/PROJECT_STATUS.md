@@ -44,6 +44,21 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - Parçalar: 3a rotalar → 3b yolculuk → 3c çevrimdışı → 3d konum paylaşımı.
 - Rotalar şimdilik yalnızca sahibine görünür; paylaşım Keşfet ile gelecek.
 
+### Proje sahibi istekleri, 2. tur (2026-12-02): kod tamamlandı, cihaz testi bekleniyor
+- **Yolculuk:**
+  - Proje sahibinin 3 yolculuğu aslında sunucuya kaydedilmişti (canlıda doğrulandı); sorun görünürlük ve geri bildirimdi.
+  - "Bitir"de artık Kaydet / Kaydetmeden sil / Vazgeç seçenekleri var. Kaydedince Yolculuklarım açılıyor; henüz gönderilmemiş yolculuklar listede "gönderiliyor" olarak görünüyor ve gönderim bitince liste yenileniyor. Yolculuklarım Profil'e de eklendi.
+  - Yolculuk haritası: konum noktası artık her GPS okumasıyla güncelleniyor (izde kullanılmayacak kadar kötü doğruluktaki okumalarla bile). Harita seni takip ediyor ("Haritada beni takip et", varsayılan açık). İlk okumadan önce son bilinen konuma gidiyor. Önceden ilk nokta yoksa Türkiye ortasına yakınlaşmış açılıyordu.
+  - Test sırasında bulunan yarış durumu: yolculuk başlar başlamaz "kaydetmeden sil" denirse sunucuda sahipsiz kayıt kalabiliyordu. Artık silme işareti her zaman kuyruğa giriyor.
+- **Beğeni** (proje sahibi isteğiyle "beğeni yok" kararı değişti): gönderi ve yorum beğenme, beğeni sayısı görünüyor.
+- **Yorumlara yanıt:** tek seviye. Yorum sahibine `comment_reply` bildirimi gidiyor.
+- **Etiketleme:** gönderide ve yorumda `@kullanıcıadı`. Yazarken öneri listesi çıkıyor; etiket dokunulabilir. Etiketlenen kişi gönderiyi görebiliyorsa `mentioned` bildirimi alıyor (en fazla 10 kişi).
+- **Kullanıcı adı değiştirme:** 10 günde bir (`change_username`, denetim kaydı). Eski etiketler yeni ada yönlenmiyor.
+- **Veritabanı:** migration 0019, 17 pgTAP testi.
+- **Testler:**
+  - Yapılanlar: veritabanı 273/273, uygulama 98/98; typecheck ve lint temiz; Android paketleme başarılı.
+  - Yapılmadı: telefonda test.
+
 ### Proje sahibi istekleri (2026-12-02): kod tamamlandı, cihaz testi bekleniyor
 - **Keşfet:** Arama kutusu boşken takip edilen kişilerin paylaşımları en yeniden eskiye listeleniyor (`following_feed`, migration 0018, 4 pgTAP testi). Gizli profiller yalnızca kabul edilmiş takipte, engellenenler hiç görünmüyor. Kişi araması aynı ekranda.
 - **Aşağı çekip yenileme:** `Screen` kullanan bütün ekranlarda ve bütün listelerde. Yenileme, ekranda görünen bütün verileri yeniden çekiyor (`useRefreshControl`).

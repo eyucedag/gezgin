@@ -28,6 +28,7 @@ export default function ProfileTab() {
       <View style={{ gap: t.spacing.sm }}>
         <Button label={tr('profile.editButton')} variant="secondary" onPress={() => router.push('/profile-edit')} />
         {pending > 0 ? <Button label={tr('profile.requests.button', { count: pending })} onPress={() => router.push('/follow-requests')} /> : null}
+        <Button label={tr('journeys.historyTitle')} variant="secondary" onPress={() => router.push('/journeys')} />
         <Button label={tr('sharing.title')} variant="secondary" onPress={() => router.push('/location-sharing')} />
         <Button label={tr('profile.submissionsButton')} variant="secondary" onPress={() => router.push('/submissions')} />
         {isAdmin ? <Button label={tr('profile.adminButton')} onPress={() => router.push('/admin')} /> : null}

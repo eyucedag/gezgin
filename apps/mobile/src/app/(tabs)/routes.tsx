@@ -47,7 +47,7 @@ export default function RoutesTab() {
           ) : null}
           <Button label={tr('routes.new')} onPress={newRoute} />
           {!active ? <Button label={tr('journeys.startFree')} variant="secondary" onPress={() => router.push('/journey-start')} /> : null}
-          <Button label={tr('journeys.historyTitle')} variant="ghost" onPress={() => router.push('/journeys')} />
+          <Button label={tr('journeys.historyTitle')} variant="secondary" onPress={() => router.push('/journeys')} />
         </View>
       }
       ListEmptyComponent={<EmptyState icon={Route} title={tr('routes.emptyTitle')} body={tr('routes.emptyBody')} />}

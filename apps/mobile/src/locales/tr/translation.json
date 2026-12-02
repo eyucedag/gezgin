@@ -32,7 +32,8 @@
     "photoPermissionDenied": "Fotoğraflarına erişim izni verilmedi. İzni cihaz ayarlarından açabilirsin.",
     "forbidden": "Bu işlem için yetkin yok.",
     "rateLimitedDaily": "Bugünlük sınıra ulaştın. Yarın tekrar dene.",
-    "lockedByOther": "Bu başvuruyu başka bir yönetici inceliyor."
+    "lockedByOther": "Bu başvuruyu başka bir yönetici inceliyor.",
+    "usernameCooldown": "Kullanıcı adını 10 günde bir değiştirebilirsin."
   },
   "validation": {
     "required": "Bu alan zorunlu.",
@@ -347,7 +348,9 @@
       "admin_new_video": "Yeni video onay bekliyor (@{{username}})",
       "video_approved": "Videolu paylaşımın onaylandı ve yayında.",
       "video_rejected": "Videolu paylaşımın yayınlanmadı. Sebep: {{feedback}}",
-      "location_shared": "@{{username}} konumunu seninle paylaşıyor."
+      "location_shared": "@{{username}} konumunu seninle paylaşıyor.",
+      "mentioned": "@{{username}} seni etiketledi.",
+      "comment_reply": "@{{username}} yorumuna yanıt verdi."
     }
   },
   "settings": {
@@ -966,7 +969,12 @@
     "videoReviewNote": "Videolu paylaşımlar yönetici onayından sonra yayınlanır (en fazla 30 saniye, 25 MB).",
     "videoSent": "Paylaşımın onaya gönderildi. Onaylanınca bildirim alacaksın.",
     "pendingNote": "Onay bekliyor: yalnızca sen görüyorsun.",
-    "rejectedNote": "Yönetici bu paylaşımı yayınlamadı. Sebep: {{reason}}"
+    "rejectedNote": "Yönetici bu paylaşımı yayınlamadı. Sebep: {{reason}}",
+    "like": "Beğen",
+    "unlike": "Beğeniyi geri al",
+    "reply": "Yanıtla",
+    "replyingTo": "{{name}} kişisine yanıt",
+    "replyLabel": "Yanıtın"
   },
   "infoStrip": {
     "weatherA11y": "Hava durumu {{temp}} {{warn}}. Ayrıntılar",
@@ -1074,7 +1082,13 @@
     "deleteTrack": "İzi sil (mesafe ve süre kalsın)",
     "deleteTrackConfirm": "Konum izi silinsin mi?",
     "delete": "Yolculuğu sil",
-    "deleteConfirm": "Yolculuk tamamen silinsin mi?"
+    "deleteConfirm": "Yolculuk tamamen silinsin mi?",
+    "finishTitle": "Yolculuğu bitir",
+    "finishBody": "Yolculuğu kaydetmek ister misin? Kaydedersen Yolculuklarım'da görünür.",
+    "save": "Kaydet",
+    "discard": "Kaydetmeden sil",
+    "followMe": "Haritada beni takip et",
+    "uploading": "gönderiliyor"
   },
   "offline": {
     "title": "Çevrimdışı harita",
@@ -1127,5 +1141,17 @@
     "feedTitle": "Takip ettiklerinin paylaşımları",
     "emptyTitle": "Henüz paylaşım yok",
     "emptyBody": "Takip ettiğin kişilerin paylaşımları burada görünür. Yukarıdan gezgin arayıp takip edebilirsin."
+  },
+  "mentions": {
+    "hint": "Birini etiketlemek için @ ile kullanıcı adını yaz.",
+    "pick": "{{name}} kişisini etiketle"
+  },
+  "usernameChange": {
+    "title": "Kullanıcı adını değiştir",
+    "current": "Şu anki kullanıcı adın: @{{username}}",
+    "rule": "Kullanıcı adını {{days}} günde bir değiştirebilirsin. Eski etiketler yeni adına yönlenmez.",
+    "waitUntil": "Bir sonraki değişiklik: {{date}}",
+    "new": "Yeni kullanıcı adı",
+    "save": "Kaydet"
   }
 }

@@ -125,6 +125,7 @@ const routes = {
   'journey/[id]': stub('journey-detail'),
   journeys: stub('journeys'),
   'location-sharing': stub('location-sharing'),
+  'username-change': stub('username-change'),
   'route/[id]': stub('route'),
   'route-pick': stub('route-pick'),
   compass: stub('compass'),

@@ -1,7 +1,7 @@
 import { useKeepAwake } from 'expo-keep-awake';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Button, Checkbox, EmptyState, InlineMessage, Screen, Text } from '../../components/ui';
@@ -26,27 +26,50 @@ export default function JourneyScreen() {
   const { t: tr, i18n } = useTranslation();
   const j = useJourneys((s) => s.active);
   const syncError = useJourneys((s) => s.lastSyncError);
-  const { setStatus, finish } = useJourneys.getState();
+  const { setStatus, finish, discard } = useJourneys.getState();
+  const [follow, setFollow] = useState(true);
   const [awake, setAwake] = useState(true);
   const offline = useOfflineMeta(j?.routeId);
   const mapRef = useRef<MapViewHandle>(null);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const track = useMemo(() => (j?.points ?? []).map((p) => [p.lng, p.lat] as [number, number]), [j?.points]);
   const mapRoute = useMemo(() => toMapRoute(j?.stops ?? [], track), [j?.stops, track]);
-  const last = j?.points[j.points.length - 1];
-  const user = useMemo(() => (last ? { lng: last.lng, lat: last.lat, accuracy: last.acc } : null), [last]);
+  // "You are here" uses the latest raw fix (shown even when it is too inaccurate to record).
+  const here = j?.lastFix ?? j?.points[j.points.length - 1] ?? null;
+  const user = useMemo(() => (here ? { lng: here.lng, lat: here.lat, accuracy: here.acc } : null), [here]);
+  const [mapReady, setMapReady] = useState(false);
+
+  // Keep the map on me while "follow" is on; before the first fix, start from the last known position.
+  useEffect(() => {
+    if (!mapReady || !follow) return;
+    if (here) mapRef.current?.flyTo([here.lng, here.lat], 16);
+  }, [mapReady, follow, here]);
+  useEffect(() => {
+    if (!mapReady || here) return;
+    void Location.getLastKnownPositionAsync()
+      .then((p) => p && mapRef.current?.flyTo([p.coords.longitude, p.coords.latitude], 16))
+      .catch(() => undefined);
+  }, [mapReady, here]);
 
   if (!j) return <EmptyState icon={Footprints} title={tr('journeys.noneActive')} body={tr('journeys.noneActiveBody')} />;
   const confirmFinish = () =>
-    Alert.alert(tr('journeys.finishConfirm'), undefined, [
-      { text: tr('common.cancel'), style: 'cancel' },
+    Alert.alert(tr('journeys.finishTitle'), tr('journeys.finishBody'), [
       {
-        text: tr('journeys.finish'),
+        text: tr('journeys.save'),
         onPress: () => {
           finish();
+          router.replace('/journeys');
+        },
+      },
+      {
+        text: tr('journeys.discard'),
+        style: 'destructive',
+        onPress: () => {
+          discard();
           router.back();
         },
       },
+      { text: tr('common.cancel'), style: 'cancel' },
     ]);
   const dur = { h: tr('journeys.h'), m: tr('journeys.m') };
 
@@ -60,7 +83,7 @@ export default function JourneyScreen() {
           offlineRouteId={offline && j.routeId ? j.routeId : null}
           ref={mapRef}
           styleUrl={MAP_STYLE_URL}
-          initialCenter={last ? [last.lng, last.lat] : j.stops[0] ? [j.stops[0].lng, j.stops[0].lat] : [35, 39]}
+          initialCenter={here ? [here.lng, here.lat] : j.stops[0] ? [j.stops[0].lng, j.stops[0].lat] : [35, 39]}
           initialZoom={15}
           background={t.colors.background}
           userDotColor={t.colors.info}
@@ -70,6 +93,7 @@ export default function JourneyScreen() {
           places={[]}
           route={mapRoute}
           longPressEnabled={false}
+          onReady={() => setMapReady(true)}
         />
       </View>
       <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
@@ -79,13 +103,15 @@ export default function JourneyScreen() {
       </View>
       {j.status === 'paused' ? <InlineMessage tone="secondary" text={tr('journeys.pausedNote')} /> : null}
       <InlineMessage tone="secondary" text={tr('journeys.foregroundOnly')} />
+      <Checkbox label={tr('journeys.followMe')} checked={follow} onChange={setFollow} />
       <Checkbox label={tr('journeys.keepAwake')} checked={awake} onChange={setAwake} />
       {syncError ? <InlineMessage tone="secondary" text={tr('journeys.offlineQueued')} /> : null}
       <Button
         label={tr('journeys.centerMe')}
         variant="ghost"
         onPress={() => {
-          if (last) mapRef.current?.flyTo([last.lng, last.lat], 16);
+          setFollow(true);
+          if (here) mapRef.current?.flyTo([here.lng, here.lat], 16);
           else void Location.getLastKnownPositionAsync().then((p) => p && mapRef.current?.flyTo([p.coords.longitude, p.coords.latitude], 16));
         }}
       />

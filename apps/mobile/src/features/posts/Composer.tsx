@@ -9,6 +9,7 @@ import { useTheme } from '../../theme';
 import { PhotoPermissionError, PhotoTooLargeError, pickImageAsset, type PickedAsset } from '../media/pickImage';
 import * as ImagePicker from 'expo-image-picker';
 import { File } from 'expo-file-system';
+import { MentionInput } from '../mentions/MentionInput';
 import { POST_LIMITS, VideoTooLargeError, VideoTooLongError, checkVideo, useCreatePost, validatePost, type PickedVideo } from './api';
 
 /** The one share box: text (status), photos and — with "blog post" ticked — a titled long post. */
@@ -101,7 +102,7 @@ export function Composer() {
       {isBlog ? (
         <TextField label={tr('posts.title')} value={title} onChangeText={setTitle} maxLength={POST_LIMITS.titleMax} />
       ) : null}
-      <TextField
+      <MentionInput
         label={tr(isBlog ? 'posts.blogBody' : 'posts.placeholder')}
         value={body}
         onChangeText={setBody}
