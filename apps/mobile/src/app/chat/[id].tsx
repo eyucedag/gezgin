@@ -23,6 +23,7 @@ import {
 } from '../../features/messages/api';
 import { LocationAttachment, PhotoAttachment } from '../../features/messages/Attachments';
 import { useChatLocationPick } from '../../features/messages/pickStore';
+import { useOpenChat } from '../../features/push/push';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../../features/map/focusStore';
 import { PhotoPermissionError, PhotoTooLargeError, pickAndPrepareImage, type PreparedImage } from '../../features/media/pickImage';
 import { ChatInput } from '../../features/messages/ChatInput';
@@ -114,6 +115,14 @@ function ChatView({
   }, [server, pending, me, conversationId]);
 
   const photoUrls = useMessagePhotoUrls(server.flatMap((m) => (m.photo_path ? [m.photo_path] : [])));
+
+  // Its own message notifications are not shown as banners while this chat is on screen.
+  const setOpenChat = useOpenChat((st) => st.set);
+  useEffect(() => {
+    if (!focused || !conversationId) return;
+    setOpenChat(conversationId);
+    return () => setOpenChat(null);
+  }, [focused, conversationId, setOpenChat]);
 
   // Mark as read while the chat is on screen and something new from the other person arrived.
   const newestFromOther = server.find((m) => m.sender_id !== me)?.id;

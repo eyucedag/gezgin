@@ -15,6 +15,7 @@ import { usePresenceHeartbeat } from '../features/social/api';
 import { JourneyTracker } from '../features/journeys/JourneyTracker';
 import { useLocationSharer } from '../features/sharing/api';
 import { useMessagesRealtime } from '../features/messages/api';
+import { usePushBootstrap } from '../features/push/usePush';
 import { env } from '../lib/env';
 import { errorKey } from '../lib/errors';
 import { queryClient } from '../lib/queryClient';
@@ -77,6 +78,7 @@ function RootNavigator() {
   usePresenceHeartbeat(!!session && !!profile.data);
   useLocationSharer(!!session && !!profile.data);
   useMessagesRealtime(!!session && !!profile.data);
+  usePushBootstrap(!!session && !!profile.data);
 
   if (!env) return <ConfigMissing />;
   if (!initialized || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;

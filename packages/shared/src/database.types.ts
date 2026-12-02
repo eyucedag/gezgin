@@ -1308,6 +1308,8 @@ export type Database = {
           last_seen_at: string | null
           locale: string
           messaging_policy: Database["public"]["Enums"]["messaging_policy"]
+          push_prefs: NonNullable<Json>
+          push_show_preview: boolean
           show_age: boolean
           show_online: boolean
           show_read_receipts: boolean
@@ -1340,6 +1342,8 @@ export type Database = {
           last_seen_at?: string | null
           locale?: string
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
+          push_prefs?: NonNullable<Json>
+          push_show_preview?: boolean
           show_age?: boolean
           show_online?: boolean
           show_read_receipts?: boolean
@@ -1371,6 +1375,8 @@ export type Database = {
           last_seen_at?: string | null
           locale?: string
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
+          push_prefs?: NonNullable<Json>
+          push_show_preview?: boolean
           show_age?: boolean
           show_online?: boolean
           show_read_receipts?: boolean
@@ -1385,6 +1391,78 @@ export type Database = {
           visibility?: Database["public"]["Enums"]["profile_visibility"]
         }
         Relationships: []
+      }
+      push_outbox: {
+        Row: {
+          attempts: number
+          created_at: string
+          data: NonNullable<Json>
+          id: number
+          kind: string
+          last_error: string | null
+          sent_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: never
+          kind: string
+          last_error?: string | null
+          sent_at?: string | null
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: never
+          kind?: string
+          last_error?: string | null
+          sent_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_outbox_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      push_tokens: {
+        Row: {
+          platform: string
+          token: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          platform: string
+          token: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          platform?: string
+          token?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_tokens_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       rate_limit_events: {
         Row: {
@@ -1924,6 +2002,7 @@ export type Database = {
           username: string
         }[]
       }
+      my_push_status: { Args: Record<PropertyKey, never>; Returns: boolean }
       nearby_places: {
         Args: {
           p_categories?: string[]
@@ -2119,6 +2198,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      register_push_token: {
+        Args: { p_platform: string; p_token: string }
+        Returns: undefined
+      }
       report_place: {
         Args: {
           p_details?: string
@@ -2312,6 +2395,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      unregister_push_token: { Args: { p_token: string }; Returns: undefined }
       update_journey: {
         Args: {
           p_distance_m: number

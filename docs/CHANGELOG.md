@@ -4,6 +4,15 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 5c — Telefon bildirimleri (2026-12-02)
+- `expo-notifications` eklendi (Expo paketi, ücretsiz). Gönderim Expo Push servisiyle (ücretsiz).
+- Akış: bildirim satırı ya da yeni mesaj → `push_outbox` → `pg_net` → `push` Edge Function (Vault'taki ortak gizli anahtar) → tercih kontrolü → Türkçe metin → Expo Push. Kayıtsız (DeviceNotRegistered) jetonlar silinir.
+- İzin: Mesajlar sekmesinde bir kez gösterilen "Mesajlardan haberdar ol" kartı ve Ayarlar → "Telefon bildirimleri" (izin reddedildiyse telefon ayarlarına yönlendirme).
+- Tercihler: Mesajlar, takip, yorum/yanıt/etiket, öneri/fotoğraf/video sonuçları, konum paylaşımı, yönetici işleri (yalnızca yöneticiler); "Mesaj içeriğini bildirimde göster" (kapalıysa "… sana mesaj gönderdi").
+- Bildirime dokununca ilgili sohbet, mesaj istekleri ya da bildirimler açılır (uygulama kapalıyken de). Açık olan sohbetin mesajları için bildirim bandı gösterilmez. Çıkış yapınca telefonun kaydı silinir; aynı telefonla başka hesaba girilirse kayıt o hesaba geçer.
+- Android'de Expo Go uzak bildirim desteklemiyor: Ayarlar bunu açıklar; bildirimler uygulama içinde görünmeye devam eder.
+- Migration 0026, 10 pgTAP testi, Edge Function testi (`render.test.mjs`), 4 mobil test. `scripts/gen-push-templates.mjs`.
+
 ### Aşama 5b — Fotoğraf ve konum mesajları (2026-12-02)
 - Sohbette "+" düğmesi: Fotoğraf, Şu anki konumum, Haritadan konum seç.
 - Fotoğraf: en fazla 1600 px, yeniden kodlanır (EXIF/GPS silinir); özel `message-photos` kovasında gönderenin klasöründe, yalnızca sohbetin iki üyesi okuyabilir (1 saatlik imzalı bağlantı). Dokununca tam ekran. Silinen mesajın fotoğraf dosyası da silinir.

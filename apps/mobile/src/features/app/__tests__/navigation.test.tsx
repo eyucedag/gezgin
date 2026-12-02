@@ -30,6 +30,7 @@ jest.mock('../../social/api', () => ({
 jest.mock('../../sharing/api', () => ({
   useLocationSharer: () => undefined,
 }));
+jest.mock('../../push/usePush', () => ({ usePushBootstrap: () => undefined }));
 jest.mock('../../messages/api', () => ({
   useMessagesRealtime: () => undefined,
   useUnreadMessages: () => 0,

@@ -10,6 +10,7 @@ import { useAuthStore } from '../features/auth/authStore';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 import { useThemeStore, type ThemePreference } from '../theme/themeStore';
+import { PushSettings } from '../features/push/PushSettings';
 
 const THEMES: { value: ThemePreference; key: string }[] = [
   { value: 'system', key: 'settings.themeSystem' },
@@ -85,6 +86,8 @@ export default function Settings() {
           <Button label={t('settings.blocked')} variant="secondary" onPress={() => router.push('/blocked')} />
         </View>
       ) : null}
+
+      {p ? <PushSettings profile={p} /> : null}
 
       <Text variant="heading" accessibilityRole="header">
         {t('settings.language')}

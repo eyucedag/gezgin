@@ -8,6 +8,7 @@ import { useAuthStore } from '../../features/auth/authStore';
 import { useConversations, type Conversation } from '../../features/messages/api';
 import { ConversationRow } from '../../features/messages/ConversationRow';
 import { filterPeople } from '../../features/messages/filterPeople';
+import { PushCard } from '../../features/push/PushCard';
 import { avatarPublicUrl } from '../../features/profile/api';
 import { useProfilePeople, type PersonRow } from '../../features/social/api';
 import { errorKey } from '../../lib/errors';
@@ -32,6 +33,7 @@ export default function MessagesTab() {
 
   const header = (
     <View style={{ gap: t.spacing.sm, marginBottom: t.spacing.sm }}>
+      {!searching ? <PushCard /> : null}
       <TextField
         label={tr('chat.searchLabel')}
         placeholder={tr('chat.searchPlaceholder')}

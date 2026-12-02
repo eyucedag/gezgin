@@ -1,0 +1,26 @@
+// node --experimental-strip-types supabase/functions/push/render.test.mjs
+import assert from 'node:assert/strict';
+import { categoryOf, pathOf, renderMessage, renderNotification, truncate, wanted } from './render.ts';
+
+assert.equal(categoryOf('message'), 'messages');
+assert.equal(categoryOf('follow_request'), 'follows');
+assert.equal(categoryOf('mentioned'), 'comments');
+assert.equal(categoryOf('admin_new_photo'), 'admin');
+assert.equal(categoryOf('submission_approved'), 'places');
+assert.equal(wanted({}, 'message'), true);
+assert.equal(wanted({ messages: false }, 'message_request'), false);
+assert.equal(wanted({ messages: false }, 'new_follower'), true);
+
+assert.deepEqual(renderNotification('new_follower', { username: 'ayse' }).body.includes('@ayse'), true);
+assert.equal(renderNotification('unknown_kind', {}), null);
+const fb = renderNotification('admin_new_feedback', { kind: 'bug' });
+assert.ok(fb && !fb.body.includes('{{'), 'no raw placeholders');
+
+assert.deepEqual(renderMessage('Ayşe Y.', { kind: 'text', body: 'Yarın   yola\nçıkıyorum', deleted_at: null }, true), { title: 'Ayşe Y.', body: 'Yarın yola çıkıyorum' });
+assert.equal(renderMessage('Ayşe Y.', { kind: 'text', body: 'gizli içerik', deleted_at: null }, false).body.includes('gizli'), false);
+assert.ok(renderMessage('Ayşe Y.', { kind: 'photo', body: '', deleted_at: null }, true).body.startsWith('📷'));
+assert.ok(renderMessage('Ayşe Y.', { kind: 'location', body: '', deleted_at: null }, true).body.startsWith('📍'));
+assert.equal(truncate('a'.repeat(200)).length, 140);
+assert.equal(pathOf('message', { conversation_id: 'c1' }), '/chat/c1');
+assert.equal(pathOf('new_comment', {}), '/notifications');
+console.log('push render: all ok');

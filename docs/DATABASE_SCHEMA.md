@@ -267,6 +267,10 @@ Kısaltmalar: **PK** birincil anahtar · **FK** yabancı anahtar · **IX** indek
 - `messages.kind` text/photo/location; `photo_path` (gönderenin klasörü), `photo_width/height`, `lng/lat`, `place_id`, `location_label`. Kova: `message-photos` (özel, 5 MB, JPEG; okuma `private.can_read_message_object`).
 - RPC: `send_photo_message`, `send_location_message`; ortak yol `private.conversation_for_send` + `private.after_send`.
 
+### 3.15 Telefon bildirimleri (migration 0026)
+- `push_tokens` (token, user_id, platform), `push_outbox` (user_id, kind, data, sent_at, attempts, last_error); ikisi de doğrudan okunamaz. `profiles.push_prefs` (messages/follows/comments/places/location/admin; eksik = açık), `profiles.push_show_preview`.
+- RPC: `register_push_token`, `unregister_push_token`, `my_push_status`. `private.queue_push` (pg_net + Vault), tetikleyiciler `notifications_push`, `messages_push`.
+
 ## 4. Storage Bucket'ları
 
 | Bucket | Erişim | Limit | Not |

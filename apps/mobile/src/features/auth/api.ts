@@ -1,3 +1,4 @@
+import { unregisterThisDevice } from '../push/push';
 import { LEGAL_DOCS_VERSION, type SignUpInput } from '@gezgin/shared';
 import * as Linking from 'expo-linking';
 import { requireSupabase } from '../../lib/supabase';
@@ -53,6 +54,8 @@ export async function exchangeCode(code: string) {
 }
 
 export async function signOut() {
+  // Stop this phone's notifications for the account first (best effort; signing out must not fail because of it).
+  await unregisterThisDevice().catch(() => undefined);
   const { error } = await requireSupabase().auth.signOut();
   if (error) throw error;
 }

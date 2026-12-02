@@ -1,0 +1,66 @@
+// Pure helpers of the `push` Edge Function (no Deno APIs), tested with render.test.mjs.
+import { TEMPLATES } from './templates.ts';
+
+export type Category = 'messages' | 'follows' | 'comments' | 'places' | 'location' | 'admin';
+
+/** Which preference switch controls a notification kind. */
+export function categoryOf(kind: string): Category {
+  if (kind === 'message' || kind === 'message_request') return 'messages';
+  if (kind === 'new_follower' || kind === 'follow_request' || kind === 'follow_accepted') return 'follows';
+  if (kind === 'new_comment' || kind === 'comment_reply' || kind === 'mentioned') return 'comments';
+  if (kind === 'location_shared') return 'location';
+  if (kind.startsWith('admin_')) return 'admin';
+  return 'places';
+}
+
+/** Off only when the user switched the category off (missing key = on). */
+export function wanted(prefs: unknown, kind: string): boolean {
+  const p = prefs && typeof prefs === 'object' ? (prefs as Record<string, unknown>) : {};
+  return p[categoryOf(kind)] !== false;
+}
+
+const str = (v: unknown) => (typeof v === 'string' ? v : '');
+
+/** "{{name}}" style interpolation; unknown or missing values become empty text. */
+export function interpolate(template: string, values: Record<string, string>): string {
+  return template.replace(/\{\{(\w+)\}\}/g, (_m, k: string) => values[k] ?? '');
+}
+
+/** Title and body of a notification-table row, same wording as the in-app list. */
+export function renderNotification(kind: string, data: Record<string, unknown>): { title: string; body: string } | null {
+  const template = (TEMPLATES.types as Record<string, string>)[kind];
+  if (!template) return null;
+  const feedbackKind = str(data.kind);
+  const values = {
+    name: str(data.name),
+    feedback: str(data.feedback),
+    username: str(data.username),
+    kind: feedbackKind ? ((TEMPLATES.feedbackKinds as Record<string, string>)[feedbackKind] ?? '') : '',
+  };
+  return { title: TEMPLATES.push.title, body: interpolate(template, values) };
+}
+
+/** A chat message: sender as title; the text (or 📷 / 📍) unless the recipient hides previews. */
+export function renderMessage(
+  sender: string,
+  message: { kind: string; body: string; deleted_at: string | null },
+  showPreview: boolean,
+): { title: string; body: string } {
+  if (!showPreview) return { title: sender, body: TEMPLATES.push.messageHidden };
+  if (message.deleted_at) return { title: sender, body: TEMPLATES.push.deleted };
+  if (message.kind === 'photo') return { title: sender, body: message.body ? `${TEMPLATES.push.messagePhoto} ${truncate(message.body)}` : TEMPLATES.push.messagePhoto };
+  if (message.kind === 'location') return { title: sender, body: TEMPLATES.push.messageLocation };
+  return { title: sender, body: truncate(message.body) };
+}
+
+export function truncate(s: string, max = 140): string {
+  const one = s.replace(/\s+/g, ' ').trim();
+  return one.length > max ? `${one.slice(0, max - 1)}…` : one;
+}
+
+/** Where tapping the notification goes (an app route). */
+export function pathOf(kind: string, data: Record<string, unknown>): string {
+  if (kind === 'message') return `/chat/${str(data.conversation_id)}`;
+  if (kind === 'message_request') return '/message-requests';
+  return '/notifications';
+}

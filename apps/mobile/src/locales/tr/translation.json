@@ -370,7 +370,18 @@
     "messages": "Mesajlar",
     "profile": "Profil"
   },
+  "push": {
+    "title": "Gezgin",
+    "messageHidden": "Sana mesaj gönderdi",
+    "messagePhoto": "📷 Fotoğraf",
+    "messageLocation": "📍 Konum",
+    "deleted": "Mesaj silindi"
+  },
   "chat": {
+    "pushCardTitle": "Mesajlardan haberdar ol",
+    "pushCardBody": "Yeni bir mesaj ya da istek geldiğinde telefonuna bildirim gelsin mi? Hangi bildirimlerin geleceğini Ayarlar'dan seçebilirsin.",
+    "pushCardEnable": "Bildirimleri aç",
+    "pushCardLater": "Şimdi değil",
     "searchLabel": "Takip ettiklerinde ara",
     "searchPlaceholder": "Ad veya kullanıcı adı",
     "searchEmpty": "Takip ettiklerin arasında bu isimde kimse yok.",
@@ -486,6 +497,23 @@
     "showOnline": "Çevrimiçi olduğumu göster",
     "showAge": "Yaşımı profilimde göster",
     "showTravelStats": "Seyahat istatistiklerimi göster",
+    "push": "Telefon bildirimleri",
+    "pushOn": "Bu telefonda bildirimler açık.",
+    "pushEnable": "Telefon bildirimlerini aç",
+    "pushDenied": "Bildirim izni kapalı. Açmak için iPhone Ayarlar'ında Expo Go → Bildirimler'e gir.",
+    "pushOpenSettings": "Telefon ayarlarını aç",
+    "pushUnsupported": "Bu telefonda (Android, Expo Go) telefon bildirimleri şimdilik çalışmıyor. Bildirimlerini uygulama içinde, zil simgesinden görebilirsin.",
+    "pushCategories": "Hangi bildirimler gelsin?",
+    "pushCat": {
+      "messages": "Mesajlar ve mesaj istekleri",
+      "follows": "Takip ve takip istekleri",
+      "comments": "Yorumlar, yanıtlar ve etiketlenme",
+      "places": "Öneri, fotoğraf ve video sonuçları",
+      "location": "Konum paylaşımları",
+      "admin": "Yönetici işleri (yeni öneri, bildirim)"
+    },
+    "pushPreview": "Mesaj içeriğini bildirimde göster",
+    "pushPreviewHint": "Kapatırsan bildirimde yalnızca \"… sana mesaj gönderdi\" yazar; kilit ekranında mesajın görünmez.",
     "messages": "Mesajlar",
     "messageRequestsAllowed": "Karşılıklı takipleşmediğim kişiler mesaj isteği gönderebilsin",
     "messageRequestsOn": "Açık: Karşılıklı takipleşmediğin biri sana bir mesaj gönderebilir. Bu mesaj \"Mesaj istekleri\"ne düşer; kabul edersen yazışırsınız, reddedersen karşı taraf bunu görmez.",

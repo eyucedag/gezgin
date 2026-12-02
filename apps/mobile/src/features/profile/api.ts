@@ -156,6 +156,8 @@ export function useUpdatePrivacy() {
       show_travel_stats?: boolean;
       messaging_policy?: 'everyone' | 'nobody';
       show_read_receipts?: boolean;
+      push_prefs?: Record<string, boolean>;
+      push_show_preview?: boolean;
     }) => {
       const { error } = await requireSupabase().from('profiles').update(patch).eq('id', userId ?? '');
       if (error) throw error;

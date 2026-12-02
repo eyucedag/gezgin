@@ -39,6 +39,13 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 **Kararlar (proje sahibi, 2026-12-02):** karşılıklı takip doğrudan, diğerleri mesaj isteği (Ayarlar'dan kapatılabilir); mesajlarda yazı + fotoğraf + konum; telefon bildirimi şimdilik yalnızca iPhone (Android Expo Go'da uzak bildirim yok; APK kararı Aşama 6'da); "Görüldü" var, ayardan kapatılabilir. Yalnızca birebir sohbet (grup yok).
 **Parçalar:** 5a mesajlaşma temeli → 5b fotoğraf + konum mesajı → 5c telefon bildirimleri + tercihler → 5d şikâyet sistemi.
 
+### 5c — Telefon bildirimleri: kod tamamlandı, cihaz testi bekleniyor
+**Kararlar (2026-12-02):** mesaj içeriği bildirimde görünür, Ayarlar'dan gizlenebilir; izin Mesajlar sekmesindeki kart + Ayarlar'dan istenir. Android Expo Go'da uzak bildirim yok (paketin kendi uyarısıyla doğrulandı); APK kararı Aşama 6'da.
+- Altyapı: `push_tokens` (bir telefon bir hesaba bağlı), `push_outbox` (gönderim kaydı, hata nedeni), `profiles.push_prefs` / `push_show_preview`. Tetikleyiciler: `notifications` ekleme ve `messages` ekleme (yalnızca kabul edilmiş sohbetler; istekler bir kez "mesaj isteği" olarak gider). `pg_net` ile Edge Function çağrısı; URL ve gizli anahtar Vault'ta, fonksiyonda `PUSH_WEBHOOK_SECRET`.
+- Bildirim metinleri uygulamadaki bildirim listesiyle aynıdır (translation.json'dan üretilir).
+- **Yapılan testler:** 10 pgTAP (kayıt/durum, jeton ve kuyruğun okunamaması, mesajın telefonu olan alıcıya kuyruklanması, telefonsuz kullanıcıya kuyruklanmaması, isteğin tek bildirim olması, jetonun hesap değiştirmesi, başkasının jetonunu silememe); Edge Function metin/kategori/yönlendirme testleri; 4 mobil test (güvenli yönlendirme, şablonların güncelliği, ayarlar). Canlıda uçtan uca: gizli anahtarsız çağrı 401; Vault + pg_net → fonksiyon → kuyruk satırı işlendi ("no_tokens"), test satırı silindi.
+- **Yapılmayan testler:** Gerçek iPhone'da izin, jeton kaydı ve Expo'dan bildirimin gelmesi; bildirime dokununca doğru ekranın açılması (uygulama açık/kapalı); açık sohbette bant gösterilmemesi; kategori ve içerik gizleme ayarlarının etkisi; çıkışta kaydın silinmesi.
+
 ### 5b — Fotoğraf ve konum mesajları: kod tamamlandı, cihaz testi bekleniyor
 - Fotoğraf: gönderenin klasörüne yüklenir (yeni sohbetin ilk mesajı da fotoğraf olabilir), sonra RPC mesaja bağlar; dosya yüklenmeden mesaj gönderilemez, başkasının dosyası gönderilemez. Okuma: sohbetin iki üyesi. Gönderim başarısız olursa dosya kalabilir (yeniden denemede tekrar yüklenmez); yetim dosya temizliği Aşama 6'da.
 - Konum: nokta (anlık konum ya da haritadan) veya Gezgin yeri (sunucu adını ve herkese açık noktasını yazar). Yer kartından "Mesajla gönder".
