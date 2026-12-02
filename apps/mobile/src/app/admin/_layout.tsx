@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { InlineMessage, LoadingState, Screen } from '../../components/ui';
 import { useRoles } from '../../features/places/api';
+import { headerBack } from '../../features/app/HeaderBack';
 import { useStackScreenOptions } from '../../features/app/stackOptions';
 
 /** Admin area. The server enforces permissions; this gate only avoids showing screens that would fail. */
@@ -20,7 +21,7 @@ export default function AdminLayout() {
     <Stack
       screenOptions={screenOptions}
     >
-      <Stack.Screen name="index" options={{ title: tr('admin.title') }} />
+      <Stack.Screen name="index" options={{ title: tr('admin.title'), ...headerBack }} />
       <Stack.Screen name="submissions" options={{ title: tr('admin.pending') }} />
       <Stack.Screen name="submission/[id]" options={{ title: tr('admin.detail.title') }} />
       <Stack.Screen name="photos" options={{ title: tr('admin.photosPending') }} />

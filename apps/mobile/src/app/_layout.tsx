@@ -6,7 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { ErrorState, LoadingState } from '../components/ui';
+import { AndroidKeyboardDismiss, ErrorState, LoadingState } from '../components/ui';
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
@@ -18,6 +18,7 @@ import { env } from '../lib/env';
 import { errorKey } from '../lib/errors';
 import { queryClient } from '../lib/queryClient';
 import { ThemeProvider, useTheme } from '../theme';
+import { headerBack } from '../features/app/HeaderBack';
 import { useStackScreenOptions } from '../features/app/stackOptions';
 
 export default function RootLayout() {
@@ -108,12 +109,12 @@ function RootNavigator() {
           <Stack.Screen name="notifications" options={{ title: tr('notifications.title') }} />
           <Stack.Screen name="settings" options={{ title: tr('settings.title') }} />
           <Stack.Screen name="profile-edit" options={{ title: tr('profile.edit.title') }} />
-          <Stack.Screen name="place-new" options={{ title: tr('place.new.title'), presentation: 'modal' }} />
+          <Stack.Screen name="place-new" options={{ title: tr('place.new.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="submissions" options={{ title: tr('submissions.title') }} />
           <Stack.Screen name="feedback" options={{ title: tr('feedback.title') }} />
-          <Stack.Screen name="place-review" options={{ title: tr('reviews.formTitle'), presentation: 'modal' }} />
-          <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal' }} />
-          <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal' }} />
+          <Stack.Screen name="place-review" options={{ title: tr('reviews.formTitle'), presentation: 'modal', ...headerBack }} />
+          <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal', ...headerBack }} />
+          <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="my-places" options={{ title: '' }} />
           <Stack.Screen name="username-change" options={{ title: tr('usernameChange.title') }} />
           <Stack.Screen name="location-sharing" options={{ title: tr('sharing.title') }} />
@@ -122,6 +123,7 @@ function RootNavigator() {
             options={{
               title: tr('journeys.startTitle'),
               presentation: 'modal',
+              ...headerBack,
             }}
           />
           <Stack.Screen name="journey/index" options={{ title: tr('journeys.activeTitle') }} />
@@ -129,17 +131,17 @@ function RootNavigator() {
           <Stack.Screen name="journeys" options={{ title: tr('journeys.historyTitle') }} />
           <Stack.Screen name="route-edit" options={{ title: tr('routes.editTitle') }} />
           <Stack.Screen name="route/[id]" options={{ title: '' }} />
-          <Stack.Screen name="route-pick" options={{ title: tr('routes.addToRoute'), presentation: 'modal' }} />
+          <Stack.Screen name="route-pick" options={{ title: tr('routes.addToRoute'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="altitude" options={{ title: tr('tools.altitudeTitle') }} />
           <Stack.Screen name="compass" options={{ title: tr('tools.compassTitle') }} />
           <Stack.Screen name="u/[username]" options={{ title: '' }} />
           <Stack.Screen name="people" options={{ title: '' }} />
           <Stack.Screen name="post/[id]" options={{ title: '' }} />
-          <Stack.Screen name="post-edit" options={{ title: tr('posts.editTitle'), presentation: 'modal' }} />
+          <Stack.Screen name="post-edit" options={{ title: tr('posts.editTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="follow-requests" options={{ title: tr('profile.requests.title') }} />
           <Stack.Screen name="blocked" options={{ title: tr('profile.blockedTitle') }} />
           <Stack.Screen name="weather" options={{ title: tr('weather.title') }} />
-          <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal' }} />
+          <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="sos-light" options={{ title: tr('tools.sosTitle') }} />
           <Stack.Screen name="admin" options={{ headerShown: false }} />
         </Stack.Protected>
@@ -174,8 +176,9 @@ function RootNavigator() {
           <Stack.Screen name="(auth)" options={{ headerShown: false }} />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" options={{ headerShown: false }} />
-        <Stack.Screen name="legal/[doc]" options={{ presentation: 'modal', title: '' }} />
+        <Stack.Screen name="legal/[doc]" options={{ presentation: 'modal', ...headerBack, title: '' }} />
       </Stack>
+      <AndroidKeyboardDismiss />
     </>
   );
 }

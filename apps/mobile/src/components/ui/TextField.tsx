@@ -1,8 +1,9 @@
 import { Eye, EyeOff } from 'lucide-react-native';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../theme';
+import { KeyboardAccessory } from './KeyboardDismiss';
 import { Text, withColorEmoji } from './Text';
 
 export interface TextFieldProps extends TextInputProps {
@@ -29,6 +30,7 @@ export function TextField({
   const t = useTheme();
   const { t: tr } = useTranslation();
   const [hidden, setHidden] = useState(secureTextEntry ?? secureToggle);
+  const accessoryId = `kb-${useId()}`;
   const describe = error ? tr(error) : (status ?? hint);
   return (
     <View style={{ gap: t.spacing.xxs }}>
@@ -53,6 +55,7 @@ export function TextField({
           secureTextEntry={hidden}
           multiline={multiline}
           maxFontSizeMultiplier={2}
+          inputAccessoryViewID={accessoryId}
           style={[
             styles.input,
             {
@@ -81,6 +84,7 @@ export function TextField({
           </Pressable>
         ) : null}
       </View>
+      <KeyboardAccessory nativeID={accessoryId} />
       {describe ? (
         <Text variant="caption" tone={error ? 'danger' : 'secondary'} accessibilityLiveRegion={error ? 'polite' : 'none'}>
           {describe}

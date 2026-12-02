@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Klavyeyi kapatma: iOS'ta her metin kutusunun klavyesinin üstünde "Klavyeyi kapat" çubuğu (`InputAccessoryView`, modal sayfalarda da çalışır); Android'de klavye açıkken klavyenin hemen üstünde aynı düğme (kökte tek bileşen).
+- Geri tuşu: iOS'ta alttan açılan modal sayfalarda (yer ekleme, değerlendirme, hatalı bilgi, arama, yolculuk başlatma, rotaya ekle, paylaşım düzenleme, acil durum, yasal metinler) ve yönetim panelinin ilk sayfasında başlıkta geri düğmesi yoktu; eklendi (`HeaderBack`).
+
 - Düzeltme: Bazı emojiler (❤️ ☀️ ⚠️ ▶️ ™️ …) koyu/açık modda yazı rengine boyanıyordu; sebebi uygulama yazı tipinin (Inter) bu karakterlerin tek renkli hâllerini içermesi. Emojiler artık telefonun renkli emoji yazı tipiyle çiziliyor: tüm `Text` bileşenlerinde ve çok satırlı metin kutularında (paylaşım, yorum). `src/lib/emoji.ts`, 5 test.
 
 - Düzeltme: Profil düzenlemede kapak (ve profil) fotoğrafı kaydediliyordu ama profil sekmesi önbellekteki eski görünümü gösterdiği için kaydedilmemiş gibi görünüyordu. Kayıttan sonra profil görünümü ve paylaşım kartları yenileniyor.
