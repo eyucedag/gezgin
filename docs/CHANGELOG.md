@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 3b — Yolculuk takibi (2026-12-02)
+#### Eklendi
+- Yolculuk başlat / duraklat / devam / bitir (uygulama açıkken), GPS filtresi, cihazda kayıt ve sonradan gönderim, Yolculuklarım, iz silme
+- Migration 0016 ve 11 pgTAP testi
+
 ### Aşama 3a — Rotalar (2026-12-02)
 #### Eklendi
 - Rotalar sekmesi, rota oluşturma / düzenleme / silme, duraklar (haritadan ya da yer kartından), rota haritası

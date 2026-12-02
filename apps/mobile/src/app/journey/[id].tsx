@@ -1,0 +1,69 @@
+import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, View } from 'react-native';
+import { Button, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
+import { MapView, type MapViewHandle } from '../../features/map/MapView';
+import { MAP_STYLE_URL } from '../../features/map/config';
+import { formatDistance } from '../../features/places/geo';
+import { useDeleteJourney, useJourneyTrack, useMyJourneys } from '../../features/journeys/api';
+import { formatDuration } from '../../features/journeys/track';
+import { boundsOf } from '../../features/routes/routeGeo';
+import { errorKey } from '../../lib/errors';
+import { useTheme } from '../../theme';
+
+export default function JourneyDetail() {
+  const t = useTheme();
+  const { t: tr, i18n } = useTranslation();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const list = useMyJourneys();
+  const track = useJourneyTrack(id);
+  const del = useDeleteJourney();
+  const mapRef = useRef<MapViewHandle>(null);
+  const j = list.data?.find((x) => x.id === id);
+  const mapRoute = useMemo(() => ({ stops: [], track: track.data ?? [] }), [track.data]);
+  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  if (list.isPending || track.isPending) return <LoadingState />;
+  if (!j) return <InlineMessage tone="secondary" text={tr('journeys.notFound')} />;
+  const pts = (track.data ?? []).map(([lng, lat]) => ({ lng, lat }));
+  const bounds = boundsOf(pts);
+  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+  const confirm = (trackOnly: boolean) =>
+    Alert.alert(tr(trackOnly ? 'journeys.deleteTrackConfirm' : 'journeys.deleteConfirm'), undefined, [
+      { text: tr('common.cancel'), style: 'cancel' },
+      { text: tr('posts.delete'), style: 'destructive', onPress: () => del.mutate({ id: j.id, trackOnly }, { onSuccess: () => (trackOnly ? undefined : router.back()) }) },
+    ]);
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: j.route_title ?? tr('journeys.free') }} />
+      {pts.length > 1 ? (
+        <View style={{ height: 280, borderRadius: t.radius.card, overflow: 'hidden', borderWidth: 1, borderColor: t.colors.border }}>
+          <MapView
+            ref={mapRef}
+            styleUrl={MAP_STYLE_URL}
+            initialCenter={[pts[0]?.lng ?? 35, pts[0]?.lat ?? 39]}
+            initialZoom={13}
+            background={t.colors.background}
+            userDotColor={t.colors.info}
+            clusterColor={t.colors.primary}
+            language={i18n.language}
+            userLocation={null}
+            places={[]}
+            route={mapRoute}
+            longPressEnabled={false}
+            onReady={() => bounds && mapRef.current?.fitBounds(bounds, 30)}
+          />
+        </View>
+      ) : (
+        <Text tone="secondary">{tr(j.keep_track ? 'journeys.noTrackYet' : 'journeys.trackNotKept')}</Text>
+      )}
+      <Text>
+        {fmt.format(new Date(j.started_at))} · {formatDistance(j.distance_m, locale)} · {formatDuration(j.moving_s, { h: tr('journeys.h'), m: tr('journeys.m') })}
+        {j.route_id ? ` · ${tr('journeys.stopsPassed', { count: j.stops_passed })}` : ''}
+      </Text>
+      {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
+      {pts.length > 0 ? <Button label={tr('journeys.deleteTrack')} variant="secondary" onPress={() => confirm(true)} /> : null}
+      <Button label={tr('journeys.delete')} variant="ghost" onPress={() => confirm(false)} />
+    </Screen>
+  );
+}

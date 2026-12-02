@@ -44,6 +44,23 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - Parçalar: 3a rotalar → 3b yolculuk → 3c çevrimdışı → 3d konum paylaşımı.
 - Rotalar şimdilik yalnızca sahibine görünür; paylaşım Keşfet ile gelecek.
 
+### 3b — Yolculuk takibi: kod tamamlandı, cihaz testi bekleniyor
+- **Veritabanı** (migration 0016):
+  - Tablolar `journeys`, `journey_points`.
+  - RPC'ler: `start_journey` (kimlik cihazda üretilir, tekrar gönderim zararsız), `append_journey_points` (en fazla 500'lük partiler, sıra numarasıyla tekrarsız), `update_journey` (bitmiş yolculuk yeniden açılmaz), `delete_journey` (yalnızca iz ya da tamamı).
+  - "İzimi sakla" kapalıysa noktalar sunucuya hiç kaydedilmez.
+  - 11 pgTAP testi.
+- **Uygulama:**
+  - Başlatma ekranı: neyin kaydedildiği, yalnızca uygulama açıkken kayıt uyarısı, "İzimi sakla" seçeneği, açıklamalı konum izni.
+  - Yolculuk ekranı: harita (rota, iz ve konum), mesafe, hareket süresi, geçilen duraklar; duraklat / devam / bitir; ekranı açık tut.
+  - Rotalar sekmesinde devam eden yolculuk şeridi, "Serbest yolculuk başlat" ve "Yolculuklarım". Yolculuk ayrıntısında harita üzerinde iz; izi ya da yolculuğu silme.
+- **GPS filtresi** (`features/journeys/track.ts`): 50 m'den kötü doğrulukları atar; 5 m altı titreşimi saklamaz; 70 m/s üstü sıçramaları atar; 2 dakikadan uzun boşluklar hareket süresine sayılmaz. Duraklatmadan sonra yeni bölüm başlar, aradaki yol sayılmaz. Durak 100 m yakınından geçilince "geçildi" sayılır.
+- **Kayıt ve gönderim:** Kaydedici uygulamanın kökünde çalışır; sekme değişse de kayıt sürer. Kayıt cihazda (AsyncStorage) tutulur ve 30 sn'de bir ya da uygulama öne gelince gönderilir. Uygulama kapanıp açılınca yolculuk kaldığı yerden devam eder.
+- **Testte bulunan:** bekleyen yolculukların gönderim hataları sessizce yutuluyordu; artık kaydediliyor ve ekranda "telefonda tutuluyor" notu gösteriliyor.
+- **Testler:**
+  - Yapılanlar: veritabanı 238/238, uygulama 89/89 (GPS filtresi, duraklatma, gönderim kuyruğu); typecheck ve lint temiz; Android paketleme başarılı.
+  - Yapılmadı: telefonda gerçek yürüyüş (yol haritasındaki "1 saatlik yolculuk testi" ölçütü).
+
 ### 3a — Rotalar: kod tamamlandı, cihaz testi bekleniyor
 - **Veritabanı** (migration 0015):
   - Tablolar `routes`, `route_stops`; enum'lar `route_mode`, `route_stop_type`.

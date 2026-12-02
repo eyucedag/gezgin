@@ -226,6 +226,100 @@ export type Database = {
           },
         ]
       }
+      journey_points: {
+        Row: {
+          accuracy_m: number | null
+          journey_id: string
+          lat: number
+          lng: number
+          recorded_at: string
+          seq: number
+        }
+        ComputedFields: never
+        Insert: {
+          accuracy_m?: number | null
+          journey_id: string
+          lat: number
+          lng: number
+          recorded_at: string
+          seq: number
+        }
+        Update: {
+          accuracy_m?: number | null
+          journey_id?: string
+          lat?: number
+          lng?: number
+          recorded_at?: string
+          seq?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journey_points_journey_id_fkey"
+            columns: ["journey_id"]
+            isOneToOne: false
+            referencedRelation: "journeys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      journeys: {
+        Row: {
+          created_at: string
+          distance_m: number
+          finished_at: string | null
+          id: string
+          keep_track: boolean
+          moving_s: number
+          owner_id: string
+          route_id: string | null
+          started_at: string
+          status: string
+          stops_passed: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          distance_m?: number
+          finished_at?: string | null
+          id: string
+          keep_track?: boolean
+          moving_s?: number
+          owner_id: string
+          route_id?: string | null
+          started_at: string
+          status?: string
+          stops_passed?: number
+        }
+        Update: {
+          created_at?: string
+          distance_m?: number
+          finished_at?: string | null
+          id?: string
+          keep_track?: boolean
+          moving_s?: number
+          owner_id?: string
+          route_id?: string | null
+          started_at?: string
+          status?: string
+          stops_passed?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journeys_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journeys_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       moderation_logs: {
         Row: {
           action: string
@@ -1302,6 +1396,10 @@ export type Database = {
           username: string
         }[]
       }
+      append_journey_points: {
+        Args: { p_id: string; p_points: Json }
+        Returns: undefined
+      }
       assign_role: {
         Args: {
           new_role: Database["public"]["Enums"]["app_role"]
@@ -1320,6 +1418,10 @@ export type Database = {
         Returns: string
       }
       delete_comment: { Args: { p_comment: string }; Returns: undefined }
+      delete_journey: {
+        Args: { p_id: string; p_track_only?: boolean }
+        Returns: undefined
+      }
       delete_my_review: { Args: { p_place_id: string }; Returns: undefined }
       delete_post: { Args: { p_post: string }; Returns: string[] }
       delete_post_photo: { Args: { p_media: string }; Returns: string[] }
@@ -1623,6 +1725,15 @@ export type Database = {
         Args: { p_first: string; p_last: string }
         Returns: undefined
       }
+      start_journey: {
+        Args: {
+          p_id: string
+          p_keep_track: boolean
+          p_route: string
+          p_started_at: string
+        }
+        Returns: undefined
+      }
       submit_feedback: {
         Args: {
           p_app_version?: string
@@ -1665,6 +1776,17 @@ export type Database = {
       touch_presence: { Args: Record<PropertyKey, never>; Returns: undefined }
       unblock_user: { Args: { p_target: string }; Returns: undefined }
       unfollow_user: { Args: { p_target: string }; Returns: undefined }
+      update_journey: {
+        Args: {
+          p_distance_m: number
+          p_finished_at?: string
+          p_id: string
+          p_moving_s: number
+          p_status: string
+          p_stops_passed: number
+        }
+        Returns: undefined
+      }
       upsert_review: {
         Args: {
           p_anonymous?: boolean

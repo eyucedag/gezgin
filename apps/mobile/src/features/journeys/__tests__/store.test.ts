@@ -1,0 +1,45 @@
+import { useJourneys } from '../store';
+
+jest.mock('@react-native-async-storage/async-storage', () => ({ setItem: jest.fn(() => Promise.resolve()), getItem: jest.fn(() => Promise.resolve(null)) }));
+jest.mock('expo-crypto', () => ({ randomUUID: () => '10000000-0000-4000-8000-000000000001' }));
+const mockRpc = jest.fn(() => Promise.resolve({ error: null }));
+jest.mock('../../../lib/supabase', () => ({ requireSupabase: () => ({ rpc: mockRpc }) }));
+
+const fix = (t: number, lat: number) => ({ t, lng: 29, lat, acc: 5 });
+
+describe('journey store', () => {
+  beforeEach(() => {
+    mockRpc.mockClear();
+    useJourneys.setState({ active: null, pending: [], syncing: false });
+  });
+
+  it('records filtered fixes and does not count distance across a pause', async () => {
+    const s = useJourneys.getState();
+    s.start({ routeId: null, routeTitle: null, stops: [], keepTrack: true });
+    s.addFix(fix(0, 41));
+    s.addFix(fix(60_000, 41.001)); // ~111 m
+    s.setStatus('paused');
+    s.addFix(fix(120_000, 41.002)); // ignored while paused
+    s.setStatus('active');
+    s.addFix(fix(180_000, 41.01)); // new segment after the pause: no distance
+    s.addFix(fix(240_000, 41.011)); // ~111 m
+    const j = useJourneys.getState().active;
+    expect(j?.points).toHaveLength(4);
+    expect(Math.round(j?.distanceM ?? 0)).toBe(222);
+  });
+
+  it('uploads start, points and totals; finished journeys leave the outbox once sent', async () => {
+    const s = useJourneys.getState();
+    s.start({ routeId: null, routeTitle: null, stops: [], keepTrack: true });
+    await new Promise((r) => setTimeout(r, 0));
+    useJourneys.getState().addFix(fix(0, 41));
+    useJourneys.getState().finish();
+    await new Promise((r) => setTimeout(r, 0));
+    await useJourneys.getState().sync();
+    const names = mockRpc.mock.calls.map((c) => (c as unknown[])[0]);
+    expect(names).toContain('start_journey');
+    expect(names).toContain('append_journey_points');
+    expect(names).toContain('update_journey');
+    expect(useJourneys.getState().pending).toHaveLength(0);
+  });
+});

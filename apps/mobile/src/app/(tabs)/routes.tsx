@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 import { Button, EmptyState, ErrorState, LoadingState, Text } from '../../components/ui';
 import { useMyRoutes } from '../../features/routes/api';
+import { useJourneys } from '../../features/journeys/store';
 import { emptyDraft, useRouteDraft } from '../../features/routes/draftStore';
 import { totalDistance } from '../../features/routes/routeGeo';
 import { formatDistance } from '../../features/places/geo';
@@ -15,6 +16,7 @@ export default function RoutesTab() {
   const { t: tr, i18n } = useTranslation();
   const routes = useMyRoutes();
   const start = useRouteDraft((s) => s.start);
+  const active = useJourneys((s) => s.active);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const newRoute = () => {
     start(emptyDraft());
@@ -28,7 +30,24 @@ export default function RoutesTab() {
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
       data={routes.data}
       keyExtractor={(r) => r.id}
-      ListHeaderComponent={<Button label={tr('routes.new')} onPress={newRoute} />}
+      ListHeaderComponent={
+        <View style={{ gap: t.spacing.sm }}>
+          {active ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push('/journey')}
+              style={{ padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.primary }}
+            >
+              <Text variant="bodyStrong" style={{ color: t.colors.textOnPrimary }}>
+                {tr(active.status === 'paused' ? 'journeys.bannerPaused' : 'journeys.bannerActive', { name: active.routeTitle ?? tr('journeys.free') })}
+              </Text>
+            </Pressable>
+          ) : null}
+          <Button label={tr('routes.new')} onPress={newRoute} />
+          {!active ? <Button label={tr('journeys.startFree')} variant="secondary" onPress={() => router.push('/journey-start')} /> : null}
+          <Button label={tr('journeys.historyTitle')} variant="ghost" onPress={() => router.push('/journeys')} />
+        </View>
+      }
       ListEmptyComponent={<EmptyState icon={Route} title={tr('routes.emptyTitle')} body={tr('routes.emptyBody')} />}
       renderItem={({ item }) => (
         <Pressable

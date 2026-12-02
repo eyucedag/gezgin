@@ -1,31 +1,51 @@
-import '../lib/i18n';
-import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
-import { QueryClientProvider } from '@tanstack/react-query';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider, type Href } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { ErrorState, LoadingState } from '../components/ui';
-import { ConfigMissing } from '../features/app/ConfigMissing';
-import { useAuthStore } from '../features/auth/authStore';
-import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
-import { useMyName, useMyProfile } from '../features/profile/api';
-import { usePresenceHeartbeat } from '../features/social/api';
-import { env } from '../lib/env';
-import { errorKey } from '../lib/errors';
-import { queryClient } from '../lib/queryClient';
-import { ThemeProvider, useTheme } from '../theme';
-import { useStackScreenOptions } from '../features/app/stackOptions';
+import "../lib/i18n";
+import {
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+  Inter_700Bold,
+  useFonts,
+} from "@expo-google-fonts/inter";
+import { QueryClientProvider } from "@tanstack/react-query";
+import {
+  DarkTheme,
+  DefaultTheme,
+  Stack,
+  ThemeProvider as NavigationThemeProvider,
+  type Href,
+} from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { ErrorState, LoadingState } from "../components/ui";
+import { ConfigMissing } from "../features/app/ConfigMissing";
+import { useAuthStore } from "../features/auth/authStore";
+import { useAuthBootstrap } from "../features/auth/useAuthBootstrap";
+import { useMyName, useMyProfile } from "../features/profile/api";
+import { usePresenceHeartbeat } from "../features/social/api";
+import { JourneyTracker } from "../features/journeys/JourneyTracker";
+import { env } from "../lib/env";
+import { errorKey } from "../lib/errors";
+import { queryClient } from "../lib/queryClient";
+import { ThemeProvider, useTheme } from "../theme";
+import { useStackScreenOptions } from "../features/app/stackOptions";
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
+  const [fontsLoaded] = useFonts({
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+  });
   useAuthBootstrap();
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <NavigationTheme>{fontsLoaded ? <RootNavigator /> : <LoadingState />}</NavigationTheme>
+          <NavigationTheme>
+            {fontsLoaded ? <RootNavigator /> : <LoadingState />}
+          </NavigationTheme>
         </ThemeProvider>
       </QueryClientProvider>
     </SafeAreaProvider>
@@ -35,7 +55,7 @@ export default function RootLayout() {
 function NavigationTheme({ children }: { children: React.ReactNode }) {
   const t = useTheme();
   const navTheme = useMemo(() => {
-    const base = t.scheme === 'dark' ? DarkTheme : DefaultTheme;
+    const base = t.scheme === "dark" ? DarkTheme : DefaultTheme;
     return {
       ...base,
       colors: {
@@ -51,7 +71,7 @@ function NavigationTheme({ children }: { children: React.ReactNode }) {
   }, [t]);
   return (
     <NavigationThemeProvider value={navTheme}>
-      <StatusBar style={t.scheme === 'dark' ? 'light' : 'dark'} />
+      <StatusBar style={t.scheme === "dark" ? "light" : "dark"} />
       {children}
     </NavigationThemeProvider>
   );
@@ -68,67 +88,187 @@ function RootNavigator() {
   usePresenceHeartbeat(!!session && !!profile.data);
 
   if (!env) return <ConfigMissing />;
-  if (!initialized || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
-  if (session && profile.isError) return <ErrorState messageKey={errorKey(profile.error)} onRetry={() => void profile.refetch()} />;
-  if (session && profile.data && name.isError) return <ErrorState messageKey={errorKey(name.error)} onRetry={() => void name.refetch()} />;
+  if (
+    !initialized ||
+    (session && (profile.isPending || (profile.data && name.isPending)))
+  )
+    return <LoadingState />;
+  if (session && profile.isError)
+    return (
+      <ErrorState
+        messageKey={errorKey(profile.error)}
+        onRetry={() => void profile.refetch()}
+      />
+    );
+  if (session && profile.data && name.isError)
+    return (
+      <ErrorState
+        messageKey={errorKey(name.error)}
+        onRetry={() => void name.refetch()}
+      />
+    );
 
   const signedOut = !session;
   const inRecovery = !!session && recovery;
   const needsProfile = !!session && !recovery && profile.data === null;
   // Accounts created before first/last name became mandatory complete it once.
-  const needsName = !!session && !recovery && !!profile.data && name.data === null;
+  const needsName =
+    !!session && !recovery && !!profile.data && name.data === null;
   const ready = !!session && !recovery && !!profile.data && !needsName;
   // Where a blocked route sends the user. Explicit, so it never depends on route ordering.
-  const home: Href = signedOut ? '/welcome' : inRecovery ? '/reset-password' : needsProfile ? '/profile-setup' : needsName ? '/name-setup' : '/';
+  const home: Href = signedOut
+    ? "/welcome"
+    : inRecovery
+      ? "/reset-password"
+      : needsProfile
+        ? "/profile-setup"
+        : needsName
+          ? "/name-setup"
+          : "/";
 
   return (
-    <Stack
-      screenOptions={screenOptions}
-    >
-      {/* Navigation is driven only by these guards (no Redirects / manual replaces on state change).
+    <>
+      <JourneyTracker enabled={ready} />
+      <Stack screenOptions={screenOptions}>
+        {/* Navigation is driven only by these guards (no Redirects / manual replaces on state change).
           When a guard flips, Expo Router sends the user to `home`. */}
-      <Stack.Protected guard={ready} redirectTo={home}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="notifications" options={{ title: tr('notifications.title') }} />
-        <Stack.Screen name="settings" options={{ title: tr('settings.title') }} />
-        <Stack.Screen name="profile-edit" options={{ title: tr('profile.edit.title') }} />
-        <Stack.Screen name="place-new" options={{ title: tr('place.new.title'), presentation: 'modal' }} />
-        <Stack.Screen name="submissions" options={{ title: tr('submissions.title') }} />
-        <Stack.Screen name="feedback" options={{ title: tr('feedback.title') }} />
-        <Stack.Screen name="place-review" options={{ title: tr('reviews.formTitle'), presentation: 'modal' }} />
-        <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal' }} />
-        <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal' }} />
-        <Stack.Screen name="my-places" options={{ title: '' }} />
-        <Stack.Screen name="route-edit" options={{ title: tr('routes.editTitle') }} />
-        <Stack.Screen name="route/[id]" options={{ title: '' }} />
-        <Stack.Screen name="route-pick" options={{ title: tr('routes.addToRoute'), presentation: 'modal' }} />
-        <Stack.Screen name="altitude" options={{ title: tr('tools.altitudeTitle') }} />
-        <Stack.Screen name="compass" options={{ title: tr('tools.compassTitle') }} />
-        <Stack.Screen name="u/[username]" options={{ title: '' }} />
-        <Stack.Screen name="people" options={{ title: '' }} />
-        <Stack.Screen name="post/[id]" options={{ title: '' }} />
-        <Stack.Screen name="post-edit" options={{ title: tr('posts.editTitle'), presentation: 'modal' }} />
-        <Stack.Screen name="follow-requests" options={{ title: tr('profile.requests.title') }} />
-        <Stack.Screen name="blocked" options={{ title: tr('profile.blockedTitle') }} />
-        <Stack.Screen name="weather" options={{ title: tr('weather.title') }} />
-        <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal' }} />
-        <Stack.Screen name="sos-light" options={{ title: tr('tools.sosTitle') }} />
-        <Stack.Screen name="admin" options={{ headerShown: false }} />
-      </Stack.Protected>
-      <Stack.Protected guard={needsProfile} redirectTo={home}>
-        <Stack.Screen name="profile-setup" options={{ title: tr('profile.setup.title'), headerBackVisible: false }} />
-      </Stack.Protected>
-      <Stack.Protected guard={needsName} redirectTo={home}>
-        <Stack.Screen name="name-setup" options={{ title: tr('profile.nameSetup.title'), headerBackVisible: false }} />
-      </Stack.Protected>
-      <Stack.Protected guard={inRecovery} redirectTo={home}>
-        <Stack.Screen name="reset-password" options={{ title: tr('auth.reset.title'), headerBackVisible: false }} />
-      </Stack.Protected>
-      <Stack.Protected guard={signedOut} redirectTo={home}>
-        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-      </Stack.Protected>
-      <Stack.Screen name="auth/callback" options={{ headerShown: false }} />
-      <Stack.Screen name="legal/[doc]" options={{ presentation: 'modal', title: '' }} />
-    </Stack>
+        <Stack.Protected guard={ready} redirectTo={home}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="notifications"
+            options={{ title: tr("notifications.title") }}
+          />
+          <Stack.Screen
+            name="settings"
+            options={{ title: tr("settings.title") }}
+          />
+          <Stack.Screen
+            name="profile-edit"
+            options={{ title: tr("profile.edit.title") }}
+          />
+          <Stack.Screen
+            name="place-new"
+            options={{ title: tr("place.new.title"), presentation: "modal" }}
+          />
+          <Stack.Screen
+            name="submissions"
+            options={{ title: tr("submissions.title") }}
+          />
+          <Stack.Screen
+            name="feedback"
+            options={{ title: tr("feedback.title") }}
+          />
+          <Stack.Screen
+            name="place-review"
+            options={{ title: tr("reviews.formTitle"), presentation: "modal" }}
+          />
+          <Stack.Screen
+            name="place-report"
+            options={{ title: tr("placeReport.title"), presentation: "modal" }}
+          />
+          <Stack.Screen
+            name="search"
+            options={{ title: tr("search.title"), presentation: "modal" }}
+          />
+          <Stack.Screen name="my-places" options={{ title: "" }} />
+          <Stack.Screen
+            name="journey-start"
+            options={{
+              title: tr("journeys.startTitle"),
+              presentation: "modal",
+            }}
+          />
+          <Stack.Screen
+            name="journey/index"
+            options={{ title: tr("journeys.activeTitle") }}
+          />
+          <Stack.Screen name="journey/[id]" options={{ title: "" }} />
+          <Stack.Screen
+            name="journeys"
+            options={{ title: tr("journeys.historyTitle") }}
+          />
+          <Stack.Screen
+            name="route-edit"
+            options={{ title: tr("routes.editTitle") }}
+          />
+          <Stack.Screen name="route/[id]" options={{ title: "" }} />
+          <Stack.Screen
+            name="route-pick"
+            options={{ title: tr("routes.addToRoute"), presentation: "modal" }}
+          />
+          <Stack.Screen
+            name="altitude"
+            options={{ title: tr("tools.altitudeTitle") }}
+          />
+          <Stack.Screen
+            name="compass"
+            options={{ title: tr("tools.compassTitle") }}
+          />
+          <Stack.Screen name="u/[username]" options={{ title: "" }} />
+          <Stack.Screen name="people" options={{ title: "" }} />
+          <Stack.Screen name="post/[id]" options={{ title: "" }} />
+          <Stack.Screen
+            name="post-edit"
+            options={{ title: tr("posts.editTitle"), presentation: "modal" }}
+          />
+          <Stack.Screen
+            name="follow-requests"
+            options={{ title: tr("profile.requests.title") }}
+          />
+          <Stack.Screen
+            name="blocked"
+            options={{ title: tr("profile.blockedTitle") }}
+          />
+          <Stack.Screen
+            name="weather"
+            options={{ title: tr("weather.title") }}
+          />
+          <Stack.Screen
+            name="emergency"
+            options={{ title: tr("emergency.title"), presentation: "modal" }}
+          />
+          <Stack.Screen
+            name="sos-light"
+            options={{ title: tr("tools.sosTitle") }}
+          />
+          <Stack.Screen name="admin" options={{ headerShown: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={needsProfile} redirectTo={home}>
+          <Stack.Screen
+            name="profile-setup"
+            options={{
+              title: tr("profile.setup.title"),
+              headerBackVisible: false,
+            }}
+          />
+        </Stack.Protected>
+        <Stack.Protected guard={needsName} redirectTo={home}>
+          <Stack.Screen
+            name="name-setup"
+            options={{
+              title: tr("profile.nameSetup.title"),
+              headerBackVisible: false,
+            }}
+          />
+        </Stack.Protected>
+        <Stack.Protected guard={inRecovery} redirectTo={home}>
+          <Stack.Screen
+            name="reset-password"
+            options={{
+              title: tr("auth.reset.title"),
+              headerBackVisible: false,
+            }}
+          />
+        </Stack.Protected>
+        <Stack.Protected guard={signedOut} redirectTo={home}>
+          <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+        </Stack.Protected>
+        <Stack.Screen name="auth/callback" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="legal/[doc]"
+          options={{ presentation: "modal", title: "" }}
+        />
+      </Stack>
+    </>
   );
 }

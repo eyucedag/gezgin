@@ -1,0 +1,45 @@
+import { router } from 'expo-router';
+import { Footprints } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
+import { FlatList, Pressable } from 'react-native';
+import { EmptyState, ErrorState, InlineMessage, LoadingState, Text } from '../components/ui';
+import { formatDistance } from '../features/places/geo';
+import { useMyJourneys } from '../features/journeys/api';
+import { useJourneys } from '../features/journeys/store';
+import { formatDuration } from '../features/journeys/track';
+import { errorKey } from '../lib/errors';
+import { useTheme } from '../theme';
+
+export default function Journeys() {
+  const t = useTheme();
+  const { t: tr, i18n } = useTranslation();
+  const list = useMyJourneys();
+  const pending = useJourneys((s) => s.pending.length);
+  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+  if (list.isPending) return <LoadingState />;
+  if (list.isError) return <ErrorState messageKey={errorKey(list.error)} onRetry={() => void list.refetch()} />;
+  const finished = list.data.filter((j) => j.status === 'finished');
+  return (
+    <FlatList
+      style={{ backgroundColor: t.colors.background }}
+      contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+      data={finished}
+      keyExtractor={(j) => j.id}
+      ListHeaderComponent={pending > 0 ? <InlineMessage tone="secondary" text={tr('journeys.pendingUpload', { count: pending })} /> : undefined}
+      ListEmptyComponent={<EmptyState icon={Footprints} title={tr('journeys.historyTitle')} body={tr('journeys.historyEmpty')} />}
+      renderItem={({ item }) => (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push({ pathname: '/journey/[id]', params: { id: item.id } })}
+          style={({ pressed }) => ({ padding: t.spacing.md, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, opacity: pressed ? 0.85 : 1 })}
+        >
+          <Text variant="bodyStrong">{item.route_title ?? tr('journeys.free')}</Text>
+          <Text variant="caption" tone="secondary">
+            {fmt.format(new Date(item.started_at))} · {formatDistance(item.distance_m, locale)} · {formatDuration(item.moving_s, { h: tr('journeys.h'), m: tr('journeys.m') })}
+          </Text>
+        </Pressable>
+      )}
+    />
+  );
+}

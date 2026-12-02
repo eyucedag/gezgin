@@ -93,6 +93,9 @@ export default function RouteDetail() {
           {tr('routes.straightLineNote')}
         </Text>
       </View>
+      {stops.length > 0 ? (
+        <Button label={tr('journeys.startOnRoute')} onPress={() => router.push({ pathname: '/journey-start', params: { routeId: r.id } })} />
+      ) : null}
       {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
       <Button
         label={tr('routes.edit')}

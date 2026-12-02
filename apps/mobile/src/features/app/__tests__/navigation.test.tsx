@@ -23,6 +23,7 @@ jest.mock('../../profile/api', () => ({
   useMyProfile: () => mockProfileStore((s) => s.state),
   useMyName: () => mockNameStore((s) => s.state),
 }));
+jest.mock('../../journeys/JourneyTracker', () => ({ JourneyTracker: () => null }));
 jest.mock('../../social/api', () => ({
   usePresenceHeartbeat: () => undefined,
 }));
@@ -116,6 +117,10 @@ const routes = {
   'place-new': stub('place-new'),
   altitude: stub('altitude'),
   'route-edit': stub('route-edit'),
+  'journey-start': stub('journey-start'),
+  'journey/index': stub('journey'),
+  'journey/[id]': stub('journey-detail'),
+  journeys: stub('journeys'),
   'route/[id]': stub('route'),
   'route-pick': stub('route-pick'),
   compass: stub('compass'),

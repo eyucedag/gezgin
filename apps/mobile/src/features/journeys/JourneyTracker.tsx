@@ -1,0 +1,56 @@
+import * as Location from 'expo-location';
+import { useEffect } from 'react';
+import { AppState } from 'react-native';
+import { useJourneys } from './store';
+
+/**
+ * Mounted once at the app root: records GPS fixes for the active journey while the app is open
+ * (owner decision: no background tracking in Expo Go) and uploads the offline outbox periodically.
+ */
+export function JourneyTracker({ enabled }: { enabled: boolean }) {
+  const loaded = useJourneys((s) => s.loaded);
+  const status = useJourneys((s) => s.active?.status ?? null);
+
+  useEffect(() => {
+    if (enabled && !loaded) void useJourneys.getState().load();
+  }, [enabled, loaded]);
+
+  useEffect(() => {
+    if (!enabled || status !== 'active') return;
+    let sub: Location.LocationSubscription | null = null;
+    let cancelled = false;
+    void Location.getForegroundPermissionsAsync()
+      .then(async (perm) => {
+        if (!perm.granted || cancelled) return;
+        const s = await Location.watchPositionAsync({ accuracy: Location.Accuracy.BestForNavigation, distanceInterval: 5, timeInterval: 3000 }, (l) =>
+          useJourneys.getState().addFix({ t: l.timestamp, lng: l.coords.longitude, lat: l.coords.latitude, acc: l.coords.accuracy ?? null }),
+        );
+        if (cancelled) s.remove();
+        else sub = s;
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+      sub?.remove();
+    };
+  }, [enabled, status]);
+
+  // Outbox: every 30 s while the app is open, and when it comes back to the foreground.
+  useEffect(() => {
+    if (!enabled) return;
+    const run = () => {
+      const s = useJourneys.getState();
+      if (s.active || s.pending.length > 0) void s.sync();
+    };
+    const timer = setInterval(run, 30_000);
+    const appSub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') run();
+    });
+    return () => {
+      clearInterval(timer);
+      appSub.remove();
+    };
+  }, [enabled]);
+
+  return null;
+}

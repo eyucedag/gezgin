@@ -1,0 +1,226 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { randomUUID } from 'expo-crypto';
+import { create } from 'zustand';
+import { requireSupabase } from '../../lib/supabase';
+import { acceptFix, passedStops, type TrackPoint } from './track';
+
+const STORAGE_KEY = 'gezgin.journeys.v1';
+const BATCH = 200;
+
+export type JourneyStatus = 'active' | 'paused' | 'finished';
+
+/** A journey as kept on the device until everything has reached the server. */
+export interface LocalJourney {
+  id: string;
+  routeId: string | null;
+  routeTitle: string | null;
+  stops: { lng: number; lat: number }[];
+  keepTrack: boolean;
+  status: JourneyStatus;
+  startedAt: number;
+  finishedAt: number | null;
+  points: TrackPoint[];
+  nextSeq: number;
+  distanceM: number;
+  movingS: number;
+  passed: number[];
+  /** outbox state */
+  serverStarted: boolean;
+  sentSeq: number;
+  totalsDirty: boolean;
+  /** after a pause the next fix starts a new segment (no distance across the pause) */
+  breakNext?: boolean;
+}
+
+interface JourneyState {
+  loaded: boolean;
+  active: LocalJourney | null;
+  /** finished journeys still waiting to be uploaded */
+  pending: LocalJourney[];
+  syncing: boolean;
+  lastSyncError: string | null;
+  load: () => Promise<void>;
+  start: (opts: { routeId: string | null; routeTitle: string | null; stops: { lng: number; lat: number }[]; keepTrack: boolean }) => void;
+  addFix: (fix: Omit<TrackPoint, 'seq'>) => void;
+  setStatus: (s: 'active' | 'paused') => void;
+  finish: () => void;
+  discard: () => void;
+  sync: () => Promise<void>;
+}
+
+let saveTimer: ReturnType<typeof setTimeout> | null = null;
+function persist(state: Pick<JourneyState, 'active' | 'pending'>, immediate = false) {
+  const write = () => void AsyncStorage.setItem(STORAGE_KEY, JSON.stringify({ active: state.active, pending: state.pending })).catch(() => undefined);
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = null;
+  if (immediate) write();
+  else saveTimer = setTimeout(write, 3000);
+}
+
+/** Uploads one journey's outbox in order: start → unsent points → totals. Returns true when nothing is left. */
+async function flushJourney(j: LocalJourney): Promise<LocalJourney> {
+  const sb = requireSupabase();
+  let cur = j;
+  if (!cur.serverStarted) {
+    const { error } = await sb.rpc('start_journey', {
+      p_id: cur.id,
+      p_route: cur.routeId ?? (null as unknown as string),
+      p_keep_track: cur.keepTrack,
+      p_started_at: new Date(cur.startedAt).toISOString(),
+    });
+    if (error) throw error;
+    cur = { ...cur, serverStarted: true };
+  }
+  if (cur.keepTrack) {
+    let unsent = cur.points.filter((p) => p.seq > cur.sentSeq);
+    while (unsent.length > 0) {
+      const batch = unsent.slice(0, BATCH);
+      const { error } = await sb.rpc('append_journey_points', {
+        p_id: cur.id,
+        p_points: batch.map((p) => ({ seq: p.seq, t: new Date(p.t).toISOString(), lng: p.lng, lat: p.lat, acc: p.acc })),
+      });
+      if (error) throw error;
+      cur = { ...cur, sentSeq: batch[batch.length - 1]?.seq ?? cur.sentSeq };
+      unsent = unsent.slice(BATCH);
+    }
+  }
+  if (cur.totalsDirty) {
+    const { error } = await sb.rpc('update_journey', {
+      p_id: cur.id,
+      p_status: cur.status,
+      p_distance_m: Math.round(cur.distanceM),
+      p_moving_s: Math.round(cur.movingS),
+      p_stops_passed: cur.passed.length,
+      p_finished_at: cur.finishedAt ? new Date(cur.finishedAt).toISOString() : undefined,
+    });
+    if (error) throw error;
+    cur = { ...cur, totalsDirty: false };
+  }
+  return cur;
+}
+
+const isDone = (j: LocalJourney) => j.serverStarted && !j.totalsDirty && (!j.keepTrack || j.points.every((p) => p.seq <= j.sentSeq));
+
+export const useJourneys = create<JourneyState>()((set, get) => ({
+  loaded: false,
+  active: null,
+  pending: [],
+  syncing: false,
+  lastSyncError: null,
+
+  load: async () => {
+    try {
+      const raw = await AsyncStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? (JSON.parse(raw) as { active: LocalJourney | null; pending: LocalJourney[] }) : null;
+      set({ loaded: true, active: parsed?.active ?? null, pending: parsed?.pending ?? [] });
+    } catch {
+      set({ loaded: true });
+    }
+  },
+
+  start: ({ routeId, routeTitle, stops, keepTrack }) => {
+    const j: LocalJourney = {
+      id: randomUUID(),
+      routeId,
+      routeTitle,
+      stops,
+      keepTrack,
+      status: 'active',
+      startedAt: Date.now(),
+      finishedAt: null,
+      points: [],
+      nextSeq: 0,
+      distanceM: 0,
+      movingS: 0,
+      passed: [],
+      serverStarted: false,
+      sentSeq: -1,
+      totalsDirty: true,
+    };
+    set({ active: j });
+    persist(get(), true);
+    void get().sync();
+  },
+
+  addFix: (fix) => {
+    const j = get().active;
+    if (!j || j.status !== 'active') return;
+    const last = j.breakNext ? null : (j.points[j.points.length - 1] ?? null);
+    const r = acceptFix(last, fix);
+    if (!r.keep) return;
+    const point: TrackPoint = { ...fix, seq: j.nextSeq };
+    const points = [...j.points, point];
+    const passed = j.stops.length > 0 ? passedStops([...points.slice(-1)], j.stops).filter((i) => !j.passed.includes(i)) : [];
+    set({
+      active: {
+        ...j,
+        points,
+        nextSeq: j.nextSeq + 1,
+        distanceM: j.distanceM + r.addDistanceM,
+        movingS: j.movingS + r.addMovingS,
+        passed: passed.length > 0 ? [...j.passed, ...passed].sort((a, b) => a - b) : j.passed,
+        totalsDirty: true,
+        breakNext: false,
+      },
+    });
+    persist(get());
+  },
+
+  setStatus: (status) => {
+    const j = get().active;
+    if (!j) return;
+    // Resuming starts a new segment: whatever happened during the pause is not counted.
+    set({ active: { ...j, status, totalsDirty: true, breakNext: status === 'active' ? true : j.breakNext } });
+    persist(get(), true);
+    void get().sync();
+  },
+
+  finish: () => {
+    const j = get().active;
+    if (!j) return;
+    const done: LocalJourney = { ...j, status: 'finished', finishedAt: Date.now(), totalsDirty: true };
+    set({ active: null, pending: [...get().pending, done] });
+    persist(get(), true);
+    void get().sync();
+  },
+
+  discard: () => {
+    set({ active: null });
+    persist(get(), true);
+  },
+
+  sync: async () => {
+    if (get().syncing) return;
+    set({ syncing: true });
+    try {
+      const active = get().active;
+      if (active) {
+        const next = await flushJourney(active);
+        // the active journey may have changed while uploading: keep new points / status, take the sent markers
+        const now = get().active;
+        if (now && now.id === next.id) {
+          set({ active: { ...now, serverStarted: next.serverStarted, sentSeq: next.sentSeq, totalsDirty: now.totalsDirty && (now !== active || next.totalsDirty) } });
+        }
+      }
+      const snapshot = get().pending;
+      const left: LocalJourney[] = [];
+      let pendingError: string | null = null;
+      for (const j of snapshot) {
+        // one failing journey must not block the others; the error is reported, the journey stays queued
+        const next = await flushJourney(j).catch((e: unknown) => {
+          pendingError = e instanceof Error ? e.message : 'sync failed';
+          return j;
+        });
+        if (!isDone(next)) left.push(next);
+      }
+      // journeys finished while uploading are kept
+      const ids = new Set(snapshot.map((j) => j.id));
+      set({ pending: [...left, ...get().pending.filter((j) => !ids.has(j.id))], lastSyncError: pendingError });
+    } catch (e) {
+      set({ lastSyncError: e instanceof Error ? e.message : 'sync failed' });
+    } finally {
+      set({ syncing: false });
+      persist(get(), true);
+    }
+  },
+}));
