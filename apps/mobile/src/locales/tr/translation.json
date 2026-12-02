@@ -366,7 +366,7 @@
   "tabs": {
     "map": "Harita",
     "routes": "Rotalarım",
-    "explore": "Keşfet",
+    "explore": "Sosyal",
     "messages": "Mesajlar",
     "profile": "Profil"
   },
@@ -374,7 +374,7 @@
     "searchLabel": "Takip ettiklerinde ara",
     "searchPlaceholder": "Ad veya kullanıcı adı",
     "searchEmpty": "Takip ettiklerin arasında bu isimde kimse yok.",
-    "searchNoFollowing": "Henüz kimseyi takip etmiyorsun. Keşfet'ten gezgin arayıp takip edebilirsin.",
+    "searchNoFollowing": "Henüz kimseyi takip etmiyorsun. Sosyal sekmesinden gezgin arayıp takip edebilirsin.",
     "startChat": "{{name}} ile mesajlaş",
     "listEmptyTitle": "Henüz mesajın yok",
     "listEmptyBody": "Bir gezginin profilinden \"Mesaj gönder\"e dokunarak yazışmaya başlayabilirsin.",
@@ -469,6 +469,8 @@
     "showTravelStats": "Seyahat istatistiklerimi göster",
     "messages": "Mesajlar",
     "messageRequestsAllowed": "Karşılıklı takipleşmediğim kişiler mesaj isteği gönderebilsin",
+    "messageRequestsOn": "Açık: Karşılıklı takipleşmediğin biri sana bir mesaj gönderebilir. Bu mesaj \"Mesaj istekleri\"ne düşer; kabul edersen yazışırsınız, reddedersen karşı taraf bunu görmez.",
+    "messageRequestsOff": "Kapalı: Sana yalnızca karşılıklı takipleştiğin kişiler yazabilir. Diğerleri profilinde \"Mesaj gönder\" düğmesini görmez. Daha önce başlamış sohbetlerin etkilenmez.",
     "readReceipts": "\"Görüldü\" bilgisini göster",
     "readReceiptsHint": "Kapatırsan başkalarının \"Görüldü\" bilgisini de göremezsin.",
     "blocked": "Engellenenler"

@@ -74,6 +74,9 @@ export default function Settings() {
             checked={p.messaging_policy === 'everyone'}
             onChange={(v) => privacy.mutate({ messaging_policy: v ? 'everyone' : 'nobody' })}
           />
+          <Text variant="caption" tone="secondary">
+            {t(p.messaging_policy === 'everyone' ? 'settings.messageRequestsOn' : 'settings.messageRequestsOff')}
+          </Text>
           <Checkbox label={t('settings.readReceipts')} checked={p.show_read_receipts} onChange={(v) => privacy.mutate({ show_read_receipts: v })} />
           <Text variant="caption" tone="secondary">
             {t('settings.readReceiptsHint')}

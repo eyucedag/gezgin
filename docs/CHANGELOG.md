@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- "Keşfet" sekmesinin adı "Sosyal" oldu (proje sahibi isteği 2026-12-02; kodda `explore` adı korunuyor).
+- Ayarlar: "Karşılıklı takipleşmediğim kişiler mesaj isteği gönderebilsin" seçeneğinin altında, açık ve kapalı durumda ne olduğunu anlatan açıklama.
+
 - Mesajlar sekmesinde "Takip ettiklerinde ara": ad veya kullanıcı adıyla (Türkçe harf ve büyük/küçük harf duyarsız) takip ettiğin kişileri bulup sohbet başlatma; daha önce yazıştıysanız mevcut sohbet açılır (proje sahibi isteği 2026-12-02). 3 yeni test.
 
 ### Aşama 5a — Mesajlaşma temeli (2026-12-02)
