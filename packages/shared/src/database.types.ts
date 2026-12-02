@@ -1525,6 +1525,25 @@ export type Database = {
         }[]
       }
       follow_user: { Args: { p_target: string }; Returns: string }
+      following_feed: {
+        Args: { p_before?: string; p_limit?: number }
+        Returns: {
+          author_avatar: string
+          author_id: string
+          author_name: string
+          author_username: string
+          body: string
+          comment_count: number
+          created_at: string
+          edited_at: string
+          id: string
+          is_mine: boolean
+          media: Json
+          reject_reason: string
+          status: string
+          title: string
+        }[]
+      }
       is_username_available: { Args: { candidate: string }; Returns: boolean }
       mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined }
       my_blocked_people: {

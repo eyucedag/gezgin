@@ -4,6 +4,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Proje sahibi istekleri (2026-12-02)
+#### Eklendi
+- Keşfet'te takip edilenlerin paylaşımları (migration 0018)
+- Bütün ekran ve listelerde aşağı çekip yenileme
+#### Düzeltildi
+- Ana haritada konum noktası hareket ederken güncellenmiyordu
+
 ### Aşama 3d — Konum paylaşımı (2026-12-02)
 #### Eklendi
 - Karşılıklı takipleşilen kişilerle süreli, tam ya da yaklaşık konum paylaşımı; haritada paylaşanlar; geçmiş tutulmaz

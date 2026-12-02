@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Footprints } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable } from 'react-native';
-import { EmptyState, ErrorState, InlineMessage, LoadingState, Text } from '../components/ui';
+import { EmptyState, ErrorState, InlineMessage, LoadingState, Text, useRefreshControl } from '../components/ui';
 import { formatDistance } from '../features/places/geo';
 import { useMyJourneys } from '../features/journeys/api';
 import { useJourneys } from '../features/journeys/store';
@@ -12,6 +12,7 @@ import { useTheme } from '../theme';
 
 export default function Journeys() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const list = useMyJourneys();
   const pending = useJourneys((s) => s.pending.length);
@@ -22,6 +23,7 @@ export default function Journeys() {
   const finished = list.data.filter((j) => j.status === 'finished');
   return (
     <FlatList
+      refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
       data={finished}

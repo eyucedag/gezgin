@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { MapPinPlus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
-import { Button, EmptyState, ErrorState, LoadingState, Text } from '../components/ui';
+import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../components/ui';
 import { CatalogIcon } from '../features/places/CatalogIcon';
 import { StatusBadge } from '../features/submissions/StatusBadge';
 import { useMySubmissions } from '../features/submissions/api';
@@ -13,6 +13,7 @@ import { useTheme } from '../theme';
 
 export default function MySubmissions() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const list = useMySubmissions();
   const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium' });
@@ -23,6 +24,7 @@ export default function MySubmissions() {
 
   return (
     <FlatList
+      refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
       data={list.data}

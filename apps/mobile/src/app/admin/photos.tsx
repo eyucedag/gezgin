@@ -3,13 +3,14 @@ import { router } from 'expo-router';
 import { Images } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, useWindowDimensions } from 'react-native';
-import { EmptyState, ErrorState, LoadingState } from '../../components/ui';
+import { EmptyState, ErrorState, LoadingState, useRefreshControl } from '../../components/ui';
 import { usePendingPhotos } from '../../features/photos/api';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 
 export default function PendingPhotos() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr } = useTranslation();
   const { width } = useWindowDimensions();
   const list = usePendingPhotos();
@@ -22,6 +23,7 @@ export default function PendingPhotos() {
 
   return (
     <FlatList
+      refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.xs }}
       columnWrapperStyle={{ gap: t.spacing.xs }}

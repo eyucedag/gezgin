@@ -1,5 +1,5 @@
 import * as Location from 'expo-location';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { UserLocation } from './bridge';
 
 export type LocationStatus = 'idle' | 'needsExplanation' | 'locating' | 'denied' | 'blocked' | 'unavailable' | 'ok';
@@ -8,9 +8,33 @@ export type LocationStatus = 'idle' | 'needsExplanation' | 'locating' | 'denied'
  * Foreground location only (no background tracking in Phase 2).
  * Flow: explain first (our sheet) → system prompt → one position fix. Nothing is sent to the server.
  */
-export function useCurrentLocation() {
+export function useCurrentLocation(live = false) {
   const [status, setStatus] = useState<LocationStatus>('idle');
   const [location, setLocation] = useState<UserLocation | null>(null);
+
+  const granted = status === 'ok';
+  // Live dot: while `live` (map on screen) and permission is already granted, follow the position.
+  // Never asks for permission here; `locate()` does that with an explanation first.
+  useEffect(() => {
+    if (!live) return;
+    let sub: Location.LocationSubscription | null = null;
+    let cancelled = false;
+    void Location.getForegroundPermissionsAsync()
+      .then(async (perm) => {
+        if (!perm.granted || cancelled) return;
+        const s = await Location.watchPositionAsync({ accuracy: Location.Accuracy.Balanced, distanceInterval: 10, timeInterval: 5000 }, (p) =>
+          setLocation({ lng: p.coords.longitude, lat: p.coords.latitude, accuracy: p.coords.accuracy ?? null }),
+        );
+        if (cancelled) s.remove();
+        else sub = s;
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+      sub?.remove();
+    };
+    // `granted` re-runs this after permission is granted through locate() / requestPermission().
+  }, [live, granted]);
 
   const fix = useCallback(async (): Promise<UserLocation | null> => {
     setStatus('locating');

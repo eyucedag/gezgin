@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
+import { useRefreshControl } from './useRefreshControl';
 
 export interface ScreenProps {
   children: ReactNode;
@@ -12,6 +13,7 @@ export interface ScreenProps {
 
 export function Screen({ children, scroll = true, edges = ['bottom'], center = false }: ScreenProps) {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const content = (
     <View style={[{ padding: t.spacing.md, gap: t.spacing.md }, center && styles.center, !scroll && styles.fill]}>
       {children}
@@ -25,6 +27,7 @@ export function Screen({ children, scroll = true, edges = ['bottom'], center = f
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={[center && styles.grow]}
             contentInsetAdjustmentBehavior="automatic"
+            refreshControl={refreshControl}
           >
             {content}
           </ScrollView>

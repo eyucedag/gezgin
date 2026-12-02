@@ -3,7 +3,7 @@ import { MessageSquareWarning } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Chip, EmptyState, ErrorState, LoadingState, Text } from '../../../components/ui';
+import { Chip, EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../../../components/ui';
 import { useFeedbackList, type FeedbackStatus } from '../../../features/feedback/api';
 import { errorKey } from '../../../lib/errors';
 import { useTheme } from '../../../theme';
@@ -12,6 +12,7 @@ const FILTERS: (FeedbackStatus | 'all')[] = ['open', 'resolved', 'dismissed', 'a
 
 export default function FeedbackList() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
   const list = useFeedbackList(filter);
@@ -33,6 +34,7 @@ export default function FeedbackList() {
         <EmptyState icon={MessageSquareWarning} title={label(filter)} body={tr('admin.queueEmpty')} />
       ) : (
         <FlatList
+          refreshControl={refreshControl}
           contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
           data={list.data}
           keyExtractor={(f) => f.id}

@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Bookmark, CircleCheck } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { EmptyState, ErrorState, LoadingState, Text } from '../components/ui';
+import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../components/ui';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
@@ -12,6 +12,7 @@ import { useTheme } from '../theme';
 
 export default function MyPlaces() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const params = useLocalSearchParams<{ kind?: string }>();
   const kind: MyListKind = params.kind === 'visited' ? 'visited' : 'saved';
@@ -28,6 +29,7 @@ export default function MyPlaces() {
     <EmptyState icon={kind === 'saved' ? Bookmark : CircleCheck} title={title} body={tr(kind === 'saved' ? 'myPlaces.savedEmpty' : 'myPlaces.visitedEmpty')} />
   ) : (
     <FlatList
+      refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
       data={list.data}

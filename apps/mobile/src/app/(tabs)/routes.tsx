@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Route } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Button, EmptyState, ErrorState, LoadingState, Text } from '../../components/ui';
+import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../../components/ui';
 import { useMyRoutes } from '../../features/routes/api';
 import { useJourneys } from '../../features/journeys/store';
 import { emptyDraft, useRouteDraft } from '../../features/routes/draftStore';
@@ -13,6 +13,7 @@ import { useTheme } from '../../theme';
 
 export default function RoutesTab() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const routes = useMyRoutes();
   const start = useRouteDraft((s) => s.start);
@@ -26,6 +27,7 @@ export default function RoutesTab() {
   if (routes.isError) return <ErrorState messageKey={errorKey(routes.error)} onRetry={() => void routes.refetch()} />;
   return (
     <FlatList
+      refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
       data={routes.data}

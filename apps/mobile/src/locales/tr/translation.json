@@ -1121,5 +1121,10 @@
     "lastSeen": "Son konum: {{time}}",
     "noPositionYet": "Henüz konum gelmedi.",
     "showOnMap": "Haritada göster"
+  },
+  "explore": {
+    "feedTitle": "Takip ettiklerinin paylaşımları",
+    "emptyTitle": "Henüz paylaşım yok",
+    "emptyBody": "Takip ettiğin kişilerin paylaşımları burada görünür. Yukarıdan gezgin arayıp takip edebilirsin."
   }
 }

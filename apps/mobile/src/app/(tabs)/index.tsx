@@ -45,7 +45,8 @@ export default function MapTab() {
   const routePicking = useRouteDraft((s) => s.picking);
   const stopCount = useRouteDraft((s) => s.draft.stops.length);
   const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
-  const { status, location, locate, requestPermission, dismiss } = useCurrentLocation();
+  const isFocused = useIsFocused();
+  const { status, location, locate, requestPermission, dismiss } = useCurrentLocation(isFocused);
   const isAdmin = useIsAdmin();
   const places = usePlacesInView(bbox);
   const { categories, subcategories, travelerOnly } = usePlaceFilters();
@@ -67,7 +68,6 @@ export default function MapTab() {
 
   // Focus requests from search, saved lists and admin screens. Applied only while this tab is on screen and the
   // map is ready: a WebView in a background tab may drop injected commands (seen on device).
-  const isFocused = useIsFocused();
   const shared = useSharedWithMe();
   const friends = useMemo(
     () => (shared.data ?? []).flatMap((s) => (s.lng !== null && s.lat !== null ? [{ lng: s.lng, lat: s.lat, label: s.display_name }] : [])),

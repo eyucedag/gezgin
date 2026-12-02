@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, SectionList, View } from 'react-native';
-import { InlineMessage, Text, TextField } from '../components/ui';
+import { InlineMessage, Text, TextField, useRefreshControl } from '../components/ui';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
@@ -21,6 +21,7 @@ const parseCoord = (v: string | undefined, max: number) => {
 /** Search our own places; with an empty query shows places near the user (or the map centre). */
 export default function Search() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const params = useLocalSearchParams<{ lng?: string; lat?: string; from?: string }>();
   const lng = parseCoord(params.lng, 180);
@@ -68,6 +69,7 @@ export default function Search() {
         {!near && !searching ? <Text tone="secondary">{tr('search.noLocation')}</Text> : null}
       </View>
       <SectionList
+        refreshControl={refreshControl}
         sections={sections}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingHorizontal: t.spacing.md, paddingBottom: t.spacing.xl, gap: t.spacing.xs }}

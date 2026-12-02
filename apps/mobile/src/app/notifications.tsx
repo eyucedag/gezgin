@@ -3,7 +3,7 @@ import { Bell } from 'lucide-react-native';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Button, EmptyState, ErrorState, LoadingState, Text } from '../components/ui';
+import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../components/ui';
 import { notificationParams, useMarkAllRead, useNotifications, type NotificationRow } from '../features/notifications/api';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
@@ -43,6 +43,7 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
 
 export default function Notifications() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const list = useNotifications();
   const markAll = useMarkAllRead();
@@ -62,6 +63,7 @@ export default function Notifications() {
 
   return (
     <FlatList
+      refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
       data={list.data}

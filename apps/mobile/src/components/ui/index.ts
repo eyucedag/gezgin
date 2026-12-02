@@ -8,3 +8,4 @@ export * from './Screen';
 export * from './StateViews';
 export * from './Text';
 export * from './TextField';
+export * from './useRefreshControl';

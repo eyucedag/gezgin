@@ -132,6 +132,20 @@ export function useProfilePosts(userId: string | undefined) {
   });
 }
 
+/** Explore: posts from the people I follow, newest first. */
+export function useFollowingFeed() {
+  return useInfiniteQuery({
+    queryKey: ['posts', 'feed'],
+    initialPageParam: null as string | null,
+    queryFn: async ({ pageParam }): Promise<Post[]> => {
+      const { data, error } = await requireSupabase().rpc('following_feed', { p_before: pageParam ?? undefined, p_limit: PAGE });
+      if (error) throw error;
+      return z.array(postSchema).parse(data ?? []);
+    },
+    getNextPageParam: (last) => (last.length === PAGE ? (last[last.length - 1]?.created_at ?? null) : null),
+  });
+}
+
 export function usePost(id: string | undefined) {
   return useQuery({
     queryKey: postKeys.one(id ?? ''),

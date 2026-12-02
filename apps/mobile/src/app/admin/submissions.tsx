@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Inbox } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { EmptyState, ErrorState, LoadingState, Text } from '../../components/ui';
+import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../../components/ui';
 import { categoryColor } from '../../features/map/markers';
 import { CatalogIcon } from '../../features/places/CatalogIcon';
 import { StatusBadge } from '../../features/submissions/StatusBadge';
@@ -16,6 +16,7 @@ const CHANGES: readonly SubmissionStatus[] = ['changes_requested'];
 
 export default function SubmissionQueue() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const { status } = useLocalSearchParams<{ status?: string }>();
   const statuses = status === 'changes' ? CHANGES : PENDING;
@@ -34,6 +35,7 @@ export default function SubmissionQueue() {
         <EmptyState icon={Inbox} title={title} body={tr('admin.queueEmpty')} />
       ) : (
         <FlatList
+          refreshControl={refreshControl}
           style={{ backgroundColor: t.colors.background }}
           contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
           data={list.data}

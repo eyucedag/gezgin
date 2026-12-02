@@ -4,7 +4,7 @@ import { Flag } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Chip, EmptyState, ErrorState, LoadingState, Text } from '../../../components/ui';
+import { Chip, EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../../../components/ui';
 import { usePlaceReports } from '../../../features/places/interactions';
 import { errorKey } from '../../../lib/errors';
 import { useTheme } from '../../../theme';
@@ -13,6 +13,7 @@ const FILTERS: (PlaceReportStatus | 'all')[] = [...PLACE_REPORT_STATUSES, 'all']
 
 export default function PlaceReportList() {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const [filter, setFilter] = useState<PlaceReportStatus | 'all'>('open');
   const list = usePlaceReports(filter);
@@ -34,6 +35,7 @@ export default function PlaceReportList() {
         <EmptyState icon={Flag} title={label(filter)} body={tr('admin.placeReports.empty')} />
       ) : (
         <FlatList
+          refreshControl={refreshControl}
           contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
           data={list.data}
           keyExtractor={(r) => r.id}

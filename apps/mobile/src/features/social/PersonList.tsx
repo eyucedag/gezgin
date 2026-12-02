@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Lock } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
-import { Avatar, Text } from '../../components/ui';
+import { Avatar, Text, useRefreshControl } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { avatarPublicUrl } from '../profile/api';
 import type { PersonRow } from './api';
@@ -10,8 +10,10 @@ import type { PersonRow } from './api';
 /** List of people; tapping opens their profile. `right` renders actions (accept, unblock …). */
 export function PersonList({ people, right, header, empty }: { people: PersonRow[]; right?: (p: PersonRow) => ReactNode; header?: ReactNode; empty?: ReactNode }) {
   const t = useTheme();
+  const refreshControl = useRefreshControl();
   return (
     <FlatList
+      refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.xs }}
       keyboardShouldPersistTaps="handled"
