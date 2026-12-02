@@ -346,7 +346,8 @@
       "new_comment": "@{{username}} gönderine yorum yaptı.",
       "admin_new_video": "Yeni video onay bekliyor (@{{username}})",
       "video_approved": "Videolu paylaşımın onaylandı ve yayında.",
-      "video_rejected": "Videolu paylaşımın yayınlanmadı. Sebep: {{feedback}}"
+      "video_rejected": "Videolu paylaşımın yayınlanmadı. Sebep: {{feedback}}",
+      "location_shared": "@{{username}} konumunu seninle paylaşıyor."
     }
   },
   "settings": {
@@ -1090,5 +1091,35 @@
       "tooLarge": "Bu rota tek pakete sığmıyor (en fazla 3.000 parça / 50 MB). Rotayı bölerek dene.",
       "failed": "İndirme tamamlanamadı. İnternet bağlantını kontrol edip tekrar dene."
     }
+  },
+  "sharing": {
+    "title": "Konum paylaşımı",
+    "intro": "Konumunu karşılıklı takipleştiğin kişilerle, seçtiğin süre boyunca paylaşabilirsin. Konum geçmişi tutulmaz; yalnızca son konumun, paylaşım sürerken saklanır.",
+    "foreground": "Konumun uygulama açıkken dakikada bir güncellenir.",
+    "people": "Kiminle?",
+    "noMutual": "Konum paylaşmak için önce birbirinizi takip etmelisiniz.",
+    "duration": "Ne kadar süre?",
+    "minutes": {
+      "30": "30 dakika",
+      "60": "1 saat",
+      "120": "2 saat",
+      "480": "8 saat",
+      "1440": "24 saat"
+    },
+    "precision": "Hassasiyet",
+    "exact": "Tam konum",
+    "approximate": "Yaklaşık (~1 km)",
+    "start": "Paylaşmaya başla",
+    "needPermission": "Konumunu paylaşmak için konum izni gerekli.",
+    "active": "Paylaştıkların",
+    "until": "{{time}}'e kadar · {{precision}}",
+    "stop": "Durdur",
+    "stopAll": "Tüm paylaşımları durdur",
+    "none": "Şu an kimseyle konum paylaşmıyorsun.",
+    "withMe": "Seninle paylaşanlar",
+    "withMeNone": "Seninle konum paylaşan kimse yok.",
+    "lastSeen": "Son konum: {{time}}",
+    "noPositionYet": "Henüz konum gelmedi.",
+    "showOnMap": "Haritada göster"
   }
 }

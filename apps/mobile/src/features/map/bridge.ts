@@ -45,6 +45,13 @@ export interface MapRoute {
   track?: [number, number][];
 }
 
+/** Someone sharing their location with me (label = their name). */
+export interface MapFriend {
+  lng: number;
+  lat: number;
+  label: string;
+}
+
 export type UserLocation = { lng: number; lat: number; accuracy: number | null };
 
 /** Compact point for the map: id, lng, lat, category (c), subcategory (s), traveler discovery flag (t). */
@@ -61,6 +68,7 @@ export type MapCommand =
   | { type: 'setOsmFilter'; filter: OsmPoiFilter }
   | { type: 'setRoute'; route: MapRoute | null }
   | { type: 'offlineResponse'; id: number; data: string | null }
+  | { type: 'setFriends'; friends: MapFriend[] }
   | { type: 'fitBounds'; bounds: [number, number, number, number]; padding: number }
   | { type: 'flyTo'; center: [number, number]; zoom: number }
   | { type: 'setPlaces'; places: MapPlacePoint[] }

@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 3d — Konum paylaşımı (2026-12-02)
+#### Eklendi
+- Karşılıklı takipleşilen kişilerle süreli, tam ya da yaklaşık konum paylaşımı; haritada paylaşanlar; geçmiş tutulmaz
+- Migration 0017 ve 14 pgTAP testi
+
 ### Aşama 3c — Çevrimdışı harita (2026-12-02)
 #### Eklendi
 - Rota için çevrimdışı harita paketi (indir / güncelle / sil), rota ve yolculuk haritalarının internetsiz açılması

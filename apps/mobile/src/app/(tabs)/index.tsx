@@ -10,6 +10,7 @@ import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/foc
 import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
 import { useRouteDraft } from '../../features/routes/draftStore';
+import { useSharedWithMe } from '../../features/sharing/api';
 import { osmFilterFor } from '../../features/map/osmPois';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
@@ -67,6 +68,11 @@ export default function MapTab() {
   // Focus requests from search, saved lists and admin screens. Applied only while this tab is on screen and the
   // map is ready: a WebView in a background tab may drop injected commands (seen on device).
   const isFocused = useIsFocused();
+  const shared = useSharedWithMe();
+  const friends = useMemo(
+    () => (shared.data ?? []).flatMap((s) => (s.lng !== null && s.lat !== null ? [{ lng: s.lng, lat: s.lat, label: s.display_name }] : [])),
+    [shared.data],
+  );
   const pendingFocus = useMapFocus((s) => s.pending);
   const applyFocus = useCallback((f: MapFocus | null) => {
     if (!f) return;
@@ -133,6 +139,7 @@ export default function MapTab() {
           setSelectedPlace(id);
         }}
         osmFilter={osmFilter}
+        friends={friends}
         onOsmPress={(poi) => {
           setSelectedPlace(null);
           setOsmPoi(poi);

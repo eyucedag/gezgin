@@ -80,6 +80,7 @@ export function buildMapHtml(config: MapPageConfig): string {
   var empty = { type: 'FeatureCollection', features: [] };
   var userData = empty;
   var placesData = empty;
+  var friendsData = empty;
   var longPressEnabled = false;
   var map = new maplibregl.Map({
     container: 'map', style: cfg.styleUrl, center: cfg.center, zoom: cfg.zoom,
@@ -190,6 +191,14 @@ export function buildMapHtml(config: MapPageConfig): string {
         'circle-radius': 5, 'circle-color': cfg.travelerBadgeColor, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2,
         'circle-translate': [11, -11] } });
     }
+    if (!map.getSource('friends')) {
+      map.addSource('friends', { type: 'geojson', data: friendsData });
+      map.addLayer({ id: 'friends-dot', type: 'circle', source: 'friends', paint: {
+        'circle-radius': 8, 'circle-color': cfg.travelerBadgeColor, 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF' } });
+      map.addLayer({ id: 'friends-label', type: 'symbol', source: 'friends', layout: {
+        'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 1] },
+        paint: { 'text-color': '#293330', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.5 } });
+    }
     if (!map.getSource('user')) {
       map.addSource('user', { type: 'geojson', data: userData });
       map.addLayer({ id: 'user-dot', type: 'circle', source: 'user', paint: {
@@ -272,6 +281,12 @@ export function buildMapHtml(config: MapPageConfig): string {
       case 'setOsmFilter': osmFilter = cmd.filter; applyOsmFilter(); break;
       case 'setRoute': setRoute(cmd.route); break;
       case 'offlineResponse': offlineResponse(cmd.id, cmd.data); break;
+      case 'setFriends':
+        friendsData = { type: 'FeatureCollection', features: (cmd.friends || []).map(function (f) {
+          return { type: 'Feature', properties: { label: String(f.label).slice(0, 40) }, geometry: { type: 'Point', coordinates: [f.lng, f.lat] } };
+        }) };
+        if (map.getSource('friends')) map.getSource('friends').setData(friendsData);
+        break;
       case 'fitBounds':
         map.fitBounds([[cmd.bounds[0], cmd.bounds[1]], [cmd.bounds[2], cmd.bounds[3]]], { padding: cmd.padding, maxZoom: 15, duration: 0 });
         break;

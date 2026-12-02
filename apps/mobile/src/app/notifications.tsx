@@ -30,6 +30,8 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
     case 'video_approved':
     case 'video_rejected':
       return p.postId ? { pathname: '/post/[id]', params: { id: p.postId } } : null;
+    case 'location_shared':
+      return '/location-sharing';
     case 'follow_request':
       return '/follow-requests';
     case 'admin_new_feedback':

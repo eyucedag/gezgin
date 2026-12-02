@@ -27,6 +27,9 @@ jest.mock('../../journeys/JourneyTracker', () => ({ JourneyTracker: () => null }
 jest.mock('../../social/api', () => ({
   usePresenceHeartbeat: () => undefined,
 }));
+jest.mock('../../sharing/api', () => ({
+  useLocationSharer: () => undefined,
+}));
 jest.mock('../../auth/useAuthBootstrap', () => ({ useAuthBootstrap: () => undefined }));
 jest.mock('../../../lib/env', () => ({
   env: { supabaseUrl: 'https://example.supabase.co', supabaseKey: 'sb_publishable_testtesttesttest', appEnv: 'development' },
@@ -121,6 +124,7 @@ const routes = {
   'journey/index': stub('journey'),
   'journey/[id]': stub('journey-detail'),
   journeys: stub('journeys'),
+  'location-sharing': stub('location-sharing'),
   'route/[id]': stub('route'),
   'route-pick': stub('route-pick'),
   compass: stub('compass'),

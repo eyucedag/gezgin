@@ -44,6 +44,29 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - Parçalar: 3a rotalar → 3b yolculuk → 3c çevrimdışı → 3d konum paylaşımı.
 - Rotalar şimdilik yalnızca sahibine görünür; paylaşım Keşfet ile gelecek.
 
+### 3d — Konum paylaşımı: kod tamamlandı, cihaz testi bekleniyor
+- **Kurallar:** Varsayılan kapalı.
+  - Yalnızca karşılıklı takipleşilen kişilerle, tek tek seçilerek; tek seferde 1–20 kişi.
+  - Süre: 30 dk / 1 / 2 / 8 / 24 sa.
+  - Hassasiyet: tam ya da yaklaşık. Yaklaşık konum sunucuda ~1 km'ye yuvarlanır; tam koordinat karşı tarafa gitmez.
+- **Gizlilik:**
+  - Konum geçmişi tutulmuyor (`last_locations` yalnızca son konum).
+  - Son konum yalnızca aktif paylaşım varken saklanıyor; tüm paylaşımlar durunca siliniyor.
+  - Engelleme ve takibi bırakma paylaşımı anında bitiriyor (tetikleyiciler).
+  - Tablolara doğrudan erişim yok.
+- **Veritabanı** (migration 0017): `location_shares`, `last_locations`. RPC'ler: `start_location_share`, `stop_location_share`, `update_my_location`, `my_location_shares`, `shared_with_me`, `my_mutual_followers`. 14 pgTAP testi.
+- **Uygulama:**
+  - Profil → "Konum paylaşımı": kişi, süre ve hassasiyet seçimi; aktif paylaşımlar (tek tek ya da hepsini durdur); seninle paylaşanlar ("Haritada göster").
+  - Paylaşan kişiler ana haritada mor noktayla ve adıyla görünüyor.
+  - Konum uygulama açıkken dakikada bir gönderiliyor. Paylaşılan kişiye bildirim gidiyor.
+- **Testler:**
+  - Yapılanlar: veritabanı 252/252; uygulama testleri; typecheck ve lint temiz; Android paketleme başarılı; Chromium'da haritada kişi işareti ✅.
+  - Yapılmadı: iki telefon arasında gerçek paylaşım.
+
+### Aşama 3 özeti
+- 3a–3d kodlandı (2026-12-02). Çıkış ölçütü olan "gerçek cihazda 1 saatlik yolculuk testi ve uçak modunda rota görüntüleme" proje sahibinin cihaz testine kaldı.
+- Arka plan takibi, derlenmiş sürüme (yayın öncesi) bırakıldı.
+
 ### 3c — Çevrimdışı harita: kod tamamlandı, cihaz testi bekleniyor
 - **İndirme:** Rota ekranında "Çevrimdışı kullanım için indir". Rotanın çevresi (her yöne ~2 km, yakınlaştırma 6–14) iniyor: stil, simgeler, yazı tipleri (Latin, Türkçe harfler, noktalama) ve harita parçaları. Paketler cihazda `document/offline/<rota>/` altında.
 - **OpenFreeMap kuralları uygulanıyor:** indirme başına en fazla 3.000 parça ve 50 MB, 4 paralel istek, uygulamaya özel tanıtım bilgisi (User-Agent).

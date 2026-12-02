@@ -320,6 +320,82 @@ export type Database = {
           },
         ]
       }
+      last_locations: {
+        Row: {
+          accuracy_m: number | null
+          lat: number
+          lng: number
+          owner_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accuracy_m?: number | null
+          lat: number
+          lng: number
+          owner_id: string
+          updated_at?: string
+        }
+        Update: {
+          accuracy_m?: number | null
+          lat?: number
+          lng?: number
+          owner_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "last_locations_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      location_shares: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          owner_id: string
+          precision_level: string
+          viewer_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          owner_id: string
+          precision_level: string
+          viewer_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          owner_id?: string
+          precision_level?: string
+          viewer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "location_shares_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "location_shares_viewer_id_fkey"
+            columns: ["viewer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       moderation_logs: {
         Row: {
           action: string
@@ -1471,6 +1547,26 @@ export type Database = {
           username: string
         }[]
       }
+      my_location_shares: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avatar_path: string
+          display_name: string
+          expires_at: string
+          precision_level: string
+          username: string
+          viewer_id: string
+        }[]
+      }
+      my_mutual_followers: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avatar_path: string
+          display_name: string
+          id: string
+          username: string
+        }[]
+      }
       nearby_places: {
         Args: {
           p_categories?: string[]
@@ -1725,6 +1821,20 @@ export type Database = {
         Args: { p_first: string; p_last: string }
         Returns: undefined
       }
+      shared_with_me: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avatar_path: string
+          display_name: string
+          expires_at: string
+          lat: number
+          lng: number
+          owner_id: string
+          precision_level: string
+          updated_at: string
+          username: string
+        }[]
+      }
       start_journey: {
         Args: {
           p_id: string
@@ -1734,6 +1844,11 @@ export type Database = {
         }
         Returns: undefined
       }
+      start_location_share: {
+        Args: { p_minutes: number; p_precision: string; p_viewers: string[] }
+        Returns: number
+      }
+      stop_location_share: { Args: { p_viewer?: string }; Returns: undefined }
       submit_feedback: {
         Args: {
           p_app_version?: string
@@ -1787,6 +1902,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      update_my_location: {
+        Args: { p_accuracy?: number; p_lat: number; p_lng: number }
+        Returns: boolean
+      }
       upsert_review: {
         Args: {
           p_anonymous?: boolean
@@ -1831,6 +1950,7 @@ export type Database = {
         | "admin_new_video"
         | "video_approved"
         | "video_rejected"
+        | "location_shared"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
@@ -2044,6 +2164,7 @@ export const Constants = {
         "admin_new_video",
         "video_approved",
         "video_rejected",
+        "location_shared",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

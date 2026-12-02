@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ComponentType, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
-import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
+import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type MapFriend, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
 import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
 import { buildMarkerImages } from './markers';
@@ -16,6 +16,7 @@ import { OFFLINE_PATH } from '../offline/tiles';
 interface WebViewImperative {
   injectJavaScript: (script: string) => void;
 }
+const NO_FRIENDS: MapFriend[] = [];
 const RefWebView = WebView as unknown as ComponentType<WebViewProps & { ref?: Ref<WebViewImperative> }>;
 
 export interface MapViewHandle {
@@ -40,6 +41,8 @@ export interface MapViewProps {
   osmFilter?: OsmPoiFilter;
   /** offline package (route id) to read the whole map from; fixed for the life of the view */
   offlineRouteId?: string | null;
+  /** people sharing their location with me */
+  friends?: MapFriend[];
   /** planned route (and recorded track) to draw */
   route?: MapRoute | null;
   longPressEnabled: boolean;
@@ -65,6 +68,7 @@ export function MapView({
   places,
   osmFilter = EMPTY_OSM_FILTER,
   route = null,
+  friends = NO_FRIENDS,
   offlineRouteId = null,
   longPressEnabled,
   onReady,
@@ -121,6 +125,10 @@ export function MapView({
   useEffect(() => {
     if (ready) send({ type: 'setPlaces', places });
   }, [ready, places, send]);
+
+  useEffect(() => {
+    if (ready) send({ type: 'setFriends', friends });
+  }, [ready, friends, send]);
 
   useEffect(() => {
     if (ready) send({ type: 'setRoute', route });
