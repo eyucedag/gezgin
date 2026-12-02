@@ -7,7 +7,9 @@ import {
   INTERESTS,
   LANGUAGE_CODES,
   PLACE_REPORT_REASONS,
+  PROFILE_ACCENTS,
   PLACE_REPORT_STATUSES,
+  RESERVED_USERNAME_PARTS,
   RESERVED_USERNAMES,
   TRAVEL_STYLES,
 } from './constants';
@@ -48,5 +50,18 @@ describe('DB ↔ shared constants', () => {
     expect(arrayAfter('constraint profiles_languages_allowed')).toEqual([...LANGUAGE_CODES]);
     expect(arrayAfter('constraint profiles_interests_allowed')).toEqual([...INTERESTS]);
     expect(arrayAfter('function private.is_reserved_username')).toEqual([...RESERVED_USERNAMES]);
+  });
+});
+
+describe('reserved username parts', () => {
+  it('match the database function', () => {
+    expect(arrayAfter('create or replace function private.is_reserved_username_v2')).toEqual([...RESERVED_USERNAME_PARTS]);
+  });
+});
+
+describe('profile accents', () => {
+  it('match the database check', () => {
+    const m = sql.match(/check \(accent in \(([^)]+)\)\)/);
+    expect(m?.[1] ? quoted(m[1]) : null).toEqual([...PROFILE_ACCENTS]);
   });
 });

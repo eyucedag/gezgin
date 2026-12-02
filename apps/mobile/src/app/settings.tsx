@@ -3,7 +3,8 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Button, Chip, InlineMessage, Screen, Text } from '../components/ui';
+import { Button, Checkbox, Chip, InlineMessage, Screen, Text } from '../components/ui';
+import { useMyProfile, useUpdatePrivacy } from '../features/profile/api';
 import { signOut } from '../features/auth/api';
 import { useAuthStore } from '../features/auth/authStore';
 import { errorKey } from '../lib/errors';
@@ -24,6 +25,9 @@ export default function Settings() {
   const setPreference = useThemeStore((s) => s.setPreference);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const profile = useMyProfile();
+  const privacy = useUpdatePrivacy();
+  const p = profile.data;
 
   const doSignOut = async () => {
     setBusy(true);
@@ -46,6 +50,25 @@ export default function Settings() {
           <Chip key={o.value} label={t(o.key)} selected={preference === o.value} onToggle={() => setPreference(o.value)} />
         ))}
       </View>
+
+      <Text variant="heading" accessibilityRole="header">
+        {t('settings.privacy')}
+      </Text>
+      {p ? (
+        <View style={{ gap: th.spacing.sm }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+            <Chip label={t('settings.profilePublic')} selected={p.visibility !== 'private'} onToggle={() => privacy.mutate({ visibility: 'public' })} />
+            <Chip label={t('settings.profilePrivate')} selected={p.visibility === 'private'} onToggle={() => privacy.mutate({ visibility: 'private' })} />
+          </View>
+          <Text variant="caption" tone="secondary">
+            {t(p.visibility === 'private' ? 'settings.profilePrivateHint' : 'settings.profilePublicHint')}
+          </Text>
+          <Checkbox label={t('settings.showOnline')} checked={p.show_online} onChange={(v) => privacy.mutate({ show_online: v })} />
+          <Checkbox label={t('settings.showAge')} checked={p.show_age} onChange={(v) => privacy.mutate({ show_age: v })} />
+          {privacy.error ? <InlineMessage tone="danger" text={t(errorKey(privacy.error))} /> : null}
+          <Button label={t('settings.blocked')} variant="secondary" onPress={() => router.push('/blocked')} />
+        </View>
+      ) : null}
 
       <Text variant="heading" accessibilityRole="header">
         {t('settings.language')}

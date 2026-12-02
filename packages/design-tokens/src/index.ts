@@ -104,6 +104,20 @@ export const categoryColors = {
   travelerDiscovery: { base: '#9C2C77', tones: [] },
 } as const;
 
+/**
+ * Profile accent colours a user can pick (cover band / avatar ring). Only approved palette colours, used as
+ * decoration (no text on them). Keys must match the DB check on profiles.accent (migration 0012).
+ */
+export const profileAccents = {
+  forest: palette.forest,
+  terracotta: palette.terracotta,
+  slate: palette.slate,
+  info: palette.info,
+  success: palette.success,
+  warning: palette.warning,
+} as const;
+export type ProfileAccent = keyof typeof profileAccents;
+
 export const spacing = { xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
 
 export const radius = { chip: 999, button: 12, card: 16, sheet: 24 } as const;

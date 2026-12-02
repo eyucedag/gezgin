@@ -1,6 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { profileAccents } from '@gezgin/design-tokens';
 import {
   INTERESTS,
+  PROFILE_ACCENTS,
   LANGUAGE_CODES,
   LIMITS,
   TRAVEL_STYLES,
@@ -13,17 +15,18 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
-import { Avatar, Button, ChipGroup, InlineMessage, TextField } from '../../components/ui';
+import { Image } from 'expo-image';
+import { Pressable, View } from 'react-native';
+import { Avatar, Button, ChipGroup, InlineMessage, Text, TextField } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useTheme } from '../../theme';
-import { PhotoPermissionError, pickAndPrepareAvatar } from './avatar';
+import { PhotoPermissionError, pickAndPrepareAvatar, pickAndPrepareCover } from './avatar';
 import { PhotoTooLargeError, avatarPublicUrl, isUsernameAvailable, useSaveProfile } from './api';
 
 export interface ProfileFormProps {
   mode: 'create' | 'update';
-  initial?: ProfileSetupInput & { avatarPath?: string | null };
+  initial?: ProfileSetupInput & { avatarPath?: string | null; coverPath?: string | null };
   submitLabel: string;
   onSaved?: () => void;
 }
@@ -35,11 +38,12 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
   const { t: tr } = useTranslation();
   const save = useSaveProfile(mode);
   const [avatarLocal, setAvatarLocal] = useState<string | null | undefined>(undefined);
+  const [coverLocal, setCoverLocal] = useState<string | null | undefined>(undefined);
   const [photoError, setPhotoError] = useState<string | null>(null);
 
   const { control, handleSubmit, setError, formState } = useForm<ProfileSetupInput, unknown, ProfileSetupOutput>({
     resolver: zodResolver(profileSetupSchema),
-    defaultValues: initial ?? { username: '', firstName: '', lastName: '', bio: '', travelStyles: [], languages: ['tr'], interests: [] },
+    defaultValues: initial ?? { username: '', firstName: '', lastName: '', city: '', birthDate: '', accent: 'forest', bio: '', travelStyles: [], languages: ['tr'], interests: [] },
   });
 
   const username = useWatch({ control, name: 'username' });
@@ -69,6 +73,18 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
   const currentAvatarUri =
     avatarLocal === null ? null : (avatarLocal ?? avatarPublicUrl(initial?.avatarPath ?? null));
 
+  const currentCoverUri = coverLocal === null ? null : (coverLocal ?? avatarPublicUrl(initial?.coverPath ?? null));
+  const accent = useWatch({ control, name: 'accent' }) ?? 'forest';
+  const chooseCover = async () => {
+    setPhotoError(null);
+    try {
+      const img = await pickAndPrepareCover();
+      if (img) setCoverLocal(img.uri);
+    } catch (e) {
+      setPhotoError(e instanceof PhotoPermissionError ? 'errors.photoPermissionDenied' : 'errors.generic');
+    }
+  };
+
   const choosePhoto = async () => {
     setPhotoError(null);
     try {
@@ -85,7 +101,7 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
       return;
     }
     try {
-      await save.mutateAsync({ values, avatarLocalUri: avatarLocal });
+      await save.mutateAsync({ values, avatarLocalUri: avatarLocal, coverLocalUri: coverLocal });
       onSaved?.();
     } catch (e) {
       const key = e instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(e);
@@ -108,6 +124,51 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
 
   return (
     <View style={{ gap: t.spacing.lg }}>
+      <View style={{ gap: t.spacing.xs }}>
+        {currentCoverUri ? (
+          <Image source={{ uri: currentCoverUri }} style={{ width: '100%', height: 120, borderRadius: t.radius.card }} contentFit="cover" />
+        ) : (
+          <View style={{ width: '100%', height: 72, borderRadius: t.radius.card, backgroundColor: profileAccents[accent] }} />
+        )}
+        <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
+          <Button variant="secondary" fullWidth={false} label={currentCoverUri ? tr('profile.fields.coverChange') : tr('profile.fields.coverChoose')} onPress={() => void chooseCover()} />
+          {currentCoverUri ? <Button variant="ghost" fullWidth={false} label={tr('profile.fields.coverRemove')} onPress={() => setCoverLocal(null)} /> : null}
+        </View>
+        <Controller
+          control={control}
+          name="accent"
+          render={({ field }) => (
+            <View style={{ gap: t.spacing.xxs }}>
+              <Text variant="label" tone="secondary">
+                {tr('profile.fields.accent')}
+              </Text>
+              <View style={{ flexDirection: 'row', gap: t.spacing.xs }} accessibilityRole="radiogroup">
+                {PROFILE_ACCENTS.map((a) => (
+                  <Pressable
+                    key={a}
+                    accessibilityRole="radio"
+                    accessibilityLabel={tr(`profile.accents.${a}`)}
+                    accessibilityState={{ checked: field.value === a }}
+                    onPress={() => field.onChange(a)}
+                    style={{ width: t.minTouchTarget, height: t.minTouchTarget, alignItems: 'center', justifyContent: 'center' }}
+                  >
+                    <View
+                      style={{
+                        width: 32,
+                        height: 32,
+                        borderRadius: 16,
+                        backgroundColor: profileAccents[a],
+                        borderWidth: field.value === a ? 3 : 0,
+                        borderColor: t.colors.textPrimary,
+                      }}
+                    />
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          )}
+        />
+      </View>
       <View style={{ alignItems: 'center', gap: t.spacing.sm }}>
         <Avatar uri={currentAvatarUri} name={firstName || username || '?'} size={96} />
         <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
@@ -174,6 +235,39 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
             autoComplete="name-family"
             textContentType="familyName"
             maxLength={LIMITS.personNameMax}
+            error={fieldState.error?.message}
+          />
+        )}
+      />
+
+      <Controller
+        control={control}
+        name="city"
+        render={({ field, fieldState }) => (
+          <TextField
+            label={`${tr('profile.fields.city')} (${tr('common.optional')})`}
+            value={field.value ?? ''}
+            onChangeText={field.onChange}
+            onBlur={field.onBlur}
+            autoComplete="postal-address-locality"
+            maxLength={LIMITS.cityMax}
+            error={fieldState.error?.message}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="birthDate"
+        render={({ field, fieldState }) => (
+          <TextField
+            label={`${tr('profile.fields.birthDate')} (${tr('common.optional')})`}
+            hint={tr('profile.fields.birthDateHint')}
+            placeholder="GG.AA.YYYY"
+            value={field.value ?? ''}
+            onChangeText={field.onChange}
+            onBlur={field.onBlur}
+            keyboardType="numbers-and-punctuation"
+            maxLength={10}
             error={fieldState.error?.message}
           />
         )}

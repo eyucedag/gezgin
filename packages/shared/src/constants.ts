@@ -54,11 +54,27 @@ export const RESERVED_USERNAMES = [
   'root', 'help', 'yardim', 'official', 'resmi', 'null', 'undefined', 'me', 'settings', 'ayarlar',
 ] as const;
 
+/**
+ * Substrings that make a username look official (checked on a normalised "skeleton": Turkish letters → ASCII,
+ * digit swaps like 1→i, separators removed). Mirrors private.is_reserved_username_v2 (migration 0012).
+ */
+export const RESERVED_USERNAME_PARTS = [
+  'admin', 'yonetic', 'yonetim', 'moderat', 'official', 'offical', 'resmi', 'destek', 'support',
+  'sysadmin', 'superuser', 'staff', 'gezginekip', 'gezginteam', 'gezginhq',
+] as const;
+export const RESERVED_USERNAME_SKELETONS = ['gezgin', 'gezgn', 'mod', 'root', 'system', 'sistem', 'yardim', 'help'] as const;
+
+/** Profile accent keys (colours in @gezgin/design-tokens `profileAccents`). Must match the DB check (migration 0012). */
+export const PROFILE_ACCENTS = ['forest', 'terracotta', 'slate', 'info', 'success', 'warning'] as const;
+export type ProfileAccentKey = (typeof PROFILE_ACCENTS)[number];
+
 export const LIMITS = {
   usernameMin: 3,
   usernameMax: 30,
   displayNameMax: 60,
   personNameMax: 40,
+  cityMax: 80,
+  minAge: 18,
   bioMax: 1000,
   passwordMin: 10,
   passwordMax: 72,

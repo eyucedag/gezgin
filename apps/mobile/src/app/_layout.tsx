@@ -11,6 +11,7 @@ import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
 import { useMyName, useMyProfile } from '../features/profile/api';
+import { usePresenceHeartbeat } from '../features/social/api';
 import { env } from '../lib/env';
 import { errorKey } from '../lib/errors';
 import { queryClient } from '../lib/queryClient';
@@ -64,6 +65,7 @@ function RootNavigator() {
   const recovery = useAuthStore((s) => s.recovery);
   const profile = useMyProfile();
   const name = useMyName();
+  usePresenceHeartbeat(!!session && !!profile.data);
 
   if (!env) return <ConfigMissing />;
   if (!initialized || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
@@ -98,6 +100,10 @@ function RootNavigator() {
         <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal' }} />
         <Stack.Screen name="my-places" options={{ title: '' }} />
         <Stack.Screen name="tools" options={{ title: tr('tools.title') }} />
+        <Stack.Screen name="u/[username]" options={{ title: '' }} />
+        <Stack.Screen name="people" options={{ title: '' }} />
+        <Stack.Screen name="follow-requests" options={{ title: tr('profile.requests.title') }} />
+        <Stack.Screen name="blocked" options={{ title: tr('profile.blockedTitle') }} />
         <Stack.Screen name="weather" options={{ title: tr('weather.title') }} />
         <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal' }} />
         <Stack.Screen name="admin" options={{ headerShown: false }} />

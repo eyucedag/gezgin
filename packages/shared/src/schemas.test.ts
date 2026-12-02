@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { personNameSchema, profileSetupSchema, publicDisplayName, signUpSchema, usernameSchema } from './schemas';
+import { formatBirthDate, isReservedUsername, parseBirthDate, personNameSchema, profileSetupSchema, publicDisplayName, signUpSchema, usernameSchema } from './schemas';
 
 const firstMessage = (r: { success: boolean; error?: { issues: { message: string }[] } }) =>
   r.success ? undefined : r.error?.issues[0]?.message;
@@ -44,6 +44,27 @@ describe('signUpSchema', () => {
   });
   it('rejects invalid email', () => {
     expect(firstMessage(signUpSchema.safeParse({ ...base, email: 'gecersiz' }))).toBe('validation.email.invalid');
+  });
+});
+
+describe('reserved usernames', () => {
+  it('blocks admin-like names in any spelling, allows ordinary ones', () => {
+    for (const bad of ['admin', 'adm1n_ali', 'yonetici.ece', 'gezgin_resmi', 'm0derator', 'destek', 'gezgin']) expect(isReservedUsername(bad)).toBe(true);
+    for (const ok of ['gezgin_ali', 'ece.yucedag', 'dag_gezgini']) expect(isReservedUsername(ok)).toBe(false);
+  });
+});
+
+describe('birth date', () => {
+  const today = new Date(Date.UTC(2026, 11, 2));
+  it('accepts empty and valid adult dates', () => {
+    expect(parseBirthDate('', today)).toEqual({ ok: true, iso: null });
+    expect(parseBirthDate('2.12.2008', today)).toEqual({ ok: true, iso: '2008-12-02' });
+    expect(formatBirthDate('1990-05-01')).toBe('01.05.1990');
+  });
+  it('rejects impossible dates and under-18s', () => {
+    expect(parseBirthDate('31.02.1990', today)).toEqual({ ok: false, error: 'validation.birthDate.format' });
+    expect(parseBirthDate('1990-05-01', today)).toEqual({ ok: false, error: 'validation.birthDate.format' });
+    expect(parseBirthDate('3.12.2008', today)).toEqual({ ok: false, error: 'validation.birthDate.tooYoung' });
   });
 });
 

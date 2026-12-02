@@ -5,6 +5,9 @@ import {
   LANGUAGE_CODES,
   LIMITS,
   REQUIRED_CONSENTS,
+  PROFILE_ACCENTS,
+  RESERVED_USERNAME_PARTS,
+  RESERVED_USERNAME_SKELETONS,
   RESERVED_USERNAMES,
   TRAVEL_STYLES,
 } from './constants';
@@ -65,6 +68,20 @@ export type NewPasswordInput = z.infer<typeof newPasswordSchema>;
  * Usernames are ASCII only. Lowercasing uses the invariant locale on purpose:
  * Turkish 'I' must not become dotless 'ı' (which would then fail the pattern silently).
  */
+/** Same normalisation as private.username_skeleton in the database. */
+export function usernameSkeleton(name: string): string {
+  const map: Record<string, string> = { ı: 'i', İ: 'i', ö: 'o', ü: 'u', ş: 's', ç: 'c', ğ: 'g', '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a' };
+  return [...name.toLowerCase()].map((ch) => (ch === '_' || ch === '.' || ch === '-' ? '' : (map[ch] ?? ch))).join('');
+}
+
+/** "admin"-like names in any spelling (adm1n, yönetici, gezgin_resmi …) cannot be registered. */
+export function isReservedUsername(name: string): boolean {
+  const lower = name.toLowerCase();
+  if ((RESERVED_USERNAMES as readonly string[]).includes(lower)) return true;
+  const k = usernameSkeleton(lower);
+  return RESERVED_USERNAME_PARTS.some((p) => k.includes(p)) || (RESERVED_USERNAME_SKELETONS as readonly string[]).includes(k);
+}
+
 export const usernameSchema = z
   .string()
   .trim()
@@ -76,7 +93,7 @@ export const usernameSchema = z
       .max(LIMITS.usernameMax, 'validation.username.tooLong')
       .regex(/^[a-z0-9_.]+$/, 'validation.username.format')
       .refine((s) => !s.startsWith('.') && !s.endsWith('.') && !s.includes('..'), 'validation.username.format')
-      .refine((s) => !(RESERVED_USERNAMES as readonly string[]).includes(s), 'validation.username.reserved'),
+      .refine((s) => !isReservedUsername(s), 'validation.username.reserved'),
   );
 
 /** Private first / last name (only the owner and admins see the full last name). */
@@ -93,7 +110,42 @@ export function publicDisplayName(firstName: string, lastName: string): string {
   return `${first} ${initial}.`;
 }
 
+/**
+ * Birth date typed as "GG.AA.YYYY" (no date-picker dependency). Empty = not given. Must be a real date and 18+.
+ * Output: ISO "YYYY-MM-DD" or null.
+ */
+export function parseBirthDate(input: string, today = new Date()): { ok: true; iso: string | null } | { ok: false; error: string } {
+  const s = input.trim();
+  if (s === '') return { ok: true, iso: null };
+  const m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(s);
+  if (!m) return { ok: false, error: 'validation.birthDate.format' };
+  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d || y < 1900) {
+    return { ok: false, error: 'validation.birthDate.format' };
+  }
+  const adult = new Date(Date.UTC(today.getUTCFullYear() - LIMITS.minAge, today.getUTCMonth(), today.getUTCDate()));
+  if (date > adult) return { ok: false, error: 'validation.birthDate.tooYoung' };
+  return { ok: true, iso: `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}` };
+}
+
+/** ISO "YYYY-MM-DD" → "GG.AA.YYYY" for the form. */
+export const formatBirthDate = (iso: string | null | undefined) => {
+  const m = iso ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) : null;
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : '';
+};
+
 export const profileSetupSchema = personNameSchema.extend({
+  city: z.string().trim().max(LIMITS.cityMax, 'validation.city.tooLong').optional().default(''),
+  birthDate: z
+    .string()
+    .optional()
+    .default('')
+    .superRefine((v, ctx) => {
+      const r = parseBirthDate(v);
+      if (!r.ok) ctx.addIssue({ code: 'custom', message: r.error });
+    }),
+  accent: z.enum(PROFILE_ACCENTS).default('forest'),
   username: usernameSchema,
   bio: z.string().trim().max(LIMITS.bioMax, 'validation.bio.tooLong').optional().default(''),
   travelStyles: z.array(z.enum(TRAVEL_STYLES)).min(1, 'validation.travelStyles.required'),

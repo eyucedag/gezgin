@@ -23,6 +23,9 @@ jest.mock('../../profile/api', () => ({
   useMyProfile: () => mockProfileStore((s) => s.state),
   useMyName: () => mockNameStore((s) => s.state),
 }));
+jest.mock('../../social/api', () => ({
+  usePresenceHeartbeat: () => undefined,
+}));
 jest.mock('../../auth/useAuthBootstrap', () => ({ useAuthBootstrap: () => undefined }));
 jest.mock('../../../lib/env', () => ({
   env: { supabaseUrl: 'https://example.supabase.co', supabaseKey: 'sb_publishable_testtesttesttest', appEnv: 'development' },
@@ -112,6 +115,10 @@ const routes = {
   'profile-edit': stub('profile-edit'),
   'place-new': stub('place-new'),
   tools: stub('tools'),
+  'u/[username]': stub('user'),
+  people: stub('people'),
+  'follow-requests': stub('follow-requests'),
+  blocked: stub('blocked'),
   weather: stub('weather'),
   emergency: stub('emergency'),
   submissions: stub('submissions'),

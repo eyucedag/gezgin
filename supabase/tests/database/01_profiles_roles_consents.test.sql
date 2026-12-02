@@ -67,13 +67,13 @@ select is(public.is_username_available('GEZGIN_A'), false, 'taken username (case
 select is(public.is_username_available('yeni_gezgin'), true, 'free username available');
 select is(public.is_username_available('destek'), false, 'reserved username unavailable');
 
--- 23-25: visibility
+-- 23-25: raw profile rows are private (others read profiles via profile_view, see 09)
 select tests.as_anon();
-select is((select count(*)::int from public.profiles), 1, 'guest can see public profiles');
+select throws_ok($$ select count(*) from public.profiles $$, '42501', null, 'guests cannot read profile rows');
 select tests.as_user('00000000-0000-4000-8000-00000000000a');
 update public.profiles set visibility = 'private';
-select tests.as_anon();
-select is((select count(*)::int from public.profiles), 0, 'guest cannot see private profile');
+select tests.as_user('00000000-0000-4000-8000-00000000000b');
+select is((select count(*)::int from public.profiles where id = '00000000-0000-4000-8000-00000000000a'), 0, 'other users cannot read someone else''s row');
 select tests.as_user('00000000-0000-4000-8000-00000000000a');
 select is((select count(*)::int from public.profiles), 1, 'owner still sees own private profile');
 

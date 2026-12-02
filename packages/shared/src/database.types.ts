@@ -50,6 +50,40 @@ export type Database = {
         }
         Relationships: []
       }
+      blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blocks_blocked_id_fkey"
+            columns: ["blocked_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blocks_blocker_id_fkey"
+            columns: ["blocker_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categories: {
         Row: {
           active: boolean
@@ -154,6 +188,43 @@ export type Database = {
           status?: Database["public"]["Enums"]["feedback_status"]
         }
         Relationships: []
+      }
+      follows: {
+        Row: {
+          created_at: string
+          followee_id: string
+          follower_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          followee_id: string
+          follower_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          followee_id?: string
+          follower_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "follows_followee_id_fkey"
+            columns: ["followee_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "follows_follower_id_fkey"
+            columns: ["follower_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       moderation_logs: {
         Row: {
@@ -634,8 +705,12 @@ export type Database = {
       }
       profiles: {
         Row: {
+          accent: string
           avatar_path: string | null
           bio: string
+          birth_date: string | null
+          city: string | null
+          cover_path: string | null
           created_at: string
           deleted_at: string | null
           display_name: string
@@ -643,8 +718,11 @@ export type Database = {
           interests: string[]
           is_verified: boolean
           languages: string[]
+          last_seen_at: string | null
           locale: string
           messaging_policy: Database["public"]["Enums"]["messaging_policy"]
+          show_age: boolean
+          show_online: boolean
           stats_visibility: NonNullable<Json>
           travel_styles: Database["public"]["Enums"]["travel_style"][]
           trust_score: number
@@ -654,8 +732,12 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          accent?: string
           avatar_path?: string | null
           bio?: string
+          birth_date?: string | null
+          city?: string | null
+          cover_path?: string | null
           created_at?: string
           deleted_at?: string | null
           display_name: string
@@ -663,8 +745,11 @@ export type Database = {
           interests?: string[]
           is_verified?: boolean
           languages?: string[]
+          last_seen_at?: string | null
           locale?: string
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
+          show_age?: boolean
+          show_online?: boolean
           stats_visibility?: NonNullable<Json>
           travel_styles: Database["public"]["Enums"]["travel_style"][]
           trust_score?: number
@@ -673,8 +758,12 @@ export type Database = {
           visibility?: Database["public"]["Enums"]["profile_visibility"]
         }
         Update: {
+          accent?: string
           avatar_path?: string | null
           bio?: string
+          birth_date?: string | null
+          city?: string | null
+          cover_path?: string | null
           created_at?: string
           deleted_at?: string | null
           display_name?: string
@@ -682,8 +771,11 @@ export type Database = {
           interests?: string[]
           is_verified?: boolean
           languages?: string[]
+          last_seen_at?: string | null
           locale?: string
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
+          show_age?: boolean
+          show_online?: boolean
           stats_visibility?: NonNullable<Json>
           travel_styles?: Database["public"]["Enums"]["travel_style"][]
           trust_score?: number
@@ -833,6 +925,31 @@ export type Database = {
           },
         ]
       }
+      weather_cache: {
+        Row: {
+          cell: string
+          expires_at: string
+          fetched_at: string
+          last_modified: string | null
+          payload: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          cell: string
+          expires_at: string
+          fetched_at?: string
+          last_modified?: string | null
+          payload: NonNullable<Json>
+        }
+        Update: {
+          cell?: string
+          expires_at?: string
+          fetched_at?: string
+          last_modified?: string | null
+          payload?: NonNullable<Json>
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -909,6 +1026,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      block_user: { Args: { p_target: string }; Returns: undefined }
       delete_my_review: { Args: { p_place_id: string }; Returns: undefined }
       find_duplicate_candidates: {
         Args: {
@@ -924,8 +1042,29 @@ export type Database = {
           subcategory: string
         }[]
       }
+      follow_user: { Args: { p_target: string }; Returns: string }
       is_username_available: { Args: { candidate: string }; Returns: boolean }
       mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined }
+      my_blocked_people: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avatar_path: string
+          display_name: string
+          id: string
+          is_private: boolean
+          username: string
+        }[]
+      }
+      my_follow_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avatar_path: string
+          display_name: string
+          id: string
+          is_private: boolean
+          username: string
+        }[]
+      }
       nearby_places: {
         Args: {
           p_categories?: string[]
@@ -990,6 +1129,44 @@ export type Database = {
           subcategory: string
         }[]
       }
+      profile_people: {
+        Args: { p_kind: string; p_user: string }
+        Returns: {
+          avatar_path: string
+          display_name: string
+          id: string
+          is_private: boolean
+          username: string
+        }[]
+      }
+      profile_view: {
+        Args: { p_username: string }
+        Returns: {
+          accent: string
+          age: number
+          avatar_path: string
+          bio: string
+          blocked_by_me: boolean
+          can_see: boolean
+          city: string
+          cover_path: string
+          created_at: string
+          display_name: string
+          follow_status: string
+          follower_count: number
+          following_count: number
+          follows_me: boolean
+          id: string
+          interests: string[]
+          is_me: boolean
+          is_private: boolean
+          languages: string[]
+          last_seen_at: string
+          online: boolean
+          travel_styles: string[]
+          username: string
+        }[]
+      }
       record_consent: {
         Args: {
           doc_version: string
@@ -1003,6 +1180,10 @@ export type Database = {
           p_place_id: string
           p_reason: Database["public"]["Enums"]["place_report_reason"]
         }
+        Returns: undefined
+      }
+      respond_follow: {
+        Args: { p_accept: boolean; p_follower: string }
         Returns: undefined
       }
       resubmit_place: {
@@ -1030,6 +1211,16 @@ export type Database = {
           target_user: string
         }
         Returns: undefined
+      }
+      search_people: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: {
+          avatar_path: string
+          display_name: string
+          id: string
+          is_private: boolean
+          username: string
+        }[]
       }
       search_places: {
         Args: {
@@ -1091,6 +1282,9 @@ export type Database = {
         }
         Returns: string
       }
+      touch_presence: { Args: Record<PropertyKey, never>; Returns: undefined }
+      unblock_user: { Args: { p_target: string }; Returns: undefined }
+      unfollow_user: { Args: { p_target: string }; Returns: undefined }
       upsert_review: {
         Args: {
           p_anonymous?: boolean
@@ -1128,6 +1322,9 @@ export type Database = {
         | "photo_rejected"
         | "admin_new_photo"
         | "admin_new_place_report"
+        | "new_follower"
+        | "follow_request"
+        | "follow_accepted"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
@@ -1325,6 +1522,9 @@ export const Constants = {
         "photo_rejected",
         "admin_new_photo",
         "admin_new_place_report",
+        "new_follower",
+        "follow_request",
+        "follow_accepted",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

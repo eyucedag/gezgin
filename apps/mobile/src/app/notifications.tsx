@@ -20,6 +20,11 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
       return null;
     case 'admin_new_place_report':
       return p.reportId ? { pathname: '/admin/place-reports/[id]', params: { id: p.reportId } } : '/admin/place-reports';
+    case 'new_follower':
+    case 'follow_accepted':
+      return p.username ? { pathname: '/u/[username]', params: { username: p.username } } : null;
+    case 'follow_request':
+      return '/follow-requests';
     case 'admin_new_feedback':
       return p.feedbackId ? { pathname: '/admin/feedback/[id]', params: { id: p.feedbackId } } : '/admin/feedback';
     default:

@@ -35,6 +35,34 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
 - **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
 
+### Parça B1 — Sosyal profil temeli: kod tamamlandı, cihaz testi bekleniyor
+Parça A'nın cihaz testleri proje sahibinin isteğiyle sonraya bırakıldı (2026-12-02).
+- **Veritabanı** (migration 0012):
+  - Profil alanları: şehir, doğum tarihi (yalnızca yaş gösterilir; 18+ kontrolü), yaşı göster, kapak, vurgu rengi, çevrimiçi durumu göster, son görülme.
+  - Tablolar: `follows` (beklemede / kabul), `blocks`. Bildirimler: yeni takipçi, takip isteği, istek kabul edildi.
+  - RPC'ler: `profile_view`, `profile_people` (takipçiler / takip edilenler / ortak arkadaşlar), `my_follow_requests`, `my_blocked_people`, `search_people`, `follow_user`, `unfollow_user`, `respond_follow`, `block_user`, `unblock_user`, `touch_presence`.
+- **Gizlilik:**
+  - Ham profil satırını yalnızca sahibi ve yöneticiler okuyabiliyor; misafirler hiç okuyamıyor.
+  - Başkaları profili yalnızca kuralları uygulayan `profile_view` ile görüyor. Doğum tarihi hiçbir zaman başkasına gitmiyor.
+  - Gizli profilde ad, kullanıcı adı, fotoğraflar ve "hakkımda" görünür; şehir, yaş, listeler ve (B2'de) paylaşımlar yalnızca onaylı takipçilere.
+  - Engelleme iki yönlü gizler ve karşılıklı takipleri kaldırır.
+- **Kullanıcı adı:** "admin" türevleri artık her yazımda yasak (adm1n, yönetici, moderatör, gezgin_resmi vb.).
+  - Kontrol yalnızca yeni hesapta yapılıyor (kullanıcı adları değiştirilemiyor).
+  - Mevcut `admin01` ve `admin02` etkilenmedi; yeni kurala göre ikisi de ayrılmış sayılırdı (canlıda doğrulandı).
+  - Kural uygulamada da aynı (`isReservedUsername`); veritabanıyla senkron olduğunu test denetliyor.
+- **Ortak arkadaş:** görüntüleyenin ve profil sahibinin ikisinin de takip ettiği kişiler.
+- **Uygulama:**
+  - Profil sekmesi yeni başlıkla: kapak veya vurgu bandı, avatar halkası, şehir · yaş, takipçi / takip sayıları, ortak arkadaşlar, takip istekleri.
+  - Başkasının profili (`/u/[kullanıcı adı]`): takip et / sen de takip et / istek gönder / iptal / takibi bırak, engelle / engeli kaldır, çevrimiçi ibaresi.
+  - Listeler; takip istekleri (kabul / ret); engellenenler.
+  - Keşfet sekmesinde kişi arama.
+  - Ayarlarda Gizlilik bölümü: herkese açık / gizli, çevrimiçi göster, yaşı göster, engellenenler.
+  - Profil düzenlemede kapak, renk, şehir, doğum tarihi (GG.AA.YYYY; tarih seçici paketi eklenmedi).
+- **Vurgu renkleri:** yalnızca onaylı paletten (`profileAccents` token ailesi), metinsiz süs olarak.
+- **Testler:**
+  - Yapılanlar: veritabanı 176/176 (yeni 27 test), uygulama 71/71, paylaşılan 27/27, web 3/3; typecheck ve lint temiz; iOS paketleme başarılı.
+  - Yapılmadı: telefonda test.
+
 ### Parça A — Araçlar + Acil durum: kod tamamlandı, cihaz testi bekleniyor
 - **Acil durum:** haritada kırmızı sabit düğme → "112'yi ara" (`tel:112`). Ekranda:
   - 112 açıklaması (kaynak: https://www.112.gov.tr/hakkimizda, 2026-12-01)

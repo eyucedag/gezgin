@@ -1,4 +1,4 @@
-import { LIMITS, publicDisplayName, type ProfileSetupOutput } from '@gezgin/shared';
+import { LIMITS, parseBirthDate, publicDisplayName, type ProfileSetupOutput } from '@gezgin/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { uploadJpeg } from '../media/pickImage';
 import type { ProfileRow } from '../../lib/database.types';
@@ -77,22 +77,35 @@ export interface SaveProfileInput {
   values: ProfileSetupOutput;
   /** New local image to upload; `null` removes the avatar; `undefined` keeps it. */
   avatarLocalUri: string | null | undefined;
+  /** Same for the cover photo. */
+  coverLocalUri?: string | null | undefined;
 }
+
+/** Cover photo: wide, ≤ 1600 px, stored next to the avatar in the user's own folder. */
+export const uploadCover = (userId: string, localUri: string) => uploadJpeg('avatars', userId, localUri, LIMITS.avatarMaxBytes * 2, `cover-${Date.now()}`);
 
 export function useSaveProfile(mode: 'create' | 'update') {
   const qc = useQueryClient();
   const userId = useAuthStore((s) => s.session?.user.id);
   return useMutation({
-    mutationFn: async ({ values, avatarLocalUri }: SaveProfileInput) => {
+    mutationFn: async ({ values, avatarLocalUri, coverLocalUri }: SaveProfileInput) => {
       if (!userId) throw new Error('not signed in');
       const sb = requireSupabase();
       const previous = qc.getQueryData<ProfileRow | null>(profileKeys.mine(userId));
       let avatarPath: string | null | undefined;
       if (avatarLocalUri) avatarPath = await uploadAvatar(userId, avatarLocalUri);
       else if (avatarLocalUri === null) avatarPath = null;
+      let coverPath: string | null | undefined;
+      if (coverLocalUri) coverPath = await uploadCover(userId, coverLocalUri);
+      else if (coverLocalUri === null) coverPath = null;
+      const birth = parseBirthDate(values.birthDate);
 
       const common = {
         bio: values.bio,
+        city: values.city.trim() === '' ? null : values.city.trim(),
+        birth_date: birth.ok ? birth.iso : null,
+        accent: values.accent,
+        ...(coverPath !== undefined ? { cover_path: coverPath } : {}),
         travel_styles: values.travelStyles,
         languages: values.languages,
         interests: values.interests,
@@ -104,12 +117,16 @@ export function useSaveProfile(mode: 'create' | 'update') {
           : await sb.from('profiles').update(common).eq('id', userId);
       if (error) {
         if (avatarPath) await removeAvatar(avatarPath);
+        if (coverPath) await removeAvatar(coverPath);
         throw error;
       }
       // The server stores the private name and derives the public display name ("Ece Y.").
       await setMyName(values.firstName, values.lastName);
       if (avatarPath !== undefined && previous?.avatar_path && previous.avatar_path !== avatarPath) {
         await removeAvatar(previous.avatar_path);
+      }
+      if (coverPath !== undefined && previous?.cover_path && previous.cover_path !== coverPath) {
+        await removeAvatar(previous.cover_path);
       }
     },
     onSuccess: (_, { values }) => {
@@ -119,6 +136,19 @@ export function useSaveProfile(mode: 'create' | 'update') {
         qc.invalidateQueries({ queryKey: profileKeys.name(userId) }),
       ]);
     },
+  });
+}
+
+/** Privacy switches (visibility, online status, age) saved immediately. */
+export function useUpdatePrivacy() {
+  const qc = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useMutation({
+    mutationFn: async (patch: { visibility?: 'public' | 'private'; show_online?: boolean; show_age?: boolean }) => {
+      const { error } = await requireSupabase().from('profiles').update(patch).eq('id', userId ?? '');
+      if (error) throw error;
+    },
+    onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: profileKeys.mine(userId) }), qc.invalidateQueries({ queryKey: ['social'] })]),
   });
 }
 

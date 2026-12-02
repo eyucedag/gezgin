@@ -80,6 +80,13 @@
     },
     "personName": {
       "tooLong": "En fazla 40 karakter olabilir."
+    },
+    "birthDate": {
+      "format": "Tarihi GG.AA.YYYY biçiminde yaz.",
+      "tooYoung": "Gezgin'i kullanmak için 18 yaşından büyük olmalısın."
+    },
+    "city": {
+      "tooLong": "En fazla 80 karakter olabilir."
     }
   },
   "auth": {
@@ -177,7 +184,14 @@
       "interests": "İlgi alanların",
       "firstName": "Ad",
       "lastName": "Soyad",
-      "nameHint": "Diğer gezginler adını ve soyadının baş harfini görür (ör. \"Ece Y.\"). Tam soyadını yalnızca sen ve yöneticiler görür."
+      "nameHint": "Diğer gezginler adını ve soyadının baş harfini görür (ör. \"Ece Y.\"). Tam soyadını yalnızca sen ve yöneticiler görür.",
+      "coverChoose": "Kapak fotoğrafı seç",
+      "coverChange": "Kapağı değiştir",
+      "coverRemove": "Kapağı kaldır",
+      "accent": "Profil rengi",
+      "city": "Yaşadığın şehir",
+      "birthDate": "Doğum tarihi",
+      "birthDateHint": "Örnek: 05.09.1994. Doğum tarihin kimseye gösterilmez; istersen yalnızca yaşın görünür."
     },
     "joined": "{{date}} tarihinde katıldı",
     "noBio": "Henüz bir şey yazılmamış.",
@@ -189,7 +203,51 @@
       "title": "Adın ve soyadın",
       "subtitle": "Devam etmek için adını ve soyadını gir.",
       "submit": "Kaydet"
-    }
+    },
+    "accents": {
+      "forest": "Orman yeşili",
+      "terracotta": "Kiremit",
+      "slate": "Arduvaz",
+      "info": "Deniz mavisi",
+      "success": "Yaprak yeşili",
+      "warning": "Hardal"
+    },
+    "age": "{{age}} yaşında",
+    "online": "Çevrimiçi",
+    "offline": "Çevrimdışı",
+    "private": "Gizli hesap",
+    "privateNotice": "Bu hesap gizli. Paylaşımlarını görmek için takip isteği gönder.",
+    "notFound": "Bu profil bulunamadı.",
+    "followers": "{{count}} takipçi",
+    "following": "{{count}} takip",
+    "follow": "Takip et",
+    "followBack": "Sen de takip et",
+    "requestFollow": "Takip isteği gönder",
+    "requested": "İstek gönderildi (iptal et)",
+    "unfollow": "Takibi bırak",
+    "followsYou": "Seni takip ediyor",
+    "block": "Engelle",
+    "unblock": "Engeli kaldır",
+    "youBlocked": "Bu kişiyi engelledin.",
+    "blockConfirmTitle": "{{name}} engellensin mi?",
+    "blockConfirmBody": "Profilini ve paylaşımlarını göremez, seni takip edemez. Karşılıklı takipler kaldırılır. Engeli ayarlardan kaldırabilirsin.",
+    "blockedTitle": "Engellenenler",
+    "blockedEmpty": "Engellediğin kimse yok.",
+    "lists": {
+      "followers": "Takipçiler",
+      "following": "Takip edilenler",
+      "mutual": "Ortak arkadaşlar",
+      "empty": "Burada henüz kimse yok."
+    },
+    "requests": {
+      "title": "Takip istekleri",
+      "empty": "Bekleyen takip isteği yok.",
+      "accept": "Kabul et",
+      "decline": "Reddet",
+      "button": "Takip istekleri ({{count}})"
+    },
+    "mutualSummary": "Ortak arkadaşlar: {{names}}",
+    "mutualSummaryMore": "Ortak arkadaşlar: {{names}} ve {{count}} kişi daha"
   },
   "travelStyles": {
     "tent": "Çadır",
@@ -271,7 +329,10 @@
       "photo_approved": "\"{{name}}\" için gönderdiğin fotoğraf onaylandı.",
       "photo_rejected": "\"{{name}}\" için gönderdiğin fotoğraf reddedildi. Sebep: {{feedback}}",
       "admin_new_photo": "Yeni fotoğraf onay bekliyor: \"{{name}}\"",
-      "admin_new_place_report": "Hatalı bilgi bildirimi: \"{{name}}\""
+      "admin_new_place_report": "Hatalı bilgi bildirimi: \"{{name}}\"",
+      "new_follower": "@{{username}} seni takip etmeye başladı.",
+      "follow_request": "@{{username}} seni takip etmek istiyor.",
+      "follow_accepted": "@{{username}} takip isteğini kabul etti."
     }
   },
   "settings": {
@@ -288,7 +349,15 @@
     "version": "Sürüm {{version}}",
     "open": "Ayarları aç",
     "feedback": "Hata bildir / geri bildirim gönder",
-    "help": "Yardım"
+    "help": "Yardım",
+    "privacy": "Gizlilik",
+    "profilePublic": "Herkese açık profil",
+    "profilePrivate": "Gizli profil",
+    "profilePublicHint": "Herkes profilini ve paylaşımlarını görebilir.",
+    "profilePrivateHint": "Adın, kullanıcı adın, fotoğrafın ve hakkında yazın görünür. Şehrin, yaşın ve paylaşımların yalnızca onayladığın takipçilere görünür.",
+    "showOnline": "Çevrimiçi olduğumu göster",
+    "showAge": "Yaşımı profilimde göster",
+    "blocked": "Engellenenler"
   },
   "map": {
     "loading": "Harita yükleniyor",
@@ -820,5 +889,12 @@
     "noLocation": "Konum izni yok ya da konum alınamadı.",
     "sosLight": "Fener ve SOS ışığı",
     "disclaimer": "Gezgin resmî bir acil yardım hizmeti değildir. Acil durumda doğrudan 112'yi ara."
+  },
+  "people": {
+    "title": "Gezginleri ara",
+    "searchLabel": "Kullanıcı adı veya ad",
+    "searchPlaceholder": "Örn. ece veya dag_gezgini",
+    "hint": "Arkadaşlarını kullanıcı adıyla ya da adıyla bul.",
+    "noResults": "Kimse bulunamadı."
   }
 }

@@ -4,6 +4,15 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Parça B1 — Sosyal profil temeli (2026-12-02)
+#### Eklendi
+- Şehir, yaş (doğum tarihinden), kapak, profil rengi, çevrimiçi ibaresi, herkese açık / gizli profil
+- Takip (beğeni yok), takip istekleri, takipçi / takip / ortak arkadaş listeleri, engelleme, kişi arama (Keşfet sekmesi)
+- Migration 0012 ve 27 pgTAP testi
+#### Değişti
+- Başka kullanıcıların profilleri yalnızca `profile_view` RPC'si ile okunabiliyor
+- Ayrılmış kullanıcı adı kuralı genişletildi (yalnızca yeni hesaplar)
+
 ### Parça A — Araçlar ve acil durum (2026-12-01)
 #### Eklendi
 - Haritada Acil durum düğmesi (112, koordinatlar, uyarı)
