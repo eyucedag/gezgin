@@ -8,6 +8,7 @@
     "back": "Geri",
     "hideKeyboard": "Klavyeyi kapat",
     "close": "Kapat",
+    "more": "Diğer seçenekler",
     "loading": "Yükleniyor…",
     "optional": "İsteğe bağlı",
     "showPassword": "Şifreyi göster",
@@ -738,6 +739,8 @@
       "saved": "Kaydedildi",
       "visited": "Gittim",
       "directions": "Yol tarifi",
+      "route": "Rota",
+      "message": "Gönder",
       "share": "Paylaş"
     }
   },

@@ -46,7 +46,7 @@ export default function MessagesTab() {
       />
       {following.isError ? <Text tone="danger">{tr(errorKey(following.error))}</Text> : null}
       {!searching && requests.length > 0 ? (
-        <Button label={tr('chat.requests', { count: requests.length })} variant="secondary" onPress={() => router.push('/message-requests')} />
+        <Button label={tr('chat.requests', { count: requests.length })} variant="secondary" fullWidth={false} onPress={() => router.push('/message-requests')} />
       ) : null}
     </View>
   );

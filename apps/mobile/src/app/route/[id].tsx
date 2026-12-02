@@ -2,7 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { formatDistance } from '../../features/places/geo';
@@ -47,7 +47,25 @@ export default function RouteDetail() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: r.title }} />
+      <Stack.Screen
+        options={{
+          title: r.title,
+          headerRight: () => (
+            <MoreMenu
+              actions={[
+                {
+                  label: tr('routes.edit'),
+                  run: () => {
+                    start(draftFromRoute(r));
+                    router.push('/route-edit');
+                  },
+                },
+                { label: tr('routes.delete'), destructive: true, run: confirmDelete },
+              ]}
+            />
+          ),
+        }}
+      />
       <View style={{ height: 260, borderRadius: t.radius.card, overflow: 'hidden', borderWidth: 1, borderColor: t.colors.border }}>
         <MapView
           key={offline ? 'offline' : 'online'}
@@ -102,15 +120,7 @@ export default function RouteDetail() {
         <Button label={tr('journeys.startOnRoute')} onPress={() => router.push({ pathname: '/journey-start', params: { routeId: r.id } })} />
       ) : null}
       {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
-      <Button
-        label={tr('routes.edit')}
-        variant="secondary"
-        onPress={() => {
-          start(draftFromRoute(r));
-          router.push('/route-edit');
-        }}
-      />
-      <Button label={tr('routes.delete')} variant="ghost" onPress={confirmDelete} />
+
     </Screen>
   );
 }

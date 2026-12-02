@@ -1,4 +1,5 @@
-import { Bookmark, BookmarkCheck, CircleCheck, Navigation, Share2, type LucideIcon } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { Bookmark, BookmarkCheck, CircleCheck, Navigation, Route, Send, Share2, type LucideIcon } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Platform, Pressable, Share, View } from 'react-native';
 import { InlineMessage, Text } from '../../components/ui';
@@ -19,7 +20,7 @@ function Action({ icon: Icon, label, active, busy, onPress }: { icon: LucideIcon
       onPress={onPress}
       style={({ pressed }) => ({
         flex: 1,
-        minHeight: 64,
+        minHeight: 58,
         alignItems: 'center',
         justifyContent: 'center',
         gap: t.spacing.xxs,
@@ -68,6 +69,12 @@ export function PlaceActions({ placeId, name, lat, lng }: { placeId: string; nam
           onPress={() => visit.mutate({ placeId, on: !visited })}
         />
         <Action icon={Navigation} label={tr('place.actions.directions')} onPress={() => void Linking.openURL(directionsUrl(Platform.OS, { lat, lng }))} />
+        <Action
+          icon={Route}
+          label={tr('place.actions.route')}
+          onPress={() => router.push({ pathname: '/route-pick', params: { placeId, name, lng: String(lng), lat: String(lat) } })}
+        />
+        <Action icon={Send} label={tr('place.actions.message')} onPress={() => router.push({ pathname: '/send-place', params: { placeId, name } })} />
         <Action icon={Share2} label={tr('place.actions.share')} onPress={() => void Share.share({ message: shareMessage(name, { lat, lng }) })} />
       </View>
       {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}

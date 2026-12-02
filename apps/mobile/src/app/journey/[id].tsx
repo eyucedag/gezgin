@@ -2,7 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
+import { ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { formatDistance } from '../../features/places/geo';
@@ -36,7 +36,19 @@ export default function JourneyDetail() {
     ]);
   return (
     <Screen>
-      <Stack.Screen options={{ title: j.route_title ?? tr('journeys.free') }} />
+      <Stack.Screen
+        options={{
+          title: j.route_title ?? tr('journeys.free'),
+          headerRight: () => (
+            <MoreMenu
+              actions={[
+                ...(pts.length > 0 ? [{ label: tr('journeys.deleteTrack'), destructive: true, run: () => confirm(true) }] : []),
+                { label: tr('journeys.delete'), destructive: true, run: () => confirm(false) },
+              ]}
+            />
+          ),
+        }}
+      />
       {pts.length > 1 ? (
         <View style={{ height: 280, borderRadius: t.radius.card, overflow: 'hidden', borderWidth: 1, borderColor: t.colors.border }}>
           <MapView
@@ -63,8 +75,7 @@ export default function JourneyDetail() {
         {j.route_id ? ` · ${tr('journeys.stopsPassed', { count: j.stops_passed })}` : ''}
       </Text>
       {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
-      {pts.length > 0 ? <Button label={tr('journeys.deleteTrack')} variant="secondary" onPress={() => confirm(true)} /> : null}
-      <Button label={tr('journeys.delete')} variant="ghost" onPress={() => confirm(false)} />
+
     </Screen>
   );
 }

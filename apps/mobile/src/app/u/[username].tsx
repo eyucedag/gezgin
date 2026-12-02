@@ -1,7 +1,7 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
 import { useConversationWith, useMessagePermission } from '../../features/messages/api';
 import { useProfileView, useSocialAction, type ProfileView } from '../../features/social/api';
 import { ProfileHeader } from '../../features/social/ProfileHeader';
@@ -78,19 +78,23 @@ function Actions({ view }: { view: ProfileView }) {
   return (
     <View style={{ gap: t.spacing.sm }}>
       {act.error ? <InlineMessage tone="danger" text={tr(errorKey(act.error))} /> : null}
-      <Button
-        label={followLabel}
-        variant={view.follow_status ? 'secondary' : 'primary'}
-        loading={act.isPending}
-        onPress={() => (view.follow_status ? confirmUnfollow() : act.mutate({ kind: 'follow', userId: view.id }))}
-      />
+      <Stack.Screen options={{ headerRight: () => <MoreMenu actions={[{ label: tr('profile.block'), destructive: true, run: confirmBlock }]} /> }} />
+      <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
+        <View style={{ flex: 1 }}>
+          <Button
+            label={followLabel}
+            variant={view.follow_status ? 'secondary' : 'primary'}
+            loading={act.isPending}
+            onPress={() => (view.follow_status ? confirmUnfollow() : act.mutate({ kind: 'follow', userId: view.id }))}
+          />
+        </View>
+        <MessageButton view={view} />
+      </View>
       {view.follows_me ? (
         <Text variant="caption" tone="secondary" align="center">
           {tr('profile.followsYou')}
         </Text>
       ) : null}
-      <MessageButton view={view} />
-      <Button label={tr('profile.block')} variant="ghost" onPress={confirmBlock} />
     </View>
   );
 }
@@ -103,6 +107,7 @@ function MessageButton({ view }: { view: ProfileView }) {
   const can = permission.data === 'direct' || permission.data === 'request' || permission.data === 'waiting';
   if (!existing.data && !can) return null;
   return (
+    <View style={{ flex: 1 }}>
     <Button
       label={tr('chat.messageButton')}
       variant="secondary"
@@ -112,5 +117,6 @@ function MessageButton({ view }: { view: ProfileView }) {
           : router.push({ pathname: '/chat/[id]', params: { id: 'new', user: view.id, name: view.display_name } })
       }
     />
+    </View>
   );
 }

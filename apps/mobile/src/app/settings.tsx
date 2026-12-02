@@ -83,7 +83,7 @@ export default function Settings() {
             {t('settings.readReceiptsHint')}
           </Text>
           {privacy.error ? <InlineMessage tone="danger" text={t(errorKey(privacy.error))} /> : null}
-          <Button label={t('settings.blocked')} variant="secondary" onPress={() => router.push('/blocked')} />
+          <Button label={t('settings.blocked')} variant="secondary" fullWidth={false} onPress={() => router.push('/blocked')} />
         </View>
       ) : null}
 
@@ -97,7 +97,7 @@ export default function Settings() {
       <Text variant="heading" accessibilityRole="header">
         {t('settings.help')}
       </Text>
-      <Button label={t('settings.feedback')} variant="secondary" onPress={() => router.push('/feedback')} />
+      <Button label={t('settings.feedback')} variant="secondary" fullWidth={false} onPress={() => router.push('/feedback')} />
 
       <Text variant="heading" accessibilityRole="header">
         {t('settings.legal')}
