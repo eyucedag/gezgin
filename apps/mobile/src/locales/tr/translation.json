@@ -394,7 +394,8 @@
       "blocked": "Konum izni kapalı. Konumunu göstermek için cihaz ayarlarından izin ver.",
       "unavailable": "Konumun şu anda alınamadı. Açık alanda tekrar dene.",
       "openSettings": "Ayarları aç"
-    }
+    },
+    "resetNorth": "Kuzeyi yukarı al"
   },
   "categories": {
     "accommodation": "Konaklama ve Kamp",

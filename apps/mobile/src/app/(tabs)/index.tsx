@@ -1,9 +1,9 @@
 import { subcategoryBySlug } from '@gezgin/shared';
 import { router, useIsFocused } from 'expo-router';
-import { Crosshair, LocateFixed, MapPinPlus, Minus, Plus, Search, Siren } from 'lucide-react-native';
+import { Crosshair, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Button, IconButton, InlineMessage, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
@@ -41,6 +41,7 @@ export default function MapTab() {
   const [osmPoi, setOsmPoi] = useState<OsmPoi | null>(null);
   const [picking, setPicking] = useState(false);
   const [areaHeight, setAreaHeight] = useState(0);
+  const [bearing, setBearing] = useState(0);
   // Picking a stop for the route being edited (set by the route editor).
   const routePicking = useRouteDraft((s) => s.picking);
   const stopCount = useRouteDraft((s) => s.draft.stops.length);
@@ -93,8 +94,9 @@ export default function MapTab() {
     if (loc) mapRef.current?.flyTo([loc.lng, loc.lat], LOCATE_ZOOM);
   }, []);
 
-  const onCameraChange = useCallback((c: { center: [number, number]; zoom: number; bounds: Bbox }) => {
+  const onCameraChange = useCallback((c: { center: [number, number]; zoom: number; bearing: number; bounds: Bbox }) => {
     center.current = c.center;
+    setBearing(Math.abs(c.bearing) < 0.5 ? 0 : c.bearing);
     useMapCenter.getState().setCenter(c.center);
     const next = quantizeBbox(c.bounds, c.zoom);
     setBbox((prev) => (prev && prev.every((v, i) => v === next[i]) ? prev : next));
@@ -180,6 +182,19 @@ export default function MapTab() {
           <CategoryRail top={t.spacing.sm} />
 
           <View style={[styles.controls, { left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: picking || routePicking ? 'none' : 'flex' }]}>
+            {bearing !== 0 ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={tr('map.resetNorth')}
+                onPress={() => mapRef.current?.resetNorth()}
+                style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: t.colors.surfaceRaised, borderWidth: 1, borderColor: t.colors.border, alignItems: 'center', justifyContent: 'center' }}
+              >
+                {/* The arrow keeps pointing to north while the map is rotated. */}
+                <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
+                  <Navigation2 size={22} color={t.colors.danger} fill={t.colors.danger} />
+                </View>
+              </Pressable>
+            ) : null}
             <IconButton icon={Siren} tone="danger" label={tr('emergency.open')} onPress={() => router.push('/emergency')} />
             <IconButton
               icon={Search}

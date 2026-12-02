@@ -9,6 +9,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Keşfet'te takip edilenlerin paylaşımları (migration 0018)
 - Bütün ekran ve listelerde aşağı çekip yenileme
 #### Değişti
+- Harita iki parmakla döndürülebiliyor; dönükken "Kuzeyi yukarı al" düğmesi
 - Uygulama açılınca harita konuma gidiyor (izin varsa; yoksa açıklama bir kez)
 #### Düzeltildi
 - Ana haritada konum noktası hareket ederken güncellenmiyordu

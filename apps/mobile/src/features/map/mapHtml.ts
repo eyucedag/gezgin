@@ -84,10 +84,11 @@ export function buildMapHtml(config: MapPageConfig): string {
   var longPressEnabled = false;
   var map = new maplibregl.Map({
     container: 'map', style: cfg.styleUrl, center: cfg.center, zoom: cfg.zoom,
-    minZoom: cfg.minZoom, maxZoom: cfg.maxZoom, maxPitch: 0, dragRotate: false, pitchWithRotate: false,
+    minZoom: cfg.minZoom, maxZoom: cfg.maxZoom, maxPitch: 0, dragRotate: true, pitchWithRotate: false,
     attributionControl: { compact: true }
   });
-  map.touchZoomRotate.disableRotation();
+  // Two-finger rotation is allowed (owner request); tilt stays off.
+  map.touchPitch.disable();
   var styleReady = false;
 
   function localizeLabels() {
@@ -220,7 +221,7 @@ export function buildMapHtml(config: MapPageConfig): string {
 
   function sendCamera() {
     var c = map.getCenter(); var b = map.getBounds();
-    post({ type: 'camera', center: [c.lng, c.lat], zoom: map.getZoom(), bounds: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] });
+    post({ type: 'camera', center: [c.lng, c.lat], zoom: map.getZoom(), bearing: map.getBearing(), bounds: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] });
   }
   map.on('moveend', sendCamera);
 
@@ -290,6 +291,7 @@ export function buildMapHtml(config: MapPageConfig): string {
       case 'fitBounds':
         map.fitBounds([[cmd.bounds[0], cmd.bounds[1]], [cmd.bounds[2], cmd.bounds[3]]], { padding: cmd.padding, maxZoom: 15, duration: 0 });
         break;
+      case 'resetNorth': map.easeTo({ bearing: 0, duration: 300 }); break;
       case 'zoomBy': map.easeTo({ zoom: map.getZoom() + cmd.delta, duration: 200 }); break;
       case 'setLongPress': longPressEnabled = !!cmd.enabled; if (!longPressEnabled) cancelLongPress(); break;
       case 'setPlaces':

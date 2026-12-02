@@ -22,6 +22,7 @@ const RefWebView = WebView as unknown as ComponentType<WebViewProps & { ref?: Re
 export interface MapViewHandle {
   flyTo: (center: [number, number], zoom: number) => void;
   zoomBy: (delta: number) => void;
+  resetNorth: () => void;
   fitBounds: (bounds: [number, number, number, number], padding?: number) => void;
   reload: () => void;
 }
@@ -48,7 +49,7 @@ export interface MapViewProps {
   longPressEnabled: boolean;
   onReady?: () => void;
   onError?: (event: Extract<MapEvent, { type: 'error' }>) => void;
-  onCameraChange?: (camera: { center: [number, number]; zoom: number; bounds: [number, number, number, number] }) => void;
+  onCameraChange?: (camera: { center: [number, number]; zoom: number; bearing: number; bounds: [number, number, number, number] }) => void;
   onPlacePress?: (id: string) => void;
   onOsmPress?: (poi: Omit<Extract<MapEvent, { type: 'osmPress' }>, 'type'>) => void;
   onLongPress?: (lngLat: [number, number]) => void;
@@ -109,6 +110,7 @@ export function MapView({
     () => ({
       flyTo: (center, zoom) => send({ type: 'flyTo', center, zoom }),
       zoomBy: (delta) => send({ type: 'zoomBy', delta }),
+      resetNorth: () => send({ type: 'resetNorth' }),
       fitBounds: (bounds, padding = 48) => send({ type: 'fitBounds', bounds, padding }),
       reload: () => {
         setReady(false);
@@ -149,7 +151,7 @@ export function MapView({
       if (event.type === 'ready') {
         setReady(true);
         onReady?.();
-      } else if (event.type === 'camera') onCameraChange?.({ center: event.center, zoom: event.zoom, bounds: event.bounds });
+      } else if (event.type === 'camera') onCameraChange?.({ center: event.center, zoom: event.zoom, bearing: event.bearing ?? 0, bounds: event.bounds });
       else if (event.type === 'placePress') onPlacePress?.(event.id);
       else if (event.type === 'osmPress') onOsmPress?.({ name: event.name, cls: event.cls, sub: event.sub, lngLat: event.lngLat });
       else if (event.type === 'longPress') onLongPress?.(event.lngLat);

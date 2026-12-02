@@ -11,7 +11,7 @@ const bounds = z.tuple([z.number(), z.number(), z.number(), z.number()]); // [we
 
 export const mapEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ready') }),
-  z.object({ type: z.literal('camera'), center: lngLat, zoom: z.number().min(0).max(24), bounds }),
+  z.object({ type: z.literal('camera'), center: lngLat, zoom: z.number().min(0).max(24), bearing: z.number().min(-360).max(360).optional(), bounds }),
   z.object({ type: z.literal('placePress'), id: z.uuid() }),
   // Base-map (OpenStreetMap) point of interest: plain data, never rendered as HTML.
   z.object({
@@ -74,6 +74,7 @@ export type MapCommand =
   | { type: 'setPlaces'; places: MapPlacePoint[] }
   | { type: 'setLongPress'; enabled: boolean }
   | { type: 'zoomBy'; delta: number }
+  | { type: 'resetNorth' }
   | { type: 'setUserLocation'; location: UserLocation | null };
 
 /** JavaScript to inject into the page. JSON.stringify output is a valid JS literal; `<` is escaped defensively. */
