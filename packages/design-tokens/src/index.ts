@@ -1,32 +1,33 @@
 /**
  * Gezgin design tokens — single source of truth.
- * Values come from docs/DESIGN_SYSTEM.md (approved 2026-11-29).
+ * Values come from docs/DESIGN_SYSTEM.md (approved 2026-11-29; softened "calm nature" palette approved 2026-12-02).
  * Do not change values without the project owner's approval.
  */
 
 /** Raw UI palette. UI colors are never used as map category colors. */
 export const palette = {
-  forest: '#28483F',
-  sage: '#A3B5A2',
-  offWhite: '#F7F5EF',
-  sand: '#DED2BC',
+  forest: '#3A6553',
+  sage: '#C5D5C3',
+  offWhite: '#F4F2EB',
+  sand: '#E6DFD0',
   terracotta: '#B96D50',
-  anthracite: '#293330',
-  slate: '#5B6662',
-  borderSubtle: '#E6E0D3',
+  anthracite: '#2A322F',
+  slate: '#5C6763',
+  borderSubtle: '#E2DCCE',
   success: '#2F7A4F',
   warning: '#B7791F',
   danger: '#B3261E',
   info: '#2F6690',
   white: '#FFFFFF',
+  paper: '#FBFAF6',
   // dark theme
-  darkBase: '#141A18',
-  darkSurface: '#1D2522',
-  darkRaised: '#26302C',
-  darkText: '#ECE8DF',
-  darkTextSecondary: '#A9B1AD',
-  darkBorder: '#34403B',
-  darkPrimary: '#8FB3A3',
+  darkBase: '#161B19',
+  darkSurface: '#1E2522',
+  darkRaised: '#27302C',
+  darkText: '#E6E3DB',
+  darkTextSecondary: '#A6AFAA',
+  darkBorder: '#323C38',
+  darkPrimary: '#96BCA8',
   darkAccent: '#D08B6E',
   darkDanger: '#F2B8B5',
   darkSuccess: '#7CC79A',
@@ -56,8 +57,8 @@ export interface SemanticColors {
 export const colors: Record<ColorScheme, SemanticColors> = {
   light: {
     background: palette.offWhite,
-    surface: palette.white,
-    surfaceRaised: palette.white,
+    surface: palette.paper,
+    surfaceRaised: palette.paper,
     surfaceMuted: palette.sand,
     textPrimary: palette.anthracite,
     textSecondary: palette.slate,
