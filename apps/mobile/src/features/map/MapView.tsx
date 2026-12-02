@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ComponentType, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
-import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type MapPlacePoint, type UserLocation } from './bridge';
+import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
 import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
 import { buildMarkerImages } from './markers';
@@ -19,6 +19,7 @@ const RefWebView = WebView as unknown as ComponentType<WebViewProps & { ref?: Re
 export interface MapViewHandle {
   flyTo: (center: [number, number], zoom: number) => void;
   zoomBy: (delta: number) => void;
+  fitBounds: (bounds: [number, number, number, number], padding?: number) => void;
   reload: () => void;
 }
 
@@ -35,6 +36,8 @@ export interface MapViewProps {
   places: MapPlacePoint[];
   /** Base-map (OpenStreetMap) POIs to show */
   osmFilter?: OsmPoiFilter;
+  /** planned route (and recorded track) to draw */
+  route?: MapRoute | null;
   longPressEnabled: boolean;
   onReady?: () => void;
   onError?: (event: Extract<MapEvent, { type: 'error' }>) => void;
@@ -57,6 +60,7 @@ export function MapView({
   userLocation,
   places,
   osmFilter = EMPTY_OSM_FILTER,
+  route = null,
   longPressEnabled,
   onReady,
   onError,
@@ -95,6 +99,7 @@ export function MapView({
     () => ({
       flyTo: (center, zoom) => send({ type: 'flyTo', center, zoom }),
       zoomBy: (delta) => send({ type: 'zoomBy', delta }),
+      fitBounds: (bounds, padding = 48) => send({ type: 'fitBounds', bounds, padding }),
       reload: () => {
         setReady(false);
         setReloadKey((k) => k + 1);
@@ -110,6 +115,10 @@ export function MapView({
   useEffect(() => {
     if (ready) send({ type: 'setPlaces', places });
   }, [ready, places, send]);
+
+  useEffect(() => {
+    if (ready) send({ type: 'setRoute', route });
+  }, [ready, route, send]);
 
   useEffect(() => {
     if (ready) send({ type: 'setOsmFilter', filter: osmFilter });

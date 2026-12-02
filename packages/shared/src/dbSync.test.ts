@@ -8,6 +8,8 @@ import {
   LANGUAGE_CODES,
   PLACE_REPORT_REASONS,
   PROFILE_ACCENTS,
+  ROUTE_MODES,
+  ROUTE_STOP_TYPES,
   PLACE_REPORT_STATUSES,
   RESERVED_USERNAME_PARTS,
   RESERVED_USERNAMES,
@@ -45,6 +47,8 @@ describe('DB ↔ shared constants', () => {
     expect(enumValues('consent_type')).toEqual([...CONSENT_TYPES]);
     expect(enumValues('place_report_reason')).toEqual([...PLACE_REPORT_REASONS]);
     expect(enumValues('place_report_status')).toEqual([...PLACE_REPORT_STATUSES]);
+    expect(enumValues('route_mode')).toEqual([...ROUTE_MODES]);
+    expect(enumValues('route_stop_type')).toEqual([...ROUTE_STOP_TYPES]);
   });
   it('allowed languages, interests and reserved usernames match', () => {
     expect(arrayAfter('constraint profiles_languages_allowed')).toEqual([...LANGUAGE_CODES]);

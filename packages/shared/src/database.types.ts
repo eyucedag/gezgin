@@ -953,6 +953,103 @@ export type Database = {
         }
         Relationships: []
       }
+      route_stops: {
+        Row: {
+          id: string
+          lat: number
+          lng: number
+          name: string
+          note: string
+          place_id: string | null
+          position: number
+          route_id: string
+          stop_type: Database["public"]["Enums"]["route_stop_type"]
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          lat: number
+          lng: number
+          name: string
+          note?: string
+          place_id?: string | null
+          position: number
+          route_id: string
+          stop_type?: Database["public"]["Enums"]["route_stop_type"]
+        }
+        Update: {
+          id?: string
+          lat?: number
+          lng?: number
+          name?: string
+          note?: string
+          place_id?: string | null
+          position?: number
+          route_id?: string
+          stop_type?: Database["public"]["Enums"]["route_stop_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "route_stops_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "route_stops_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      routes: {
+        Row: {
+          created_at: string
+          ends_on: string | null
+          id: string
+          mode: Database["public"]["Enums"]["route_mode"]
+          notes: string
+          owner_id: string
+          starts_on: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          ends_on?: string | null
+          id?: string
+          mode?: Database["public"]["Enums"]["route_mode"]
+          notes?: string
+          owner_id: string
+          starts_on?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          ends_on?: string | null
+          id?: string
+          mode?: Database["public"]["Enums"]["route_mode"]
+          notes?: string
+          owner_id?: string
+          starts_on?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "routes_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       saved_places: {
         Row: {
           created_at: string
@@ -1102,6 +1199,10 @@ export type Database = {
     }
     Functions: {
       add_comment: { Args: { p_body: string; p_post: string }; Returns: string }
+      add_route_stop: {
+        Args: { p_place: string; p_route: string }
+        Returns: undefined
+      }
       admin_add_place: {
         Args: {
           p_attributes?: Json
@@ -1222,6 +1323,7 @@ export type Database = {
       delete_my_review: { Args: { p_place_id: string }; Returns: undefined }
       delete_post: { Args: { p_post: string }; Returns: string[] }
       delete_post_photo: { Args: { p_media: string }; Returns: string[] }
+      delete_route: { Args: { p_route: string }; Returns: undefined }
       edit_comment: {
         Args: { p_body: string; p_comment: string }
         Returns: undefined
@@ -1478,6 +1580,18 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_route: {
+        Args: {
+          p_ends_on: string
+          p_id: string
+          p_mode: Database["public"]["Enums"]["route_mode"]
+          p_notes: string
+          p_starts_on: string
+          p_stops: Json
+          p_title: string
+        }
+        Returns: string
+      }
       search_people: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
@@ -1608,6 +1722,15 @@ export type Database = {
       place_sensitivity: "public" | "approximate" | "restricted"
       place_status: "published" | "hidden" | "archived" | "merged"
       profile_visibility: "public" | "members" | "private"
+      route_mode:
+        | "walking"
+        | "hiking"
+        | "bicycle"
+        | "motorcycle"
+        | "car"
+        | "public_transport"
+        | "mixed"
+      route_stop_type: "waypoint" | "overnight" | "supply" | "sight"
       source_kind:
         | "municipality"
         | "ministry"
@@ -1814,6 +1937,16 @@ export const Constants = {
       place_sensitivity: ["public", "approximate", "restricted"],
       place_status: ["published", "hidden", "archived", "merged"],
       profile_visibility: ["public", "members", "private"],
+      route_mode: [
+        "walking",
+        "hiking",
+        "bicycle",
+        "motorcycle",
+        "car",
+        "public_transport",
+        "mixed",
+      ],
+      route_stop_type: ["waypoint", "overnight", "supply", "sight"],
       source_kind: [
         "municipality",
         "ministry",

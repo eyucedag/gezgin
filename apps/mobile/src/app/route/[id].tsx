@@ -1,0 +1,108 @@
+import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, View } from 'react-native';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
+import { MapView, type MapViewHandle } from '../../features/map/MapView';
+import { MAP_STYLE_URL } from '../../features/map/config';
+import { formatDistance } from '../../features/places/geo';
+import { useDeleteRoute, useRoute } from '../../features/routes/api';
+import { draftFromRoute, useRouteDraft } from '../../features/routes/draftStore';
+import { boundsOf, legDistances, toMapRoute, totalDistance } from '../../features/routes/routeGeo';
+import { errorKey } from '../../lib/errors';
+import { useTheme } from '../../theme';
+
+export default function RouteDetail() {
+  const t = useTheme();
+  const { t: tr, i18n } = useTranslation();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const route = useRoute(id);
+  const del = useDeleteRoute();
+  const start = useRouteDraft((s) => s.start);
+  const mapRef = useRef<MapViewHandle>(null);
+  const stops = useMemo(() => route.data?.route_stops ?? [], [route.data]);
+  const mapRoute = useMemo(() => toMapRoute(stops), [stops]);
+  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const fmtDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+
+  if (route.isPending) return <LoadingState />;
+  if (route.isError) return <ErrorState messageKey={errorKey(route.error)} onRetry={() => void route.refetch()} />;
+  const r = route.data;
+  if (!r)
+    return (
+      <Screen>
+        <InlineMessage tone="secondary" text={tr('routes.notFound')} />
+      </Screen>
+    );
+  const legs = legDistances(stops);
+  const bounds = boundsOf(stops);
+  const dates = [r.starts_on, r.ends_on].filter((d): d is string => !!d).map((d) => fmtDate.format(new Date(`${d}T12:00:00`)));
+  const confirmDelete = () =>
+    Alert.alert(tr('routes.deleteConfirm'), undefined, [
+      { text: tr('common.cancel'), style: 'cancel' },
+      { text: tr('routes.delete'), style: 'destructive', onPress: () => del.mutate(r.id, { onSuccess: () => router.back() }) },
+    ]);
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: r.title }} />
+      <View style={{ height: 260, borderRadius: t.radius.card, overflow: 'hidden', borderWidth: 1, borderColor: t.colors.border }}>
+        <MapView
+          ref={mapRef}
+          styleUrl={MAP_STYLE_URL}
+          initialCenter={stops[0] ? [stops[0].lng, stops[0].lat] : [35, 39]}
+          initialZoom={stops.length > 0 ? 10 : 5}
+          background={t.colors.background}
+          userDotColor={t.colors.info}
+          clusterColor={t.colors.primary}
+          language={i18n.language}
+          userLocation={null}
+          places={[]}
+          route={mapRoute}
+          longPressEnabled={false}
+          onReady={() => {
+            if (bounds) mapRef.current?.fitBounds(bounds, 40);
+          }}
+        />
+      </View>
+      <Text tone="secondary">
+        {[tr(`routes.modes.${r.mode}`), dates.join(' – '), stops.length > 1 ? tr('routes.total', { distance: formatDistance(totalDistance(stops), locale) }) : null]
+          .filter(Boolean)
+          .join(' · ')}
+      </Text>
+      {r.notes ? <Text>{r.notes}</Text> : null}
+      <View style={{ gap: t.spacing.xs }}>
+        <Text variant="heading">{tr('routes.stops')}</Text>
+        {stops.length === 0 ? <Text tone="secondary">{tr('routes.noStops')}</Text> : null}
+        {stops.map((s, i) => (
+          <View key={s.id} style={{ flexDirection: 'row', gap: t.spacing.sm, paddingVertical: t.spacing.xxs }}>
+            <Text variant="bodyStrong" style={{ width: 24 }}>
+              {i + 1}
+            </Text>
+            <View style={{ flex: 1 }}>
+              <Text variant="bodyStrong">{s.name}</Text>
+              <Text variant="caption" tone="secondary">
+                {tr(`routes.stopTypes.${s.stop_type}`)}
+                {i > 0 ? ` · ${tr('routes.fromPrevious', { distance: formatDistance(legs[i - 1] ?? 0, locale) })}` : ''}
+              </Text>
+              {s.note ? <Text tone="secondary">{s.note}</Text> : null}
+            </View>
+          </View>
+        ))}
+        <Text variant="caption" tone="secondary">
+          {tr('routes.straightLineNote')}
+        </Text>
+      </View>
+      {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
+      <Button
+        label={tr('routes.edit')}
+        variant="secondary"
+        onPress={() => {
+          start(draftFromRoute(r));
+          router.push('/route-edit');
+        }}
+      />
+      <Button label={tr('routes.delete')} variant="ghost" onPress={confirmDelete} />
+    </Screen>
+  );
+}

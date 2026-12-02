@@ -36,6 +36,13 @@ export function parseMapEvent(raw: string): MapEvent | null {
   }
 }
 
+/** A route drawn on the map: straight line through the stops, numbered stop markers, optional recorded track. */
+export interface MapRoute {
+  stops: { lng: number; lat: number; label: string; kind: 'start' | 'end' | 'stop' }[];
+  /** recorded GPS track (journey), drawn under the planned line */
+  track?: [number, number][];
+}
+
 export type UserLocation = { lng: number; lat: number; accuracy: number | null };
 
 /** Compact point for the map: id, lng, lat, category (c), subcategory (s), traveler discovery flag (t). */
@@ -50,6 +57,8 @@ export interface MapPlacePoint {
 
 export type MapCommand =
   | { type: 'setOsmFilter'; filter: OsmPoiFilter }
+  | { type: 'setRoute'; route: MapRoute | null }
+  | { type: 'fitBounds'; bounds: [number, number, number, number]; padding: number }
   | { type: 'flyTo'; center: [number, number]; zoom: number }
   | { type: 'setPlaces'; places: MapPlacePoint[] }
   | { type: 'setLongPress'; enabled: boolean }

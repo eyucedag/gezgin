@@ -9,6 +9,7 @@ import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
 import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
+import { useRouteDraft } from '../../features/routes/draftStore';
 import { osmFilterFor } from '../../features/map/osmPois';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
@@ -39,6 +40,9 @@ export default function MapTab() {
   const [osmPoi, setOsmPoi] = useState<OsmPoi | null>(null);
   const [picking, setPicking] = useState(false);
   const [areaHeight, setAreaHeight] = useState(0);
+  // Picking a stop for the route being edited (set by the route editor).
+  const routePicking = useRouteDraft((s) => s.picking);
+  const stopCount = useRouteDraft((s) => s.draft.stops.length);
   const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
   const { status, location, locate, requestPermission, dismiss } = useCurrentLocation();
   const isAdmin = useIsAdmin();
@@ -159,7 +163,7 @@ export default function MapTab() {
           <SubcategoryChips top={t.spacing.sm} />
           <CategoryRail top={t.spacing.sm} />
 
-          <View style={[styles.controls, { left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: picking ? 'none' : 'flex' }]}>
+          <View style={[styles.controls, { left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: picking || routePicking ? 'none' : 'flex' }]}>
             <IconButton icon={Siren} tone="danger" label={tr('emergency.open')} onPress={() => router.push('/emergency')} />
             <IconButton
               icon={Search}
@@ -193,6 +197,48 @@ export default function MapTab() {
             {filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
             {nothingSelected && !picking && !selectedPlace ? <InlineMessage tone="secondary" text={tr('filters.chooseHint')} /> : null}
           </View>
+
+          {routePicking && !picking ? (
+            <>
+              <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.center]}>
+                <Crosshair size={40} color={t.colors.primary} strokeWidth={2.5} />
+              </View>
+              <View
+                style={{
+                  position: 'absolute',
+                  left: t.spacing.md,
+                  right: t.spacing.md,
+                  bottom: INFO_STRIP_HEIGHT + t.spacing.lg,
+                  padding: t.spacing.md,
+                  gap: t.spacing.sm,
+                  borderRadius: t.radius.card,
+                  backgroundColor: t.colors.surfaceRaised,
+                  borderWidth: 1,
+                  borderColor: t.colors.border,
+                }}
+              >
+                <Text tone="secondary">{tr('routes.pickHint')}</Text>
+                <Button
+                  label={tr('routes.pickConfirm')}
+                  onPress={() => {
+                    const [lng, lat] = center.current;
+                    const st = useRouteDraft.getState();
+                    st.addStop({ name: tr('routes.stopN', { n: stopCount + 1 }), stopType: 'waypoint', placeId: null, lng, lat, note: '' });
+                    st.setPicking(false);
+                    router.push('/route-edit');
+                  }}
+                />
+                <Button
+                  label={tr('common.cancel')}
+                  variant="ghost"
+                  onPress={() => {
+                    useRouteDraft.getState().setPicking(false);
+                    router.push('/route-edit');
+                  }}
+                />
+              </View>
+            </>
+          ) : null}
 
           {picking ? (
             <>

@@ -87,6 +87,9 @@
     },
     "city": {
       "tooLong": "En fazla 80 karakter olabilir."
+    },
+    "date": {
+      "format": "Tarihi GG.AA.YYYY biçiminde yaz."
     }
   },
   "auth": {
@@ -969,5 +972,62 @@
     "altitudeA11y": "Yükseklik {{value}}. Yükseklik ve basınç",
     "headingA11y": "Yön {{value}}. Pusula",
     "noLocation": "İzin ver"
+  },
+  "routes": {
+    "new": "Yeni rota",
+    "emptyTitle": "Henüz rotan yok",
+    "emptyBody": "Rota oluştur, duraklarını haritadan ya da yer kartlarından ekle.",
+    "stopCount": "{{count}} durak",
+    "editTitle": "Rota",
+    "title": "Rota adı",
+    "mode": "Seyahat türü",
+    "startsOn": "Başlangıç tarihi",
+    "endsOn": "Bitiş tarihi",
+    "notes": "Notlar",
+    "stops": "Duraklar",
+    "noStops": "Henüz durak yok.",
+    "start": "Başlangıç",
+    "end": "Bitiş",
+    "stopN": "{{n}}. durak",
+    "stopName": "Durak adı",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "removeStop": "Durağı kaldır",
+    "linkedPlace": "Gezgin haritasındaki bir yere bağlı.",
+    "addFromMap": "Haritadan durak ekle",
+    "addFromPlaceHint": "Haritadaki bir yerin kartında \"Rotaya ekle\" ile de durak ekleyebilirsin.",
+    "total": "Toplam {{distance}} (kuş uçuşu)",
+    "fromPrevious": "öncekinden {{distance}}",
+    "straightLineNote": "Mesafeler duraklar arası kuş uçuşudur; yol mesafesi daha uzun olabilir.",
+    "pickHint": "Haritayı kaydırıp artıyı durağın yerine getir.",
+    "pickConfirm": "Bu noktayı durak olarak ekle",
+    "edit": "Rotayı düzenle",
+    "delete": "Rotayı sil",
+    "deleteConfirm": "Rota silinsin mi?",
+    "notFound": "Bu rota bulunamadı.",
+    "addToRoute": "Rotaya ekle",
+    "newWithPlace": "Bu yerle yeni rota oluştur",
+    "addToExisting": "Ya da mevcut bir rotanın sonuna ekle:",
+    "added": "\"{{route}}\" rotasına eklendi.",
+    "modes": {
+      "walking": "Yürüyüş",
+      "hiking": "Doğa yürüyüşü",
+      "bicycle": "Bisiklet",
+      "motorcycle": "Motosiklet",
+      "car": "Araç",
+      "public_transport": "Toplu taşıma",
+      "mixed": "Karma"
+    },
+    "stopTypes": {
+      "waypoint": "Ara durak",
+      "overnight": "Konaklama",
+      "supply": "İkmal (su/yiyecek)",
+      "sight": "Görülecek yer"
+    },
+    "errors": {
+      "title": "Rota adı en az 2 harf olmalı.",
+      "dates": "Bitiş tarihi başlangıçtan önce olamaz.",
+      "stopName": "Her durağın bir adı olmalı."
+    }
   }
 }

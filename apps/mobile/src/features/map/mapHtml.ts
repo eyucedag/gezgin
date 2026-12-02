@@ -105,7 +105,42 @@ export function buildMapHtml(config: MapPageConfig): string {
     map.setLayoutProperty('osm-peak', 'visibility', f.peaks ? 'visible' : 'none');
   }
 
+  // Route (straight line through the stops) + recorded track. Drawn below Gezgin places.
+  var routeData = empty, trackData = empty, stopData = empty;
+  function addRouteLayers() {
+    if (map.getSource('route')) return;
+    var before = map.getLayer('clusters') ? 'clusters' : undefined;
+    map.addSource('track', { type: 'geojson', data: trackData });
+    map.addSource('route', { type: 'geojson', data: routeData });
+    map.addSource('route-stops', { type: 'geojson', data: stopData });
+    map.addLayer({ id: 'track-line', type: 'line', source: 'track', layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': cfg.userDotColor, 'line-width': 5, 'line-opacity': 0.85 } }, before);
+    map.addLayer({ id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': cfg.clusterColor, 'line-width': 4, 'line-dasharray': [2, 1.5] } }, before);
+    map.addLayer({ id: 'route-stops', type: 'circle', source: 'route-stops', paint: {
+      'circle-radius': 11, 'circle-color': ['match', ['get', 'kind'], 'start', '#2F7A4F', 'end', '#B3261E', cfg.clusterColor],
+      'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2 } }, before);
+    map.addLayer({ id: 'route-stop-labels', type: 'symbol', source: 'route-stops', layout: {
+      'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-allow-overlap': true },
+      paint: { 'text-color': '#FFFFFF' } }, before);
+  }
+  function setRoute(r) {
+    var stops = (r && r.stops) || [];
+    routeData = stops.length > 1 ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {},
+      geometry: { type: 'LineString', coordinates: stops.map(function (s) { return [s.lng, s.lat]; }) } }] } : empty;
+    stopData = { type: 'FeatureCollection', features: stops.map(function (s) {
+      return { type: 'Feature', properties: { label: String(s.label).slice(0, 3), kind: s.kind }, geometry: { type: 'Point', coordinates: [s.lng, s.lat] } };
+    }) };
+    var t = (r && r.track) || [];
+    trackData = t.length > 1 ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {},
+      geometry: { type: 'LineString', coordinates: t } }] } : empty;
+    if (map.getSource('route')) {
+      map.getSource('route').setData(routeData); map.getSource('route-stops').setData(stopData); map.getSource('track').setData(trackData);
+    }
+  }
+
   function addLayers() {
+    addRouteLayers();
     if (!map.getSource('places')) {
       map.addSource('places', { type: 'geojson', data: placesData, cluster: true, clusterRadius: 48, clusterMaxZoom: 14 });
       map.addLayer({ id: 'clusters', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: {
@@ -202,6 +237,10 @@ export function buildMapHtml(config: MapPageConfig): string {
     switch (cmd.type) {
       case 'flyTo': map.flyTo({ center: cmd.center, zoom: cmd.zoom, essential: true }); break;
       case 'setOsmFilter': osmFilter = cmd.filter; applyOsmFilter(); break;
+      case 'setRoute': setRoute(cmd.route); break;
+      case 'fitBounds':
+        map.fitBounds([[cmd.bounds[0], cmd.bounds[1]], [cmd.bounds[2], cmd.bounds[3]]], { padding: cmd.padding, maxZoom: 15, duration: 0 });
+        break;
       case 'zoomBy': map.easeTo({ zoom: map.getZoom() + cmd.delta, duration: 200 }); break;
       case 'setLongPress': longPressEnabled = !!cmd.enabled; if (!longPressEnabled) cancelLongPress(); break;
       case 'setPlaces':

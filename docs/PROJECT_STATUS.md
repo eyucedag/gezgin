@@ -35,6 +35,31 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
 - **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
 
+## Aşama 3 — Rota, yolculuk, çevrimdışı, konum paylaşımı (başladı 2026-12-02)
+**Kararlar (proje sahibi, 2026-12-02):**
+- Yolculuk takibi şimdilik yalnızca uygulama açıkken (Expo Go). Arka plan takibi yayın öncesi derlenmiş sürümde.
+- Rota çizgisi duraklar arası düz çizgi (servis yok, ücretsiz); gerçek mesafe yolculukta GPS'ten.
+- Çevrimdışı harita: rota çevresi indirilecek (OpenFreeMap sınırları: indirme başına en fazla 3.000 parça ve 50 MB).
+- Konum paylaşımı Aşama 3'ün son adımı.
+- Parçalar: 3a rotalar → 3b yolculuk → 3c çevrimdışı → 3d konum paylaşımı.
+- Rotalar şimdilik yalnızca sahibine görünür; paylaşım Keşfet ile gelecek.
+
+### 3a — Rotalar: kod tamamlandı, cihaz testi bekleniyor
+- **Veritabanı** (migration 0015):
+  - Tablolar `routes`, `route_stops`; enum'lar `route_mode`, `route_stop_type`.
+  - RPC'ler: `save_route` (rota ve sıralı duraklar tek işlemde), `add_route_stop` (yer kartından), `delete_route`. Okuma yalnızca sahibine (RLS).
+  - Yer durağı, yerin adını ve kamuya açık (yuvarlanmış) noktasını alır; kısıtlı yerler eklenemez.
+  - 12 pgTAP testi.
+- **Uygulama:**
+  - Rotalar sekmesi: liste ve "Yeni rota".
+  - Rota düzenleme: ad, tür, tarihler (GG.AA.YYYY), notlar. Duraklar için ad, tür, yukarı/aşağı taşı, sil; "Haritadan durak ekle" artı imleciyle; duraklar arası ve toplam mesafe.
+  - Rota ayrıntısı: haritada kesik çizgi, numaralı duraklar (başlangıç yeşil, bitiş kırmızı), haritayı rotaya sığdırma, düzenle, sil.
+  - Yer kartında "Rotaya ekle": mevcut rotaya ekle ya da bu yerle yeni rota.
+- **Testler:**
+  - Yapılanlar: veritabanı 227/227, uygulama testleri, paylaşılan, web; typecheck ve lint temiz.
+  - Chromium'da rota çizimi (kesik çizgi, numaralı duraklar, iz, sığdırma) ✅.
+  - Yapılmadı: telefonda test.
+
 ### Haritada bilgi şeridi (2026-12-02)
 - Proje sahibi isteği: fener ve SOS yalnızca Acil durum ekranında. Diğer araçlar ana ekranda.
 - Seçilen yerleşim: haritanın altında ince şerit — hava (simge, sıcaklık, uyarı işareti), yükseklik, yön. Dokununca hava durumu, yükseklik/basınç ve pusula ekranları açılıyor. Araçlar ekranı ve anahtar simgesi kaldırıldı.

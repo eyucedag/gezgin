@@ -68,6 +68,12 @@ export const RESERVED_USERNAME_SKELETONS = ['gezgin', 'gezgn', 'mod', 'root', 's
 export const PROFILE_ACCENTS = ['forest', 'terracotta', 'slate', 'info', 'success', 'warning'] as const;
 export type ProfileAccentKey = (typeof PROFILE_ACCENTS)[number];
 
+/** Route travel modes and stop types. Must match DB enums `route_mode` / `route_stop_type` (migration 0015). */
+export const ROUTE_MODES = ['walking', 'hiking', 'bicycle', 'motorcycle', 'car', 'public_transport', 'mixed'] as const;
+export type RouteMode = (typeof ROUTE_MODES)[number];
+export const ROUTE_STOP_TYPES = ['waypoint', 'overnight', 'supply', 'sight'] as const;
+export type RouteStopType = (typeof ROUTE_STOP_TYPES)[number];
+
 export const LIMITS = {
   usernameMin: 3,
   usernameMax: 30,

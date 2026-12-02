@@ -110,20 +110,30 @@ export function publicDisplayName(firstName: string, lastName: string): string {
   return `${first} ${initial}.`;
 }
 
+/** Any date typed as "GG.AA.YYYY" (also "-" or "/"). Empty = null. Output ISO "YYYY-MM-DD". */
+export function parseDateInput(input: string): { ok: true; iso: string | null } | { ok: false; error: string } {
+  const s = input.trim();
+  if (s === '') return { ok: true, iso: null };
+  const m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(s);
+  if (!m) return { ok: false, error: 'validation.date.format' };
+  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d || y < 1900 || y > 2200) {
+    return { ok: false, error: 'validation.date.format' };
+  }
+  return { ok: true, iso: `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}` };
+}
+
 /**
  * Birth date typed as "GG.AA.YYYY" (no date-picker dependency). Empty = not given. Must be a real date and 18+.
  * Output: ISO "YYYY-MM-DD" or null.
  */
 export function parseBirthDate(input: string, today = new Date()): { ok: true; iso: string | null } | { ok: false; error: string } {
-  const s = input.trim();
-  if (s === '') return { ok: true, iso: null };
-  const m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(s);
-  if (!m) return { ok: false, error: 'validation.birthDate.format' };
-  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const r = parseDateInput(input);
+  if (!r.ok) return { ok: false, error: 'validation.birthDate.format' };
+  if (r.iso === null) return r;
+  const [y, mo, d] = r.iso.split('-').map(Number) as [number, number, number];
   const date = new Date(Date.UTC(y, mo - 1, d));
-  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d || y < 1900) {
-    return { ok: false, error: 'validation.birthDate.format' };
-  }
   const adult = new Date(Date.UTC(today.getUTCFullYear() - LIMITS.minAge, today.getUTCMonth(), today.getUTCDate()));
   if (date > adult) return { ok: false, error: 'validation.birthDate.tooYoung' };
   return { ok: true, iso: `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}` };

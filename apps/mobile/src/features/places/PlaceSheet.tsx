@@ -245,6 +245,11 @@ function PlaceBody({
       <RatingSummary placeId={place.id} />
 
       <PlaceActions placeId={place.id} name={place.name} lat={place.lat} lng={place.lng} />
+      <Button
+        label={tr('routes.addToRoute')}
+        variant="secondary"
+        onPress={() => router.push({ pathname: '/route-pick', params: { placeId: place.id, name: place.name, lng: String(place.lng), lat: String(place.lat) } })}
+      />
 
       {place.approximate ? <InlineMessage tone="secondary" text={tr('place.approximate')} /> : null}
 
