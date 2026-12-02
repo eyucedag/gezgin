@@ -1138,9 +1138,9 @@
     "showOnMap": "Haritada göster"
   },
   "explore": {
-    "feedTitle": "Takip ettiklerinin paylaşımları",
+    "feedTitle": "Paylaşımlar",
     "emptyTitle": "Henüz paylaşım yok",
-    "emptyBody": "Takip ettiğin kişilerin paylaşımları burada görünür. Yukarıdan gezgin arayıp takip edebilirsin."
+    "emptyBody": "Senin ve takip ettiğin kişilerin paylaşımları burada görünür. Yukarıdan gezgin arayıp takip edebilirsin."
   },
   "mentions": {
     "hint": "Birini etiketlemek için @ ile kullanıcı adını yaz.",

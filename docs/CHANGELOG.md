@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Keşfet akışında kendi paylaşımların da görünüyor (yayında olanlar ve onay bekleyen videolu paylaşımlar; gizlenen/reddedilenler yalnızca profilde). Migration 0020, pgTAP testi güncellendi.
+
 ### Proje sahibi istekleri, 2. tur (2026-12-02)
 #### Eklendi
 - Gönderi ve yorum beğenme, yorumlara yanıt, @etiketleme (öneri listesi ve bildirim), 10 günde bir kullanıcı adı değiştirme (migration 0019)
