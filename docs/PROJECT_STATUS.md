@@ -35,6 +35,13 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
 - **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
 
+### Bilgisayarsız kullanım: EAS Update (2026-12-02)
+- Proje sahibi uygulamayı bilgisayar açık olmadan, iPhone'dan ve uzaktaki bir Android'den kullanmak istedi.
+- Çözüm: EAS Update (ücretsiz plan). `expo-updates` eklendi (ücretsiz, Expo SDK); `runtimeVersion` = `exposdk:58.0.0` (Expo Go uyumu); dal ve kanal `main`.
+- İlk yayın: 2026-12-02, update group `e9efd941-a0ea-453f-81fb-5f9a3285465c`. Yayın `eas update:list` ile doğrulandı.
+- Yayınlama: `scripts/publish-update.sh`. Kullanım: `docs/EXPO_GO_UPDATES.md`.
+- Yapılmadı: telefonda bağlantıyla açma. `u.expo.dev` bu ortamdan erişilemediği için telefonun alacağı yanıt buradan sorgulanamadı.
+
 ### Parça B3 — Kısa video: kod tamamlandı, cihaz testi bekleniyor
 - **Kurallar** (karar 2026-12-01):
   - En fazla 30 saniye ve 25 MB; bir gönderide fotoğraflar ya da tek video olur.

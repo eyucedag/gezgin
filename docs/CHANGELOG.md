@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Bilgisayarsız kullanım (2026-12-02)
+#### Eklendi
+- EAS Update ile yayın (`expo-updates`, kanal `main`), `scripts/publish-update.sh`, `docs/EXPO_GO_UPDATES.md`
+
 ### Parça B3 — Kısa video (2026-12-02)
 #### Eklendi
 - Paylaşım kutusunda video (30 sn, 25 MB), yönetici onayı, oynatıcı
