@@ -25,6 +25,7 @@ export function Screen({ children, scroll = true, edges = ['bottom'], center = f
         {scroll ? (
           <ScrollView
             keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
             contentContainerStyle={[center && styles.grow]}
             contentInsetAdjustmentBehavior="automatic"
             refreshControl={refreshControl}

@@ -160,8 +160,9 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
   });
 
   const title = mode === 'admin' ? tr('place.new.title') : mode === 'suggest' ? tr('place.new.titleSuggest') : tr('place.new.titleFix');
-  const leave = useUnsavedChanges({ dirty: formState.isDirty || photos.length > 0, onSave: () => void onSubmit() });
-  const submitLabel = mode === 'admin' ? tr('place.new.submit') : mode === 'suggest' ? tr('place.new.submitSuggest') : tr('place.new.submitFix');
+  const submitKey = mode === 'admin' ? 'place.new.submit' : mode === 'suggest' ? 'place.new.submitSuggest' : 'place.new.submitFix';
+  const leave = useUnsavedChanges({ dirty: formState.isDirty || photos.length > 0, onSave: () => void onSubmit(), saveLabelKey: submitKey });
+  const submitLabel = tr(submitKey);
 
   return (
     <Screen>

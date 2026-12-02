@@ -143,7 +143,7 @@ function AddPhotoModal({ visible, placeId, placeName, onClose }: { visible: bool
           maxHeight: '90%',
         }}
       >
-        <ScrollView contentContainerStyle={{ gap: t.spacing.md }} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={{ gap: t.spacing.md }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
           <Text variant="title" accessibilityRole="header">
             {tr('photos.addTitle', { name: placeName })}
           </Text>

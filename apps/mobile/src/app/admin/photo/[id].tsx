@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, InlineMessage, LoadingState, Screen, Text, TextField } from '../../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField } from '../../../components/ui';
 import { usePhoto, usePlaceNames, useReviewPhoto } from '../../../features/photos/api';
 import { useUsernames } from '../../../features/submissions/api';
 import { errorKey } from '../../../lib/errors';
@@ -22,7 +22,8 @@ export default function ReviewPhoto() {
   const places = usePlaceNames(p?.place_id ? [p.place_id] : []);
 
   if (photo.isPending) return <LoadingState />;
-  if (!p) return <InlineMessage tone="danger" text={tr('place.notFound')} />;
+  if (photo.isError) return <ErrorState messageKey={errorKey(photo.error)} onRetry={() => void photo.refetch()} />;
+  if (!p) return <ErrorState messageKey="place.notFound" />;
   const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
 
   const decide = (approve: boolean) => {

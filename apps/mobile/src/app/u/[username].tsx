@@ -59,6 +59,21 @@ function Actions({ view }: { view: ProfileView }) {
       { text: tr('common.cancel'), style: 'cancel' },
       { text: tr('profile.block'), style: 'destructive', onPress: () => act.mutate({ kind: 'block', userId: view.id }) },
     ]);
+  const confirmUnfollow = () => {
+    const pending = view.follow_status === 'pending';
+    Alert.alert(
+      pending ? tr('profile.cancelRequestConfirm') : tr('profile.unfollowConfirmTitle', { name: view.display_name }),
+      !pending && view.is_private ? tr('profile.unfollowConfirmPrivate') : undefined,
+      [
+        { text: tr('common.cancel'), style: 'cancel' },
+        {
+          text: pending ? tr('profile.cancelRequest') : tr('profile.unfollow'),
+          style: 'destructive',
+          onPress: () => act.mutate({ kind: 'unfollow', userId: view.id }),
+        },
+      ],
+    );
+  };
   return (
     <View style={{ gap: t.spacing.sm }}>
       {act.error ? <InlineMessage tone="danger" text={tr(errorKey(act.error))} /> : null}
@@ -66,7 +81,7 @@ function Actions({ view }: { view: ProfileView }) {
         label={followLabel}
         variant={view.follow_status ? 'secondary' : 'primary'}
         loading={act.isPending}
-        onPress={() => act.mutate({ kind: view.follow_status ? 'unfollow' : 'follow', userId: view.id })}
+        onPress={() => (view.follow_status ? confirmUnfollow() : act.mutate({ kind: 'follow', userId: view.id }))}
       />
       {view.follows_me ? (
         <Text variant="caption" tone="secondary" align="center">

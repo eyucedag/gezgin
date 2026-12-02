@@ -80,18 +80,32 @@ export function LikeButton({ liked, count, target, disabled, small }: { liked: b
   const t = useTheme();
   const { t: tr } = useTranslation();
   const like = useToggleLike();
+  // Shows the new state at once; it is dropped when the server value arrives or the request fails.
+  const [optimistic, setOptimistic] = useState<{ from: boolean } | null>(null);
+  const toggled = optimistic !== null && optimistic.from === liked;
+  const shownLiked = toggled ? !liked : liked;
+  const shownCount = Math.max(0, count + (toggled ? (liked ? -1 : 1) : 0));
+  const press = () => {
+    setOptimistic({ from: shownLiked });
+    like.mutate(target, {
+      onError: (e) => {
+        setOptimistic(null);
+        Alert.alert(tr(errorKey(e)));
+      },
+    });
+  };
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={liked ? tr('posts.unlike') : tr('posts.like')}
-      accessibilityState={{ selected: liked, disabled: disabled || like.isPending }}
+      accessibilityLabel={shownLiked ? tr('posts.unlike') : tr('posts.like')}
+      accessibilityState={{ selected: shownLiked, disabled: disabled || like.isPending }}
       disabled={disabled || like.isPending}
-      onPress={() => like.mutate(target)}
+      onPress={press}
       hitSlop={6}
       style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs, minHeight: small ? 32 : t.minTouchTarget }}
     >
-      <Heart size={small ? 15 : 18} color={liked ? t.colors.danger : t.colors.textSecondary} fill={liked ? t.colors.danger : 'transparent'} />
-      {count > 0 ? <Text variant={small ? 'caption' : 'body'} tone="secondary">{String(count)}</Text> : null}
+      <Heart size={small ? 15 : 18} color={shownLiked ? t.colors.danger : t.colors.textSecondary} fill={shownLiked ? t.colors.danger : 'transparent'} />
+      {shownCount > 0 ? <Text variant={small ? 'caption' : 'body'} tone="secondary">{String(shownCount)}</Text> : null}
     </Pressable>
   );
 }

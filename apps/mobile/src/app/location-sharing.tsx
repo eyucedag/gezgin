@@ -54,6 +54,7 @@ export default function LocationSharing() {
         </View>
       ))}
       {(mine.data ?? []).length > 1 ? <Button label={tr('sharing.stopAll')} variant="danger" onPress={() => stopShare.mutate(null)} /> : null}
+      {stopShare.isError ? <InlineMessage tone="danger" text={tr('sharing.stopError')} /> : null}
 
       <Text variant="heading">{tr('sharing.people')}</Text>
       {(mutual.data ?? []).length === 0 ? <Text tone="secondary">{tr('sharing.noMutual')}</Text> : null}

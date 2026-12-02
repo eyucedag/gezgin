@@ -2,7 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { formatDistance } from '../../features/places/geo';
@@ -24,7 +24,8 @@ export default function JourneyDetail() {
   const mapRoute = useMemo(() => ({ stops: [], track: track.data ?? [] }), [track.data]);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   if (list.isPending || track.isPending) return <LoadingState />;
-  if (!j) return <InlineMessage tone="secondary" text={tr('journeys.notFound')} />;
+  if (list.isError) return <ErrorState messageKey={errorKey(list.error)} onRetry={() => void list.refetch()} />;
+  if (!j) return <ErrorState messageKey="journeys.notFound" />;
   const pts = (track.data ?? []).map(([lng, lat]) => ({ lng, lat }));
   const bounds = boundsOf(pts);
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });

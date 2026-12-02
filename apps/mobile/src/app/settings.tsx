@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { View, Alert } from 'react-native';
 import { Button, Checkbox, Chip, InlineMessage, Screen, Text } from '../components/ui';
 import { useMyProfile, useUpdatePrivacy } from '../features/profile/api';
 import { signOut } from '../features/auth/api';
@@ -98,7 +98,17 @@ export default function Settings() {
       </Text>
       <Text tone="secondary">{t('settings.signedInAs', { email })}</Text>
       {error ? <InlineMessage tone="danger" text={t(error)} /> : null}
-      <Button label={t('auth.signOut')} variant="danger" loading={busy} onPress={doSignOut} />
+      <Button
+        label={t('auth.signOut')}
+        variant="danger"
+        loading={busy}
+        onPress={() =>
+          Alert.alert(t('auth.signOutConfirm'), undefined, [
+            { text: t('common.cancel'), style: 'cancel' },
+            { text: t('auth.signOut'), style: 'destructive', onPress: () => void doSignOut() },
+          ])
+        }
+      />
       <Text variant="caption" tone="secondary" align="center">
         {t('settings.version', { version: Constants.expoConfig?.version ?? '-' })}
       </Text>

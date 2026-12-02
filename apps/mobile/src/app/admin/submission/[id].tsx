@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'expo-image';
 import { ActivityIndicator, Alert, Linking, View } from 'react-native';
-import { Button, InlineMessage, LoadingState, Screen, Text, TextField } from '../../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField } from '../../../components/ui';
 import { MapView } from '../../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../../features/map/config';
 import { formatDistance } from '../../../features/places/geo';
@@ -48,7 +48,8 @@ export default function ReviewSubmission() {
   }, [s, claim]);
 
   if (sub.isPending) return <LoadingState />;
-  if (!s) return <InlineMessage tone="danger" text={tr('place.notFound')} />;
+  if (sub.isError) return <ErrorState messageKey={errorKey(sub.error)} onRetry={() => void sub.refetch()} />;
+  if (!s) return <ErrorState messageKey="place.notFound" />;
 
   const awaiting = s.status === 'pending_review' || s.status === 'in_review';
   const lockedByOther = !!s.locked_by && s.locked_by !== me && !!s.locked_until && new Date(s.locked_until) > new Date();

@@ -3,17 +3,17 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, InlineMessage, LoadingState, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
 import { POST_LIMITS, useDeletePostPhoto, useEditPost, useMediaUrls, usePost, validatePost, type Post } from '../features/posts/api';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 
 export default function PostEdit() {
-  const { t: tr } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const post = usePost(id);
   if (post.isPending) return <LoadingState />;
-  if (!post.data || !post.data.is_mine) return <InlineMessage tone="danger" text={tr('errors.forbidden')} />;
+  if (post.isError) return <ErrorState messageKey={errorKey(post.error)} onRetry={() => void post.refetch()} />;
+  if (!post.data || !post.data.is_mine) return <ErrorState messageKey="errors.forbidden" />;
   return <EditForm post={post.data} />;
 }
 

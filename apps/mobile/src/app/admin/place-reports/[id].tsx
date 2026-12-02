@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Button, InlineMessage, LoadingState, Screen, Text } from '../../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../../components/ui';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../../../features/map/focusStore';
 import { usePlaceDetail } from '../../../features/places/api';
 import { usePlaceReport, useSetPlaceReportStatus } from '../../../features/places/interactions';
@@ -21,7 +21,8 @@ export default function PlaceReportDetail() {
 
   if (report.isPending) return <LoadingState />;
   const r = report.data;
-  if (!r) return <InlineMessage tone="danger" text={tr('place.notFound')} />;
+  if (report.isError) return <ErrorState messageKey={errorKey(report.error)} onRetry={() => void report.refetch()} />;
+  if (!r) return <ErrorState messageKey="place.notFound" />;
   const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
   const p = place.data;
 

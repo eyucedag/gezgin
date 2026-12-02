@@ -53,6 +53,7 @@ export default function ExploreTab() {
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
       data={posts}
       keyExtractor={(p) => p.id}
       ListHeaderComponent={

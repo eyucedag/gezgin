@@ -2,7 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
-import { Avatar, Button, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField } from '../../components/ui';
+import { Avatar, Button, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField, useUnsavedChanges } from '../../components/ui';
 import { POST_LIMITS, useCommentAction, useComments, usePost, type Comment } from '../../features/posts/api';
 import { LikeButton, PostHeader, PostPhotos, useDateTime } from '../../features/posts/PostCard';
 import { MentionInput } from '../../features/mentions/MentionInput';
@@ -20,6 +20,22 @@ export default function PostDetail() {
   const act = useCommentAction();
   const [text, setText] = useState('');
   const [replyTo, setReplyTo] = useState<Comment | null>(null);
+  const postId = post.data?.id;
+  const send = (thenLeave = false) => {
+    if (!postId || text.trim().length === 0) return;
+    act.mutate(
+      { kind: 'add', postId, body: text, parentId: replyTo?.id ?? null },
+      {
+        onSuccess: () => {
+          setText('');
+          setReplyTo(null);
+          if (thenLeave) leave(() => router.back());
+        },
+      },
+    );
+  };
+  // An unsent comment is not lost silently when leaving the post.
+  const leave = useUnsavedChanges({ dirty: text.trim().length > 0, onSave: () => send(true), saveLabelKey: 'posts.send' });
   if (post.isPending) return <LoadingState />;
   if (post.isError) return <ErrorState messageKey={errorKey(post.error)} onRetry={() => void post.refetch()} />;
   const p = post.data;
@@ -28,16 +44,6 @@ export default function PostDetail() {
       <Screen>
         <InlineMessage tone="secondary" text={tr('posts.notFound')} />
       </Screen>
-    );
-  const send = () =>
-    act.mutate(
-      { kind: 'add', postId: p.id, body: text, parentId: replyTo?.id ?? null },
-      {
-        onSuccess: () => {
-          setText('');
-          setReplyTo(null);
-        },
-      },
     );
   const all = comments.data ?? [];
   const top = all.filter((c) => c.parent_id === null);
@@ -81,7 +87,7 @@ export default function PostDetail() {
             ) : null}
             <MentionInput label={tr(replyTo ? 'posts.replyLabel' : 'posts.commentLabel')} value={text} onChangeText={setText} multiline maxLength={POST_LIMITS.commentMax} />
             {act.error ? <InlineMessage tone="danger" text={tr(errorKey(act.error))} /> : null}
-            <Button label={tr('posts.send')} disabled={text.trim().length === 0} loading={act.isPending} onPress={send} />
+            <Button label={tr('posts.send')} disabled={text.trim().length === 0} loading={act.isPending} onPress={() => send()} />
           </>
         ) : null}
       </View>

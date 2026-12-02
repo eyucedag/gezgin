@@ -3,7 +3,7 @@ import { Bell } from 'lucide-react-native';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../components/ui';
+import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Text, useRefreshControl } from '../components/ui';
 import { notificationParams, useMarkAllRead, useNotifications, type NotificationRow } from '../features/notifications/api';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
@@ -72,7 +72,10 @@ export default function Notifications() {
       keyExtractor={(n) => n.id}
       ListHeaderComponent={
         list.data.some((n) => !n.read_at) ? (
-          <Button label={tr('notifications.markAllRead')} variant="ghost" fullWidth={false} onPress={() => markAll.mutate()} />
+          <View style={{ gap: t.spacing.xs }}>
+            <Button label={tr('notifications.markAllRead')} variant="ghost" fullWidth={false} loading={markAll.isPending} onPress={() => markAll.mutate()} />
+            {markAll.isError ? <InlineMessage tone="danger" text={tr(errorKey(markAll.error))} /> : null}
+          </View>
         ) : undefined
       }
       renderItem={({ item }) => {

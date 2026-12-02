@@ -72,6 +72,7 @@ export default function Search() {
         refreshControl={refreshControl}
         sections={sections}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         contentContainerStyle={{ paddingHorizontal: t.spacing.md, paddingBottom: t.spacing.xl, gap: t.spacing.xs }}
         keyExtractor={(hit) => hit.id}
         renderSectionHeader={({ section }) => (

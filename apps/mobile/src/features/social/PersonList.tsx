@@ -17,6 +17,7 @@ export function PersonList({ people, right, header, empty }: { people: PersonRow
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.xs }}
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
       data={people}
       keyExtractor={(p) => p.id}
       ListHeaderComponent={header ? <View style={{ marginBottom: t.spacing.sm }}>{header}</View> : undefined}

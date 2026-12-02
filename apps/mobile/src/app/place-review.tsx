@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, Checkbox, InlineMessage, LoadingState, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
+import { Button, Checkbox, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
 import { useDeleteReview, useMyPlaceState, useUpsertReview } from '../features/places/interactions';
 import { StarInput } from '../features/places/Stars';
 import { errorKey } from '../lib/errors';
@@ -13,6 +13,8 @@ export default function PlaceReview() {
   const { id, name } = useLocalSearchParams<{ id: string; name?: string }>();
   const mine = useMyPlaceState(id);
   if (mine.isPending) return <LoadingState />;
+  // Without the saved review the form would start empty and overwrite it.
+  if (mine.isError) return <ErrorState messageKey={errorKey(mine.error)} onRetry={() => void mine.refetch()} />;
   // Keyed so the form starts from the saved review once it has loaded.
   return <ReviewForm key={mine.data?.review ? 'edit' : 'new'} placeId={id} placeName={name ?? ''} initial={mine.data?.review ?? null} />;
 }

@@ -4,6 +4,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Kullanılabilirlik denetimi (proje sahibi isteği 2026-12-02)
+- Çıkış yap ve takibi bırak / takip isteğini geri al artık onay soruyor (gizli hesapta yeniden istek gerektiği belirtiliyor).
+- Sessizce başarısız olan işlemler artık hata gösteriyor: konum paylaşımını durdurma, beğeni (beğeni anında görünür, hata olursa geri alınır), tümünü okundu yap.
+- Bağlantı hatasında "bulunamadı"/"yetkin yok" gösteren ya da sonsuza kadar yükleniyor görünen sayfalar (yönetim: fotoğraf, öneri, yer bildirimi ayrıntısı; yolculuk ayrıntısı; paylaşım düzenleme; kullanıcı adı değiştirme; değerlendirme) artık "Tekrar dene" düğmeli hata ekranı gösteriyor. Değerlendirme formu, kayıtlı değerlendirme yüklenemezse boş açılıp onu ezmiyor.
+- Liste ve formlarda kaydırınca klavye kapanıyor.
+- Kaydedilmemiş değişiklik sorusu: düğmeler "Sayfada kal / Yoksay / <sayfanın kendi düğmesi>" (ör. "Öneriyi gönder"). Gönderi sayfasında yazılmış ama gönderilmemiş yorum için de soruluyor.
+
 - Klavyeyi kapatma: iOS'ta her metin kutusunun klavyesinin üstünde "Klavyeyi kapat" çubuğu (`InputAccessoryView`, modal sayfalarda da çalışır); Android'de klavye açıkken klavyenin hemen üstünde aynı düğme (kökte tek bileşen).
 - Geri tuşu: iOS'ta alttan açılan modal sayfalarda (yer ekleme, değerlendirme, hatalı bilgi, arama, yolculuk başlatma, rotaya ekle, paylaşım düzenleme, acil durum, yasal metinler) ve yönetim panelinin ilk sayfasında başlıkta geri düğmesi yoktu; eklendi (`HeaderBack`).
 

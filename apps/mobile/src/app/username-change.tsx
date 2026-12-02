@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
 import { isUsernameAvailable, useMyProfile } from '../features/profile/api';
 import { errorKey } from '../lib/errors';
 import { requireSupabase } from '../lib/supabase';
@@ -35,7 +35,8 @@ export default function UsernameChange() {
       router.back();
     },
   });
-  if (profile.isPending || !profile.data) return <LoadingState />;
+  if (profile.isPending) return <LoadingState />;
+  if (profile.isError || !profile.data) return <ErrorState messageKey={errorKey(profile.error)} onRetry={() => void profile.refetch()} />;
   const last = profile.data.username_changed_at ? new Date(profile.data.username_changed_at) : null;
   const next = last ? new Date(last.getTime() + COOLDOWN_DAYS * 86_400_000) : null;
   const waiting = next !== null && next > new Date();

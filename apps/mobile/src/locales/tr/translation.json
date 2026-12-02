@@ -16,9 +16,9 @@
     "notSelected": "Seçili değil"
   },
   "unsaved": {
-    "title": "Değişiklikler kaydedilsin mi?",
-    "body": "Bu sayfada kaydetmediğin değişiklikler var.",
-    "discard": "Kaydetme",
+    "title": "Kaydedilmemiş değişiklikler var",
+    "body": "Çıkmadan önce ne yapmak istersin?",
+    "discard": "Yoksay",
     "stay": "Sayfada kal"
   },
   "config": {
@@ -152,7 +152,8 @@
     "callback": {
       "working": "Bağlantı doğrulanıyor…"
     },
-    "signOut": "Çıkış yap"
+    "signOut": "Çıkış yap",
+    "signOutConfirm": "Hesabından çıkış yapılsın mı?"
   },
   "legal": {
     "draftNotice": "TASLAK — Bu metin hukuki inceleme bekliyor ve nihai hâli değildir.",
@@ -236,6 +237,10 @@
     "requestFollow": "Takip isteği gönder",
     "requested": "İstek gönderildi (iptal et)",
     "unfollow": "Takibi bırak",
+    "unfollowConfirmTitle": "{{name}} takibi bırakılsın mı?",
+    "unfollowConfirmPrivate": "Hesap gizli olduğu için paylaşımlarını görmek için yeniden istek göndermen gerekir.",
+    "cancelRequestConfirm": "Takip isteği geri alınsın mı?",
+    "cancelRequest": "İsteği geri al",
     "followsYou": "Seni takip ediyor",
     "block": "Engelle",
     "unblock": "Engeli kaldır",
@@ -1136,6 +1141,7 @@
     "active": "Paylaştıkların",
     "until": "{{time}}'e kadar · {{precision}}",
     "stop": "Durdur",
+    "stopError": "Paylaşım durdurulamadı. Tekrar dene.",
     "stopAll": "Tüm paylaşımları durdur",
     "none": "Şu an kimseyle konum paylaşmıyorsun.",
     "withMe": "Seninle paylaşanlar",
