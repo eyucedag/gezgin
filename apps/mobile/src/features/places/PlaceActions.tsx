@@ -34,7 +34,7 @@ function Action({ icon: Icon, label, active, busy, tint = 0, onPress }: { icon: 
       })}
     >
       {busy ? <ActivityIndicator color={color} /> : <Icon size={22} color={color} />}
-      <Text variant="caption" align="center" numberOfLines={1} style={{ color }}>
+      <Text variant="caption" align="center" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ color, paddingHorizontal: 2 }}>
         {label}
       </Text>
     </Pressable>

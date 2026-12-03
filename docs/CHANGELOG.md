@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Dar ekranlar: yer kartındaki 6 simgenin yazıları sığmazsa kesilmek yerine biraz küçülüyor (iPhone SE gibi 375 genişlik).
+
 - Orantı eşitleme: liste satırları 56 yükseklikte, satır başı renkli simge daireleri 36 (simge 18) her yerde aynı.
 
 - Manzara çizimi kaldırıldı (karşılama ve Ayarlar; proje sahibi kararı 2026-12-03). Diğer görsel eklemeler duruyor.
