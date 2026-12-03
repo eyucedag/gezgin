@@ -2200,6 +2200,7 @@ export type Database = {
       }
       block_user: { Args: { p_target: string }; Returns: undefined }
       change_username: { Args: { p_new: string }; Returns: undefined }
+      check_cleanup_secret: { Args: { p_secret: string }; Returns: boolean }
       clear_conversation: {
         Args: { p_conversation: string }
         Returns: undefined
@@ -2268,6 +2269,7 @@ export type Database = {
           phone: string
         }[]
       }
+      export_my_data: { Args: Record<PropertyKey, never>; Returns: Json }
       find_duplicate_candidates: {
         Args: {
           p_lat: number
@@ -2461,6 +2463,7 @@ export type Database = {
           subcategory: string
         }[]
       }
+      orphan_message_photos: { Args: { p_limit?: number }; Returns: string[] }
       place_amenities_in_view: {
         Args: {
           max_lat: number

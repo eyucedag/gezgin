@@ -1,4 +1,4 @@
-import { Languages, LifeBuoy, Lock, Palette, Scale, UserRound } from 'lucide-react-native';
+import { Download, Languages, LifeBuoy, Lock, Palette, Scale, UserRound } from 'lucide-react-native';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -12,6 +12,7 @@ import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 import { useThemeStore, type ThemePreference } from '../theme/themeStore';
 import { PushSettings } from '../features/push/PushSettings';
+import { useDeleteAccount, useExportMyData } from '../features/account/api';
 
 const THEMES: { value: ThemePreference; key: string }[] = [
   { value: 'system', key: 'settings.themeSystem' },
@@ -30,6 +31,8 @@ export default function Settings() {
   const profile = useMyProfile();
   const privacy = useUpdatePrivacy();
   const p = profile.data;
+  const exportData = useExportMyData();
+  const deleteAccount = useDeleteAccount();
 
   const doSignOut = async () => {
     setBusy(true);
@@ -128,6 +131,33 @@ export default function Settings() {
           ])
         }
       />
+      </SectionCard>
+
+      <SectionCard icon={Download} tint={2} title={t('account.dataTitle')}>
+        <Text tone="secondary">{t('account.exportHint')}</Text>
+        {exportData.error ? <InlineMessage tone="danger" text={t(errorKey(exportData.error))} /> : null}
+        <Button label={t('account.export')} variant="secondary" fullWidth={false} loading={exportData.isPending} onPress={() => exportData.mutate()} />
+        <Text tone="secondary">{t('account.deleteHint')}</Text>
+        {deleteAccount.error ? <InlineMessage tone="danger" text={t(errorKey(deleteAccount.error))} /> : null}
+        <Button
+          label={t('account.delete')}
+          variant="danger"
+          loading={deleteAccount.isPending}
+          onPress={() =>
+            Alert.alert(t('account.deleteConfirmTitle'), t('account.deleteConfirmBody'), [
+              { text: t('common.cancel'), style: 'cancel' },
+              {
+                text: t('account.deleteContinue'),
+                style: 'destructive',
+                onPress: () =>
+                  Alert.alert(t('account.deleteFinalTitle'), t('account.deleteFinalBody'), [
+                    { text: t('common.cancel'), style: 'cancel' },
+                    { text: t('account.deleteFinal'), style: 'destructive', onPress: () => deleteAccount.mutate() },
+                  ]),
+              },
+            ])
+          }
+        />
       </SectionCard>
       <Text variant="caption" tone="secondary" align="center">
         {t('settings.version', { version: Constants.expoConfig?.version ?? '-' })}

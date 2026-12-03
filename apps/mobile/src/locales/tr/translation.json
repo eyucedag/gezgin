@@ -1589,5 +1589,18 @@
     "pick": "İmkanlar (olanları seç)",
     "filterTitle": "İmkana göre süz",
     "filterHint": "Yalnızca seçtiğin imkanların hepsi olan konaklama yerleri gösterilir."
+  },
+  "account": {
+    "dataTitle": "Verilerin ve hesabın",
+    "exportHint": "Profilin, eklediğin yerler, paylaşımların, yorumların, rotaların, yolculukların ve gönderdiğin mesajlar tek bir dosya (JSON) olarak hazırlanır; oradan kaydedebilir ya da paylaşabilirsin.",
+    "export": "Verilerimi indir",
+    "deleteHint": "Hesabını silersen profilin, fotoğrafların, paylaşımların, yorumların, rotaların ve yolculukların kalıcı olarak silinir. Eklediğin yerler herkes için kalır ama adın görünmez; gönderdiğin mesajların yazısı karşı tarafta adsız olarak kalır.",
+    "delete": "Hesabımı sil",
+    "deleteConfirmTitle": "Hesabını silmek istiyor musun?",
+    "deleteConfirmBody": "Bu işlem geri alınamaz. İstersen önce \"Verilerimi indir\" ile bir kopya al.",
+    "deleteContinue": "Devam et",
+    "deleteFinalTitle": "Son onay",
+    "deleteFinalBody": "Hesabın ve tüm dosyaların şimdi kalıcı olarak silinecek.",
+    "deleteFinal": "Kalıcı olarak sil"
   }
 }

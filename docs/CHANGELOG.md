@@ -3,6 +3,8 @@
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler SemVer'e göre numaralandırılır.
 
 ## [Yayınlanmadı]
+- Ayarlar: "Verilerimi indir" (JSON) ve "Hesabımı sil" (dosyalar dahil kalıcı silme).
+- Gönderilemeyen mesaj fotoğrafları her gün sunucuda temizleniyor (migration 0037, pg_cron).
 - Kaydedilen yerler profilden rotaya ya da süren yolculuğa eklenebiliyor.
 - Yer imkanları: konaklama yerlerine elektrik, su, tuvalet, duş vb. seçimi; kartta simgeler; haritada imkana göre süzme (migration 0036).
 - Rotayı birlikte planlama: sahip karşılıklı takipleştiklerini davet eder (bildirim + telefon bildirimi); kabul edenler durakları, listeyi, bütçeyi ve notları düzenler; silme ve davet yalnızca sahibin; üye ayrılabilir, sahip çıkarabilir. Rota sayfası açıkken diğerlerinin değişiklikleri anında gelir (Realtime). Rotalarım'da davet kartları ve "Ortak" etiketi (migration 0035, pgTAP 26) (2026-12-03).

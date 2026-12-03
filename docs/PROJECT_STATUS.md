@@ -464,13 +464,13 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 ### Bilinen sınırlamalar / bilinçli ertelemeler
 - Kullanıcı adı oluşturulduktan sonra değiştirilemez (taklit riskine karşı; ileride kontrollü değişiklik eklenebilir)
 - Misafir modu (2026-12-03, proje sahibi kararıyla daraltıldı): misafir yalnızca pusula, rakım, acil durum ve SOS ışığını kullanır; haritada gezginlerin eklediği yerleri yalnızca simge olarak görür (dokununca giriş çağrısı). Yer ayrıntısı, puan, değerlendirme, arama, yakındaki yerler sunucuda da misafire kapalı (migration 0028). Misafir modu kalıcı değil. Cihaz testi bekleniyor.
-- Hesap silme ve veri dışa aktarma mağaza yayınından önce (Aşama 6'dan önce) eklenecek
+- ~~Hesap silme ve veri dışa aktarma~~ ✅ 2026-12-03 (Aşama 6)
 - CAPTCHA yayın öncesi eklenecek
 - Yasal metinler **TASLAK** ve uygulamada öyle işaretli; hukuki inceleme gerekli
 - Uygulama ikonu ve açılış ekranı Expo'nun varsayılanı; tasarım gerekiyor
 
 ### Yayın öncesi yapılacaklar (testlerden çıkan)
-- Uygulama içi hesap silme (App Store zorunlu): Edge Function + service role ile auth kullanıcısı **ve Storage dosyaları** (avatar vb.) silinmeli. SQL ile auth.users silmek dosyaları yetim bırakıyor
+- ~~Uygulama içi hesap silme~~ ✅ 2026-12-03: `delete-account` Edge Function (dosyalar + yer fotoğrafı kayıtları + Auth kullanıcısı)
 - E-posta bağlantısı bilgisayarda açılırsa: alan adı + "uygulamada aç" yönlendirme sayfası (veya kod tabanlı doğrulama)
 
 ### Yayın öncesi geri alınacak test ayarları
@@ -554,3 +554,14 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 
 ### Kaydedilen yerleri rotaya/yolculuğa ekleme — kodlandı (2026-12-03), cihaz testi bekliyor
 - Profil → Kaydettiklerim: her satırda "Rotaya ekle" (mevcut rota seçme ekranı: var olan rotaya ya da yeni rota) ve süren yolculuk varsa "Yolculuğa ekle" (yerel yolculuğa durak eklenir; geçilen durak sayısına katılır). Yeni sunucu değişikliği yok.
+
+## Aşama 6 — Yayına hazırlık (başladı 2026-12-03)
+**Proje sahibinin seçimi:** hesap silme, verilerimi indir, yetim dosya temizliği. CAPTCHA, mağaza hesapları, ikon/açılış, SMTP ve hukuki metinler sonraya.
+
+### Hesap silme, veri indirme, dosya temizliği — kodlandı (2026-12-03), cihaz testi bekliyor
+- Ayarlar → "Verilerin ve hesabın": **Verilerimi indir** (`export_my_data` RPC → JSON dosyası, sistemin önizleme/paylaşım ekranı; açılamazsa metin olarak paylaşım) ve **Hesabımı sil** (iki onay). Yeni bağımlılık yok.
+- `delete-account` Edge Function: kullanıcının 6 kovadaki `<id>/` klasörünü, yer fotoğrafı kayıtlarını, sonra Auth kullanıcısını siler (tablolar cascade / set null). Yerler kalır (eklenen kişi boşalır); mesaj yazıları karşı tarafta adsız kalır, fotoğrafları silinir.
+- `storage-cleanup` Edge Function: pg_cron her gün 03:17 UTC; bir günden eski, hiçbir mesaja bağlanmamış mesaj fotoğraflarını siler. Gizli anahtar Vault'ta sunucuda üretildi (`cleanup_secret`), karşılaştırmayı veritabanı yapar; anahtar hiçbir yerde yazılı değil. Migration 0037 pg_cron eklentisini açtı.
+- **Yapılan testler:** 9 pgTAP (dışa aktarma içeriği ve yalnızca kendi verisi, misafir engeli, temizlik fonksiyonlarının kullanıcıya kapalı olması, yalnızca eski + bağsız fotoğrafın seçilmesi); depolama listeleme/silme birim testi (`node --experimental-strip-types supabase/functions/delete-account/storage.test.mjs`); canlıda: cron görevi kayıtlı, görev elle tetiklendi → 200 `{"removed":0}`, yanlış anahtarla 403, oturumsuz hesap silme 401; pnpm check.
+- **Yapılmayan testler:** Gerçek bir hesabın silinmesi (test kullanıcısı oluşturulmadı; ilk deneme proje sahibinin ayrı bir deneme hesabıyla yapılmalı), silme sonrası karşı tarafta mesajların görünümü, telefonda JSON dosyasının açılıp paylaşılması (Expo Go).
+- **Resmî hava uyarıları:** Supabase sunucusundan geçici fonksiyonla denendi ve fonksiyon silindi. MeteoAlarm'da Türkiye beslemesi yok (404), MGM "Not allowed by MGM" ile reddediyor. Şimdilik yalnızca moderatör duyuruları.
