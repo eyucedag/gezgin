@@ -1,6 +1,5 @@
 {
   "common": {
-    "appName": "Gezgin",
     "continue": "Devam et",
     "save": "Kaydet",
     "cancel": "Vazgeç",
@@ -12,9 +11,7 @@
     "loading": "Yükleniyor…",
     "optional": "İsteğe bağlı",
     "showPassword": "Şifreyi göster",
-    "hidePassword": "Şifreyi gizle",
-    "selected": "Seçili",
-    "notSelected": "Seçili değil"
+    "hidePassword": "Şifreyi gizle"
   },
   "unsaved": {
     "title": "Kaydedilmemiş değişiklikler var",
@@ -152,8 +149,7 @@
       "title": "Yeni şifre belirle",
       "password": "Yeni şifre",
       "passwordConfirm": "Yeni şifre (tekrar)",
-      "submit": "Şifreyi güncelle",
-      "done": "Şifren güncellendi."
+      "submit": "Şifreyi güncelle"
     },
     "callback": {
       "working": "Bağlantı doğrulanıyor…"
@@ -184,11 +180,9 @@
     },
     "edit": {
       "title": "Profili düzenle",
-      "submit": "Değişiklikleri kaydet",
-      "saved": "Profilin güncellendi."
+      "submit": "Değişiklikleri kaydet"
     },
     "fields": {
-      "avatar": "Profil fotoğrafı",
       "avatarChoose": "Fotoğraf seç",
       "avatarChange": "Fotoğrafı değiştir",
       "avatarRemove": "Fotoğrafı kaldır",
@@ -227,9 +221,6 @@
       "submissions": "Öneriler",
       "admin": "Yönetim"
     },
-    "settingsButton": "Ayarlar",
-    "submissionsButton": "Önerilerim",
-    "adminButton": "Yönetim paneli",
     "nameSetup": {
       "title": "Adın ve soyadın",
       "subtitle": "Devam etmek için adını ve soyadını gir.",
@@ -415,7 +406,6 @@
     "sent": "Gönderildi",
     "today": "Bugün",
     "yesterday": "Dün",
-    "loadOlder": "Daha eski mesajlar",
     "deleteMessage": "Mesajı sil",
     "deleteConfirm": "Mesaj herkes için silinsin mi?",
     "menu": "Sohbet seçenekleri",
@@ -434,7 +424,6 @@
     "attachPhoto": "Fotoğraf",
     "attachMyLocation": "Şu anki konumum",
     "attachPickLocation": "Haritadan konum seç",
-    "photo": "Fotoğraf",
     "location": "Konum",
     "previewPhoto": "📷 Fotoğraf",
     "previewLocation": "📍 {{label}}",
@@ -445,10 +434,8 @@
     "pickTitle": "Göndermek istediğin noktayı artı işaretinin altına getir.",
     "pickConfirm": "Bu konumu gönder",
     "pickCancel": "Vazgeç, sohbete dön",
-    "sendPlace": "Mesajla gönder",
     "sendPlaceTitle": "Kime gönderilsin?",
     "sendPlaceConfirm": "\"{{place}}\" {{name}} kişisine gönderilsin mi?",
-    "sendPlaceDone": "Gönderildi.",
     "errors": {
       "waiting": "Mesaj isteğin henüz yanıtlanmadı."
     }

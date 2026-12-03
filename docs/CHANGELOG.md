@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Temizlik: kullanılmayan 13 arayüz metni kaldırıldı.
+
 - Klavye açılınca odaklanan yazı kutusu görünür yere kaydırılıyor (Screen kullanan tüm sayfalar: paylaşım kutusu, profil düzenleme, yer ekleme, rota, değerlendirme, geri bildirim …).
 
 - Klavyeyi kapatma düğmesinde okun yanında küçük klavye simgesi.
