@@ -627,5 +627,6 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - **Koyu tema kontrastı düzeltildi:** kırmızı zemin üstündeki beyaz yazı (1.71:1) — 112 düğmesi, okunmamış rozetleri, tehlike düğmeleri, uyarı şeridi; yeşil zemin üstündeki beyaz (2.09:1) — uyarı şeridi, hizmet (tuvalet/su vb.) düğmeleri. Artık renk eşi token'ları kullanılıyor.
 - **Birleştirildi:** üç ayrı fotoğraf görüntüleyici → `PhotoViewer` (gönderi ve sohbet fotoğraflarına da kapatma düğmesi geldi); iki rozet ("9+" ve "99+") → `CountBadge` (99+); satır içi gölgeler → `floatShadow` / `sheetShadow`; silme X'i her yerde 24 pt; karartma ve sekme rengi token'a bağlandı; kart/çip köşeleri token'a bağlandı (mesaj balonu, uyarı şeridi, bilgi kutusu, sohbet fotoğrafı).
 - Kullanılmayan sekme çubuğu ayarları ve `chat.closePhoto` metni kaldırıldı.
+- Proje sahibi kararıyla harita işaretlerindeki Gezgin Keşifleri rozeti (mor nokta) kaldırıldı; ayrım yalnızca ✨ filtresiyle. Yapılmayan test: cihazda haritada rozetin kalktığının görülmesi.
 - **Yapılan testler:** `pnpm check` (yeni kontrast testi: dört renk eşi iki temada ≥ 4.5:1; mobil 152 test).
 - **Yapılmayan testler:** cihazda açık/koyu temada görsel kontrol (rozetler, 112 düğmesi, uyarı şeridi, fotoğraf görüntüleyiciler).

@@ -29,7 +29,7 @@ Gereksinim "kategori renkleri ile arayüz renkleri karışmamalı" diyor. Ancak:
 - Terracotta (UI vurgusu) ↔ "Konaklama: toprak ve kiremit"
 - Petrol yeşili (Gezgin Keşifleri) ↔ UI ana rengi ve "Yolculuk İhtiyaçları: turkuaz"
 
-**Önerim:** Arayüz renkleri **düşük doygunlukta** kalır ve harita üzerinde marker olarak hiç kullanılmaz. Kategori renkleri **daha doygun ve parlak** tonlarda olur ve her zaman beyaz çerçeveli marker içinde görünür. Ayrım ton değil doygunluk + şekil + bağlam üzerinden yapılır. Gezgin Keşifleri ayrı bir renk yerine **rozet** (küçük pusula yıldızı + kesikli halka) ile gösterilir. Böylece "ana kategori rengini korurken kullanıcı katkısı işareti" gereksinimi de karşılanmış olur. Filtre butonu için ayırt edici renk olarak **mürdüm/magenta** (#9C2C77) öneriyorum (açık karar).
+**Önerim:** Arayüz renkleri **düşük doygunlukta** kalır ve harita üzerinde marker olarak hiç kullanılmaz. Kategori renkleri **daha doygun ve parlak** tonlarda olur ve her zaman beyaz çerçeveli marker içinde görünür. Ayrım ton değil doygunluk + şekil + bağlam üzerinden yapılır. Gezgin Keşifleri ayrı bir renk yerine **rozet** (küçük pusula yıldızı + kesikli halka) ile gösterilir. Böylece "ana kategori rengini korurken kullanıcı katkısı işareti" gereksinimi de karşılanmış olur. Filtre butonu için ayırt edici renk olarak **mürdüm/magenta** (#9C2C77) öneriyorum (açık karar). **Güncelleme (2026-12-03, proje sahibi):** haritadaki işaretlerin köşesindeki rozet kaldırıldı; Gezgin Keşifleri yalnızca ✨ filtresiyle ayrılır.
 
 ## 4. Kategori Renk Aileleri (öneri, renk körlüğü simülasyonuyla doğrulanacak)
 

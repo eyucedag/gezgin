@@ -211,11 +211,6 @@ export function buildMapHtml(config: MapPageConfig): string {
         paint: { 'text-color': '#FFFFFF' } });
       map.addLayer({ id: 'places', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: {
         'icon-image': ['concat', cfg.markerPrefix, ['get', 's']], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
-      // "Gezgin Keşifleri" badge: small dot at the marker's top-right.
-      map.addLayer({ id: 'places-traveler-badge', type: 'circle', source: 'places',
-        filter: ['all', ['!', ['has', 'point_count']], ['==', ['get', 't'], true]], paint: {
-        'circle-radius': 5, 'circle-color': cfg.travelerBadgeColor, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2,
-        'circle-translate': [11, -11] } });
     }
     if (!map.getSource('emergency')) {
       // Emergency layer: a coloured disc with a letter per kind (hospital H, police P …).
