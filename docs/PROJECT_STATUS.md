@@ -535,3 +535,6 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 ### Bölge uyarıları — kodlandı (2026-12-03), cihaz testi bekliyor
 - `area_alerts` (il listesi ya da daire, en çok 31 gün), `area_alerts_for` (misafir dahil), `province_list`, `mod_save_area_alert` / `mod_delete_area_alert` / `mod_area_alerts`.
 - **Resmî hava uyarıları henüz yok:** MeteoAlarm ve MGM bu ortamdan engelli; Supabase sunucusundan erişimi denemek için geçici bir yoklama fonksiyonu kurulması izin denetiminde reddedildi. Şimdilik uyarılar listesinde tahmine dayalı hava uyarılarına bağlantı ve "resmî değildir" notu var. Proje sahibi onaylarsa kaynak denenip eklenecek.
+
+### Rota listesi + durak notları — kodlandı (2026-12-03), cihaz testi bekliyor
+- `route_checklist_items` + `add/set/delete_route_checklist_item`; yetki `private.can_edit_route` (birlikte düzenleme bu fonksiyonu genişletecek).

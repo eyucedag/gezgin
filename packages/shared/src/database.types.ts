@@ -1655,6 +1655,42 @@ export type Database = {
         }
         Relationships: []
       }
+      route_checklist_items: {
+        Row: {
+          created_at: string
+          done: boolean
+          id: string
+          position: number
+          route_id: string
+          text: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          done?: boolean
+          id?: string
+          position?: number
+          route_id: string
+          text: string
+        }
+        Update: {
+          created_at?: string
+          done?: boolean
+          id?: string
+          position?: number
+          route_id?: string
+          text?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "route_checklist_items_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       route_stops: {
         Row: {
           id: string
@@ -1904,6 +1940,10 @@ export type Database = {
         Args: { p_body: string; p_parent?: string; p_post: string }
         Returns: string
       }
+      add_route_checklist_item: {
+        Args: { p_route: string; p_text: string }
+        Returns: string
+      }
       add_route_stop: {
         Args: { p_place: string; p_route: string }
         Returns: undefined
@@ -2117,6 +2157,10 @@ export type Database = {
       delete_post: { Args: { p_post: string }; Returns: string[] }
       delete_post_photo: { Args: { p_media: string }; Returns: string[] }
       delete_route: { Args: { p_route: string }; Returns: undefined }
+      delete_route_checklist_item: {
+        Args: { p_id: string }
+        Returns: undefined
+      }
       edit_comment: {
         Args: { p_body: string; p_comment: string }
         Returns: undefined
@@ -2633,6 +2677,10 @@ export type Database = {
       }
       set_my_name: {
         Args: { p_first: string; p_last: string }
+        Returns: undefined
+      }
+      set_route_checklist_item: {
+        Args: { p_done: boolean; p_id: string }
         Returns: undefined
       }
       shared_with_me: {

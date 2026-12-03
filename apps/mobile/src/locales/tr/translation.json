@@ -1263,6 +1263,17 @@
       "title": "Rota adı en az 2 harf olmalı.",
       "dates": "Bitiş tarihi başlangıçtan önce olamaz.",
       "stopName": "Her durağın bir adı olmalı."
+    },
+    "stopNote": "Durak notu",
+    "stopNotePlaceholder": "Ör. su doldur, kamp alanı girişi solda",
+    "checklist": {
+      "title": "Liste",
+      "titleCount": "Liste ({{done}}/{{total}})",
+      "empty": "Yapılacakları ve yanına alacaklarını ekle.",
+      "newLabel": "Yeni madde",
+      "placeholder": "Ör. çadır, powerbank, rezervasyon",
+      "add": "Ekle",
+      "remove": "{{item}} maddesini sil"
     }
   },
   "journeys": {

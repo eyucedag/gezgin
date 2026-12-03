@@ -93,6 +93,14 @@ export default function RouteEdit() {
                 <Chip key={k} label={tr(`routes.stopTypes.${k}`)} selected={s.stopType === k} onToggle={() => updateStop(s.key, { stopType: k })} />
               ))}
             </View>
+            <TextField
+              label={`${tr('routes.stopNote')} (${tr('common.optional')})`}
+              placeholder={tr('routes.stopNotePlaceholder')}
+              value={s.note}
+              onChangeText={(v) => updateStop(s.key, { note: v })}
+              multiline
+              maxLength={500}
+            />
             {s.placeId ? (
               <Text variant="caption" tone="secondary">
                 {tr('routes.linkedPlace')}
