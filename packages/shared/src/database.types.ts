@@ -1832,6 +1832,7 @@ export type Database = {
           owner_id: string
           people_count: number | null
           starts_on: string | null
+          stops_version: number
           title: string
           updated_at: string
         }
@@ -1845,6 +1846,7 @@ export type Database = {
           owner_id: string
           people_count?: number | null
           starts_on?: string | null
+          stops_version?: number
           title: string
           updated_at?: string
         }
@@ -1857,6 +1859,7 @@ export type Database = {
           owner_id?: string
           people_count?: number | null
           starts_on?: string | null
+          stops_version?: number
           title?: string
           updated_at?: string
         }
@@ -2495,6 +2498,22 @@ export type Database = {
           updated_at: string
         }[]
       }
+      place_review_page: {
+        Args: {
+          p_before_id?: string
+          p_before_ts?: string
+          p_limit?: number
+          p_place_id: string
+        }
+        Returns: {
+          author: string
+          body: string
+          id: string
+          is_mine: boolean
+          rating: number
+          updated_at: string
+        }[]
+      }
       places_by_ids: {
         Args: { p_ids: string[] }
         Returns: {
@@ -2753,6 +2772,19 @@ export type Database = {
           p_id: string
           p_route: string
           p_stop_name: string
+          p_title: string
+        }
+        Returns: string
+      }
+      save_route_checked: {
+        Args: {
+          p_ends_on: string
+          p_expected_version: number
+          p_id: string
+          p_mode: Database["public"]["Enums"]["route_mode"]
+          p_notes: string
+          p_starts_on: string
+          p_stops: Json
           p_title: string
         }
         Returns: string

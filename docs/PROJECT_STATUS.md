@@ -585,3 +585,14 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - **Geçti:** `pnpm check` (shared 27, tokens 10, admin 3, mobil 149 test); pgTAP 29 dosya / 423 kontrol, 0 hata; Edge Function testleri (push, emergency-import, delete-account); `expo export` iOS + Android paketleri derlendi (4035/4039 modül); harita sayfası gerçek Chromium'da (MapLibre yerel kopyadan, aynı sürüm + SRI): hazır olayı, yer/arkadaş/acil nokta/rota çizimi, dokununca `placePress` / `friendPress` / `emergencyPress`, konsol hatası yok; canlıda misafir yetkileri (açık: uyarılar, il listesi, acil noktalar, yerler; kapalı: imkanlar, veri indirme, temizlik, rota kişileri, moderatör listesi), fonksiyonlar oturumsuz 401/403; GitHub CI ve yönetim sitesi yayını son commit için başarılı.
 - **Gözlem:** canlı `emergency_points` boş — yönetici içe aktarmayı henüz çalıştırmadı.
 - **Yapılamadı:** cihazda uygulama (Expo Go), gerçek kullanıcıyla uçtan uca akışlar, telefon bildirimi, yönetim sitesine tarayıcıdan erişim (bu ortamdan engelli), hava durumu fonksiyonunun oturumla çağrılması, `weather` örnek veri testi (örnek dosya yok).
+
+## Kalan işler turu (2026-12-03) — proje sahibi: "1 ve 3 harici hepsi"
+**Kararlar:** profil doğrulama = aktivite eşiği + moderatör onayı; rota mesafesi = OpenRouteService (anahtar proje sahibinin hesabında, sunucuda saklanır); yönetim ekranları web yönetim sitesinde; acil yardım kutusu, Acil Durum kategorisi ve kişisel acil kişiler şimdi yapılacak.
+**Parçalar:** C1 sınırlamalar → C2 profil → C3 topluluk/mesaj → C4 web yönetim → C5 acil → C6 rota servisi. Expo Go'da yapılamayanlar: arka planda takip, Android video sıkıştırma (derleme gerekir).
+
+### C1 — Sınırlamalar: kodlandı, cihaz testi bekliyor (migration 0039)
+- Bütçe kalemine dokununca düzenleniyor (kategori, ad, tutar, durak).
+- Rota durakları: `routes.stops_version`; düzenleme ekranı açıldığı sürümü gönderir (`save_route_checked`), arada başkası kaydettiyse "Rota bu arada değişti" sorusu: Vazgeç / Yine de kaydet. `add_route_stop` da sürümü artırır.
+- Değerlendirmeler 20'şer sayfalanıyor (`place_review_page`, zaman + id ile), "Daha fazla değerlendirme".
+- **Yapılan testler:** 7 pgTAP (güncel sürümle kayıt, sürüm artışı, eski sürüm reddi P0412, zorla kayıt, yetkisiz kişi, iki sayfa); pnpm check.
+- **Yapılmayan testler:** iki telefonda çakışma uyarısı, bütçe düzenleme ve "Daha fazla" düğmesi cihazda.

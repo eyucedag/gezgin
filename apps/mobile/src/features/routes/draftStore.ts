@@ -15,10 +15,11 @@ export const draftFromRoute = (r: RouteRow): RouteDraft => ({
   endsOn: r.ends_on,
   notes: r.notes,
   stops: r.route_stops.map((s) => ({ key: key(), name: s.name, stopType: s.stop_type, placeId: s.place_id, lng: s.lng, lat: s.lat, note: s.note })),
+  baseVersion: r.stops_version ?? null,
 });
 
 /** Comparable form of a draft (stop keys are local and ignored). */
-export const draftSignature = (d: RouteDraft): string => JSON.stringify({ ...d, stops: d.stops.map(({ key: _k, ...rest }) => rest) });
+export const draftSignature = ({ baseVersion: _v, ...d }: RouteDraft): string => JSON.stringify({ ...d, stops: d.stops.map(({ key: _k, ...rest }) => rest) });
 
 interface DraftState {
   draft: RouteDraft;

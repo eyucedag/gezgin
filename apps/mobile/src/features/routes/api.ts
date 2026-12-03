@@ -29,13 +29,14 @@ export const routeSchema = z.object({
   ends_on: z.string().nullable(),
   notes: z.string(),
   people_count: z.number().nullable().optional(),
+  stops_version: z.number().optional(),
   updated_at: z.string(),
   route_stops: z.array(stopSchema),
 });
 export type RouteRow = z.infer<typeof routeSchema>;
 export type RouteStopRow = z.infer<typeof stopSchema>;
 
-const SELECT = 'id, owner_id, title, mode, starts_on, ends_on, notes, people_count, updated_at, route_stops(id, position, name, stop_type, place_id, lng, lat, note)';
+const SELECT = 'id, owner_id, title, mode, starts_on, ends_on, notes, people_count, stops_version, updated_at, route_stops(id, position, name, stop_type, place_id, lng, lat, note)';
 const sortStops = (r: RouteRow): RouteRow => ({ ...r, route_stops: [...r.route_stops].sort((a, b) => a.position - b.position) });
 
 /** My routes (private to me), newest first. */
@@ -84,6 +85,8 @@ export interface RouteDraft {
   endsOn: string | null;
   notes: string;
   stops: DraftStop[];
+  /** Stop-list version the edit started from (existing routes); a save from an older version is refused. */
+  baseVersion?: number | null;
 }
 
 /**
@@ -95,8 +98,11 @@ const sqlNull = null as unknown as string;
 export function useSaveRoute() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (d: RouteDraft): Promise<string> => {
-      const { data, error } = await requireSupabase().rpc('save_route', {
+    /** `force`: save even if someone else changed the stops since the edit started. */
+    mutationFn: async ({ force, ...d }: RouteDraft & { force?: boolean }): Promise<string> => {
+      const expected = force || d.baseVersion == null ? null : d.baseVersion;
+      const { data, error } = await requireSupabase().rpc('save_route_checked', {
+        p_expected_version: expected ?? (null as unknown as number),
         p_id: d.id ?? sqlNull,
         p_title: d.title.trim(),
         p_mode: d.mode,

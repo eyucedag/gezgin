@@ -15,6 +15,8 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
   const budget = useBudget(routeId);
   const { save, remove, setPeople } = useBudgetActions(routeId);
   const [adding, setAdding] = useState(false);
+  /** Item being edited (null: a new item). */
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [category, setCategory] = useState<BudgetCategory>('accommodation');
   const [title, setTitle] = useState('');
   const [amountText, setAmountText] = useState('');
@@ -29,10 +31,19 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
     setAmountText('');
     setStop(null);
     setAdding(false);
+    setEditingId(null);
+  };
+  const edit = (i: (typeof items)[number]) => {
+    setEditingId(i.id);
+    setCategory(i.category);
+    setTitle(i.title);
+    setAmountText(String(i.amount).replace('.', ','));
+    setStop(i.stop_name);
+    setAdding(true);
   };
   const submit = () => {
     if (amount === null || !title.trim()) return;
-    save.mutate({ id: null, category, title: title.trim(), amount, stopName: stop }, { onSuccess: reset });
+    save.mutate({ id: editingId, category, title: title.trim(), amount, stopName: stop }, { onSuccess: reset });
   };
   const error = budget.error ?? save.error ?? remove.error ?? setPeople.error;
   return (
@@ -64,13 +75,20 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
 
       {items.map((i) => (
         <View key={i.id} style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 44 }}>
-          <View style={{ flex: 1 }}>
-            <Text>{i.title}</Text>
-            <Text variant="caption" tone="secondary">
-              {[tr(`routes.budget.categories.${i.category}`), i.stop_name].filter(Boolean).join(' · ')}
-            </Text>
-          </View>
-          <Text variant="bodyStrong">{money.format(i.amount)}</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr('routes.budget.edit', { item: i.title })}
+            onPress={() => edit(i)}
+            style={({ pressed }) => ({ flex: 1, flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, opacity: pressed ? 0.7 : 1 })}
+          >
+            <View style={{ flex: 1 }}>
+              <Text>{i.title}</Text>
+              <Text variant="caption" tone="secondary">
+                {[tr(`routes.budget.categories.${i.category}`), i.stop_name].filter(Boolean).join(' · ')}
+              </Text>
+            </View>
+            <Text variant="bodyStrong">{money.format(i.amount)}</Text>
+          </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.budget.remove', { item: i.title })} onPress={() => remove.mutate(i.id)} hitSlop={8} style={{ padding: 6 }}>
             <X size={18} color={t.colors.textSecondary} />
           </Pressable>
@@ -107,7 +125,7 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
             </View>
           ) : null}
           <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
-            <Button label={tr('routes.budget.add')} fullWidth={false} disabled={amount === null || !title.trim()} loading={save.isPending} onPress={submit} />
+            <Button label={tr(editingId ? 'routes.budget.saveItem' : 'routes.budget.add')} fullWidth={false} disabled={amount === null || !title.trim()} loading={save.isPending} onPress={submit} />
             <Button label={tr('common.cancel')} variant="ghost" fullWidth={false} onPress={reset} />
           </View>
         </View>

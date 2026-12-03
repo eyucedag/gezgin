@@ -41,6 +41,7 @@ export function ReviewSection({ placeId, name }: { placeId: string; name: string
   const t = useTheme();
   const { t: tr } = useTranslation();
   const reviews = usePlaceReviews(placeId);
+  const items = reviews.data?.pages.flat() ?? [];
   const mine = useMyPlaceState(placeId);
   const fmt = useDateFormat();
   const hasMine = !!mine.data?.review;
@@ -57,8 +58,8 @@ export function ReviewSection({ placeId, name }: { placeId: string; name: string
       )}
       {reviews.isPending ? <ActivityIndicator color={t.colors.primary} /> : null}
       {reviews.isError ? <InlineMessage tone="danger" text={tr(errorKey(reviews.error))} /> : null}
-      {reviews.data?.length === 0 ? <Text tone="secondary">{tr('reviews.empty')}</Text> : null}
-      {reviews.data?.map((r) => (
+      {reviews.isSuccess && items.length === 0 ? <Text tone="secondary">{tr('reviews.empty')}</Text> : null}
+      {items.map((r) => (
         <View key={r.id} style={{ gap: t.spacing.xxs, paddingVertical: t.spacing.xs, borderTopWidth: 1, borderTopColor: t.colors.border }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }} accessible accessibilityLabel={tr('reviews.stars', { count: r.rating })}>
             <Stars value={r.rating} size={14} />
@@ -69,6 +70,9 @@ export function ReviewSection({ placeId, name }: { placeId: string; name: string
           {r.body ? <Text>{r.body}</Text> : null}
         </View>
       ))}
+      {reviews.hasNextPage ? (
+        <Button label={tr('reviews.more')} variant="ghost" fullWidth={false} loading={reviews.isFetchingNextPage} onPress={() => void reviews.fetchNextPage()} />
+      ) : null}
     </View>
   );
 }

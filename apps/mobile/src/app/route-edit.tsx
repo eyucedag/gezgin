@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
 import { Button, Chip, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow } from '../components/ui';
 import { formatDistance } from '../features/places/geo';
 import { useSaveRoute } from '../features/routes/api';
@@ -33,7 +33,20 @@ export default function RouteEdit() {
     if (s.iso && e.iso && e.iso < s.iso) return setError('routes.errors.dates');
     if (draft.stops.some((x) => x.name.trim().length === 0)) return setError('routes.errors.stopName');
     setError(null);
-    save.mutate({ ...draft, startsOn: s.iso, endsOn: e.iso }, { onSuccess: () => leave(() => router.back()) });
+    const values = { ...draft, startsOn: s.iso, endsOn: e.iso };
+    const done = { onSuccess: () => leave(() => router.back()) };
+    save.mutate(values, {
+      ...done,
+      onError: (err) => {
+        // Someone else saved the stops meanwhile: ask before overwriting their change.
+        if ((err as { code?: string }).code !== 'P0412') return;
+        save.reset();
+        Alert.alert(tr('routes.conflict.title'), tr('routes.conflict.body'), [
+          { text: tr('common.cancel'), style: 'cancel' },
+          { text: tr('routes.conflict.overwrite'), style: 'destructive', onPress: () => save.mutate({ ...values, force: true }, done) },
+        ]);
+      },
+    });
   };
   const dirty = draftSignature(draft) !== baseline || [startText, endText].join('|') !== initialDates;
   const leave = useUnsavedChanges({ dirty, onSave: submit });

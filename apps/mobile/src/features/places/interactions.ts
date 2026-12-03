@@ -1,5 +1,5 @@
 import { INTERACTION_LIMITS, type PlaceReportReason, type PlaceReportStatus } from '@gezgin/shared';
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import type { Database } from '../../lib/database.types';
 import { requireSupabase } from '../../lib/supabase';
@@ -125,13 +125,22 @@ export interface ReviewItem {
 }
 
 /** Reviews come from an RPC: reviewer ids never reach the client, anonymous reviews carry no name. */
+export const REVIEW_PAGE_SIZE = 20;
+
+/** Reviews, newest first, REVIEW_PAGE_SIZE at a time ("Daha fazla" loads the next page). */
 export function usePlaceReviews(placeId: string) {
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: interactionKeys.reviews(placeId),
-    queryFn: async (): Promise<ReviewItem[]> => {
-      const { data, error } = await requireSupabase().rpc('place_review_list', { p_place_id: placeId, p_limit: 50 });
+    initialPageParam: null as { ts: string; id: string } | null,
+    queryFn: async ({ pageParam }): Promise<ReviewItem[]> => {
+      const args = { p_place_id: placeId, p_before_ts: pageParam?.ts, p_before_id: pageParam?.id, p_limit: REVIEW_PAGE_SIZE };
+      const { data, error } = await requireSupabase().rpc('place_review_page', args);
       if (error) throw error;
       return (data ?? []).map((r) => ({ id: r.id, rating: r.rating, body: r.body, updatedAt: r.updated_at, author: r.author, isMine: r.is_mine }));
+    },
+    getNextPageParam: (last) => {
+      const tail = last[last.length - 1];
+      return last.length === REVIEW_PAGE_SIZE && tail ? { ts: tail.updatedAt, id: tail.id } : undefined;
     },
   });
 }

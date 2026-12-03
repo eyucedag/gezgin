@@ -1008,7 +1008,8 @@
     "you": "Sen",
     "anonymous": "Adımı gizle",
     "anonymousAuthor": "Bir gezgin",
-    "anonymousNote": "Değerlendirmen \"Bir gezgin\" adıyla görünür; kim olduğun diğer kullanıcılara gösterilmez."
+    "anonymousNote": "Değerlendirmen \"Bir gezgin\" adıyla görünür; kim olduğun diğer kullanıcılara gösterilmez.",
+    "more": "Daha fazla değerlendirme"
   },
   "placeReport": {
     "open": "Hatalı bilgi bildir",
@@ -1357,7 +1358,9 @@
         "food": "Yemek",
         "entry": "Giriş ücreti",
         "other": "Diğer"
-      }
+      },
+      "edit": "{{item}} kalemini düzenle",
+      "saveItem": "Kaydet"
     },
     "people": {
       "title": "Birlikte planlayanlar",
@@ -1382,6 +1385,11 @@
       "inviteFrom": "{{name}} seni \"{{title}}\" rotasına davet etti",
       "accept": "Katıl",
       "decline": "Reddet"
+    },
+    "conflict": {
+      "title": "Rota bu arada değişti",
+      "body": "Başka biri sen düzenlerken durakları kaydetti. Kendi hâlinle üzerine yazarsan onun değişiklikleri kaybolur. Vazgeçip rotayı yeniden açarak son hâlini görebilirsin.",
+      "overwrite": "Yine de kaydet"
     }
   },
   "journeys": {
