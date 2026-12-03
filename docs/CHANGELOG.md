@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Düzeltme (proje sahibi bildirimi: mesaj gönderilemiyor, bazı sayfalarda kalıntı çizimler): sohbet ve çok satırlı yazı kutuları standart `value` yöntemine döndü (metni çocuk Text olarak çizmek bazı iOS sürümlerinde yazılanın uygulamaya iletilmemesine yol açabiliyor); sayfa zeminindeki topoğrafya deseni kaldırıldı; renkli üst bandın SVG'sine kesin boyut verildi. Sunucuda gönderim iki yönde de doğrulandı (geri alınan işlemle). Gönderilmiş içerikte emojiler renkli kalıyor; yazarken kutu içinde bazı emojiler tek renkli görünebilir.
+
 - Profil: takipçi / takip sayıları küçük yazı yerine yan yana dokunulabilir kutucuk (büyük sayı + etiket); dokununca listeler açılır.
 
 - Tutarlılık taraması: 20 ekrandaki çerçeveli kartlar standart gölgeli karta çevrildi (arama, öneriler, yolculuklar, hava durumu, acil durum, rota durakları, çevrimdışı harita, yönetim listeleri, harita üstü çubuklar …). Harita çerçeveleri, etiketler, çipler ve yazı kutuları bilinçli olarak çerçeveli; kart içindeki beceri kartları gölgesiz açık yeşil.

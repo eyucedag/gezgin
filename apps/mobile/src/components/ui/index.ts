@@ -15,6 +15,5 @@ export * from './MoreMenu';
 export * from './cardShadow';
 export * from './SectionTitle';
 export * from './readable';
-export * from './Topo';
 export * from './Hero';
 export * from './SectionCard';

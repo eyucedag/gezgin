@@ -27,10 +27,6 @@ export function withColorEmoji(children: ReactNode): ReactNode {
   return changed ? out : children;
 }
 
-/** Children for a TextInput that renders its text itself (colour emoji): always one Text node, as React Native expects. */
-export function inputText(value: string): ReactNode {
-  return <RNText>{withColorEmoji(value)}</RNText>;
-}
 
 export type TextVariant = 'display' | 'title' | 'heading' | 'body' | 'bodyStrong' | 'caption' | 'label';
 export type TextTone = 'primary' | 'secondary' | 'danger' | 'success' | 'onPrimary' | 'brand';

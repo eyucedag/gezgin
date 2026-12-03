@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { Route } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, cardShadow, READABLE, Hero, Topo } from '../../components/ui';
+import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, cardShadow, READABLE, Hero } from '../../components/ui';
 import { useMyRoutes } from '../../features/routes/api';
 import { useJourneys } from '../../features/journeys/store';
 import { emptyDraft, useRouteDraft } from '../../features/routes/draftStore';
@@ -36,7 +36,6 @@ function RoutesTabSigned() {
   if (routes.isError) return <ErrorState messageKey={errorKey(routes.error)} onRetry={() => void routes.refetch()} />;
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.background }}>
-      <Topo />
       <Hero title={tr('hero.routesTitle')} subtitle={tr('hero.routesSub', { count: routes.data.length })} />
       <FlatList
         refreshControl={refreshControl}

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../theme';
 import { KeyboardAccessory } from './KeyboardDismiss';
 import { ScrollToInputContext } from './Screen';
-import { Text, inputText } from './Text';
+import { Text } from './Text';
 
 export interface TextFieldProps extends TextInputProps {
   label: string;
@@ -77,8 +77,8 @@ export function TextField({
             style,
           ]}
           {...rest}
-          // Multi-line fields (posts, comments) render their text as children so emoji keep their colours.
-          {...(multiline && typeof value === 'string' ? { children: inputText(value) } : { value })}
+          // Standard controlled value (rendering the text as children was unreliable on some iOS versions).
+          value={value}
         />
         {secureToggle ? (
           <Pressable

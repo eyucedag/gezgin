@@ -5,7 +5,7 @@ import { MessageCircle } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Avatar, Button, EmptyState, ErrorState, LoadingState, Text, TextField, useRefreshControl, READABLE, Hero, Topo } from '../../components/ui';
+import { Avatar, Button, EmptyState, ErrorState, LoadingState, Text, TextField, useRefreshControl, READABLE, Hero } from '../../components/ui';
 import { useAuthStore } from '../../features/auth/authStore';
 import { useConversations, type Conversation } from '../../features/messages/api';
 import { ConversationRow } from '../../features/messages/ConversationRow';
@@ -63,7 +63,6 @@ function MessagesTabSigned() {
   const items: Item[] = searching ? matches.map((p) => ({ kind: 'person', p })) : chats.map((c) => ({ kind: 'chat', c }));
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.background }}>
-      <Topo />
       <Hero title={tr('hero.messagesTitle')} subtitle={tr('hero.messagesSub', { chats: chats.length, requests: requests.length })} />
       <FlatList
         style={{ flex: 1 }}

@@ -2,7 +2,7 @@ import { Plus, SendHorizontal } from 'lucide-react-native';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, TextInput, View } from 'react-native';
-import { KeyboardAccessory, inputText } from '../../components/ui';
+import { KeyboardAccessory } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { MESSAGE_MAX } from './api';
 
@@ -50,6 +50,7 @@ export function ChatInput({
         accessibilityLabel={tr('chat.sendLabel')}
         placeholder={tr('chat.placeholder')}
         placeholderTextColor={t.colors.textSecondary}
+        value={value}
         onChangeText={onChange}
         multiline
         maxLength={MESSAGE_MAX}
@@ -70,9 +71,7 @@ export function ChatInput({
           fontFamily: t.fontFamily.regular,
           fontSize: t.fontSize.md,
         }}
-      >
-        {inputText(value)}
-      </TextInput>
+      />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={tr('chat.send')}

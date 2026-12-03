@@ -15,7 +15,7 @@ export function Hero({ title, subtitle, children }: { title: string; subtitle?: 
   const end = t.scheme === 'dark' ? '#1D3A3C' : '#2F6F74';
   return (
     <View style={{ paddingHorizontal: t.spacing.md, paddingTop: t.spacing.sm, paddingBottom: t.spacing.md, gap: t.spacing.xxs, overflow: 'hidden' }}>
-      <Svg style={StyleSheet.absoluteFill} preserveAspectRatio="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} preserveAspectRatio="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <Defs>
           <LinearGradient id={id} x1="0" y1="0" x2="1" y2="1">
             <Stop offset="0" stopColor={t.colors.header} />
