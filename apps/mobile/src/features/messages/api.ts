@@ -7,7 +7,7 @@ import { useAuthStore } from '../auth/authStore';
 
 export const MESSAGE_MAX = 4000;
 const PAGE = 50;
-const MESSAGE_COLUMNS = 'id, conversation_id, sender_id, kind, body, deleted_at, created_at, photo_path, photo_width, photo_height, lng, lat, place_id, location_label';
+const MESSAGE_COLUMNS = 'id, conversation_id, sender_id, kind, body, deleted_at, created_at, photo_path, photo_width, photo_height, lng, lat, place_id, location_label, route_id, route_snapshot';
 export const MESSAGE_PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 
 export const messageKeys = {
@@ -35,6 +35,7 @@ const conversationSchema = z.object({
   last_is_mine: z.boolean().nullable(),
   last_message_at: z.string(),
   unread: z.number(),
+  archived: z.boolean(),
 });
 export type Conversation = z.infer<typeof conversationSchema>;
 
@@ -49,8 +50,19 @@ const detailSchema = z.object({
   waiting: z.boolean(),
   can_send: z.boolean(),
   other_read_at: z.string().nullable(),
+  archived: z.boolean(),
 });
 export type ConversationDetail = z.infer<typeof detailSchema>;
+
+/** The copy of a route inside a route message (migration 0041): no notes, budget or checklist. */
+export const routeSnapshotSchema = z.object({
+  title: z.string(),
+  mode: z.string(),
+  starts_on: z.string().nullable(),
+  ends_on: z.string().nullable(),
+  stops: z.array(z.object({ name: z.string(), stop_type: z.string(), lng: z.number(), lat: z.number() })).max(100),
+});
+export type RouteSnapshot = z.infer<typeof routeSnapshotSchema>;
 
 const messageSchema = z.object({
   id: z.uuid(),
@@ -67,6 +79,8 @@ const messageSchema = z.object({
   lat: z.number().nullable(),
   place_id: z.uuid().nullable(),
   location_label: z.string().nullable(),
+  route_id: z.uuid().nullable(),
+  route_snapshot: routeSnapshotSchema.nullable(),
 });
 export type Message = z.infer<typeof messageSchema>;
 
@@ -227,6 +241,32 @@ export function useSendLocation() {
   });
 }
 
+/** Route message: the server copies the route (title, mode, dates, stops) into the message. */
+export function useSendRoute() {
+  const invalidate = useInvalidateMessages();
+  return useMutation({
+    mutationFn: async (v: Target & { id: string; routeId: string }): Promise<string> => {
+      const { data, error } = await requireSupabase().rpc('send_route_message', { p_id: v.id, p_route: v.routeId, ...targetArgs(v) });
+      if (error) throw error;
+      return z.uuid().parse(data);
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** One message (the shared-route screen); null when it is gone or not mine to read. */
+export function useMessage(id: string | undefined) {
+  return useQuery({
+    queryKey: ['messages', 'one', id ?? ''],
+    enabled: !!id,
+    queryFn: async (): Promise<Message | null> => {
+      const { data, error } = await requireSupabase().from('messages').select(MESSAGE_COLUMNS).eq('id', id ?? '').maybeSingle();
+      if (error) throw error;
+      return data ? messageSchema.parse(data) : null;
+    },
+  });
+}
+
 /** Signed URLs (1 h) for message photos; cached for 50 min. */
 export function useMessagePhotoUrls(paths: string[]) {
   const key = [...new Set(paths)].sort();
@@ -251,6 +291,7 @@ export function useMessageAction() {
       a:
         | { kind: 'delete'; id: string; photoPath?: string | null }
         | { kind: 'clear'; conversationId: string }
+        | { kind: 'archive'; conversationId: string; archive: boolean }
         | { kind: 'respond'; conversationId: string; accept: boolean },
     ) => {
       const sb = requireSupabase();
@@ -259,7 +300,9 @@ export function useMessageAction() {
           ? await sb.rpc('delete_message', { p_id: a.id })
           : a.kind === 'clear'
             ? await sb.rpc('clear_conversation', { p_conversation: a.conversationId })
-            : await sb.rpc('respond_message_request', { p_conversation: a.conversationId, p_accept: a.accept });
+            : a.kind === 'archive'
+              ? await sb.rpc('archive_conversation', { p_conversation: a.conversationId, p_archive: a.archive })
+              : await sb.rpc('respond_message_request', { p_conversation: a.conversationId, p_accept: a.accept });
       if (error) throw error;
       // The message no longer points at the photo; remove the file too (best effort, it is in my own folder).
       if (a.kind === 'delete' && a.photoPath) await sb.storage.from('message-photos').remove([a.photoPath]);

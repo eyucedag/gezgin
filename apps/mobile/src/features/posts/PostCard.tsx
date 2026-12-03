@@ -198,7 +198,7 @@ export function PostCard({ post }: { post: Post }) {
             <Text variant="heading">{post.title}</Text>
           </>
         ) : null}
-        {post.body ? <MentionText numberOfLines={post.title ? 4 : 12}>{post.body}</MentionText> : null}
+        {post.body ? <MentionText hashtags numberOfLines={post.title ? 4 : 12}>{post.body}</MentionText> : null}
       </Pressable>
       <PostPhotos post={post} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.lg }}>

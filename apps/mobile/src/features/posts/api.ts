@@ -148,6 +148,21 @@ export function useFollowingFeed() {
   });
 }
 
+/** Published posts with a #tag that I may see, newest first. */
+export function useTagPosts(tag: string | undefined) {
+  return useInfiniteQuery({
+    queryKey: ['posts', 'tag', tag ?? ''],
+    enabled: !!tag,
+    initialPageParam: null as string | null,
+    queryFn: async ({ pageParam }): Promise<Post[]> => {
+      const { data, error } = await requireSupabase().rpc('tag_posts', { p_tag: tag ?? '', p_before: pageParam ?? undefined, p_limit: PAGE });
+      if (error) throw error;
+      return z.array(postSchema).parse(data ?? []);
+    },
+    getNextPageParam: (last) => (last.length === PAGE ? (last[last.length - 1]?.created_at ?? null) : null),
+  });
+}
+
 export function usePost(id: string | undefined) {
   return useQuery({
     queryKey: postKeys.one(id ?? ''),

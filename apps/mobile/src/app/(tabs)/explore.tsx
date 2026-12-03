@@ -1,3 +1,5 @@
+import { isValidHashtag, normalizeHashtag } from '@gezgin/shared';
+import { router } from 'expo-router';
 import { GuestPrompt } from '../../features/auth/GuestPrompt';
 import { useIsGuest } from '../../features/auth/authStore';
 import { Users } from 'lucide-react-native';
@@ -26,8 +28,10 @@ function ExploreTabSigned() {
   const refreshControl = useRefreshControl();
   const [text, setText] = useState('');
   const query = useDebouncedValue(text.trim(), 350);
-  const searching = query.length >= 2;
-  const results = useSearchPeople(query);
+  // "#etiket" in the box offers the tag's posts instead of a people search.
+  const typedTag = text.trim().startsWith('#') ? text.trim().slice(1) : null;
+  const searching = query.length >= 2 && typedTag === null;
+  const results = useSearchPeople(typedTag === null ? query : '');
   const feed = useFollowingFeed();
   const posts: Post[] = feed.data?.pages.flat() ?? [];
 
@@ -42,7 +46,16 @@ function ExploreTabSigned() {
         autoCorrect={false}
         returnKeyType="search"
         maxLength={60}
+        hint={tr('tags.searchHint')}
       />
+      {typedTag !== null && isValidHashtag(typedTag) ? (
+        <Button
+          label={tr('tags.open', { tag: normalizeHashtag(typedTag) })}
+          variant="secondary"
+          fullWidth={false}
+          onPress={() => router.push({ pathname: '/tag/[tag]', params: { tag: normalizeHashtag(typedTag) } })}
+        />
+      ) : null}
       {results.isError ? <InlineMessage tone="danger" text={tr(errorKey(results.error))} /> : null}
       {searching && results.isSuccess && results.data.length === 0 ? <Text tone="secondary">{tr('people.noResults')}</Text> : null}
     </View>

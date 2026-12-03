@@ -18,7 +18,9 @@ export function ConversationRow({ c }: { c: Conversation }) {
       ? tr('chat.previewPhoto')
       : c.last_kind === 'location'
         ? tr('chat.previewLocation', { label: tr('chat.location') })
-        : (c.last_body ?? '');
+        : c.last_kind === 'route'
+          ? tr('chat.previewRoute', { title: tr('chat.route') })
+          : (c.last_body ?? '');
   const shown = c.last_is_mine ? tr('chat.you', { text: preview }) : preview;
   return (
     <Pressable

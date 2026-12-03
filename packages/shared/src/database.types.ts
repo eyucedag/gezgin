@@ -346,6 +346,7 @@ export type Database = {
       }
       conversation_members: {
         Row: {
+          archived_at: string | null
           cleared_at: string | null
           conversation_id: string
           last_read_at: string | null
@@ -353,12 +354,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          archived_at?: string | null
           cleared_at?: string | null
           conversation_id: string
           last_read_at?: string | null
           user_id: string
         }
         Update: {
+          archived_at?: string | null
           cleared_at?: string | null
           conversation_id?: string
           last_read_at?: string | null
@@ -748,6 +751,8 @@ export type Database = {
           photo_path: string | null
           photo_width: number | null
           place_id: string | null
+          route_id: string | null
+          route_snapshot: Json | null
           sender_id: string | null
         }
         ComputedFields: never
@@ -765,6 +770,8 @@ export type Database = {
           photo_path?: string | null
           photo_width?: number | null
           place_id?: string | null
+          route_id?: string | null
+          route_snapshot?: Json | null
           sender_id?: string | null
         }
         Update: {
@@ -781,6 +788,8 @@ export type Database = {
           photo_path?: string | null
           photo_width?: number | null
           place_id?: string | null
+          route_id?: string | null
+          route_snapshot?: Json | null
           sender_id?: string | null
         }
         Relationships: [
@@ -796,6 +805,13 @@ export type Database = {
             columns: ["place_id"]
             isOneToOne: false
             referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
             referencedColumns: ["id"]
           },
           {
@@ -1395,6 +1411,30 @@ export type Database = {
           },
           {
             foreignKeyName: "post_media_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      post_tags: {
+        Row: {
+          post_id: string
+          tag: string
+        }
+        ComputedFields: never
+        Insert: {
+          post_id: string
+          tag: string
+        }
+        Update: {
+          post_id?: string
+          tag?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_tags_post_id_fkey"
             columns: ["post_id"]
             isOneToOne: false
             referencedRelation: "posts"
@@ -2245,6 +2285,10 @@ export type Database = {
         Args: { p_id: string; p_points: Json }
         Returns: undefined
       }
+      archive_conversation: {
+        Args: { p_archive: boolean; p_conversation: string }
+        Returns: undefined
+      }
       area_alerts_for: {
         Args: {
           p_east?: number
@@ -2285,6 +2329,7 @@ export type Database = {
       conversation_detail: {
         Args: { p_conversation: string }
         Returns: {
+          archived: boolean
           can_send: boolean
           id: string
           is_request: boolean
@@ -2490,6 +2535,7 @@ export type Database = {
       my_conversations: {
         Args: Record<PropertyKey, never>
         Returns: {
+          archived: boolean
           id: string
           is_request: boolean
           last_body: string
@@ -2955,6 +3001,15 @@ export type Database = {
         }
         Returns: string
       }
+      send_route_message: {
+        Args: {
+          p_conversation?: string
+          p_id: string
+          p_route: string
+          p_to?: string
+        }
+        Returns: string
+      }
       set_my_name: {
         Args: { p_first: string; p_last: string }
         Returns: undefined
@@ -3033,6 +3088,27 @@ export type Database = {
           p_subcategory: string
         }
         Returns: string
+      }
+      tag_posts: {
+        Args: { p_before?: string; p_limit?: number; p_tag: string }
+        Returns: {
+          author_avatar: string
+          author_id: string
+          author_name: string
+          author_username: string
+          body: string
+          comment_count: number
+          created_at: string
+          edited_at: string
+          id: string
+          is_mine: boolean
+          like_count: number
+          liked_by_me: boolean
+          media: Json
+          reject_reason: string
+          status: string
+          title: string
+        }[]
       }
       toggle_comment_like: { Args: { p_comment: string }; Returns: boolean }
       toggle_post_like: { Args: { p_post: string }; Returns: boolean }

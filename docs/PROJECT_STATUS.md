@@ -1,6 +1,6 @@
 # Proje Durumu
 
-> Son güncelleme: 2026-12-01
+> Son güncelleme: 2026-12-03
 
 ## Mevcut aşama
 **Aşama 1 — Temel Altyapı: TAMAMLANDI (2026-12-01).** Cihazda (iPhone, Expo Go) proje sahibi tarafından test edildi.
@@ -604,3 +604,11 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Bildirimler: `verification_approved` / `verification_rejected` (hesap kategorisi, her zaman gelir) doğrulama ekranını açar; `admin_new_verification` yöneticilere. `push` fonksiyonu yeniden yayınlandı.
 - **Yapılan testler:** 13 pgTAP (bağlantı kuralları, gizli profil, eşik, başvuru tekrarı, moderatör onay/ret, yetkisiz erişim); paylaşılan bağlantı şeması (4 test, SQL listesiyle eşleşme dahil); push metin/yönlendirme testleri; pnpm check.
 - **Yapılmayan testler:** cihazda bağlantı ekleme/açma, rozet görünümü, başvuru akışı ve telefon bildirimi; moderatör onayı C4'teki web ekranı gelene kadar uçtan uca denenemez.
+
+### C3 — Topluluk ve mesajlar: kodlandı, cihaz testi bekliyor (migration 0041)
+- **Etiketler:** paylaşım metnindeki `#etiket` (2–40 karakter, Türkçe harfler; büyük/küçük harf tr-TR ile birleşir; paylaşım başına en çok 10). Paylaşım kartında ve ayrıntısında etikete dokununca "#etiket" ekranı (yalnızca görebildiğin yayımlanmış paylaşımlar, 20'şer). Sosyal sekmesindeki aramaya `#kamp` yazınca "#kamp etiketli paylaşımları gör" düğmesi. Yorumlardaki etiketler bağlantı değil. Kural uygulamada ve veritabanında aynı (ikisinde de aynı örneklerle test edildi).
+- **Rotayı mesajla gönderme:** Rota ekranı → üç nokta → "Mesajla gönder" → sohbet ya da takip edilen kişi seçilir. Mesajda rota kartı (ad, ulaşım, durak sayısı); dokununca gönderildiği andaki kopya açılır: harita, duraklar, mesafeler. Notlar, bütçe ve liste gönderilmez; alıcı rotaya erişim kazanmaz. Alıcı rotanın sahibi ya da üyesiyse "Rotanın güncel hâlini aç" düğmesi de çıkar. Mesaj silinirse kopya da silinir. **Not:** önceki planda "alıcının görme yetkisi varsa rota açılacak" yazıyordu; rotalar yalnızca sahip ve üyelere açık olduğu için bu çoğu alıcıda çalışmayan bir düğme olurdu, bu yüzden kopya gösterimi seçildi.
+- **Sohbet arşivi:** sohbet ekranı → üç nokta → "Sohbeti arşivle" (liste ekranına döner). Mesajlar listesinde "Arşiv (n)" bağlantısı; arşivdeki sohbet açılıp "Arşivden çıkar" ile geri alınır. Arşivden sonra herhangi bir taraftan yeni mesaj gelince sohbet kendiliğinden listeye döner. Yalnızca benim için; karşı taraf etkilenmez.
+- Gönderme ekranı yer ve rota için ortak bileşene taşındı (`ChatTargetList`); telefon bildiriminde rota mesajı "🗺️ Rota" (`push` yeniden yayınlandı).
+- **Yapılan testler:** 22 pgTAP (etiket kuralı, büyük/küçük harf, düzenlemede güncelleme, gizli profil, misafir engeli; rota kopyası, notların kopyalanmaması, alıcının rotanın kendisini görememesi, başkasının rotasını gönderememe, silinince kopyanın gitmesi; arşiv, karşı tarafın etkilenmemesi, yeni mesajla arşivden çıkma); tüm pgTAP 465 kontrol 0 hata; paylaşılan etiket testleri (6); mobil: rota mesaj kartı ve bahsetme + etiket ayrıştırma (3 yeni test); push metin testi; `pnpm check` (mobil 152 test). Canlıda: migration uygulandı, yeni fonksiyonlar misafire kapalı (401).
+- **Yapılmayan testler:** cihazda etikete dokunma ve etiket ekranı, rota gönderme ve kopyanın haritada açılması, arşivleme/geri alma ve yeni mesajla geri dönme (iki telefon), rota mesajının telefon bildirimi.

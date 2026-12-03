@@ -380,7 +380,8 @@
     "messageHidden": "Sana mesaj gönderdi",
     "messagePhoto": "📷 Fotoğraf",
     "messageLocation": "📍 Konum",
-    "deleted": "Mesaj silindi"
+    "deleted": "Mesaj silindi",
+    "messageRoute": "🗺️ Rota"
   },
   "report": {
     "action": "Şikâyet et",
@@ -482,7 +483,20 @@
     "sendPlaceConfirm": "\"{{place}}\" {{name}} kişisine gönderilsin mi?",
     "errors": {
       "waiting": "Mesaj isteğin henüz yanıtlanmadı."
-    }
+    },
+    "previewRoute": "🗺️ {{title}}",
+    "route": "Rota",
+    "routeStops": "{{count}} durak",
+    "openRoute": "Rotayı gör",
+    "archive": "Sohbeti arşivle",
+    "unarchive": "Arşivden çıkar",
+    "archivedList": "Arşiv ({{count}})",
+    "archivedTitle": "Arşivlenen sohbetler",
+    "archivedEmpty": "Arşivlenmiş sohbetin yok.",
+    "archivedNote": "Arşivdeki bir sohbete yeni mesaj gelince sohbet Mesajlar listesine geri döner.",
+    "sendRouteTitle": "Rotayı kime gönderelim?",
+    "sendRouteConfirm": "\"{{route}}\" rotası {{name}} kişisine gönderilsin mi?",
+    "sendRouteNote": "Karşı taraf rotanın gönderdiğin andaki kopyasını görür: ad, ulaşım, tarihler ve duraklar. Notlar, bütçe ve liste gönderilmez; rotayı düzenleyemez."
   },
   "notifications": {
     "title": "Bildirimler",
@@ -1267,7 +1281,8 @@
     "unlike": "Beğeniyi geri al",
     "reply": "Yanıtla",
     "replyingTo": "{{name}} kişisine yanıt",
-    "replyLabel": "Yanıtın"
+    "replyLabel": "Yanıtın",
+    "composeHint": "Birini anmak için @kullanıcıadı, konu eklemek için #etiket yaz."
   },
   "infoStrip": {
     "weatherA11y": "Hava durumu {{temp}} {{warn}}. Ayrıntılar",
@@ -1396,7 +1411,8 @@
       "title": "Rota bu arada değişti",
       "body": "Başka biri sen düzenlerken durakları kaydetti. Kendi hâlinle üzerine yazarsan onun değişiklikleri kaybolur. Vazgeçip rotayı yeniden açarak son hâlini görebilirsin.",
       "overwrite": "Yine de kaydet"
-    }
+    },
+    "sendInChat": "Mesajla gönder"
   },
   "journeys": {
     "startTitle": "Yolculuğa başla",
@@ -1674,5 +1690,21 @@
     "alreadyPending": "Zaten incelenen bir başvurun var.",
     "rejected": "Önceki başvurun kabul edilmedi. Yeniden başvurabilirsin.",
     "rejectedNote": "Önceki başvurun kabul edilmedi. Moderatör notu: {{note}}"
+  },
+  "sharedRoute": {
+    "title": "Gönderilen rota",
+    "note": "{{name}} bu rotayı {{date}} tarihinde gönderdi. Gönderildiği andaki kopyadır; sonradan yapılan değişiklikler burada görünmez.",
+    "noteMine": "Bu rotayı {{date}} tarihinde gönderdin. Gönderildiği andaki kopyadır.",
+    "openLive": "Rotanın güncel hâlini aç",
+    "gone": "Bu mesaj silinmiş ya da artık görüntülenemiyor."
+  },
+  "tags": {
+    "title": "#{{tag}}",
+    "empty": "Bu etiketle paylaşım yok",
+    "invalid": "Geçersiz etiket.",
+    "open": "#{{tag}} etiketli paylaşımları gör",
+    "loadMore": "Daha fazla",
+    "searchHint": "Etiketli paylaşımları bulmak için # ile başla.",
+    "emptyBody": "Görebildiğin paylaşımlarda bu etiket henüz kullanılmamış."
   }
 }

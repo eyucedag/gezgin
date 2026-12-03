@@ -275,6 +275,11 @@ Kısaltmalar: **PK** birincil anahtar · **FK** yabancı anahtar · **IX** indek
 - `content_reports` (target_kind user/post/comment/message, target_id, target_user_id, reason enum `content_report_reason`, details, snapshot, status, action, admin_note); doğrudan okunamaz. `profiles.restricted_until`, `profiles.suspended_at`.
 - RPC: `report_content`, `my_account_status`, `admin_content_reports`, `admin_resolve_report`, `admin_reinstate_user`. Tetikleyiciler `*_check_can_write` (P0403).
 
+### 3.17 Etiketler, rota mesajı, sohbet arşivi (migration 0041)
+- `post_tags` (post_id, tag; doğrudan okunamaz): gönderi metnindeki `#etiket`ler, `posts_sync_tags` tetikleyicisiyle eklemede ve düzenlemede güncellenir. Kural `private.hashtags_of` = `packages/shared/src/hashtags.ts` (2–40 karakter, Türkçe harfler, tr-TR küçük harf, en çok 10). RPC `tag_posts(tag, before, limit)`.
+- `messages.kind` + `route`; `route_id` (rota silinince boşalır), `route_snapshot` (başlık, ulaşım, tarihler, duraklar; not/bütçe/liste yok), `location_label` = rota adı. Mesaj silinince kopya da silinir (`messages_clear_route`). RPC `send_route_message` (sahip ya da üye gönderebilir).
+- `conversation_members.archived_at`; RPC `archive_conversation(id, bool)`. `my_conversations` / `conversation_detail` `archived` döndürür (arşivden sonra yeni mesaj gelince false).
+
 ## 4. Storage Bucket'ları
 
 | Bucket | Erişim | Limit | Not |

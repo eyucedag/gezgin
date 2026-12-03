@@ -129,6 +129,7 @@ export function Composer() {
       ) : null}
       <MentionInput
         label={tr(isBlog ? 'posts.blogBody' : 'posts.composeLabel')}
+        hint={tr('posts.composeHint')}
         placeholder={isBlog ? undefined : tr('posts.placeholder')}
         value={body}
         onChangeText={setBody}

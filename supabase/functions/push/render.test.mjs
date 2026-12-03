@@ -21,6 +21,7 @@ assert.deepEqual(renderMessage('Ayşe Y.', { kind: 'text', body: 'Yarın   yola\
 assert.equal(renderMessage('Ayşe Y.', { kind: 'text', body: 'gizli içerik', deleted_at: null }, false).body.includes('gizli'), false);
 assert.ok(renderMessage('Ayşe Y.', { kind: 'photo', body: '', deleted_at: null }, true).body.startsWith('📷'));
 assert.ok(renderMessage('Ayşe Y.', { kind: 'location', body: '', deleted_at: null }, true).body.startsWith('📍'));
+assert.ok(renderMessage('Ayşe Y.', { kind: 'route', body: '', deleted_at: null }, true).body.startsWith('🗺️'));
 assert.equal(truncate('a'.repeat(200)).length, 140);
 assert.equal(pathOf('message', { conversation_id: 'c1' }), '/chat/c1');
 assert.equal(pathOf('new_comment', {}), '/notifications');

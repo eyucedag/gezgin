@@ -157,6 +157,9 @@ function RootNavigator() {
           <Stack.Screen name="u/[username]" options={{ title: '' }} />
           <Stack.Screen name="people" options={{ title: '' }} />
           <Stack.Screen name="post/[id]" options={{ title: '' }} />
+          <Stack.Screen name="tag/[tag]" options={{ title: '' }} />
+          <Stack.Screen name="shared-route/[id]" options={{ title: tr('sharedRoute.title') }} />
+          <Stack.Screen name="chats-archived" options={{ title: tr('chat.archivedTitle') }} />
           <Stack.Screen name="post-edit" options={{ title: tr('posts.editTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="follow-requests" options={{ title: tr('profile.requests.title') }} />
           <Stack.Screen name="blocked" options={{ title: tr('profile.blockedTitle') }} />
@@ -168,6 +171,7 @@ function RootNavigator() {
           <Stack.Screen name="alert-edit" options={{ title: tr('alerts.editTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="emergency-point" options={{ title: tr('emergencyLayer.editTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="send-place" options={{ title: tr('chat.sendPlaceTitle'), presentation: 'modal', ...headerBack }} />
+          <Stack.Screen name="send-route" options={{ title: tr('chat.sendRouteTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="admin" options={{ headerShown: false }} />
         </Stack.Protected>
         <Stack.Protected guard={needsProfile} redirectTo={home}>

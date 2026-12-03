@@ -55,6 +55,7 @@ const detail = (over: Record<string, unknown> = {}) => ({
   waiting: false,
   can_send: true,
   other_read_at: null,
+  archived: false,
   ...over,
 });
 const msg = (id: string, sender: string, body: string, at: string, extra: Record<string, unknown> = {}) => ({
@@ -72,6 +73,8 @@ const msg = (id: string, sender: string, body: string, at: string, extra: Record
   lat: null,
   place_id: null,
   location_label: null,
+  route_id: null,
+  route_snapshot: null,
   ...extra,
 });
 
@@ -136,6 +139,28 @@ describe('chat screen', () => {
     expect(screen.getByLabelText('Fotoğrafı büyüt')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Yayla Evi, Haritada göster'));
     expect(router.navigate).toHaveBeenCalledWith('/');
+  });
+
+  it('renders a route message as a card that opens the sent copy', async () => {
+    const { router } = jest.requireMock<{ router: { push: jest.Mock } }>('expo-router');
+    router.push.mockClear();
+    mockState.detail = detail();
+    const snapshot = {
+      title: 'Likya Yolu',
+      mode: 'hiking',
+      starts_on: null,
+      ends_on: null,
+      stops: [
+        { name: 'Fethiye', stop_type: 'waypoint', lng: 29.1, lat: 36.6 },
+        { name: 'Kaş', stop_type: 'overnight', lng: 29.6, lat: 36.2 },
+      ],
+    };
+    mockState.messages = [msg('00000000-0000-4000-8000-000000000006', OTHER, '', '2026-12-02T10:00:00Z', { kind: 'route', route_snapshot: snapshot, location_label: 'Likya Yolu' })];
+    await render(<Chat />);
+    expect(screen.getByText('Likya Yolu')).toBeTruthy();
+    expect(screen.getByText('Doğa yürüyüşü · 2 durak')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Rotayı gör'));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/shared-route/[id]', params: { id: '00000000-0000-4000-8000-000000000006' } });
   });
 
   it('"Şu anki konumum" sends the current position', async () => {

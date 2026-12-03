@@ -37,7 +37,8 @@ function MessagesTabSigned() {
   if (list.isPending) return <LoadingState />;
   if (list.isError) return <ErrorState messageKey={errorKey(list.error)} onRetry={() => void list.refetch()} />;
   const requests = list.data.filter((c) => c.is_request);
-  const chats = list.data.filter((c) => !c.is_request);
+  const chats = list.data.filter((c) => !c.is_request && !c.archived);
+  const archivedCount = list.data.filter((c) => !c.is_request && c.archived).length;
 
   const header = (
     <View style={{ gap: t.spacing.sm, marginBottom: t.spacing.sm }}>
@@ -55,6 +56,9 @@ function MessagesTabSigned() {
       {following.isError ? <Text tone="danger">{tr(errorKey(following.error))}</Text> : null}
       {!searching && requests.length > 0 ? (
         <Button label={tr('chat.requests', { count: requests.length })} variant="secondary" fullWidth={false} onPress={() => router.push('/message-requests')} />
+      ) : null}
+      {!searching && archivedCount > 0 ? (
+        <Button label={tr('chat.archivedList', { count: archivedCount })} variant="ghost" fullWidth={false} onPress={() => router.push('/chats-archived')} />
       ) : null}
     </View>
   );

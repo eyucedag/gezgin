@@ -67,6 +67,7 @@ export default function RouteDetail() {
                     router.push('/route-edit');
                   },
                 },
+                { label: tr('routes.sendInChat'), run: () => router.push({ pathname: '/send-route', params: { routeId: r.id, name: r.title } }) },
                 ...(r.owner_id === me ? [{ label: tr('routes.delete'), destructive: true, run: confirmDelete }] : []),
               ]}
             />

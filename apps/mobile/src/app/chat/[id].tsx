@@ -21,7 +21,7 @@ import {
   useThread,
   type Message,
 } from '../../features/messages/api';
-import { LocationAttachment, PhotoAttachment } from '../../features/messages/Attachments';
+import { LocationAttachment, PhotoAttachment, RouteAttachment } from '../../features/messages/Attachments';
 import { useChatLocationPick } from '../../features/messages/pickStore';
 import { useOpenChat } from '../../features/push/push';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../../features/map/focusStore';
@@ -54,6 +54,8 @@ const pendingRow = (p: Pending, me: string | null, conversationId: string): Row 
   lat: p.kind === 'location' ? p.lat : null,
   place_id: null,
   location_label: null,
+  route_id: null,
+  route_snapshot: null,
   state: p.state,
   ...(p.kind === 'photo' ? { localUri: p.image.uri } : {}),
 });
@@ -221,6 +223,14 @@ function ChatView({
     const actions = [
       { label: tr('chat.viewProfile'), run: () => router.push({ pathname: '/u/[username]', params: { username: d.other_username } }) },
       {
+        label: tr(d.archived ? 'chat.unarchive' : 'chat.archive'),
+        run: () =>
+          act.mutate(
+            { kind: 'archive', conversationId: d.id, archive: !d.archived },
+            { onSuccess: () => (d.archived ? undefined : router.back()), onError: (e) => setError(errorKey(e)) },
+          ),
+      },
+      {
         label: tr('chat.clearChat'),
         destructive: true,
         run: () =>
@@ -236,7 +246,7 @@ function ChatView({
     ];
     if (Platform.OS === 'ios') {
       ActionSheetIOS.showActionSheetWithOptions(
-        { options: [...actions.map((a) => a.label), tr('common.cancel')], cancelButtonIndex: actions.length, destructiveButtonIndex: 1 },
+        { options: [...actions.map((a) => a.label), tr('common.cancel')], cancelButtonIndex: actions.length, destructiveButtonIndex: 2 },
         (i) => actions[i]?.run(),
       );
     } else {
@@ -349,6 +359,12 @@ function ChatView({
                         <PhotoAttachment uri={item.localUri ?? (item.photo_path ? (photoUrls.data?.[item.photo_path] ?? null) : null)} width={item.photo_width} height={item.photo_height} />
                       ) : item.kind === 'location' && item.lng !== null && item.lat !== null ? (
                         <LocationAttachment label={item.location_label} lng={item.lng} lat={item.lat} mine={mine} onOpen={() => showOnMap(item)} />
+                      ) : item.kind === 'route' && item.route_snapshot ? (
+                        <RouteAttachment
+                          snapshot={item.route_snapshot}
+                          mine={mine}
+                          onOpen={() => router.push({ pathname: '/shared-route/[id]', params: { id: item.id } })}
+                        />
                       ) : undefined
                     }
                   />

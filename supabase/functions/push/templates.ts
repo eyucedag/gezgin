@@ -42,6 +42,7 @@ export const TEMPLATES = {
     "messageHidden": "Sana mesaj gönderdi",
     "messagePhoto": "📷 Fotoğraf",
     "messageLocation": "📍 Konum",
-    "deleted": "Mesaj silindi"
+    "deleted": "Mesaj silindi",
+    "messageRoute": "🗺️ Rota"
   }
 } as const;

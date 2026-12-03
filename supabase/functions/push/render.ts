@@ -43,7 +43,7 @@ export function renderNotification(kind: string, data: Record<string, unknown>):
   return { title: TEMPLATES.push.title, body: interpolate(template, values) };
 }
 
-/** A chat message: sender as title; the text (or 📷 / 📍) unless the recipient hides previews. */
+/** A chat message: sender as title; the text (or 📷 / 📍 / 🗺️) unless the recipient hides previews. */
 export function renderMessage(
   sender: string,
   message: { kind: string; body: string; deleted_at: string | null },
@@ -53,6 +53,7 @@ export function renderMessage(
   if (message.deleted_at) return { title: sender, body: TEMPLATES.push.deleted };
   if (message.kind === 'photo') return { title: sender, body: message.body ? `${TEMPLATES.push.messagePhoto} ${truncate(message.body)}` : TEMPLATES.push.messagePhoto };
   if (message.kind === 'location') return { title: sender, body: TEMPLATES.push.messageLocation };
+  if (message.kind === 'route') return { title: sender, body: TEMPLATES.push.messageRoute };
   return { title: sender, body: truncate(message.body) };
 }
 

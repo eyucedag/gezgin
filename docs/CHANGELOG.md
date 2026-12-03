@@ -3,6 +3,7 @@
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler SemVer'e göre numaralandırılır.
 
 ## [Yayınlanmadı]
+- Paylaşımlarda `#etiket`: etikete dokununca o etiketli paylaşımlar listelenir; Sosyal aramasında `#` ile başlayınca etiket önerisi. Rotayı mesajla gönderme (alıcı gönderildiği andaki kopyayı haritada ve durak listesiyle görür). Sohbet arşivi (yeni mesaj gelince sohbet listeye döner) (migration 0041).
 - Profilde sosyal bağlantılar (en çok 5) ve "doğrulanmış gezgin" rozeti: etkinlik eşiği + moderatör onayı ile başvuru (migration 0040).
 - Bütçe kalemi düzenleme, rotada eşzamanlı düzenleme uyarısı, değerlendirmelerde sayfalama (migration 0039).
 - İnceleme düzeltmeleri: hesap silme (log kayıtlı kullanıcılar), imkan süzgecinin kapsamı, harita kart çakışması, geniş görünümde uyarılar, silmelerin anlık yansıması, konum paylaşımında son konum, uyarı uzatma, veri dışa aktarmada moderatör kimliği, acil nokta harfleri i18n'de (migration 0038).

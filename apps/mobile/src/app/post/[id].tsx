@@ -57,7 +57,11 @@ export default function PostDetail() {
       <Stack.Screen options={{ title: p.title ? tr('posts.blogBadge') : tr('posts.postTitle') }} />
       <PostHeader post={p} />
       {p.title ? <Text variant="title">{p.title}</Text> : null}
-      {p.body ? <MentionText selectable>{p.body}</MentionText> : null}
+      {p.body ? (
+        <MentionText selectable hashtags>
+          {p.body}
+        </MentionText>
+      ) : null}
       <PostPhotos post={p} />
       <LikeButton liked={p.liked_by_me} count={p.like_count} target={{ postId: p.id }} disabled={p.status !== 'published'} />
 
