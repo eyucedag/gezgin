@@ -30,7 +30,7 @@ Aşama 2 kodlandı (harita, yerler, öneriler + moderasyon, bildirimler, fotoğr
 - Her tabloda RLS açıktır. Durum, rol ve doğrulama alanları yalnızca RPC ile değişir.
 - `public.users` oluşturulmaz. `profiles.id = auth.users.id`.
 - Kategori renkleri ile arayüz renkleri ayrı token aileleridir (`docs/DESIGN_SYSTEM.md`).
-- "Gezgin Keşifleri" bir kategori değil, `places.origin = 'traveler'` filtresidir. Mükerrer kayıt oluşturulmaz.
+- "Gezgin Keşifleri" bir kategori değil, `places.origin = 'traveler'` kaynağıdır. Mükerrer kayıt oluşturulmaz. Haritadaki rozet ve ✨ filtresi proje sahibi kararıyla kaldırıldı (2026-12-03).
 - Su içilebilirliği yalnızca resmî kaynakla "içilebilir" gösterilir.
 - Kesin konum istemciye yalnızca yetkiliyse gönderilir. Yaklaşık konum sunucuda üretilir.
 - Türkçe büyük/küçük harf için `tr-TR` yerel ayarı kullanılır.

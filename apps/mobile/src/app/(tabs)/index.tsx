@@ -65,7 +65,7 @@ export default function MapTab() {
   const autoLocated = useRef(false);
   const isAdmin = useIsAdmin();
   const places = usePlacesInView(bbox);
-  const { categories, subcategories, travelerOnly, amenities } = usePlaceFilters();
+  const { categories, subcategories, amenities } = usePlaceFilters();
   const amenityData = usePlaceAmenitiesInView(bbox, amenities.length > 0 && !guest);
   const message = STATUS_MESSAGE[status];
 
@@ -75,11 +75,11 @@ export default function MapTab() {
   const visiblePlaces = useMemo(
     () =>
       applyAmenityFilter(
-        applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory, travelerOnly),
+        applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory),
         amenities,
         amenityData.data,
       ),
-    [places.data, categories, subcategories, travelerOnly, amenities, amenityData.data],
+    [places.data, categories, subcategories, amenities, amenityData.data],
   );
 
   useEffect(() => {
@@ -152,8 +152,8 @@ export default function MapTab() {
     mapRef.current?.reload();
   };
 
-  const nothingSelected = categories.length === 0 && !travelerOnly;
-  const filterEmpty = mapState === 'ready' && (categories.length > 0 || travelerOnly) && places.isSuccess && visiblePlaces.length === 0;
+  const nothingSelected = categories.length === 0;
+  const filterEmpty = mapState === 'ready' && categories.length > 0 && places.isSuccess && visiblePlaces.length === 0;
 
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.background }} onLayout={(e) => setAreaHeight(e.nativeEvent.layout.height)}>

@@ -19,11 +19,6 @@ describe('applyFilters', () => {
   it('shows nothing until a category is chosen', () => {
     expect(applyFilters(pts, [], [], catOf)).toHaveLength(0);
   });
-  it('traveler discoveries alone show all approved traveler places', () => {
-    const withTraveler = pts.map((p, i) => ({ ...p, t: i === 3 }));
-    expect(applyFilters(withTraveler, [], [], catOf, true).map((p) => p.id)).toEqual(['4']);
-    expect(applyFilters(withTraveler, ['accommodation'], [], catOf, true)).toEqual([]);
-  });
   it('keeps only selected categories', () => {
     expect(applyFilters(pts, ['accommodation', 'nature'], [], catOf).map((p) => p.id)).toEqual(['1', '2', '4']);
   });

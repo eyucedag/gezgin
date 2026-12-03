@@ -790,8 +790,6 @@
     "clear": "Filtreleri temizle",
     "category": "{{name}} kategorisini göster",
     "noResults": "Bu alanda seçili filtrelere uyan yer yok.",
-    "travelerDiscoveries": "Gezgin Keşifleri",
-    "travelerHint": "Yalnızca gezginlerin önerip yöneticilerin onayladığı yerleri göster",
     "chooseHint": "Yerleri görmek için sağdan bir kategori seç."
   },
   "place": {

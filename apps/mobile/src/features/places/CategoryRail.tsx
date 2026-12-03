@@ -1,11 +1,11 @@
 import { AMENITY_KEYS, activeCategories, subcategoriesOf } from '@gezgin/shared';
-import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Chip, cardShadow, floatShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
-import { TRAVELER_BADGE_COLOR, categoryColor } from '../map/markers';
+import { categoryColor } from '../map/markers';
 import { CatalogIcon } from './CatalogIcon';
 import { useIsGuest } from '../auth/authStore';
 import { AMENITY_ICON } from './amenities';
@@ -18,9 +18,9 @@ export function CategoryRail({ top }: { top: number }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const [open, setOpen] = useState(true);
-  const { categories, subcategories, travelerOnly, amenities, toggleAmenity, toggleCategory, toggleTravelerOnly, clear } = usePlaceFilters();
+  const { categories, subcategories, amenities, toggleAmenity, toggleCategory, clear } = usePlaceFilters();
   const guest = useIsGuest();
-  const hasFilter = categories.length > 0 || subcategories.length > 0 || travelerOnly || amenities.length > 0;
+  const hasFilter = categories.length > 0 || subcategories.length > 0 || amenities.length > 0;
   const showAmenities = !guest && categories.includes(AMENITY_CATEGORY);
 
   const shadow = floatShadow;
@@ -85,26 +85,6 @@ export function CategoryRail({ top }: { top: number }) {
               </Pressable>
             );
           })}
-          <Pressable
-            accessibilityRole="checkbox"
-            accessibilityLabel={tr('filters.travelerDiscoveries')}
-            accessibilityHint={tr('filters.travelerHint')}
-            accessibilityState={{ checked: travelerOnly }}
-            onPress={toggleTravelerOnly}
-            style={({ pressed }) => ({
-              width: RAIL_BUTTON,
-              height: RAIL_BUTTON,
-              borderRadius: t.radius.button,
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: travelerOnly ? TRAVELER_BADGE_COLOR : 'transparent',
-              borderTopWidth: 1,
-              borderTopColor: t.colors.border,
-              opacity: pressed ? 0.8 : 1,
-            })}
-          >
-            <Sparkles size={24} color={travelerOnly ? '#FFFFFF' : TRAVELER_BADGE_COLOR} />
-          </Pressable>
           {showAmenities
             ? AMENITY_KEYS.map((k) => {
                 const Icon = AMENITY_ICON[k];
