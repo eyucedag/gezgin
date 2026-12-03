@@ -3,6 +3,7 @@
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler SemVer'e göre numaralandırılır.
 
 ## [Yayınlanmadı]
+- Kaydedilen yerler profilden rotaya ya da süren yolculuğa eklenebiliyor.
 - Yer imkanları: konaklama yerlerine elektrik, su, tuvalet, duş vb. seçimi; kartta simgeler; haritada imkana göre süzme (migration 0036).
 - Rotayı birlikte planlama: sahip karşılıklı takipleştiklerini davet eder (bildirim + telefon bildirimi); kabul edenler durakları, listeyi, bütçeyi ve notları düzenler; silme ve davet yalnızca sahibin; üye ayrılabilir, sahip çıkarabilir. Rota sayfası açıkken diğerlerinin değişiklikleri anında gelir (Realtime). Rotalarım'da davet kartları ve "Ortak" etiketi (migration 0035, pgTAP 26) (2026-12-03).
 - Alt sekme çubuğu artık açılan sayfalarda da duruyor (proje sahibi kararı 2026-12-03): çubuk kök düzende bir kez çiziliyor (`features/app/AppTabBar.tsx`). Sohbet, giriş/kurulum, SOS ışığı ve alttan açılan pencerelerde gizli; klavye açıkken gizlenir. Sekmeye basınca o sekmenin ana ekranına dönülür.

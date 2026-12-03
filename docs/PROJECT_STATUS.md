@@ -551,3 +551,6 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 ### Yer imkanları — kodlandı (2026-12-03), cihaz testi bekliyor
 - 8 imkan (elektrik, su, tuvalet, duş, sıcak su, çamaşır makinesi, mutfak, karavan atık boşaltma) konaklama kategorisinde evet/hayır özelliği olarak katalogda (migration 0036). Yer eklemede "İmkanlar" çip satırı; kartta simge + ad. Düzeltme mevcut "hatalı bilgi" akışıyla.
 - Harita: Konaklama seçiliyken sağ sütunda imkan düğmeleri; seçilenlerin hepsi olan yerler kalır (`place_amenities_in_view`, yalnızca giriş yapmış kullanıcı). Haritanın kendi (OSM) konaklama simgeleri bu süzgeçten etkilenmez — imkan bilgisi yok.
+
+### Kaydedilen yerleri rotaya/yolculuğa ekleme — kodlandı (2026-12-03), cihaz testi bekliyor
+- Profil → Kaydettiklerim: her satırda "Rotaya ekle" (mevcut rota seçme ekranı: var olan rotaya ya da yeni rota) ve süren yolculuk varsa "Yolculuğa ekle" (yerel yolculuğa durak eklenir; geçilen durak sayısına katılır). Yeni sunucu değişikliği yok.

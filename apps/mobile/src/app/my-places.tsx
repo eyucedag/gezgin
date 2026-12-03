@@ -1,5 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Bookmark, CircleCheck } from 'lucide-react-native';
+import { Bookmark, CircleCheck, Navigation, Route } from 'lucide-react-native';
+import { Alert } from 'react-native';
+import { useJourneys } from '../features/journeys/store';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE, cardShadow } from '../components/ui';
@@ -18,6 +20,9 @@ export default function MyPlaces() {
   const kind: MyListKind = params.kind === 'visited' ? 'visited' : 'saved';
   const list = useMyPlaces(kind);
   const focus = useMapFocus((s) => s.focus);
+  const journey = useJourneys((s) => s.active);
+  const addJourneyStop = useJourneys((s) => s.addStop);
+  const journeyOn = !!journey && journey.status !== 'finished';
   const title = kind === 'saved' ? tr('myPlaces.saved') : tr('myPlaces.visited');
   const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium' });
 
@@ -68,6 +73,33 @@ export default function MyPlaces() {
               {tr(`subcategories.${item.subcategory}`)} · {fmt.format(new Date(item.at))}
             </Text>
           </View>
+          {kind === 'saved' ? (
+            <>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={tr('myPlaces.addToRoute')}
+                hitSlop={8}
+                onPress={() => router.push({ pathname: '/route-pick', params: { placeId: item.id, name: item.name, lng: String(item.lng), lat: String(item.lat) } })}
+                style={{ padding: t.spacing.xs }}
+              >
+                <Route size={22} color={t.colors.primary} />
+              </Pressable>
+              {journeyOn ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={tr('myPlaces.addToJourney')}
+                  hitSlop={8}
+                  onPress={() => {
+                    addJourneyStop({ lng: item.lng, lat: item.lat });
+                    Alert.alert(tr('myPlaces.addedToJourney', { name: item.name }));
+                  }}
+                  style={{ padding: t.spacing.xs }}
+                >
+                  <Navigation size={22} color={t.colors.primary} />
+                </Pressable>
+              ) : null}
+            </>
+          ) : null}
         </Pressable>
       )}
     />

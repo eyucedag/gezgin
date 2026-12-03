@@ -46,6 +46,8 @@ interface JourneyState {
   lastSyncError: string | null;
   load: () => Promise<void>;
   start: (opts: { routeId: string | null; routeTitle: string | null; stops: { lng: number; lat: number }[]; keepTrack: boolean }) => void;
+  /** Adds a stop to the running journey (e.g. a saved place). */
+  addStop: (stop: { lng: number; lat: number }) => void;
   addFix: (fix: Omit<TrackPoint, 'seq'>) => void;
   setStatus: (s: 'active' | 'paused') => void;
   finish: () => void;
@@ -155,6 +157,13 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
     set({ active: j });
     persist(get(), true);
     void get().sync();
+  },
+
+  addStop: (stop) => {
+    const j = get().active;
+    if (!j || j.status === 'finished') return;
+    set({ active: { ...j, stops: [...j.stops, stop] } });
+    persist(get(), true);
   },
 
   addFix: (fix) => {

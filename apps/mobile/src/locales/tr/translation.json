@@ -1044,7 +1044,10 @@
     "visited": "Gittiğim yerler",
     "savedEmpty": "Henüz kaydettiğin yer yok. Yer kartındaki \"Kaydet\" ile ekleyebilirsin.",
     "visitedEmpty": "Henüz \"Gittim\" olarak işaretlediğin yer yok.",
-    "openOnMap": "Haritada açar"
+    "openOnMap": "Haritada açar",
+    "addToRoute": "Rotaya ekle",
+    "addToJourney": "Süren yolculuğa durak olarak ekle",
+    "addedToJourney": "{{name}} yolculuğa durak olarak eklendi."
   },
   "osm": {
     "note": "OpenStreetMap verisi. Gezgin tarafından doğrulanmadı.",
