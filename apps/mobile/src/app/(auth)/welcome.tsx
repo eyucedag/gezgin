@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { Compass } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -10,6 +11,8 @@ export default function Welcome() {
   const { t: tr } = useTranslation();
   return (
     <Screen edges={['top', 'bottom']} center>
+      {/* No header band here, so the status bar follows the light / dark background. */}
+      <StatusBar style={t.scheme === 'dark' ? 'light' : 'dark'} />
       <View style={{ flex: 1, justifyContent: 'center', gap: t.spacing.md }}>
         <View
           style={{
