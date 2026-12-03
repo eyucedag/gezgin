@@ -9,6 +9,9 @@ import { formatDistance } from '../../features/places/geo';
 import { useDeleteRoute, useRoute } from '../../features/routes/api';
 import { Budget } from '../../features/routes/Budget';
 import { Checklist } from '../../features/routes/Checklist';
+import { RoutePeople } from '../../features/routes/RoutePeople';
+import { useRouteRealtime } from '../../features/routes/members';
+import { useAuthStore } from '../../features/auth/authStore';
 import { draftFromRoute, useRouteDraft } from '../../features/routes/draftStore';
 import { boundsOf, legDistances, toMapRoute, totalDistance } from '../../features/routes/routeGeo';
 import { errorKey } from '../../lib/errors';
@@ -20,6 +23,8 @@ export default function RouteDetail() {
   const { t: tr, i18n } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const route = useRoute(id);
+  const me = useAuthStore((s) => s.session?.user.id);
+  useRouteRealtime(id);
   const del = useDeleteRoute();
   const start = useRouteDraft((s) => s.start);
   const mapRef = useRef<MapViewHandle>(null);
@@ -62,7 +67,7 @@ export default function RouteDetail() {
                     router.push('/route-edit');
                   },
                 },
-                { label: tr('routes.delete'), destructive: true, run: confirmDelete },
+                ...(r.owner_id === me ? [{ label: tr('routes.delete'), destructive: true, run: confirmDelete }] : []),
               ]}
             />
           ),
@@ -117,6 +122,7 @@ export default function RouteDetail() {
           {tr('routes.straightLineNote')}
         </Text>
       </View>
+      <RoutePeople routeId={r.id} isOwner={r.owner_id === me} me={me} />
       <Budget routeId={r.id} people={r.people_count ?? null} stopNames={[...new Set(stops.map((s) => s.name))]} />
       <Checklist routeId={r.id} />
       <OfflineSection routeId={r.id} stops={stops} />

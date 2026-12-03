@@ -512,7 +512,9 @@
       "account_suspended": "Hesabın askıya alındı; paylaşım, yorum ve mesaj gönderemezsin. Not: {{feedback}}",
       "account_reinstated": "Hesabındaki kısıtlama kaldırıldı.",
       "mentioned": "@{{username}} seni etiketledi.",
-      "comment_reply": "@{{username}} yorumuna yanıt verdi."
+      "comment_reply": "@{{username}} yorumuna yanıt verdi.",
+      "route_invite": "@{{username}} seni \"{{name}}\" rotasını birlikte planlamaya davet etti.",
+      "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı."
     }
   },
   "settings": {
@@ -1297,6 +1299,30 @@
         "entry": "Giriş ücreti",
         "other": "Diğer"
       }
+    },
+    "people": {
+      "title": "Birlikte planlayanlar",
+      "roles": {
+        "owner": "Rota sahibi",
+        "accepted": "Düzenleyebilir",
+        "invited": "Davet edildi"
+      },
+      "invite": "Arkadaş davet et",
+      "inviteOne": "Davet et",
+      "inviteIntro": "Karşılıklı takipleştiğin kişileri davet edebilirsin. Kabul edenler durakları, listeyi, bütçeyi ve notları düzenleyebilir.",
+      "noMutualTitle": "Davet edebileceğin kimse yok",
+      "noMutualBody": "Yalnızca karşılıklı takipleştiğin kişiler davet edilebilir.",
+      "remove": "{{name}} kişisini rotadan çıkar",
+      "leave": "Rotadan ayrıl",
+      "leaveTitle": "Rotadan ayrılınsın mı?",
+      "leaveBody": "Rotayı artık göremez ve düzenleyemezsin.",
+      "ownerNote": "Rotayı yalnızca sen silebilir ve kişi davet edebilirsin.",
+      "memberNote": "Rotayı sahibi silebilir; sen durakları, listeyi, bütçeyi ve notları düzenleyebilirsin.",
+      "shared": "Ortak",
+      "invitesTitle": "Rota davetleri",
+      "inviteFrom": "{{name}} seni \"{{title}}\" rotasına davet etti",
+      "accept": "Katıl",
+      "decline": "Reddet"
     }
   },
   "journeys": {

@@ -1,0 +1,59 @@
+import { router } from 'expo-router';
+import { Users, X } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
+import { Alert, Pressable, View } from 'react-native';
+import { Avatar, Button, InlineMessage, SectionTitle, Text } from '../../components/ui';
+import { errorKey } from '../../lib/errors';
+import { useTheme } from '../../theme';
+import { avatarPublicUrl } from '../profile/api';
+import { useRouteMemberActions, useRoutePeople } from './members';
+
+/** Who plans this route: owner, members and pending invites. The owner invites / removes; a member can leave. */
+export function RoutePeople({ routeId, isOwner, me }: { routeId: string; isOwner: boolean; me: string | undefined }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const people = useRoutePeople(routeId);
+  const { remove } = useRouteMemberActions(routeId);
+  const list = people.data ?? [];
+  const leave = () =>
+    Alert.alert(tr('routes.people.leaveTitle'), tr('routes.people.leaveBody'), [
+      { text: tr('common.cancel'), style: 'cancel' },
+      { text: tr('routes.people.leave'), style: 'destructive', onPress: () => me && remove.mutate(me, { onSuccess: () => router.back() }) },
+    ]);
+  return (
+    <View style={{ gap: t.spacing.xs }}>
+      <SectionTitle icon={Users} title={tr('routes.people.title')} tint={1} />
+      {list.map((p) => (
+        <View key={p.user_id} style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 44 }}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push({ pathname: '/u/[username]', params: { username: p.username } })}
+            style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}
+          >
+            <Avatar uri={avatarPublicUrl(p.avatar_path)} name={p.display_name} size={32} />
+            <View style={{ flex: 1 }}>
+              <Text numberOfLines={1}>{p.display_name}</Text>
+              <Text variant="caption" tone="secondary">
+                {tr(`routes.people.roles.${p.role}`)}
+              </Text>
+            </View>
+          </Pressable>
+          {isOwner && p.role !== 'owner' ? (
+            <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.people.remove', { name: p.display_name })} onPress={() => remove.mutate(p.user_id)} hitSlop={8} style={{ padding: 6 }}>
+              <X size={18} color={t.colors.textSecondary} />
+            </Pressable>
+          ) : null}
+        </View>
+      ))}
+      {isOwner ? (
+        <Button label={tr('routes.people.invite')} variant="secondary" onPress={() => router.push({ pathname: '/route-invite', params: { id: routeId } })} />
+      ) : (
+        <Button label={tr('routes.people.leave')} variant="ghost" onPress={leave} />
+      )}
+      <Text variant="caption" tone="secondary">
+        {tr(isOwner ? 'routes.people.ownerNote' : 'routes.people.memberNote')}
+      </Text>
+      {people.error || remove.error ? <InlineMessage tone="danger" text={tr(errorKey(people.error ?? remove.error))} /> : null}
+    </View>
+  );
+}

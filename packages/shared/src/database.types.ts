@@ -1730,6 +1730,46 @@ export type Database = {
           },
         ]
       }
+      route_members: {
+        Row: {
+          accepted_at: string | null
+          invited_at: string
+          route_id: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          invited_at?: string
+          route_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          accepted_at?: string | null
+          invited_at?: string
+          route_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "route_members_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "route_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       route_stops: {
         Row: {
           id: string
@@ -2265,6 +2305,10 @@ export type Database = {
         }[]
       }
       import_emergency_points: { Args: { p_rows: Json }; Returns: number }
+      invite_to_route: {
+        Args: { p_route: string; p_user: string }
+        Returns: undefined
+      }
       is_username_available: { Args: { candidate: string }; Returns: boolean }
       mark_conversation_read: {
         Args: { p_conversation: string }
@@ -2390,6 +2434,16 @@ export type Database = {
         }[]
       }
       my_push_status: { Args: Record<PropertyKey, never>; Returns: boolean }
+      my_route_invites: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          invited_at: string
+          owner_name: string
+          owner_username: string
+          route_id: string
+          title: string
+        }[]
+      }
       nearby_places: {
         Args: {
           p_categories?: string[]
@@ -2596,6 +2650,10 @@ export type Database = {
         Args: { p_platform: string; p_token: string }
         Returns: undefined
       }
+      remove_route_member: {
+        Args: { p_route: string; p_user: string }
+        Returns: undefined
+      }
       report_content: {
         Args: {
           p_details?: string
@@ -2619,6 +2677,10 @@ export type Database = {
       }
       respond_message_request: {
         Args: { p_accept: boolean; p_conversation: string }
+        Returns: undefined
+      }
+      respond_route_invite: {
+        Args: { p_accept: boolean; p_route: string }
         Returns: undefined
       }
       resubmit_place: {
@@ -2646,6 +2708,16 @@ export type Database = {
           target_user: string
         }
         Returns: undefined
+      }
+      route_people: {
+        Args: { p_route: string }
+        Returns: {
+          avatar_path: string
+          display_name: string
+          role: string
+          user_id: string
+          username: string
+        }[]
       }
       save_route: {
         Args: {
@@ -2902,6 +2974,8 @@ export type Database = {
         | "account_restricted"
         | "account_suspended"
         | "account_reinstated"
+        | "route_invite"
+        | "route_invite_accepted"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
@@ -3136,6 +3210,8 @@ export const Constants = {
         "account_restricted",
         "account_suspended",
         "account_reinstated",
+        "route_invite",
+        "route_invite_accepted",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

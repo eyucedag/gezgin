@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, cardShadow, READABLE, Hero } from '../../components/ui';
 import { useMyRoutes } from '../../features/routes/api';
+import { RouteInvites } from '../../features/routes/RouteInvites';
+import { useAuthStore } from '../../features/auth/authStore';
 import { useJourneys } from '../../features/journeys/store';
 import { emptyDraft, useRouteDraft } from '../../features/routes/draftStore';
 import { totalDistance } from '../../features/routes/routeGeo';
@@ -25,6 +27,7 @@ function RoutesTabSigned() {
   const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const routes = useMyRoutes();
+  const me = useAuthStore((s) => s.session?.user.id);
   const start = useRouteDraft((s) => s.start);
   const active = useJourneys((s) => s.active);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
@@ -56,6 +59,7 @@ function RoutesTabSigned() {
                 </Text>
               </Pressable>
             ) : null}
+            <RouteInvites />
             <Button label={tr('routes.new')} onPress={newRoute} />
             {!active ? <Button label={tr('journeys.startFree')} variant="secondary" onPress={() => router.push('/journey-start')} /> : null}
             <Button label={tr('journeys.historyTitle')} variant="secondary" onPress={() => router.push('/journeys')} />
@@ -76,7 +80,7 @@ function RoutesTabSigned() {
             <Text variant="bodyStrong">{item.title}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
               <Text variant="caption" tone="secondary">
-                {[tr(`routes.modes.${item.mode}`), tr('routes.stopCount', { count: item.route_stops.length }), item.route_stops.length > 1 ? formatDistance(totalDistance(item.route_stops), locale) : null]
+                {[item.owner_id !== me ? tr('routes.people.shared') : null, tr(`routes.modes.${item.mode}`), tr('routes.stopCount', { count: item.route_stops.length }), item.route_stops.length > 1 ? formatDistance(totalDistance(item.route_stops), locale) : null]
                   .filter(Boolean)
                   .join(' · ')}
               </Text>

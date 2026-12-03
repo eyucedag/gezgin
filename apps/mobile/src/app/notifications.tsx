@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { AtSign, Bell, Camera, MapPin, MapPinned, MessageCircle, MessageSquare, ShieldAlert, ShieldCheck, UserPlus, type LucideIcon } from 'lucide-react-native';
+import { AtSign, Bell, Camera, MapPin, MapPinned, MessageCircle, MessageSquare, ShieldAlert, ShieldCheck, UserPlus, Users, type LucideIcon } from 'lucide-react-native';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
@@ -38,6 +38,10 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
       return '/follow-requests';
     case 'message_request':
       return '/message-requests';
+    case 'route_invite':
+      return '/routes';
+    case 'route_invite_accepted':
+      return p.routeId ? { pathname: '/route/[id]', params: { id: p.routeId } } : '/routes';
     case 'admin_new_content_report':
       return '/admin/content-reports';
     case 'admin_new_feedback':
@@ -133,7 +137,9 @@ function KindIcon({ type }: { type: string }) {
           ? [AtSign, 2]
           : type.includes('comment')
             ? [MessageSquare, 2]
-            : type === 'location_shared'
+            : type.startsWith('route_')
+                ? [Users, 1]
+                : type === 'location_shared'
               ? [MapPinned, 3]
               : type.startsWith('photo') || type.startsWith('video')
                 ? [Camera, 3]

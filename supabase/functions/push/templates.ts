@@ -25,7 +25,9 @@ export const TEMPLATES = {
     "account_suspended": "Hesabın askıya alındı; paylaşım, yorum ve mesaj gönderemezsin. Not: {{feedback}}",
     "account_reinstated": "Hesabındaki kısıtlama kaldırıldı.",
     "mentioned": "@{{username}} seni etiketledi.",
-    "comment_reply": "@{{username}} yorumuna yanıt verdi."
+    "comment_reply": "@{{username}} yorumuna yanıt verdi.",
+    "route_invite": "@{{username}} seni \"{{name}}\" rotasını birlikte planlamaya davet etti.",
+    "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı."
   },
   "feedbackKinds": {
     "bug": "Uygulama hatası",

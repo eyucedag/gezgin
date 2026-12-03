@@ -65,5 +65,7 @@ export function truncate(s: string, max = 140): string {
 export function pathOf(kind: string, data: Record<string, unknown>): string {
   if (kind === 'message') return `/chat/${str(data.conversation_id)}`;
   if (kind === 'message_request') return '/message-requests';
+  if (kind === 'route_invite') return '/routes';
+  if (kind === 'route_invite_accepted') return `/route/${str(data.route_id)}`;
   return '/notifications';
 }

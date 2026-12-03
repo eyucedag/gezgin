@@ -544,3 +544,6 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 
 ### Sabit alt sekme çubuğu — kodlandı (2026-12-03), cihaz testi bekliyor
 - Her sekmeye ayrı yığın yerine tek kök yığın + ortak çubuk seçildi (daha az yapı değişikliği). Sekmeye basınca kök yığın tabs ekranına döner; sekme başına geçmiş tutulmaz.
+
+### Rotayı birlikte planlama — kodlandı (2026-12-03), cihaz testi bekliyor
+- `route_members`, `invite_to_route` / `respond_route_invite` / `remove_route_member` / `route_people` / `my_route_invites`; `private.can_edit_route` sahip + kabul eden üyeler; save_route ve add_route_stop üyelere açıldı. Realtime: routes, route_stops, route_checklist_items, route_budget_items. Aynı anda iki kişi durak düzenlerse son kaydeden kazanır (uyarı yok).
