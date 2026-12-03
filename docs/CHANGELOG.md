@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti — yer kartında İmkanlar ayrı kart (proje sahibi isteği)
+- İmkanlar (elektrik, su, tuvalet…) artık başlıklı ayrı bir kartta, simgeli kutucuklar halinde; düğme ve bilgi satırlarıyla karışmıyor. Pratik bilgilerin (açık/kapanmış düğmeleri) üstüne taşındı.
+
 ### Eklendi — 6: pratik bilgiler ve "bugün buradaydım" (proje sahibi kararı)
 - Migration 0045: yerlere açılış saatleri, sezon ayları, ücret türü (ücretsiz/ücretli/bağış) ve ücret notu. Yalnızca yönetici girer (`admin_set_place_info`, denetim kaydına yazılır): uygulamada yer kartından, web yönetimde Yerler sayfasından.
 - Kullanıcılar yer kartında "Bugün buradaydım: Açıktı / Kapanmış" der (kişi başına günde bir yanıt, değiştirilebilir; `confirm_place_status`, günde 50 sınırı). Kart son "açık" onayını ve son 30 günün "kapanmış" sayısını gösterir. Misafir yalnızca özeti görür.

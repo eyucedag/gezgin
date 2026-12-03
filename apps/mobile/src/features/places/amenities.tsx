@@ -1,8 +1,8 @@
 import { AMENITY_KEYS, type AmenityKey } from '@gezgin/shared';
-import { CookingPot, Container, Droplet, PlugZap, ShowerHead, ThermometerSun, Toilet, WashingMachine, type LucideIcon } from 'lucide-react-native';
+import { CookingPot, Container, ListChecks, Droplet, PlugZap, ShowerHead, ThermometerSun, Toilet, WashingMachine, type LucideIcon } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Text } from '../../components/ui';
+import { SectionCard, Text } from '../../components/ui';
 import { useTheme } from '../../theme';
 
 export const AMENITY_ICON: Record<AmenityKey, LucideIcon> = {
@@ -24,29 +24,28 @@ export function amenitiesOf(attributes: Record<string, string | boolean>): Ameni
 }
 
 /** Icon + label chips for a place card. */
+/** Facilities as a card of icon tiles, so they never read like the buttons or info rows around them. */
 export function AmenityList({ keys }: { keys: readonly AmenityKey[] }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   if (keys.length === 0) return null;
   return (
-    <View style={{ gap: t.spacing.xs }}>
-      <Text variant="heading">{tr('amenities.title')}</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
+    <SectionCard icon={ListChecks} title={tr('amenities.title')} tint={1}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: t.spacing.sm }}>
         {keys.map((k) => {
           const Icon = AMENITY_ICON[k];
           return (
-            <View
-              key={k}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: t.spacing.sm, paddingVertical: 6, borderRadius: t.radius.chip, backgroundColor: t.colors.primarySoft }}
-            >
-              <Icon size={16} color={t.colors.primary} />
-              <Text variant="label" style={{ color: t.colors.primary }}>
+            <View key={k} accessible accessibilityLabel={tr(`attributes.${k}.label`)} style={{ width: '25%', alignItems: 'center', gap: t.spacing.xxs, paddingHorizontal: 2 }}>
+              <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: t.colors.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
+                <Icon size={20} color={t.colors.primary} />
+              </View>
+              <Text variant="caption" align="center" numberOfLines={2}>
                 {tr(`attributes.${k}.label`)}
               </Text>
             </View>
           );
         })}
       </View>
-    </View>
+    </SectionCard>
   );
 }

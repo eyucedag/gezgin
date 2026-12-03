@@ -252,9 +252,9 @@ function PlaceBody({
 
       <Text tone={place.description ? 'primary' : 'secondary'}>{place.description || tr('place.noDescription')}</Text>
 
-      <PlaceInfo place={place} guest={guest} isAdmin={isAdmin} />
-
       <AmenityList keys={amenities} />
+
+      <PlaceInfo place={place} guest={guest} isAdmin={isAdmin} />
 
       {attrs.length > 0 ? (
         <View style={{ gap: t.spacing.xs }}>
