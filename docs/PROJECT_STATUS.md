@@ -565,3 +565,18 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 - **Yapılan testler:** 9 pgTAP (dışa aktarma içeriği ve yalnızca kendi verisi, misafir engeli, temizlik fonksiyonlarının kullanıcıya kapalı olması, yalnızca eski + bağsız fotoğrafın seçilmesi); depolama listeleme/silme birim testi (`node --experimental-strip-types supabase/functions/delete-account/storage.test.mjs`); canlıda: cron görevi kayıtlı, görev elle tetiklendi → 200 `{"removed":0}`, yanlış anahtarla 403, oturumsuz hesap silme 401; pnpm check.
 - **Yapılmayan testler:** Gerçek bir hesabın silinmesi (test kullanıcısı oluşturulmadı; ilk deneme proje sahibinin ayrı bir deneme hesabıyla yapılmalı), silme sonrası karşı tarafta mesajların görünümü, telefonda JSON dosyasının açılıp paylaşılması (Expo Go).
 - **Resmî hava uyarıları:** Supabase sunucusundan geçici fonksiyonla denendi ve fonksiyon silindi. MeteoAlarm'da Türkiye beslemesi yok (404), MGM "Not allowed by MGM" ile reddediyor. Şimdilik yalnızca moderatör duyuruları.
+
+### Kod incelemesi düzeltmeleri (2026-12-03) — migration 0038
+Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 10 sorunun hepsi düzeltildi:
+1. Hesap silme: `moderation_logs` değiştirilemez olduğu için kullanıcı adını değiştirmiş, yer yeniden göndermiş ya da moderatör olan kullanıcılar silinemiyordu. Artık yalnızca "işlemi yapanı boşaltma" güncellemesine izin var; başka her değişiklik reddediliyor. `delete-account` önce siliyor sonra dosyaları kaldırıyor (önce hesap, sonra dosyalar); hesap silinemezse hiçbir şey silinmemiş oluyor.
+2. İmkan süzgeci yalnızca konaklama yerlerine uygulanıyor; Konaklama kapatılınca seçilen imkanlar temizleniyor.
+3. Haritada aynı anda tek kart (yer, OSM yeri, arkadaş, acil nokta).
+4. Bölge uyarıları çok geniş harita görünümünde de bulunuyor (geometri ile kesişim).
+5. Rota listesi/bütçe kalemi silinince diğer kişilere anlık yansıyor (silme rota kaydını dokunuyor, uygulama hepsini yeniliyor).
+6. Konum paylaşımı: çok kısa sürede gelen son hareket bekletilip gönderiliyor; durmadan önceki konum kaybolmuyor.
+7. Eski bir uyarı düzenlenince yeniden başlıyor (31 gün sınırına takılmıyor).
+8. Veri indirme dosyasında moderatör kimliği yok.
+9. Telefon bildirim kaydı yalnızca hesap gerçekten silinince kaldırılıyor.
+10. Acil nokta harfleri translation.json'dan geliyor.
+- **Yapılan testler:** 8 yeni pgTAP (log satırı olan kullanıcının silinebilmesi, logların başka türlü değiştirilememesi, eski uyarının 31 güne uzatılması, dünya/bölge/uzak görünümde uyarı), 2 yeni mobil test (imkan süzgecinin diğer kategorilere dokunmaması, Konaklama kapanınca temizlenmesi), tüm pgTAP ve `pnpm check`. Canlıda: actor_id boşaltan güncelleme geri alınan bir işlemle denendi ve geçti.
+- **Yapılmayan testler:** Gerçek hesap silme (deneme hesabıyla yapılmalı), konum paylaşımında bekletilen konumun gönderilmesi (cihazda hareketle), iki telefonda silmenin anlık yansıması, kart geçişleri.

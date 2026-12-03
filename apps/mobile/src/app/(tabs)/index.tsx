@@ -101,7 +101,10 @@ export default function MapTab() {
   const [zoom, setZoom] = useState(0);
   const isMod = useIsModerator();
   const emergencyQuery = useEmergencyPoints(bbox, emergencyOn && zoom >= EMERGENCY_MIN_ZOOM);
-  const emergencyPoints = useMemo(() => (emergencyOn && zoom >= EMERGENCY_MIN_ZOOM ? (emergencyQuery.data ?? []) : []), [emergencyOn, zoom, emergencyQuery.data]);
+  const emergencyPoints = useMemo(
+    () => (emergencyOn && zoom >= EMERGENCY_MIN_ZOOM ? (emergencyQuery.data ?? []).map((p) => ({ ...p, letter: tr(`emergencyLayer.letter.${p.kind}`) })) : []),
+    [emergencyOn, zoom, emergencyQuery.data, tr],
+  );
   // Alerts for my position and the visible map area (banner opens the list).
   const areaAlerts = useAreaAlerts(location, bbox);
   const alertList = areaAlerts.data ?? [];
@@ -181,6 +184,8 @@ export default function MapTab() {
         onCameraChange={onCameraChange}
         onPlacePress={(id) => {
           setOsmPoi(null);
+          setFriend(null);
+          setEmergencyId(null);
           // Guests see the icons only; tapping one asks to sign in.
           if (guest) setGuestHint(true);
           else setSelectedPlace(id);
@@ -197,10 +202,13 @@ export default function MapTab() {
         onFriendPress={(username) => {
           setSelectedPlace(null);
           setOsmPoi(null);
+          setEmergencyId(null);
           setFriend(friends.find((f) => f.username === username) ?? null);
         }}
         onOsmPress={(poi) => {
           setSelectedPlace(null);
+          setFriend(null);
+          setEmergencyId(null);
           setOsmPoi(poi);
         }}
         onLongPress={onLongPress}
@@ -430,8 +438,8 @@ export default function MapTab() {
 
       {mapState === 'ready' ? <MapInfoStrip active={isFocused} /> : null}
 
-      {emergencyPoint && !selectedPlace && !picking ? <EmergencyPointCard point={emergencyPoint} onClose={() => setEmergencyId(null)} /> : null}
-      {friend && !selectedPlace && !osmPoi && !picking ? (
+      {emergencyPoint && !selectedPlace && !osmPoi && !friend && !picking ? <EmergencyPointCard point={emergencyPoint} onClose={() => setEmergencyId(null)} /> : null}
+      {friend && !selectedPlace && !osmPoi && !emergencyPoint && !picking ? (
         <View
           style={{
             position: 'absolute',

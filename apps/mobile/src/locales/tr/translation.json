@@ -1536,6 +1536,15 @@
       "gendarmerie": "Jandarma",
       "fire_station": "İtfaiye",
       "afad": "AFAD"
+    },
+    "letter": {
+      "hospital": "H",
+      "health_center": "S",
+      "pharmacy": "E",
+      "police": "P",
+      "gendarmerie": "J",
+      "fire_station": "İ",
+      "afad": "A"
     }
   },
   "alerts": {

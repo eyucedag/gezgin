@@ -116,14 +116,37 @@ export function useLocationSharer(enabled: boolean) {
     let last: { lng: number; lat: number; at: number } | null = null;
     let sub: Location.LocationSubscription | null = null;
     let cancelled = false;
+    // A move that came too soon after the last send is kept and sent when the gap is over, so the final
+    // position before stopping is never lost.
+    let pending: Location.LocationObject['coords'] | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const send = (coords: Location.LocationObject['coords']) => {
+      last = { lng: coords.longitude, lat: coords.latitude, at: Date.now() };
+      void sendPosition(coords).catch(() => {
+        last = null;
+      });
+    };
+    const flush = () => {
+      timer = null;
+      if (cancelled || !pending || AppState.currentState !== 'active') return;
+      const p = pending;
+      pending = null;
+      send(p);
+    };
     const onPos = (pos: Location.LocationObject) => {
       if (AppState.currentState !== 'active') return;
       const next = { lng: pos.coords.longitude, lat: pos.coords.latitude, at: Date.now() };
-      if (!shouldSend(last, next)) return;
-      last = next;
-      void sendPosition(pos.coords).catch(() => {
-        last = null;
-      });
+      if (shouldSend(last, next)) {
+        pending = null;
+        if (timer) clearTimeout(timer);
+        timer = null;
+        send(pos.coords);
+        return;
+      }
+      if (last && distanceM(last, next) >= SHARE_MIN_MOVE_M) {
+        pending = pos.coords;
+        if (!timer) timer = setTimeout(flush, Math.max(0, last.at + SHARE_MIN_GAP_MS - next.at));
+      }
     };
     void (async () => {
       const perm = await Location.getForegroundPermissionsAsync();
@@ -137,6 +160,7 @@ export function useLocationSharer(enabled: boolean) {
     })().catch(() => undefined);
     return () => {
       cancelled = true;
+      if (timer) clearTimeout(timer);
       sub?.remove();
     };
   }, [sharing]);

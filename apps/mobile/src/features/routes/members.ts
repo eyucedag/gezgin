@@ -72,9 +72,15 @@ export function useRouteRealtime(routeId: string) {
   useEffect(() => {
     const sb = requireSupabase();
     const refresh = (key: readonly unknown[]) => () => void qc.invalidateQueries({ queryKey: key });
+    // Realtime cannot filter DELETE events; the delete RPCs touch the route, so a route change refreshes everything.
+    const refreshAll = () => {
+      refresh(routeKeys.all)();
+      refresh(['route-checklist', routeId])();
+      refresh(['route-budget', routeId])();
+    };
     const channel = sb
       .channel(`route:${routeId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'routes', filter: `id=eq.${routeId}` }, refresh(routeKeys.all))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'routes', filter: `id=eq.${routeId}` }, refreshAll)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'route_stops', filter: `route_id=eq.${routeId}` }, refresh(routeKeys.all))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'route_checklist_items', filter: `route_id=eq.${routeId}` }, refresh(['route-checklist', routeId]))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'route_budget_items', filter: `route_id=eq.${routeId}` }, refresh(['route-budget', routeId]))

@@ -1,4 +1,4 @@
-import { applyAmenityFilter } from '../filterStore';
+import { applyAmenityFilter, usePlaceFilters } from '../filterStore';
 
 const pts = [
   { id: 'a', lng: 0, lat: 0, c: 'accommodation', s: 'campsite', t: false },
@@ -18,5 +18,22 @@ describe('applyAmenityFilter', () => {
   it('is a no-op without a selection or while loading', () => {
     expect(applyAmenityFilter(pts, [], data)).toHaveLength(3);
     expect(applyAmenityFilter(pts, ['amenity_water'], undefined)).toHaveLength(3);
+  });
+});
+
+describe('amenity filter scope', () => {
+  it('leaves other categories alone', () => {
+    const mixed = [...pts, { id: 'n', lng: 0, lat: 0, c: 'nature', s: 'waterfall', t: false }];
+    expect(applyAmenityFilter(mixed, ['amenity_toilet'], data).map((p) => p.id)).toEqual(['a', 'n']);
+  });
+  it('clears amenity choices when accommodation is turned off', () => {
+    const s = usePlaceFilters.getState();
+    s.clear();
+    s.toggleCategory('accommodation');
+    s.toggleAmenity('amenity_water');
+    usePlaceFilters.getState().toggleCategory('nature');
+    expect(usePlaceFilters.getState().amenities).toEqual(['amenity_water']);
+    usePlaceFilters.getState().toggleCategory('accommodation');
+    expect(usePlaceFilters.getState().amenities).toEqual([]);
   });
 });

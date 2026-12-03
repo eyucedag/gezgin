@@ -30,11 +30,11 @@ export function useDeleteAccount() {
   return useMutation({
     mutationFn: async () => {
       const sb = requireSupabase();
-      await unregisterThisDevice().catch(() => undefined);
       const { data, error } = await sb.functions.invoke('delete-account', { body: { confirm: 'DELETE' } });
       if (error) throw error;
       if (!(data as { deleted?: boolean } | null)?.deleted) throw new Error('delete_failed');
-      // The Auth user is gone: only the local session remains to clear.
+      // The Auth user is gone (its push tokens with it): only local state remains to clear.
+      await unregisterThisDevice().catch(() => undefined);
       await sb.auth.signOut({ scope: 'local' });
     },
   });

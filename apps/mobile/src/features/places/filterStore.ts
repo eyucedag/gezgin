@@ -1,4 +1,7 @@
 import { create } from 'zustand';
+
+/** The only category whose places carry amenities. */
+export const AMENITY_CATEGORY = 'accommodation';
 import type { MapPlacePoint } from '../map/bridge';
 
 interface FilterState {
@@ -26,7 +29,9 @@ export const usePlaceFilters = create<FilterState>()((set) => ({
   toggleCategory: (slug) =>
     set((s) => {
       const on = s.categories.includes(slug);
-      return { categories: on ? s.categories.filter((c) => c !== slug) : [...s.categories, slug] };
+      // Amenity choices belong to accommodation: turning it off clears them.
+      const amenities = on && slug === AMENITY_CATEGORY ? [] : s.amenities;
+      return { categories: on ? s.categories.filter((c) => c !== slug) : [...s.categories, slug], amenities };
     }),
   toggleSubcategory: (slug) =>
     set((s) => ({
@@ -67,7 +72,10 @@ function filterByCategory(
   });
 }
 
-/** Keeps only places that have every selected amenity; while amenity data is loading, nothing is dropped. */
+/**
+ * Accommodation places are kept only if they have every selected amenity; other categories are not affected.
+ * While amenity data is loading, nothing is dropped.
+ */
 export function applyAmenityFilter(
   points: readonly MapPlacePoint[],
   amenities: readonly string[],
@@ -75,6 +83,7 @@ export function applyAmenityFilter(
 ): MapPlacePoint[] {
   if (amenities.length === 0 || !byPlace) return [...points];
   return points.filter((p) => {
+    if (p.c !== AMENITY_CATEGORY) return true;
     const has = byPlace.get(p.id);
     return !!has && amenities.every((a) => has.includes(a));
   });

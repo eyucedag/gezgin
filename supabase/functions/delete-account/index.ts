@@ -1,6 +1,6 @@
 // Gezgin — `delete-account` Edge Function. The signed-in user deletes their own account from the app
-// (Settings → Delete account). Order: files in every bucket under `<user id>/`, the user's place-photo rows,
-// then the Auth user (tables cascade or set null). Uses the service role key, which never leaves the server.
+// (Settings → Delete account). Order: list the user's files and place-photo rows, delete the Auth user
+// (tables cascade or set null), then remove the files and rows. Uses the service role key, which never leaves the server.
 // Deploy: bash supabase/scripts/deploy-function.sh delete-account
 import { listAll, removeAll } from './storage.ts';
 
@@ -31,17 +31,34 @@ Deno.serve(async (req) => {
   }
   if (confirm !== 'DELETE') return json(400, { error: 'confirmation_required' });
   const base = env('SUPABASE_URL');
+  // 1) Collect what to remove while the user still exists (nothing is deleted yet).
+  const files: { bucket: string; paths: string[] }[] = [];
+  let photoIds: string[] = [];
   try {
-    for (const bucket of BUCKETS) {
-      const paths = await listAll(base, service, bucket, uid);
-      if (paths.length > 0) await removeAll(base, service, bucket, paths);
-    }
-    const rows = await fetch(`${base}/rest/v1/place_photos?uploader_id=eq.${uid}`, { method: 'DELETE', headers: service });
+    for (const bucket of BUCKETS) files.push({ bucket, paths: await listAll(base, service, bucket, uid) });
+    const rows = await fetch(`${base}/rest/v1/place_photos?uploader_id=eq.${uid}&select=id`, { headers: service });
     if (!rows.ok) return json(500, { error: 'db', status: rows.status });
-    const del = await fetch(`${base}/auth/v1/admin/users/${uid}`, { method: 'DELETE', headers: service });
-    if (!del.ok) return json(500, { error: 'auth', status: del.status });
+    photoIds = ((await rows.json()) as { id: string }[]).map((r) => r.id);
   } catch (e) {
     return json(500, { error: 'storage', detail: String(e).slice(0, 200) });
   }
+  // 2) The account itself: if this fails, nothing has been removed and the user can try again.
+  const del = await fetch(`${base}/auth/v1/admin/users/${uid}`, { method: 'DELETE', headers: service });
+  if (!del.ok) return json(500, { error: 'auth', status: del.status });
+  // 3) Files and place-photo rows. The account is already gone, so a failure here is reported but the
+  //    deletion still counts; leftovers sit under a folder no user owns any more.
+  const leftovers: string[] = [];
+  for (let i = 0; i < photoIds.length; i += 200) {
+    const r = await fetch(`${base}/rest/v1/place_photos?id=in.(${photoIds.slice(i, i + 200).join(',')})`, { method: 'DELETE', headers: service });
+    if (!r.ok) leftovers.push('place_photos');
+  }
+  for (const f of files) {
+    try {
+      if (f.paths.length > 0) await removeAll(base, service, f.bucket, f.paths);
+    } catch {
+      leftovers.push(f.bucket);
+    }
+  }
+  if (leftovers.length > 0) console.error('delete-account leftovers', uid, leftovers.join(','));
   return json(200, { deleted: true });
 });

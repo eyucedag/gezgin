@@ -225,8 +225,7 @@ export function buildMapHtml(config: MapPageConfig): string {
         'circle-color': ['match', ['get', 'kind'], 'hospital', '#C62828', 'health_center', '#AD1457', 'pharmacy', '#2E7D32',
           'police', '#1565C0', 'gendarmerie', '#33691E', 'fire_station', '#E65100', 'afad', '#6A1B9A', '#455A64'] } });
       map.addLayer({ id: 'emergency-letter', type: 'symbol', source: 'emergency', layout: {
-        'text-field': ['match', ['get', 'kind'], 'hospital', 'H', 'health_center', 'S', 'pharmacy', 'E', 'police', 'P',
-          'gendarmerie', 'J', 'fire_station', 'İ', 'afad', 'A', '?'],
+        'text-field': ['get', 'letter'],
         'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true, 'text-ignore-placement': true },
         paint: { 'text-color': '#FFFFFF' } });
     }
@@ -336,7 +335,7 @@ export function buildMapHtml(config: MapPageConfig): string {
       case 'offlineResponse': offlineResponse(cmd.id, cmd.data); break;
       case 'setEmergency':
         emergencyData = { type: 'FeatureCollection', features: (cmd.points || []).map(function (p) {
-          return { type: 'Feature', properties: { id: String(p.id), kind: String(p.kind) }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
+          return { type: 'Feature', properties: { id: String(p.id), kind: String(p.kind), letter: String(p.letter || '').slice(0, 2) }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
         }) };
         if (map.getSource('emergency')) map.getSource('emergency').setData(emergencyData);
         break;

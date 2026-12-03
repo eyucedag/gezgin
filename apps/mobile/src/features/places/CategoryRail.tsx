@@ -9,7 +9,7 @@ import { TRAVELER_BADGE_COLOR, categoryColor } from '../map/markers';
 import { CatalogIcon } from './CatalogIcon';
 import { useIsGuest } from '../auth/authStore';
 import { AMENITY_ICON } from './amenities';
-import { usePlaceFilters } from './filterStore';
+import { AMENITY_CATEGORY, usePlaceFilters } from './filterStore';
 
 const RAIL_BUTTON = 48;
 
@@ -21,7 +21,7 @@ export function CategoryRail({ top }: { top: number }) {
   const { categories, subcategories, travelerOnly, amenities, toggleAmenity, toggleCategory, toggleTravelerOnly, clear } = usePlaceFilters();
   const guest = useIsGuest();
   const hasFilter = categories.length > 0 || subcategories.length > 0 || travelerOnly || amenities.length > 0;
-  const showAmenities = !guest && categories.includes('accommodation');
+  const showAmenities = !guest && categories.includes(AMENITY_CATEGORY);
 
   const shadow = { shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 3 };
 

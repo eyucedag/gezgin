@@ -62,6 +62,8 @@ export interface MapFriend {
 export interface MapEmergencyPoint {
   id: string;
   kind: string;
+  /** One-letter badge, from translation.json (emergencyLayer.letter.<kind>). */
+  letter: string;
   lng: number;
   lat: number;
 }
