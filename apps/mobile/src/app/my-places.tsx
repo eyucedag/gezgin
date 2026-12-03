@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Bookmark, CircleCheck } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE } from '../components/ui';
+import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE, cardShadow } from '../components/ui';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
@@ -50,9 +50,11 @@ export default function MyPlaces() {
             minHeight: 56,
             borderRadius: t.radius.card,
             backgroundColor: t.colors.surface,
-            borderWidth: 1,
-            borderColor: t.colors.border,
+            // Category colour stripe on the left (map category palette).
+            borderLeftWidth: 4,
+            borderLeftColor: categoryColor(item.category),
             opacity: pressed ? 0.85 : 1,
+            ...cardShadow(t.scheme),
           })}
         >
           <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: categoryColor(item.category), alignItems: 'center', justifyContent: 'center' }}>

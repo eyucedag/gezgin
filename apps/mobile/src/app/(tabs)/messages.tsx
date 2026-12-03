@@ -5,7 +5,7 @@ import { MessageCircle } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Avatar, Button, EmptyState, ErrorState, LoadingState, Text, TextField, useRefreshControl, READABLE } from '../../components/ui';
+import { Avatar, Button, EmptyState, ErrorState, LoadingState, Text, TextField, useRefreshControl, READABLE, Hero, Topo } from '../../components/ui';
 import { useAuthStore } from '../../features/auth/authStore';
 import { useConversations, type Conversation } from '../../features/messages/api';
 import { ConversationRow } from '../../features/messages/ConversationRow';
@@ -62,27 +62,31 @@ function MessagesTabSigned() {
   type Item = { kind: 'person'; p: PersonRow } | { kind: 'chat'; c: Conversation };
   const items: Item[] = searching ? matches.map((p) => ({ kind: 'person', p })) : chats.map((c) => ({ kind: 'chat', c }));
   return (
-    <FlatList
-      style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={[{ padding: t.spacing.md, flexGrow: 1 }, READABLE]}
-      refreshControl={searching ? undefined : refreshControl}
-      keyboardShouldPersistTaps="handled"
-      keyboardDismissMode="on-drag"
-      data={items}
-      keyExtractor={(i) => (i.kind === 'person' ? `p:${i.p.id}` : `c:${i.c.id}`)}
-      ListHeaderComponent={header}
-      ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: t.colors.border }} />}
-      renderItem={({ item }) => (item.kind === 'person' ? <PersonToChat p={item.p} /> : <ConversationRow c={item.c} />)}
-      ListEmptyComponent={
-        searching ? (
-          following.isSuccess ? (
-            <Text tone="secondary">{tr(following.data.length === 0 ? 'chat.searchNoFollowing' : 'chat.searchEmpty')}</Text>
-          ) : undefined
-        ) : (
-          <EmptyState icon={MessageCircle} title={tr('chat.listEmptyTitle')} body={tr('chat.listEmptyBody')} />
-        )
-      }
-    />
+    <View style={{ flex: 1, backgroundColor: t.colors.background }}>
+      <Topo />
+      <Hero title={tr('hero.messagesTitle')} subtitle={tr('hero.messagesSub', { chats: chats.length, requests: requests.length })} />
+      <FlatList
+        style={{ flex: 1 }}
+        contentContainerStyle={[{ padding: t.spacing.md, flexGrow: 1 }, READABLE]}
+        refreshControl={searching ? undefined : refreshControl}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        data={items}
+        keyExtractor={(i) => (i.kind === 'person' ? `p:${i.p.id}` : `c:${i.c.id}`)}
+        ListHeaderComponent={header}
+        ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: t.colors.border }} />}
+        renderItem={({ item }) => (item.kind === 'person' ? <PersonToChat p={item.p} /> : <ConversationRow c={item.c} />)}
+        ListEmptyComponent={
+          searching ? (
+            following.isSuccess ? (
+              <Text tone="secondary">{tr(following.data.length === 0 ? 'chat.searchNoFollowing' : 'chat.searchEmpty')}</Text>
+            ) : undefined
+          ) : (
+            <EmptyState icon={MessageCircle} title={tr('chat.listEmptyTitle')} body={tr('chat.listEmptyBody')} />
+          )
+        }
+      />
+    </View>
   );
 }
 

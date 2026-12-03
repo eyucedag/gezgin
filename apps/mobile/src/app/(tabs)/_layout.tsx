@@ -90,6 +90,7 @@ export default function TabsLayout() {
         headerRight: () => <HeaderButtons />,
         headerTitleStyle: { fontFamily: t.fontFamily.semibold },
         tabBarActiveTintColor: t.colors.onHeader,
+        tabBarActiveBackgroundColor: t.scheme === 'dark' ? '#25382F' : '#4A7764',
         tabBarInactiveTintColor: t.colors.onHeaderMuted,
         tabBarLabelStyle: { fontFamily: t.fontFamily.medium },
         tabBarStyle: { backgroundColor: t.colors.header, borderTopColor: t.colors.header },

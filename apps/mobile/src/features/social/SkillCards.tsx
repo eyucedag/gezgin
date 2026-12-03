@@ -63,9 +63,6 @@ export function SkillCards({ skills }: { skills: ProfileSkills }) {
   if (cards.length === 0) return null;
   return (
     <View style={{ gap: t.spacing.xs }}>
-      <Text variant="label" tone="secondary">
-        {tr('profile.skillsTitle')}
-      </Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
         {cards.map(({ key, label, Icon }) => (
           <View

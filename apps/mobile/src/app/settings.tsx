@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Alert } from 'react-native';
-import { Button, Checkbox, Chip, InlineMessage, Screen, Text, SectionTitle } from '../components/ui';
+import { Button, Checkbox, Chip, InlineMessage, Screen, Text, SectionCard } from '../components/ui';
 import { useMyProfile, useUpdatePrivacy } from '../features/profile/api';
 import { signOut } from '../features/auth/api';
 import { useAuthStore } from '../features/auth/authStore';
@@ -44,14 +44,16 @@ export default function Settings() {
 
   return (
     <Screen>
-      <SectionTitle icon={Palette} tint={3} title={t('settings.appearance')} />
+      <SectionCard icon={Palette} tint={3} title={t('settings.appearance')}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
         {THEMES.map((o) => (
           <Chip key={o.value} label={t(o.key)} selected={preference === o.value} onToggle={() => setPreference(o.value)} />
         ))}
       </View>
 
-      <SectionTitle icon={Lock} tint={1} title={t('settings.privacy')} />
+      </SectionCard>
+
+      <SectionCard icon={Lock} tint={1} title={t('settings.privacy')}>
       {p ? (
         <View style={{ gap: th.spacing.sm }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
@@ -84,15 +86,22 @@ export default function Settings() {
         </View>
       ) : null}
 
+      </SectionCard>
+
       {p ? <PushSettings profile={p} /> : null}
 
-      <SectionTitle icon={Languages} tint={0} title={t('settings.language')} />
+
+      <SectionCard icon={Languages} tint={0} title={t('settings.language')}>
       <Text tone="secondary">{t('settings.languageOnlyTurkish')}</Text>
 
-      <SectionTitle icon={LifeBuoy} tint={2} title={t('settings.help')} />
+      </SectionCard>
+
+      <SectionCard icon={LifeBuoy} tint={2} title={t('settings.help')}>
       <Button label={t('settings.feedback')} variant="secondary" fullWidth={false} onPress={() => router.push('/feedback')} />
 
-      <SectionTitle icon={Scale} tint={4} title={t('settings.legal')} />
+      </SectionCard>
+
+      <SectionCard icon={Scale} tint={4} title={t('settings.legal')}>
       {(['terms', 'privacy_notice', 'cross_border_transfer'] as const).map((doc) => (
         <Button
           key={doc}
@@ -103,7 +112,9 @@ export default function Settings() {
         />
       ))}
 
-      <SectionTitle icon={UserRound} tint={0} title={t('settings.account')} />
+      </SectionCard>
+
+      <SectionCard icon={UserRound} tint={0} title={t('settings.account')}>
       <Text tone="secondary">{t('settings.signedInAs', { email })}</Text>
       {error ? <InlineMessage tone="danger" text={t(error)} /> : null}
       <Button
@@ -117,6 +128,7 @@ export default function Settings() {
           ])
         }
       />
+      </SectionCard>
       <Text variant="caption" tone="secondary" align="center">
         {t('settings.version', { version: Constants.expoConfig?.version ?? '-' })}
       </Text>

@@ -4,7 +4,7 @@ import { Users } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, FlatList, View } from 'react-native';
-import { Button, EmptyState, InlineMessage, Text, TextField, useRefreshControl, READABLE } from '../../components/ui';
+import { Button, EmptyState, InlineMessage, Text, TextField, useRefreshControl, READABLE, Hero, Topo } from '../../components/ui';
 import { useFollowingFeed, type Post } from '../../features/posts/api';
 import { PostCard } from '../../features/posts/PostCard';
 import { useSearchPeople } from '../../features/social/api';
@@ -56,31 +56,35 @@ function ExploreTabSigned() {
     );
 
   return (
-    <FlatList
-      refreshControl={refreshControl}
-      style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
-      keyboardShouldPersistTaps="handled"
-      keyboardDismissMode="on-drag"
-      data={posts}
-      keyExtractor={(p) => p.id}
-      ListHeaderComponent={
-        <View style={{ gap: t.spacing.md }}>
-          {search}
-          <Text variant="heading">{tr('explore.feedTitle')}</Text>
-          {feed.isPending ? <ActivityIndicator color={t.colors.primary} /> : null}
-          {feed.isError ? <InlineMessage tone="danger" text={tr(errorKey(feed.error))} /> : null}
-        </View>
-      }
-      ListEmptyComponent={
-        feed.isSuccess ? <EmptyState icon={Users} title={tr('explore.emptyTitle')} body={tr('explore.emptyBody')} /> : undefined
-      }
-      renderItem={({ item }) => <PostCard post={item} />}
-      ListFooterComponent={
-        feed.hasNextPage ? (
-          <Button label={tr('posts.more')} variant="ghost" loading={feed.isFetchingNextPage} onPress={() => void feed.fetchNextPage()} />
-        ) : undefined
-      }
-    />
+    <View style={{ flex: 1, backgroundColor: t.colors.background }}>
+      <Topo />
+      <Hero title={tr('hero.socialTitle')} subtitle={tr('hero.socialSub')} />
+      <FlatList
+        refreshControl={refreshControl}
+        style={{ flex: 1 }}
+        contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        data={posts}
+        keyExtractor={(p) => p.id}
+        ListHeaderComponent={
+          <View style={{ gap: t.spacing.md }}>
+            {search}
+            <Text variant="heading">{tr('explore.feedTitle')}</Text>
+            {feed.isPending ? <ActivityIndicator color={t.colors.primary} /> : null}
+            {feed.isError ? <InlineMessage tone="danger" text={tr(errorKey(feed.error))} /> : null}
+          </View>
+        }
+        ListEmptyComponent={
+          feed.isSuccess ? <EmptyState icon={Users} title={tr('explore.emptyTitle')} body={tr('explore.emptyBody')} /> : undefined
+        }
+        renderItem={({ item }) => <PostCard post={item} />}
+        ListFooterComponent={
+          feed.hasNextPage ? (
+            <Button label={tr('posts.more')} variant="ghost" loading={feed.isFetchingNextPage} onPress={() => void feed.fetchNextPage()} />
+          ) : undefined
+        }
+      />
+    </View>
   );
 }

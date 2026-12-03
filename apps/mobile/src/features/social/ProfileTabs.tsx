@@ -2,7 +2,8 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
-import { Button, InlineMessage, Text } from '../../components/ui';
+import { Compass, UserRound, Wrench } from 'lucide-react-native';
+import { Button, InlineMessage, SectionCard, Text } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../map/focusStore';
@@ -93,7 +94,7 @@ function PlaceRows({ items }: { items: { id: string; name: string; category: str
             focus({ center: [p.lng, p.lat], zoom: PLACE_FOCUS_ZOOM, placeId: p.id });
             router.navigate('/');
           }}
-          style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 56 }}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 56, paddingLeft: t.spacing.xs, borderLeftWidth: 4, borderLeftColor: categoryColor(p.category) }}
         >
           <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: categoryColor(p.category), alignItems: 'center', justifyContent: 'center' }}>
             <CatalogIcon subcategory={p.subcategory} size={16} color="#FFFFFF" />
@@ -102,7 +103,7 @@ function PlaceRows({ items }: { items: { id: string; name: string; category: str
             <Text variant="bodyStrong" numberOfLines={1}>
               {p.name}
             </Text>
-            <Text variant="caption" tone="secondary">
+            <Text variant="caption" style={{ color: categoryColor(p.category) }}>
               {tr(`subcategories.${p.subcategory}`)}
             </Text>
           </View>
@@ -164,12 +165,20 @@ function AboutTab({ view }: { view: ProfileView }) {
   const skills = useProfileSkills(view.id);
   const joined = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { month: 'long', year: 'numeric' }).format(new Date(view.created_at));
   return (
-    <View style={{ gap: t.spacing.md }}>
-      <Text tone={view.bio ? 'primary' : 'secondary'}>{view.bio || tr('profile.noBio')}</Text>
-      <Tags title={tr('profile.fields.travelStyles')} items={(view.travel_styles ?? []).map((s) => tr(`travelStyles.${s}`))} />
-      <Tags title={tr('profile.fields.languages')} items={(view.languages ?? []).map((s) => tr(`languages.${s}`))} />
-      <Tags title={tr('profile.fields.interests')} items={(view.interests ?? []).map((s) => tr(`interests.${s}`))} />
-      {skills.data ? <SkillCards skills={skills.data} /> : null}
+    <View style={{ gap: t.spacing.sm }}>
+      <SectionCard icon={UserRound} tint={0} title={tr('profile.tabs.about')}>
+        <Text tone={view.bio ? 'primary' : 'secondary'}>{view.bio || tr('profile.noBio')}</Text>
+      </SectionCard>
+      <SectionCard icon={Compass} tint={1} title={tr('profile.fields.travelStyles')}>
+        <Tags title={tr('profile.fields.travelStyles')} items={(view.travel_styles ?? []).map((s) => tr(`travelStyles.${s}`))} />
+        <Tags title={tr('profile.fields.languages')} items={(view.languages ?? []).map((s) => tr(`languages.${s}`))} />
+        <Tags title={tr('profile.fields.interests')} items={(view.interests ?? []).map((s) => tr(`interests.${s}`))} />
+      </SectionCard>
+      {skills.data && skills.data.skills.length + skills.data.custom_skills.length > 0 ? (
+        <SectionCard icon={Wrench} tint={2} title={tr('profile.skillsTitle')}>
+          <SkillCards skills={skills.data} />
+        </SectionCard>
+      ) : null}
       <Text variant="caption" tone="secondary">
         {tr('profile.joined', { date: joined })}
       </Text>

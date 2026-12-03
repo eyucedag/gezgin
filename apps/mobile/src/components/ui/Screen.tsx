@@ -3,6 +3,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 're
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
 import { READABLE } from './readable';
+import { Topo } from './Topo';
 import { useRefreshControl } from './useRefreshControl';
 
 /** Lets a text field ask the screen's scroll view to bring it above the keyboard. */
@@ -35,6 +36,7 @@ export function Screen({ children, scroll = true, edges = ['bottom', 'left', 'ri
   );
   return (
     <SafeAreaView edges={edges} style={[styles.fill, { backgroundColor: t.colors.background }]}>
+      <Topo />
       <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         {scroll ? (
           <ScrollView

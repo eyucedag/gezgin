@@ -8,7 +8,7 @@ export function SectionTitle({ icon: Icon, title, tint = 0 }: { icon: LucideIcon
   const t = useTheme();
   const c = t.colors.tints[tint % t.colors.tints.length];
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, marginTop: t.spacing.xs }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}>
       <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: c?.bg, alignItems: 'center', justifyContent: 'center' }}>
         <Icon size={18} color={c?.fg} />
       </View>

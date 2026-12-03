@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Zengin tema (proje sahibi seçimi 2026-12-03): Sosyal, Mesajlar ve Rotalarım üstünde yeşilden deniz mavisine renkli bant (başlık + özet), sayfa zemininde silik topoğrafya çizgileri, Ayarlar ve profil "Hakkımda" bölümleri başlıklı kartlarda, yer listelerinde kategori renginde sol şerit ve renkli alt kategori yazısı, alt sekme çubuğunda seçili sekme vurgusu. Yeni bileşenler: Hero, Topo, SectionCard.
+
 - Test turu (misafir modu): misafirin `places`, `place_photos`, `place_sources` tablolarını doğrudan okuyarak yer adlarına ulaşabildiği bulundu ve kapatıldı (migration 0029, yalnızca yetki). Canlıda misafir anahtarıyla doğrulandı: yalnızca `places_in_view` (konum + kategori) ve katalog tabloları açık; ayrıntı, puan, değerlendirme, arama, profil, mesaj, şikâyet ve hava durumu 401. Çıkıştan hemen sonra bekleyen "haritada göster" isteği misafir haritasında yer kartı açamaz.
 
 - Misafir modu daraltıldı (proje sahibi kararı): yalnızca pusula, rakım, acil durum, SOS ışığı ve haritada yer simgeleri; simgeye dokununca giriş çağrısı, arama kapalı. Sunucuda `place_detail`, `place_rating`, `place_review_list`, `search_places`, `nearby_places`, `places_by_ids` misafire kapatıldı (migration 0028, yalnızca yetki). pgTAP ve gezinme testleri güncellendi.

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, View } from 'react-native';
 import { BellRing } from 'lucide-react-native';
-import { Button, Checkbox, InlineMessage, SectionTitle, Text } from '../../components/ui';
+import { Button, Checkbox, InlineMessage, SectionCard, Text } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useIsAdmin } from '../places/api';
@@ -40,8 +40,7 @@ export function PushSettings({ profile }: { profile: ProfileRow }) {
   };
 
   return (
-    <View style={{ gap: t.spacing.sm }}>
-      <SectionTitle icon={BellRing} tint={2} title={tr('settings.push')} />
+    <SectionCard icon={BellRing} tint={2} title={tr('settings.push')}>
       {permission.data === 'unsupported' ? <InlineMessage tone="secondary" text={tr('settings.pushUnsupported')} /> : null}
       {permission.data === 'granted' ? <Text tone="secondary">{tr('settings.pushOn')}</Text> : null}
       {permission.data === 'undetermined' ? <Button label={tr('settings.pushEnable')} loading={busy} onPress={() => void enable()} /> : null}
@@ -72,6 +71,6 @@ export function PushSettings({ profile }: { profile: ProfileRow }) {
           {update.error ? <InlineMessage tone="danger" text={tr(errorKey(update.error))} /> : null}
         </>
       ) : null}
-    </View>
+    </SectionCard>
   );
 }
