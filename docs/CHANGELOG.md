@@ -2,9 +2,8 @@
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler SemVer'e göre numaralandırılır.
 
-- Harita: kuzeye çevirme düğmesi alt şeritteki pusulanın hemen üstüne taşındı (2026-12-03).
-
 ## [Yayınlanmadı]
+- Harita: kuzeye çevirme düğmesi alt şeritteki pusulanın hemen üstüne taşındı (2026-12-03).
 
 - Düzeltme (proje sahibi bildirimi): yazı kutularının üstü kesiliyor ve yazılan görünmüyordu (tek satırlı kutu 44 yükseklik + 12 iç boşluk → yazıya 20 kalıyordu). Tek satır 48 yükseklik ve dikey iç boşluk yok; çok satırlı 88; sohbet kutusunda iç boşluk 10. Klavye: iOS'ta kaydırılan sayfalarda ve yazı kutulu listelerde (Mesajlar, Sosyal, arama, kişi seçimi, kişi listeleri, yönetim şikâyetleri) yerleşik `automaticallyAdjustKeyboardInsets`; sabit sayfalarda KeyboardAvoidingView.
 

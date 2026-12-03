@@ -516,3 +516,13 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 
 ## Bir sonraki adım
 Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (harita) planının sunulması.
+
+## Yeni istek listesi (2026-12-03) — proje sahibi kararları
+- Rota bütçesi: kalem kalem (konaklama, yakıt/ulaşım, yemek, giriş ücreti, diğer; ₺; isteğe bağlı durak) + toplam, kategori dağılımı, kişi başı.
+- Rota listesi: işaretlenebilir yapılacaklar/eşya listesi + durak notları.
+- Birlikte düzenleme: sahibi karşılıklı takipleştiklerini davet eder; kabul edenler durak/liste/bütçe/not düzenler; silme ve davet yalnızca sahibin; anlık güncelleme.
+- İmkanlar (elektrik, su, tuvalet, duş, çamaşır makinesi…): kamp/karavan/konaklama/dinlenme yerlerinde ekleme/öneride seçilir, kartta simgeyle, haritada filtre; düzeltme "hatalı bilgi" ile.
+- Profil: gidilen yer istatistikleri; kaydedilen yerler rotaya/yolculuğa eklenebilir.
+- Kuzeye çevirme düğmesi pusulanın üstünde — yapıldı.
+- Uyarılar: konum ve haritada bakılan bölge için resmî hava uyarıları + moderatör/yöneticinin il veya alan seçerek yayınladığı duyurular.
+- Acil noktalar katmanı: hastane, sağlık ocağı, eczane, polis, jandarma, itfaiye, AFAD; OSM'den bir kez içe aktarılır, yalnızca moderatör/yönetici düzenler; haritadaki sol düğme sütununda aç/kapa.
