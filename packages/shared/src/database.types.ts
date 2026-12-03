@@ -2494,30 +2494,6 @@ export type Database = {
       }
       mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined }
       message_permission: { Args: { p_user: string }; Returns: string }
-      mod_area_alerts: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          body: string
-          created_at: string
-          created_by: string | null
-          ends_at: string
-          id: string
-          lat: number | null
-          lng: number | null
-          province_codes: string[] | null
-          radius_km: number | null
-          severity: Database["public"]["Enums"]["alert_severity"]
-          starts_at: string
-          title: string
-          updated_at: string
-        }[]
-        SetofOptions: {
-          from: "*"
-          to: "area_alerts"
-          isOneToOne: false
-          isSetofReturn: true
-        }
-      }
       mod_delete_area_alert: { Args: { p_id: string }; Returns: undefined }
       mod_delete_emergency_point: { Args: { p_id: string }; Returns: undefined }
       mod_review_verification: {
@@ -2636,7 +2612,6 @@ export type Database = {
           username: string
         }[]
       }
-      my_push_status: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_route_invites: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -2684,17 +2659,6 @@ export type Database = {
         Returns: {
           rating_avg: number
           rating_count: number
-        }[]
-      }
-      place_review_list: {
-        Args: { p_limit?: number; p_place_id: string }
-        Returns: {
-          author: string
-          body: string
-          id: string
-          is_mine: boolean
-          rating: number
-          updated_at: string
         }[]
       }
       place_review_page: {

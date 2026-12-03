@@ -1,4 +1,3 @@
-import type { RouteStopType } from '@gezgin/shared';
 import { create } from 'zustand';
 import type { DraftStop, RouteDraft, RouteRow } from './api';
 
@@ -60,4 +59,3 @@ export const useRouteDraft = create<DraftState>()((set) => ({
   setPicking: (picking) => set({ picking }),
 }));
 
-export const DEFAULT_STOP_TYPE: RouteStopType = 'waypoint';

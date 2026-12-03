@@ -246,8 +246,6 @@
     "private": "Gizli hesap",
     "privateNotice": "Bu hesap gizli. Paylaşımlarını görmek için takip isteği gönder.",
     "notFound": "Bu profil bulunamadı.",
-    "followers": "{{count}} takipçi",
-    "following": "{{count}} takip",
     "follow": "Takip et",
     "followBack": "Sen de takip et",
     "requestFollow": "Takip isteği gönder",
@@ -784,7 +782,6 @@
     "unverified": "Doğrulanmamış"
   },
   "filters": {
-    "title": "Filtreler",
     "show": "Filtreleri göster",
     "hide": "Filtreleri gizle",
     "clear": "Filtreleri temizle",
@@ -816,15 +813,12 @@
       "subcategory": "Alt kategori",
       "description": "Açıklama",
       "attributes": "Kategoriye özel bilgiler",
-      "notSet": "Belirtilmedi",
       "sourceKind": "Bilgi kaynağı türü",
       "sourceUrl": "Kaynak bağlantısı (https)",
       "sensitivity": "Konum paylaşımı",
       "sensitivityPublic": "Tam konum",
       "sensitivityApproximate": "Yaklaşık (~1 km)",
       "submit": "Haritaya ekle",
-      "saved": "Yer haritaya eklendi.",
-      "notAdmin": "Bu işlem yalnızca yöneticiler içindir.",
       "officialHint": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir.",
       "titleSuggest": "Yer öner",
       "titleFix": "Öneriyi düzelt",
@@ -1220,7 +1214,6 @@
     "title": "Gezginleri ara",
     "searchLabel": "Kullanıcı adı veya ad",
     "searchPlaceholder": "Örn. ece veya dag_gezgini",
-    "hint": "Arkadaşlarını kullanıcı adıyla ya da adıyla bul.",
     "noResults": "Kimse bulunamadı."
   },
   "posts": {
@@ -1399,7 +1392,6 @@
       "ownerNote": "Rotayı yalnızca sen silebilir ve kişi davet edebilirsin.",
       "memberNote": "Rotayı sahibi silebilir; sen durakları, listeyi, bütçeyi ve notları düzenleyebilirsin.",
       "shared": "Ortak",
-      "invitesTitle": "Rota davetleri",
       "inviteFrom": "{{name}} seni \"{{title}}\" rotasına davet etti",
       "accept": "Katıl",
       "decline": "Reddet"
@@ -1441,7 +1433,6 @@
     "pause": "Duraklat",
     "resume": "Devam et",
     "finish": "Yolculuğu bitir",
-    "finishConfirm": "Yolculuk bitirilsin mi?",
     "bannerActive": "Devam eden yolculuk: {{name}} — açmak için dokun",
     "bannerPaused": "Duraklatılmış yolculuk: {{name}} — açmak için dokun",
     "pendingUpload": "{{count}} yolculuk henüz gönderilmedi; bağlantı gelince gönderilecek.",
@@ -1623,8 +1614,7 @@
   "amenities": {
     "title": "İmkanlar",
     "pick": "İmkanlar (olanları seç)",
-    "filterTitle": "İmkana göre süz",
-    "filterHint": "Yalnızca seçtiğin imkanların hepsi olan konaklama yerleri gösterilir."
+    "filterTitle": "İmkana göre süz"
   },
   "account": {
     "dataTitle": "Verilerin ve hesabın",

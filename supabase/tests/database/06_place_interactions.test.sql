@@ -38,7 +38,7 @@ select public.upsert_review((select id from public.places where name = 'Şelale 
 select tests.as_user('00000000-0000-4000-8000-00000000000a');
 select is((select (rating_avg, rating_count)::text from public.place_rating((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'campsite'))),
   '(3.0,2)', 'rating summary averages one review per user');
-select is((select count(*)::int from public.place_review_list((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'campsite'))), 2,
+select is((select count(*)::int from public.place_review_page((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'campsite'))), 2,
   'signed-in users read reviews through the list RPC');
 select tests.as_anon();
 select throws_ok($$ select count(*) from public.place_reviews $$, '42501', null, 'guests cannot read the reviews table (author ids stay private)');

@@ -1,6 +1,6 @@
 begin;
 \ir helpers.psql
-select plan(10);
+select plan(8);
 
 insert into auth.users (id, email) values
   ('00000000-0000-4000-8000-00000000000a', 'a@test.invalid'),
@@ -15,9 +15,7 @@ insert into public.follows (follower_id, followee_id, status) values
   ('00000000-0000-4000-8000-00000000000b', '00000000-0000-4000-8000-00000000000a', 'accepted');
 
 select tests.as_user('00000000-0000-4000-8000-00000000000b');
-select is(public.my_push_status(), false, 'no phone registered yet');
 select lives_ok($$ select public.register_push_token('ExponentPushToken[bora-iphone-0001]', 'ios') $$, 'register a phone');
-select is(public.my_push_status(), true, 'now registered');
 select throws_ok($$ select count(*) from public.push_tokens $$, '42501', null, 'tokens are not readable');
 select throws_ok($$ select count(*) from public.push_outbox $$, '42501', null, 'outbox is not readable');
 

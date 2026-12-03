@@ -115,7 +115,6 @@ export const postSchema = z.object({
   liked_by_me: z.boolean(),
 });
 export type Post = z.infer<typeof postSchema>;
-export type PostMedia = z.infer<typeof mediaSchema>;
 
 const PAGE = 20;
 

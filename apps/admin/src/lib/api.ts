@@ -10,7 +10,6 @@ export type PlaceReportStatus = Database['public']['Enums']['place_report_status
 export type SubmissionRow = Tables['place_submissions']['Row'] & { lng: number; lat: number };
 export type PhotoRow = Tables['place_photos']['Row'] & { thumbUrl: string | null; fullUrl: string | null };
 export type FeedbackRow = Tables['feedback_reports']['Row'];
-export type LogRow = Tables['moderation_logs']['Row'];
 
 const raise = (error: unknown): never => {
   throw error;

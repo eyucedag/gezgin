@@ -24,11 +24,6 @@ export const TRACK_RULES = {
   stopRadiusM: 100,
 } as const;
 
-export interface TrackTotals {
-  distanceM: number;
-  movingS: number;
-}
-
 /**
  * Decides whether a new GPS fix is kept, and how much distance / moving time it adds.
  * Pure, so it is unit-tested; the tracker calls it for every fix.

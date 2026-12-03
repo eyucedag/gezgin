@@ -34,7 +34,6 @@ export const routeSchema = z.object({
   route_stops: z.array(stopSchema),
 });
 export type RouteRow = z.infer<typeof routeSchema>;
-export type RouteStopRow = z.infer<typeof stopSchema>;
 
 const SELECT = 'id, owner_id, title, mode, starts_on, ends_on, notes, people_count, stops_version, updated_at, route_stops(id, position, name, stop_type, place_id, lng, lat, note)';
 const sortStops = (r: RouteRow): RouteRow => ({ ...r, route_stops: [...r.route_stops].sort((a, b) => a.position - b.position) });

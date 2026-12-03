@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Kaldırıldı — kullanılmayan kod ve veritabanı fonksiyonları
+- Migration 0043 (proje sahibi onayı): `place_review_list` (yerini `place_review_page` aldı), `my_push_status`, `mod_area_alerts` fonksiyonları kaldırıldı. Tablo ve veriye dokunulmadı.
+- Kullanılmayan 10 arayüz metni, `offlineUsage`, `DEFAULT_STOP_TYPE` ve beş kullanılmayan tip kaldırıldı.
+
 ### Değişti — tema tutarlılığı
 - Koyu temada kırmızı ve yeşil zemin üstündeki yazılar okunur hâle geldi (yeni renk eşi token'ları: `onDanger`, `onWarning`, `tabActive`, `scrim`, `mediaBackdrop`, `mediaControl`, `onMedia`; kontrast testi).
 - Tek fotoğraf görüntüleyici (`PhotoViewer`), tek sayı rozeti (`CountBadge`, 99+), ortak gölgeler (`floatShadow`, `sheetShadow`), 24 pt silme düğmesi; sabit köşe değerleri token'a bağlandı.

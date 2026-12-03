@@ -623,6 +623,13 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - **Yapılan testler:** 23 pgTAP (yalnızca admin; arama, `_` joker değil, roller; birleştirme: kopya silinmiyor, çift kayıt kopyada kalıyor, asıl yerin değerlendirmesi korunuyor, taşınan değerlendirmenin tarihi değişmiyor, rota durağı yeni yere bağlanıyor, denetim kaydı sayılarla; birleştirilmiş yere birleştirme reddi; değerlendirme gizleme, yazarın düzenlemesinde gizli kalma, kayıt, geçersiz durum); tüm pgTAP 488 kontrol 0 hata; `pnpm check` (yönetim 4 test: koşullu kullanılan metin anahtarları dahil hepsi var); yönetim sitesi derlendi ve beş yeni sayfa gerçek Chromium'da sahte verilerle açıldı (konsol hatası yok). Canlıda migration uygulandı.
 - **Yapılmayan testler:** gerçek yönetici hesabıyla web sitesinde onay/ret, gizleme, birleştirme, rol verme (bu ortamdan yönetici oturumu açılamıyor; ilk denemeler proje sahibince yapılmalı — birleştirme geri alınamadığı için önce deneme yerleriyle).
 
+### Kullanılmayan kod/veri temizliği (2026-12-03)
+- Tarama: uygulamanın, Edge Function'ların ve diğer SQL'in hiç çağırmadığı fonksiyonlar; hiçbir yerde geçmeyen metin anahtarları ve dışa aktarımlar.
+- **Kaldırılanlar:** migration 0043 ile `place_review_list`, `my_push_status`, `mod_area_alerts` (yalnızca fonksiyon, veri yok; onaylı). Kod: 10 metin anahtarı, `offlineUsage`, `DEFAULT_STOP_TYPE`, 5 tip.
+- **Bilerek bırakılanlar:** `record_consent` / `revoke_consent` (KVKK rıza geri alma için; Ayarlar'a bağlanması ayrı iş — açık karar), `admin_create_place` (testlerde ve elle yer eklemede kullanılıyor), `packages/shared` içindeki enum tipleri. Tablolarda kullanılmayan tablo bulunmadı; sütun düzeyinde tarama yapılmadı.
+- **Yapılan testler:** pgTAP 486 kontrol 0 hata (eski fonksiyonu kullanan iki test `place_review_page`'e taşındı, iki push testi silindi); `pnpm check`; canlıya uygulandı, tipler yeniden üretildi.
+- **Yapılmayan testler:** cihazda değerlendirme listesi ve uyarı ekranlarının kontrolü.
+
 ### Tema tutarlılığı taraması (2026-12-03, proje sahibi: "hepsi")
 - **Koyu tema kontrastı düzeltildi:** kırmızı zemin üstündeki beyaz yazı (1.71:1) — 112 düğmesi, okunmamış rozetleri, tehlike düğmeleri, uyarı şeridi; yeşil zemin üstündeki beyaz (2.09:1) — uyarı şeridi, hizmet (tuvalet/su vb.) düğmeleri. Artık renk eşi token'ları kullanılıyor.
 - **Birleştirildi:** üç ayrı fotoğraf görüntüleyici → `PhotoViewer` (gönderi ve sohbet fotoğraflarına da kapatma düğmesi geldi); iki rozet ("9+" ve "99+") → `CountBadge` (99+); satır içi gölgeler → `floatShadow` / `sheetShadow`; silme X'i her yerde 24 pt; karartma ve sekme rengi token'a bağlandı; kart/çip köşeleri token'a bağlandı (mesaj balonu, uyarı şeridi, bilgi kutusu, sohbet fotoğrafı).

@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { useMapCenter } from '../map/focusStore';
 import type { LatLng } from './weather';
 
-export type WeatherSource = 'me' | 'map';
 
 /**
  * Points the weather / sensor tools can use: the user's position (only with location permission) and the area

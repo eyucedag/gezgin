@@ -269,7 +269,7 @@ Kısaltmalar: **PK** birincil anahtar · **FK** yabancı anahtar · **IX** indek
 
 ### 3.15 Telefon bildirimleri (migration 0026)
 - `push_tokens` (token, user_id, platform), `push_outbox` (user_id, kind, data, sent_at, attempts, last_error); ikisi de doğrudan okunamaz. `profiles.push_prefs` (messages/follows/comments/places/location/admin; eksik = açık), `profiles.push_show_preview`.
-- RPC: `register_push_token`, `unregister_push_token`, `my_push_status`. `private.queue_push` (pg_net + Vault), tetikleyiciler `notifications_push`, `messages_push`.
+- RPC: `register_push_token`, `unregister_push_token` (`my_push_status` 0043'te kaldırıldı). `private.queue_push` (pg_net + Vault), tetikleyiciler `notifications_push`, `messages_push`.
 
 ### 3.16 Şikâyet ve moderasyon (migration 0027)
 - `content_reports` (target_kind user/post/comment/message, target_id, target_user_id, reason enum `content_report_reason`, details, snapshot, status, action, admin_note); doğrudan okunamaz. `profiles.restricted_until`, `profiles.suspended_at`.

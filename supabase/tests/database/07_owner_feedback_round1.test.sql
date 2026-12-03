@@ -61,7 +61,7 @@ select tests.as_user('00000000-0000-4000-8000-00000000000b');
 select public.upsert_review((select id from public.places where name = 'Orman Kampı'), 5::smallint, 'Harika', true);
 select tests.as_user('00000000-0000-4000-8000-00000000000a');
 select public.upsert_review((select id from public.places where name = 'Orman Kampı'), 4::smallint, 'İyi');
-select is((select array_agg(coalesce(author, '<gizli>') order by rating) from public.place_review_list((select id from public.places where name = 'Orman Kampı'))),
+select is((select array_agg(coalesce(author, '<gizli>') order by rating) from public.place_review_page((select id from public.places where name = 'Orman Kampı'))),
   array['Ayşe I.', '<gizli>'], 'anonymous review has no author name');
 select is((select count(*)::int from public.place_reviews), 1, 'other users'' reviews (and their ids) are not readable directly');
 

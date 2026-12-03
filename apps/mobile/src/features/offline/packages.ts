@@ -67,24 +67,6 @@ export function deletePackage(routeId: string) {
   if (d.exists) d.delete();
 }
 
-/** Total size of all offline packages (for the settings / route screens). */
-export function offlineUsage(): { packages: number; bytes: number } {
-  const root = rootDir();
-  if (!root.exists) return { packages: 0, bytes: 0 };
-  let packages = 0;
-  let bytes = 0;
-  for (const item of root.list()) {
-    if (item instanceof Directory) {
-      const m = readMeta(item.name);
-      if (m) {
-        packages += 1;
-        bytes += m.bytes;
-      }
-    }
-  }
-  return { packages, bytes };
-}
-
 /**
  * Downloads everything the map needs to show this route without internet: a style that points to local files,
  * sprites, glyphs and the corridor tiles. Respects the OpenFreeMap limits; removes partial downloads on failure.
