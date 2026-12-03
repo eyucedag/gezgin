@@ -8,6 +8,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Uygulama arka plandan dönünce bayat veriler yenileniyor (TanStack Query `focusManager` ↔ `AppState`).
 - Gizlilik ve bildirim anahtarları dokunulduğu anda değişiyor; kayıt başarısız olursa eski hâline dönüyor.
 - Şifre sıfırlama sonrası "Şifren güncellendi." onayı.
+- Sohbet: "Şu anki konumum" seçilince konum alınırken + düğmesinde bekleme göstergesi ve "Konumun alınıyor…" notu.
+- Sohbet: gönderilemeyen mesajlar sohbetten çıkıp dönünce de "tekrar dene" ile duruyor (uygulama açık kaldıkça; diske yazılmaz). Gönderim, sohbetten çıkılsa da sonuçlanıp kaydediliyor.
+- Giriş: e-posta alanında klavyenin "ileri" tuşu şifreye geçiyor; şifrede "git" girişi yapıyor.
+- E-posta doğrulama: "yeniden gönder" sonrası 60 sn bekleme (geri sayım düğmede).
 - Yönetim sitesindeki 35 sabit Türkçe etiket `strings.tr.json`'a taşındı (kural gereği).
 
 ### Kaldırıldı — kullanılmayan kod ve veritabanı fonksiyonları

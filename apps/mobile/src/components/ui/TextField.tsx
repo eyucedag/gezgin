@@ -1,5 +1,5 @@
 import { Eye, EyeOff } from 'lucide-react-native';
-import { useContext, useRef, useState, type ComponentRef } from 'react';
+import { useContext, useRef, useState, type ComponentRef, type Ref } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../theme';
@@ -7,6 +7,8 @@ import { ScrollToInputContext } from './Screen';
 import { Text } from './Text';
 
 export interface TextFieldProps extends TextInputProps {
+  /** The inner input (e.g. to move focus to the next field). */
+  inputRef?: Ref<ComponentRef<typeof TextInput>> | undefined;
   label: string;
   /** i18n key or already-translated text */
   error?: string | undefined;
@@ -26,6 +28,7 @@ export function TextField({
   style,
   value,
   onFocus,
+  inputRef,
   ...rest
 }: TextFieldProps) {
   const scrollToInput = useContext(ScrollToInputContext);
@@ -51,6 +54,7 @@ export function TextField({
         ]}
       >
         <TextInput
+          ref={inputRef}
           accessibilityLabel={label}
           accessibilityHint={describe}
           placeholderTextColor={t.colors.textSecondary}

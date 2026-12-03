@@ -11,12 +11,15 @@ export function ChatInput({
   onSend,
   onAttach,
   busy,
+  attachBusy = false,
 }: {
   value: string;
   onChange: (v: string) => void;
   onSend: () => void;
   onAttach: () => void;
   busy: boolean;
+  /** Something is being attached (e.g. the location is being read): the + shows a spinner. */
+  attachBusy?: boolean;
 }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
@@ -38,10 +41,12 @@ export function ChatInput({
         accessibilityRole="button"
         accessibilityLabel={tr('chat.attach')}
         onPress={onAttach}
+        disabled={attachBusy}
+        accessibilityState={{ disabled: attachBusy, busy: attachBusy }}
         hitSlop={4}
         style={({ pressed }) => ({ width: t.minTouchTarget, height: t.minTouchTarget, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
       >
-        <Plus size={24} color={t.colors.primary} />
+        {attachBusy ? <ActivityIndicator color={t.colors.primary} /> : <Plus size={24} color={t.colors.primary} />}
       </Pressable>
       <TextInput
         accessibilityLabel={tr('chat.sendLabel')}

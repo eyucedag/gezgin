@@ -139,6 +139,7 @@
     "verify": {
       "title": "E-postanı doğrula",
       "body": "{{email}} adresine bir doğrulama bağlantısı gönderdik. Bağlantıya bu cihazdan dokunarak hesabını etkinleştir.",
+      "resendIn": "Yeniden gönder ({{s}} sn)",
       "resend": "Bağlantıyı yeniden gönder",
       "resent": "Yeni bağlantı gönderildi.",
       "toSignIn": "Giriş ekranına dön"
@@ -466,6 +467,7 @@
     "messageButton": "Mesaj gönder",
     "attach": "Fotoğraf veya konum ekle",
     "attachPhoto": "Fotoğraf",
+    "locating": "Konumun alınıyor…",
     "attachMyLocation": "Şu anki konumum",
     "attachPickLocation": "Haritadan konum seç",
     "location": "Konum",

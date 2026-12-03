@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signInSchema, type SignInInput } from '@gezgin/shared';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
+import type { TextInput } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Button, InlineMessage, Screen, TextField } from '../../components/ui';
@@ -12,6 +13,7 @@ import { errorKey } from '../../lib/errors';
 export default function SignIn() {
   const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
+  const passwordRef = useRef<ComponentRef<typeof TextInput>>(null);
   const { control, handleSubmit, formState, getValues } = useForm<SignInInput>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: '', password: '' },
@@ -47,6 +49,8 @@ export default function SignIn() {
             autoCapitalize="none"
             autoComplete="email"
             textContentType="emailAddress"
+            returnKeyType="next"
+            onSubmitEditing={() => passwordRef.current?.focus()}
             error={fieldState.error?.message}
           />
         )}
@@ -63,6 +67,8 @@ export default function SignIn() {
             secureToggle
             autoComplete="current-password"
             textContentType="password"
+            inputRef={passwordRef}
+            returnKeyType="go"
             error={fieldState.error?.message}
             onSubmitEditing={() => void onSubmit()}
           />

@@ -627,7 +627,7 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Kapsam: kayıt/giriş/doğrulama/şifre sıfırlama, harita sekmesi, yer ekleme formu, sohbet, ayarlar + hesap silme; tüm ekranlarda erişilebilirlik etiketi, metin sınırı (`maxLength`), sabit metin, `tr-TR` küçük harf taraması.
 - **Düzeltilenler:** arka plandan dönüşte veri yenileme yoktu; gizlilik anahtarları sunucu yanıtına kadar eski hâlde duruyordu; şifre sıfırlama sonrası onay yoktu; yönetim sitesinde sabit Türkçe etiketler.
 - **Sağlam bulunanlar:** çift gönderim koruması (yükleniyor durumları), kaydedilmemiş değişiklik uyarısı, geri bağlantıları, tüm metin alanlarında uzunluk sınırı, ikon düğmelerinde erişilebilirlik etiketleri, hata/yeniden dene durumları.
-- **Not edilen küçük konular (düzeltilmedi):** sohbette "konumumu gönder" konum alınırken bekleme göstergesi yok; gönderilemeyen mesajlar sohbetten çıkınca kayboluyor; giriş formunda e-postadan şifreye "ileri" tuşu yok; doğrulama e-postasını yeniden gönder düğmesinde bekleme süresi yok.
+- **Not edilen küçük konular:** dördü de ardından (proje sahibi isteğiyle) düzeltildi — konum alınırken bekleme göstergesi; gönderilemeyen mesajlar sohbetten çıkınca kaybolmuyor (`features/messages/outbox.ts`, yalnızca uygulama açıkken; uygulama kapanırsa gider); girişte "ileri" tuşu; yeniden gönderde 60 sn bekleme. Testler: sohbetten çıkıp dönünce başarısız mesajın durduğu ve bekleyenler deposu için yeni testler. Cihazda denenmedi.
 - **Yapılan testler:** `pnpm check`. **Yapılmayan testler:** gerçek cihazda hiçbir akış denenmedi (bu ortamda cihaz/simülatör yok).
 
 ### Kullanılmayan kod/veri temizliği (2026-12-03)

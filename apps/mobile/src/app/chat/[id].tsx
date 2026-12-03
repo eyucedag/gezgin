@@ -25,19 +25,17 @@ import { LocationAttachment, PhotoAttachment, RouteAttachment } from '../../feat
 import { useChatLocationPick } from '../../features/messages/pickStore';
 import { useOpenChat } from '../../features/push/push';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../../features/map/focusStore';
-import { PhotoPermissionError, PhotoTooLargeError, pickAndPrepareImage, type PreparedImage } from '../../features/media/pickImage';
+import { PhotoPermissionError, PhotoTooLargeError, pickAndPrepareImage } from '../../features/media/pickImage';
+import { outboxKey, useOutbox, type Pending } from '../../features/messages/outbox';
 import { ChatInput } from '../../features/messages/ChatInput';
 import { MessageBubble, type BubbleState } from '../../features/messages/MessageBubble';
 import { isSameDay, useDayLabel } from '../../features/messages/time';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 
-type Pending = { id: string; created_at: string; state: 'sending' | 'failed' } & (
-  | { kind: 'text'; body: string }
-  | { kind: 'photo'; image: PreparedImage }
-  | { kind: 'location'; lng: number; lat: number }
-);
 type Row = Message & { state: BubbleState; localUri?: string };
+
+const NO_PENDING: Pending[] = [];
 
 const pendingRow = (p: Pending, me: string | null, conversationId: string): Row => ({
   id: p.id,
@@ -100,7 +98,10 @@ function ChatView({
   const dayLabel = useDayLabel();
   const clock = useMemo(() => new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { timeStyle: 'short' }), [i18n.language]);
   const [text, setText] = useState('');
-  const [pending, setPending] = useState<Pending[]>([]);
+  const key = outboxKey(conversationId, newWith);
+  const pending = useOutbox((st) => st.byChat[key]) ?? NO_PENDING;
+  const setPending = (next: Pending[] | ((all: Pending[]) => Pending[])) => useOutbox.getState().update(key, next);
+  const [locating, setLocating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // KeyboardAvoidingView needs the distance from the window top (the header) to work below a navigation header.
   const [topOffset, setTopOffset] = useState(0);
@@ -115,6 +116,13 @@ function ChatView({
       .reverse();
     return [...local, ...server.map((m) => ({ ...m, state: 'sent' as const }))];
   }, [server, pending, me, conversationId]);
+
+  // Drop what the server now has (the list above already hides it).
+  useEffect(() => {
+    if (!key || !pending.some((p) => server.some((m) => m.id === p.id))) return;
+    const ids = new Set(server.map((m) => m.id));
+    useOutbox.getState().update(key, (all) => all.filter((p) => !ids.has(p.id)));
+  }, [key, server, pending]);
 
   const photoUrls = useMessagePhotoUrls(server.flatMap((m) => (m.photo_path ? [m.photo_path] : [])));
 
@@ -137,19 +145,27 @@ function ChatView({
     setError(null);
     setPending((all) => all.map((x) => (x.id === p.id ? { ...x, state: 'sending' } : x)));
     const target = conversationId ? { conversationId } : newWith ? { to: newWith } : {};
-    const callbacks = {
-      onSuccess: (cid: string) => {
-        if (!conversationId) onCreated(cid);
+    const outbox = useOutbox.getState();
+    // Promises (not per-call callbacks): the outcome is recorded even if the user has left the chat.
+    const run =
+      p.kind === 'text'
+        ? send.mutateAsync({ id: p.id, body: p.body, ...target })
+        : p.kind === 'photo'
+          ? sendPhoto.mutateAsync({ id: p.id, image: p.image, ...target })
+          : sendLocation.mutateAsync({ id: p.id, lng: p.lng, lat: p.lat, ...target });
+    run.then(
+      (cid) => {
+        if (!conversationId) {
+          outbox.rename(key, cid);
+          onCreated(cid);
+        }
       },
-      onError: (e: Error) => {
-        setPending((all) => all.map((x) => (x.id === p.id ? { ...x, state: 'failed' } : x)));
+      (e: unknown) => {
+        outbox.update(key, (all) => all.map((x) => (x.id === p.id ? { ...x, state: 'failed' } : x)));
         const code = (e as { code?: unknown }).code;
         setError(code === 'P0409' ? 'chat.errors.waiting' : e instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(e));
       },
-    };
-    if (p.kind === 'text') send.mutate({ id: p.id, body: p.body, ...target }, callbacks);
-    else if (p.kind === 'photo') sendPhoto.mutate({ id: p.id, image: p.image, ...target }, callbacks);
-    else sendLocation.mutate({ id: p.id, lng: p.lng, lat: p.lat, ...target }, callbacks);
+    );
   };
 
   const enqueue = (p: Pending) => {
@@ -176,6 +192,7 @@ function ChatView({
 
   const attachMyLocation = async () => {
     setError(null);
+    setLocating(true);
     try {
       const perm = await Location.requestForegroundPermissionsAsync();
       if (!perm.granted) return setError('chat.locationPermission');
@@ -183,6 +200,8 @@ function ChatView({
       enqueue({ id: randomUUID(), kind: 'location', lng: pos.coords.longitude, lat: pos.coords.latitude, created_at: new Date().toISOString(), state: 'sending' });
     } catch (e) {
       setError(errorKey(e));
+    } finally {
+      setLocating(false);
     }
   };
 
@@ -373,6 +392,7 @@ function ChatView({
             }}
           />
           <View style={{ paddingHorizontal: t.spacing.sm, gap: t.spacing.xs }}>
+            {locating ? <InlineMessage tone="secondary" text={tr('chat.locating')} /> : null}
             {error ? <InlineMessage tone="danger" text={tr(error)} /> : null}
             {act.error && !error ? <InlineMessage tone="danger" text={tr(errorKey(act.error))} /> : null}
             {mode === 'request' && d ? (
@@ -406,7 +426,7 @@ function ChatView({
             {mode === 'none' ? <InlineMessage tone="secondary" text={tr('chat.cannotMessage')} /> : null}
             {mode === 'input' && perm === 'request' && rows.length === 0 ? <InlineMessage tone="secondary" text={tr('chat.requestNote')} /> : null}
           </View>
-          {mode === 'input' ? <ChatInput value={text} onChange={setText} onSend={submit} onAttach={openAttach} busy={false} /> : null}
+          {mode === 'input' ? <ChatInput value={text} onChange={setText} onSend={submit} onAttach={openAttach} busy={false} attachBusy={locating} /> : null}
         </KeyboardAvoidingView>
       </View>
     </SafeAreaView>

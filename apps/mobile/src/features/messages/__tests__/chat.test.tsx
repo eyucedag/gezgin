@@ -1,6 +1,7 @@
 import '../../../lib/i18n';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import Chat from '../../../app/chat/[id]';
+import { useOutbox } from '../outbox';
 
 const ME = '00000000-0000-4000-8000-00000000000a';
 const OTHER = '00000000-0000-4000-8000-00000000000b';
@@ -36,9 +37,9 @@ jest.mock('../api', () => ({
   useConversationDetail: () => ({ isError: false, data: mockState.detail }),
   useThread: () => ({ data: { pages: [mockState.messages] }, isPending: false, isError: false, hasNextPage: false, isFetchingNextPage: false }),
   useMessagePermission: () => ({ data: mockState.permission }),
-  useSendMessage: () => ({ mutate: mockState.send }),
-  useSendPhoto: () => ({ mutate: jest.fn() }),
-  useSendLocation: () => ({ mutate: mockState.sendLocation }),
+  useSendMessage: () => ({ mutateAsync: mockState.send }),
+  useSendPhoto: () => ({ mutateAsync: jest.fn() }),
+  useSendLocation: () => ({ mutateAsync: mockState.sendLocation }),
   useMessagePhotoUrls: () => ({ data: { 'u/p.jpg': 'https://example.invalid/p.jpg' } }),
   useMessageAction: () => ({ mutate: mockState.act, isPending: false, error: null }),
   useMarkRead: () => ({ mutate: jest.fn() }),
@@ -82,7 +83,9 @@ beforeEach(() => {
   mockState.params = { id: CONV };
   mockState.permission = undefined;
   mockState.send.mockReset();
+  mockState.sendLocation.mockReset().mockResolvedValue(CONV);
   mockState.act.mockReset();
+  useOutbox.setState({ byChat: {} });
 });
 
 describe('chat screen', () => {
@@ -115,14 +118,21 @@ describe('chat screen', () => {
   it('sending shows the message at once and calls the server with the conversation', async () => {
     mockState.detail = detail();
     mockState.messages = [];
-    await render(<Chat />);
+    let fail: (e: Error) => void = () => undefined;
+    mockState.send.mockReturnValue(new Promise((_ok, no) => (fail = no)));
+    const first = await render(<Chat />);
     await fireEvent.changeText(screen.getByLabelText('Mesaj yaz'), 'Kamp yeri güzel mi?');
     await fireEvent.press(screen.getByLabelText('Gönder'));
     expect(screen.getByText('Kamp yeri güzel mi?')).toBeTruthy();
     expect(screen.getByText('Gönderiliyor…')).toBeTruthy();
     expect(mockState.send.mock.calls[0]?.[0]).toEqual({ id: '00000000-0000-4000-8000-0000000000f1', body: 'Kamp yeri güzel mi?', conversationId: CONV });
     // Failure keeps the message with a retry hint.
-    await act(async () => mockState.send.mock.calls[0]?.[1]?.onError?.(new Error('x')));
+    await act(async () => fail(new Error('x')));
+    expect(screen.getByText(/Gönderilemedi/)).toBeTruthy();
+    // Leaving the chat and coming back keeps the failed message (with retry).
+    await first.unmount();
+    await render(<Chat />);
+    expect(screen.getByText('Kamp yeri güzel mi?')).toBeTruthy();
     expect(screen.getByText(/Gönderilemedi/)).toBeTruthy();
   });
 
