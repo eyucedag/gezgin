@@ -3,6 +3,7 @@
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler SemVer'e göre numaralandırılır.
 
 ## [Yayınlanmadı]
+- Uygulama ikonu, Android uyarlanabilir ikon parçaları, web simgesi ve açılış ekranı ("Patika rotası" tasarımı); `expo-splash-screen` bağımlılığı eklendi.
 - Ayarlar: "Verilerimi indir" (JSON) ve "Hesabımı sil" (dosyalar dahil kalıcı silme).
 - Gönderilemeyen mesaj fotoğrafları her gün sunucuda temizleniyor (migration 0037, pg_cron).
 - Kaydedilen yerler profilden rotaya ya da süren yolculuğa eklenebiliyor.

@@ -467,7 +467,7 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 - ~~Hesap silme ve veri dışa aktarma~~ ✅ 2026-12-03 (Aşama 6)
 - CAPTCHA yayın öncesi eklenecek
 - Yasal metinler **TASLAK** ve uygulamada öyle işaretli; hukuki inceleme gerekli
-- Uygulama ikonu ve açılış ekranı Expo'nun varsayılanı; tasarım gerekiyor
+- ~~Uygulama ikonu ve açılış ekranı~~ ✅ 2026-12-03: proje sahibi "C — Patika rotası" taslağını seçti (kırık beyaz zemin, yeşil noktalı patika, kiremit varış iğnesi). Kaynak SVG'ler `apps/mobile/assets/source/`; açılış `expo-splash-screen` eklentisiyle (koyu temada koyu zemin). Expo Go'da görünmez, yalnızca derlemede.
 
 ### Yayın öncesi yapılacaklar (testlerden çıkan)
 - ~~Uygulama içi hesap silme~~ ✅ 2026-12-03: `delete-account` Edge Function (dosyalar + yer fotoğrafı kayıtları + Auth kullanıcısı)

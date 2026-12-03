@@ -7,7 +7,7 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F7F5EF",
+    "backgroundColor": "#F4F2EB",
     "ios": {
       "bundleIdentifier": "com.eyucedag.gezgin",
       "supportsTablet": true,
@@ -18,7 +18,7 @@
     "android": {
       "package": "com.eyucedag.gezgin",
       "adaptiveIcon": {
-        "backgroundColor": "#28483F",
+        "backgroundColor": "#F4F2EB",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -78,7 +78,20 @@
           "motionPermission": "Basınç ölçer ve yükseklik hesabı için telefonun basınç sensörünü kullanıyoruz."
         }
       ],
-      "expo-video"
+      "expo-video",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#F4F2EB",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#161B19"
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
