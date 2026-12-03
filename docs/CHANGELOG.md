@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Test
+- Canlı sunucuda iki deneme hesabıyla 66 adımlık uçtan uca kullanıcı testi; uygulama hatası bulunmadı (ayrıntı: PROJECT_STATUS). Deneme hesapları ve verileri silindi.
+
 ### Düzeltildi — uzman kullanıcı incelemesi
 - Uygulama arka plandan dönünce bayat veriler yenileniyor (TanStack Query `focusManager` ↔ `AppState`).
 - Gizlilik ve bildirim anahtarları dokunulduğu anda değişiyor; kayıt başarısız olursa eski hâline dönüyor.
