@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Test turu: açık temada alt sekmelerdeki seçili olmayan yazının kontrastı 4.42→AA (4.5+) düzeltildi; yeni renkler (üst çubuk, yumuşak düğmeler, renkli simge daireleri) için kalıcı kontrast testleri ve yazı kutusu odak (paylaşım kutusu + klavye kaydırma) testi eklendi.
+
 - Yatay kullanım açıldı (`orientation: default`); sayfalar ve sohbet yan güvenli alanlara (çentik, yuvarlak köşe) uyuyor, içerik ortada en fazla 720 genişlikte.
 
 - Tablet desteği: `supportsTablet: true`; sayfalar, listeler, sohbet ve yer kartı içeriği geniş ekranda ortada en fazla 720 genişlikte (`READABLE`). Harita ve sekmeler tam ekran.

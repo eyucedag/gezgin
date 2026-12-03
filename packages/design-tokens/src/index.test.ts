@@ -24,6 +24,13 @@ describe('contrast', () => {
       expect(contrastRatio(c.danger, c.background)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.accent, c.background)).toBeGreaterThanOrEqual(AA_LARGE);
     });
+    it(`${scheme}: header band, soft buttons and tinted icon circles are readable`, () => {
+      expect(contrastRatio(c.onHeader, c.header)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.onHeaderMuted, c.header)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.primary, c.primarySoft)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.textSecondary, c.surface)).toBeGreaterThanOrEqual(AA_TEXT);
+      for (const tint of c.tints) expect(contrastRatio(tint.fg, tint.bg)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
   }
 
   it('documents that sage is not a text color', () => {

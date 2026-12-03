@@ -81,7 +81,7 @@ export const colors: Record<ColorScheme, SemanticColors> = {
     info: palette.info,
     header: palette.forest,
     onHeader: palette.offWhite,
-    onHeaderMuted: '#C9D6CD',
+    onHeaderMuted: '#D6E0D9',
     primarySoft: '#DCE8DB',
     tints: [
       { bg: '#DCE8DB', fg: '#2F5A47' },
