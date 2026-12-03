@@ -48,7 +48,7 @@ export function TextField({
             borderRadius: t.radius.button,
             borderColor: error ? t.colors.danger : t.colors.border,
             backgroundColor: t.colors.surface,
-            minHeight: multiline ? 84 : t.minTouchTarget,
+            minHeight: multiline ? 88 : 48,
           },
         ]}
       >
@@ -71,7 +71,10 @@ export function TextField({
               fontFamily: t.fontFamily.regular,
               fontSize: t.fontSize.md,
               paddingHorizontal: t.spacing.md,
-              paddingVertical: t.spacing.sm,
+              // Single line: no vertical padding so the text is never clipped (the box is 48 high);
+              // multi-line: padding inside the growing box.
+              paddingVertical: multiline ? t.spacing.sm : 0,
+              minHeight: multiline ? 88 : 46,
               textAlignVertical: multiline ? 'top' : 'center',
             },
             style,

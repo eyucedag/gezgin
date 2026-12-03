@@ -72,6 +72,7 @@ export default function Search() {
         refreshControl={refreshControl}
         sections={sections}
         keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
         keyboardDismissMode="on-drag"
         contentContainerStyle={[{ paddingHorizontal: t.spacing.md, paddingBottom: t.spacing.xl, gap: t.spacing.xs }, READABLE]}
         keyExtractor={(hit) => hit.id}

@@ -69,6 +69,7 @@ function MessagesTabSigned() {
         contentContainerStyle={[{ padding: t.spacing.md, flexGrow: 1 }, READABLE]}
         refreshControl={searching ? undefined : refreshControl}
         keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
         keyboardDismissMode="on-drag"
         data={items}
         keyExtractor={(i) => (i.kind === 'person' ? `p:${i.p.id}` : `c:${i.c.id}`)}

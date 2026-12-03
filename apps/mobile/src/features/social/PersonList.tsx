@@ -18,6 +18,7 @@ export function PersonList({ people, right, header, empty }: { people: PersonRow
       contentContainerStyle={[{ padding: t.spacing.md }, READABLE]}
       ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: t.colors.border }} />}
       keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
       keyboardDismissMode="on-drag"
       data={people}
       keyExtractor={(p) => p.id}

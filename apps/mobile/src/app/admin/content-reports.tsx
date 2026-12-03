@@ -22,6 +22,7 @@ export default function ContentReports() {
       contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm, flexGrow: 1 }, READABLE]}
       refreshControl={refreshControl}
       keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
       data={list.data ?? []}
       keyExtractor={(r) => r.id}
       ListHeaderComponent={

@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Düzeltme (proje sahibi bildirimi): yazı kutularının üstü kesiliyor ve yazılan görünmüyordu (tek satırlı kutu 44 yükseklik + 12 iç boşluk → yazıya 20 kalıyordu). Tek satır 48 yükseklik ve dikey iç boşluk yok; çok satırlı 88; sohbet kutusunda iç boşluk 10. Klavye: iOS'ta kaydırılan sayfalarda ve yazı kutulu listelerde (Mesajlar, Sosyal, arama, kişi seçimi, kişi listeleri, yönetim şikâyetleri) yerleşik `automaticallyAdjustKeyboardInsets`; sabit sayfalarda KeyboardAvoidingView.
+
 - Düzeltme (proje sahibi bildirimi): profil düzenlemede değiştirilemeyen kullanıcı adı yeni hesap kurallarıyla denetlendiği için "admin01" gibi eski adlar kaydı engelliyordu. Artık düzenlemede yalnızca değiştirilen alanlar denetleniyor; kullanıcı adı denetlenmiyor; çözümlenemeyen eski doğum tarihi silinmiyor; ad değişmediyse yeniden gönderilmiyor (`profileResolver`, `profileUpdateSchema`, 3 test).
 
 - Düzeltme (proje sahibi bildirimi: mesaj gönderilemiyor, bazı sayfalarda kalıntı çizimler): sohbet ve çok satırlı yazı kutuları standart `value` yöntemine döndü (metni çocuk Text olarak çizmek bazı iOS sürümlerinde yazılanın uygulamaya iletilmemesine yol açabiliyor); sayfa zeminindeki topoğrafya deseni kaldırıldı; renkli üst bandın SVG'sine kesin boyut verildi. Sunucuda gönderim iki yönde de doğrulandı (geri alınan işlemle). Gönderilmiş içerikte emojiler renkli kalıyor; yazarken kutu içinde bazı emojiler tek renkli görünebilir.

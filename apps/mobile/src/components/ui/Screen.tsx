@@ -36,10 +36,12 @@ export function Screen({ children, scroll = true, edges = ['bottom', 'left', 'ri
   );
   return (
     <SafeAreaView edges={edges} style={[styles.fill, { backgroundColor: t.colors.background }]}>
-      <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      {/* iOS: scrolling pages use the scroll view's own keyboard insets; fixed pages are pushed up. */}
+      <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' && !scroll ? 'padding' : undefined}>
         {scroll ? (
           <ScrollView
             ref={scrollRef}
+            automaticallyAdjustKeyboardInsets
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="on-drag"
             contentContainerStyle={[center && styles.grow]}

@@ -59,6 +59,7 @@ export default function SendPlace() {
       style={{ backgroundColor: t.colors.background }}
       contentContainerStyle={[{ padding: t.spacing.md, flexGrow: 1 }, READABLE]}
       keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
       keyboardDismissMode="on-drag"
       data={choices}
       keyExtractor={(c) => c.key}

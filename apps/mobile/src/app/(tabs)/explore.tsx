@@ -63,6 +63,7 @@ function ExploreTabSigned() {
         style={{ flex: 1 }}
         contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
         keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
         keyboardDismissMode="on-drag"
         data={posts}
         keyExtractor={(p) => p.id}
