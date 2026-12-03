@@ -4,7 +4,7 @@ import { Heart, MessageCircle, MoreHorizontal } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActionSheetIOS, Alert, Modal, Platform, Pressable, View } from 'react-native';
-import { Avatar, InlineMessage, Text } from '../../components/ui';
+import { Avatar, InlineMessage, Text, cardShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useIsAdmin } from '../places/api';
@@ -184,7 +184,7 @@ export function PostCard({ post }: { post: Post }) {
   const { t: tr } = useTranslation();
   const open = () => router.push({ pathname: '/post/[id]', params: { id: post.id } });
   return (
-    <View style={{ gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border }}>
+    <View style={[{ gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface }, cardShadow(t.scheme)]}>
       <PostHeader post={post} />
       <Pressable accessibilityRole="button" onPress={open} style={{ gap: t.spacing.xs }}>
         {post.title ? (

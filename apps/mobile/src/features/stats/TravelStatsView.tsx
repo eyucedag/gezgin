@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { InlineMessage, Text } from '../../components/ui';
+import { InlineMessage, Text, cardShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useTravelStats } from '../social/api';
@@ -11,7 +11,7 @@ function Stat({ value, label }: { value: number; label: string }) {
   const t = useTheme();
   return (
     <View
-      style={{ flex: 1, alignItems: 'center', padding: t.spacing.sm, borderRadius: t.radius.card, borderWidth: 1, borderColor: t.colors.border, backgroundColor: t.colors.surface }}
+      style={[{ flex: 1, alignItems: 'center', padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface }, cardShadow(t.scheme)]}
     >
       <Text variant="title">{String(value)}</Text>
       <Text variant="caption" tone="secondary">

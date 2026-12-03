@@ -1,3 +1,4 @@
+import Svg, { Circle, Path } from 'react-native-svg';
 import { profileAccents, type ProfileAccent } from '@gezgin/design-tokens';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
@@ -27,7 +28,14 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
       {cover ? (
         <Image source={{ uri: cover }} style={{ width: '100%', height: 140, borderRadius: t.radius.card }} contentFit="cover" accessibilityIgnoresInvertColors />
       ) : (
-        <View style={{ width: '100%', height: 96, borderRadius: t.radius.card, backgroundColor: accent }} />
+        <View style={{ width: '100%', height: 96, borderRadius: t.radius.card, backgroundColor: accent, overflow: 'hidden' }}>
+          {/* Decorative mountains and sun over the profile colour (no cover photo). */}
+          <Svg width="100%" height="100%" viewBox="0 0 400 96" preserveAspectRatio="xMidYMax slice" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Circle cx={330} cy={30} r={14} fill="#FFFFFF" opacity={0.35} />
+            <Path d="M0 96 L70 40 L120 72 L190 22 L270 80 L330 50 L400 86 L400 96 Z" fill="#FFFFFF" opacity={0.16} />
+            <Path d="M0 96 L50 70 L110 88 L170 58 L240 92 L300 72 L400 96 Z" fill="#FFFFFF" opacity={0.22} />
+          </Svg>
+        </View>
       )}
       <View style={{ alignItems: 'center', marginTop: -56, gap: t.spacing.xxs }}>
         <View style={{ borderRadius: 52, borderWidth: 4, borderColor: accent }}>

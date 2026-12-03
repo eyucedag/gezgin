@@ -1,9 +1,9 @@
 import { router, useFocusEffect } from 'expo-router';
-import { Bell } from 'lucide-react-native';
+import { AtSign, Bell, Camera, MapPin, MapPinned, MessageCircle, MessageSquare, ShieldCheck, UserPlus, type LucideIcon } from 'lucide-react-native';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Text, useRefreshControl } from '../components/ui';
+import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Text, cardShadow, useRefreshControl } from '../components/ui';
 import { notificationParams, useMarkAllRead, useNotifications, type NotificationRow } from '../features/notifications/api';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
@@ -88,17 +88,20 @@ export default function Notifications() {
           <Pressable
             accessibilityRole="button"
             onPress={() => to && router.push(to)}
-            style={{
-              padding: t.spacing.md,
-              borderRadius: t.radius.card,
-              backgroundColor: t.colors.surface,
-              borderWidth: 1,
-              borderColor: unread ? t.colors.primary : t.colors.border,
-              gap: t.spacing.xxs,
-            }}
+            style={[
+              {
+                padding: t.spacing.md,
+                borderRadius: t.radius.card,
+                backgroundColor: t.colors.surface,
+                borderWidth: unread ? 1 : 0,
+                borderColor: t.colors.accent,
+                gap: t.spacing.xxs,
+              },
+              cardShadow(t.scheme),
+            ]}
           >
-            <View style={{ flexDirection: 'row', gap: t.spacing.xs, alignItems: 'center' }}>
-              {unread ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: t.colors.primary }} /> : null}
+            <View style={{ flexDirection: 'row', gap: t.spacing.sm, alignItems: 'center' }}>
+              <KindIcon type={item.type} />
               <Text variant={unread ? 'bodyStrong' : 'body'} style={{ flex: 1 }}>
                 {tr(`notifications.types.${item.type}`, { ...p, kind: p.kind ? tr(`feedback.kinds.${p.kind}`) : '' })}
               </Text>
@@ -110,5 +113,31 @@ export default function Notifications() {
         );
       }}
     />
+  );
+}
+
+/** Coloured icon circle by notification kind (follow, comment, message, place …). */
+function KindIcon({ type }: { type: string }) {
+  const t = useTheme();
+  const [Icon, tint]: [LucideIcon, number] = type.startsWith('admin_')
+    ? [ShieldCheck, 4]
+    : type === 'message_request'
+      ? [MessageCircle, 4]
+      : type.includes('follow')
+        ? [UserPlus, 1]
+        : type === 'mentioned'
+          ? [AtSign, 2]
+          : type.includes('comment')
+            ? [MessageSquare, 2]
+            : type === 'location_shared'
+              ? [MapPinned, 3]
+              : type.startsWith('photo') || type.startsWith('video')
+                ? [Camera, 3]
+                : [MapPin, 0];
+  const c = t.colors.tints[tint] ?? t.colors.tints[0];
+  return (
+    <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: c?.bg, alignItems: 'center', justifyContent: 'center' }}>
+      <Icon size={18} color={c?.fg} />
+    </View>
   );
 }

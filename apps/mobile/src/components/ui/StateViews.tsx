@@ -1,3 +1,5 @@
+import { Mountain, Sun } from 'lucide-react-native';
+import { tintIndex } from './cardShadow';
 import type { LucideIcon } from 'lucide-react-native';
 import { ActivityIndicator, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -28,20 +30,23 @@ export interface EmptyStateProps {
 
 export function EmptyState({ icon: Icon, title, body }: EmptyStateProps) {
   const t = useTheme();
+  const tints = t.colors.tints;
+  const main = tints[tintIndex(title, tints.length)] ?? tints[0];
+  const sun = tints[3] ?? main;
+  const hill = tints[0] ?? main;
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: t.spacing.xl, gap: t.spacing.sm, backgroundColor: t.colors.background }}>
-      <View
-        style={{
-          width: 72,
-          height: 72,
-          borderRadius: 36,
-          backgroundColor: t.colors.surfaceMuted,
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginBottom: t.spacing.xs,
-        }}
-      >
-        <Icon size={32} color={t.colors.primary} />
+      {/* A small scene: the topic icon in a big circle, a sun and a hill around it (decorative). */}
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 132, height: 104, marginBottom: t.spacing.xs }}>
+        <View style={{ position: 'absolute', right: 6, top: 0, width: 34, height: 34, borderRadius: 17, backgroundColor: sun?.bg, alignItems: 'center', justifyContent: 'center' }}>
+          <Sun size={18} color={sun?.fg} />
+        </View>
+        <View style={{ position: 'absolute', left: 0, bottom: 2, width: 40, height: 40, borderRadius: 20, backgroundColor: hill?.bg, alignItems: 'center', justifyContent: 'center' }}>
+          <Mountain size={20} color={hill?.fg} />
+        </View>
+        <View style={{ position: 'absolute', left: 28, top: 12, width: 80, height: 80, borderRadius: 40, backgroundColor: main?.bg, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon size={36} color={main?.fg} />
+        </View>
       </View>
       <Text variant="heading" align="center" accessibilityRole="header">
         {title}
