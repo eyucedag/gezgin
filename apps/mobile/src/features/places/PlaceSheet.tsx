@@ -17,6 +17,7 @@ import { useArchivePlace, usePlaceDetail, type PlaceDetail } from './api';
 import { CatalogIcon } from './CatalogIcon';
 import { PlacePhotos } from '../photos/PlacePhotos';
 import { PlaceActions } from './PlaceActions';
+import { PlaceInfo } from './PlaceInfo';
 import { RatingSummary, ReviewSection } from './PlaceCommunity';
 import { distanceMeters, formatDistance } from './geo';
 
@@ -250,6 +251,8 @@ function PlaceBody({
       {place.approximate ? <InlineMessage tone="secondary" text={tr('place.approximate')} /> : null}
 
       <Text tone={place.description ? 'primary' : 'secondary'}>{place.description || tr('place.noDescription')}</Text>
+
+      <PlaceInfo place={place} guest={guest} isAdmin={isAdmin} />
 
       <AmenityList keys={amenities} />
 

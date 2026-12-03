@@ -534,7 +534,8 @@
       "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı.",
       "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",
       "verification_rejected": "Doğrulama başvurun şimdilik kabul edilmedi. {{feedback}}",
-      "admin_new_verification": "Yeni doğrulama başvurusu (@{{username}}) — web yönetim sitesinden incelenir."
+      "admin_new_verification": "Yeni doğrulama başvurusu (@{{username}}) — web yönetim sitesinden incelenir.",
+      "admin_place_maybe_closed": "\"{{name}}\" kapanmış olabilir: son 30 günde {{closed}} kişi kapanmış dedi."
     }
   },
   "settings": {
@@ -849,6 +850,31 @@
       "route": "Rota",
       "message": "Gönder",
       "share": "Paylaş"
+    },
+    "info": {
+      "title": "Pratik bilgiler",
+      "hours": "Açılış saatleri",
+      "hoursHint": "Örnek: Her gün 09.00–18.00, pazartesi kapalı",
+      "season": "Sezon",
+      "seasonHint": "Açık olduğu ayları seç. Hiçbiri ya da hepsi seçilirse yıl boyu sayılır.",
+      "priceLabel": "Ücret",
+      "priceNote": "Ücret notu",
+      "price": {
+        "free": "Ücretsiz",
+        "paid": "Ücretli",
+        "donation": "Bağış"
+      },
+      "add": "Pratik bilgi ekle",
+      "edit": "Pratik bilgileri düzenle",
+      "wasHere": "Bugün buradaydım:",
+      "wasOpen": "Açıktı",
+      "wasClosed": "Kapanmış",
+      "noConfirm": "Henüz kimse açık olduğunu onaylamadı.",
+      "updatedToday": "Bilgiler bugün güncellendi",
+      "updatedAgo": "Bilgiler {{count}} gün önce güncellendi",
+      "lastOpenToday": "Son \"açık\" onayı: bugün · son 90 günde {{people}} onay",
+      "lastOpenAgo": "Son \"açık\" onayı: {{count}} gün önce · son 90 günde {{people}} onay",
+      "closedReports": "Son 30 günde {{count}} kişi kapanmış dedi"
     }
   },
   "submissions": {

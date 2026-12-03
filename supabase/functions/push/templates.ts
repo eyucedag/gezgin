@@ -30,7 +30,8 @@ export const TEMPLATES = {
     "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı.",
     "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",
     "verification_rejected": "Doğrulama başvurun şimdilik kabul edilmedi. {{feedback}}",
-    "admin_new_verification": "Yeni doğrulama başvurusu (@{{username}}) — web yönetim sitesinden incelenir."
+    "admin_new_verification": "Yeni doğrulama başvurusu (@{{username}}) — web yönetim sitesinden incelenir.",
+    "admin_place_maybe_closed": "\"{{name}}\" kapanmış olabilir: son 30 günde {{closed}} kişi kapanmış dedi."
   },
   "feedbackKinds": {
     "bug": "Uygulama hatası",

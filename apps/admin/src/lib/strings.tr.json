@@ -132,7 +132,10 @@
     "confirmMerge": "\"{{source}}\" yeri \"{{target}}\" yerine birleştirilsin mi? Bu yer haritadan kalkar.",
     "merged": "Birleştirildi: {{saved}} kaydetme, {{visited}} ziyaret, {{reviews}} değerlendirme, {{photos}} fotoğraf, {{route_stops}} rota durağı, {{messages}} mesaj taşındı.",
     "mergedInto": "Bu yer şuna birleştirildi: {{id}}",
-    "id": "Kimlik"
+    "id": "Kimlik",
+    "checks": "Son 90 günde {{open}} \"açık\" onayı · son 30 günde {{closed}} \"kapanmış\" bildirimi",
+    "priceUnknown": "Belirtilmemiş",
+    "infoSaved": "Kaydedildi."
   },
   "settings": {
     "title": "Ayarlar",

@@ -156,3 +156,7 @@ export type AlertSeverity = (typeof ALERT_SEVERITIES)[number];
 /** Route budget categories (labels in i18n `routes.budget.categories.<c>`). */
 export const BUDGET_CATEGORIES = ['accommodation', 'transport', 'food', 'entry', 'other'] as const;
 export type BudgetCategory = (typeof BUDGET_CATEGORIES)[number];
+
+/** Place price (entered by admins; labels in i18n `place.info.price.<k>`). */
+export const PLACE_PRICE_KINDS = ['free', 'paid', 'donation'] as const;
+export type PlacePriceKind = (typeof PLACE_PRICE_KINDS)[number];

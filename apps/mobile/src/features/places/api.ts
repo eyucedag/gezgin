@@ -1,4 +1,4 @@
-import type { PlaceCreateOutput } from '@gezgin/shared';
+import { PLACE_PRICE_KINDS, type PlaceCreateOutput, type PlacePriceKind } from '@gezgin/shared';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { requireSupabase } from '../../lib/supabase';
@@ -65,6 +65,16 @@ export const placeDetailSchema = z.object({
   created_at: z.string(),
   has_official_source: z.boolean(),
   sources: z.array(z.object({ kind: z.string(), name: z.string().nullable(), url: z.string().nullable() })),
+  // Practical info (admins only) and the "I was here today: open / closed" summary.
+  opening_hours: z.string().nullable().optional(),
+  season_months: z.array(z.number().int().min(1).max(12)).nullable().optional(),
+  price_kind: z.enum(PLACE_PRICE_KINDS).nullable().optional(),
+  price_note: z.string().nullable().optional(),
+  info_updated_at: z.string().nullable().optional(),
+  last_open_at: z.string().nullable().optional(),
+  open_confirmations: z.number().int().optional(),
+  closed_reports: z.number().int().optional(),
+  my_check_today: z.boolean().nullable().optional(),
 });
 export type PlaceDetail = z.infer<typeof placeDetailSchema>;
 
@@ -127,6 +137,66 @@ export function useCreatePlace() {
       return data;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: placeKeys.all }),
+  });
+}
+
+/** "Bugün buradaydım: açık / kapanmış" — one answer per person per day; shown at once. */
+export function useConfirmPlaceStatus(placeId: string) {
+  const qc = useQueryClient();
+  const key = placeKeys.detail(placeId);
+  return useMutation({
+    mutationFn: async (open: boolean) => {
+      const { error } = await requireSupabase().rpc('confirm_place_status', { p_place_id: placeId, p_open: open });
+      if (error) throw error;
+    },
+    onMutate: async (open) => {
+      await qc.cancelQueries({ queryKey: key });
+      const previous = qc.getQueryData<PlaceDetail | null>(key);
+      if (previous) {
+        const was = previous.my_check_today;
+        const opens = (previous.open_confirmations ?? 0) + (open ? 1 : 0) - (was === true ? 1 : 0);
+        const closed = (previous.closed_reports ?? 0) + (open ? 0 : 1) - (was === false ? 1 : 0);
+        const next: PlaceDetail = {
+          ...previous,
+          my_check_today: open,
+          open_confirmations: opens,
+          closed_reports: closed,
+          last_open_at: open ? new Date().toISOString() : (previous.last_open_at ?? null),
+        };
+        qc.setQueryData(key, next);
+      }
+      return { previous };
+    },
+    onError: (_e, _open, ctx) => {
+      if (ctx?.previous) qc.setQueryData(key, ctx.previous);
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: key }),
+  });
+}
+
+export interface PlaceInfoInput {
+  openingHours: string;
+  seasonMonths: number[];
+  priceKind: PlacePriceKind | null;
+  priceNote: string;
+}
+
+/** Admins only: opening hours, season and price. */
+export function useSetPlaceInfo(placeId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: PlaceInfoInput) => {
+      const { error } = await requireSupabase().rpc('admin_set_place_info', {
+        p_place_id: placeId,
+        p_opening_hours: v.openingHours,
+        p_season_months: v.seasonMonths,
+        // null clears the price; the generated type does not mark the argument nullable.
+        p_price_kind: v.priceKind as PlacePriceKind,
+        p_price_note: v.priceNote,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: placeKeys.detail(placeId) }),
   });
 }
 

@@ -6,6 +6,7 @@ import {
   CONTENT_REPORT_REASONS,
   CONSENT_TYPES,
   BUDGET_CATEGORIES,
+  PLACE_PRICE_KINDS,
   ALERT_SEVERITIES,
   EMERGENCY_KINDS,
   INTERESTS,
@@ -58,6 +59,7 @@ describe('DB ↔ shared constants', () => {
     expect(enumValues('emergency_kind')).toEqual([...EMERGENCY_KINDS]);
     expect(enumValues('alert_severity')).toEqual([...ALERT_SEVERITIES]);
     expect(enumValues('budget_category')).toEqual([...BUDGET_CATEGORIES]);
+    expect(enumValues('place_price_kind')).toEqual([...PLACE_PRICE_KINDS]);
   });
   it('allowed languages, interests and reserved usernames match', () => {
     expect(arrayAfter('constraint profiles_languages_allowed')).toEqual([...LANGUAGE_CODES]);

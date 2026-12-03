@@ -1,11 +1,15 @@
 import { router, useFocusEffect } from 'expo-router';
 import { AtSign, BadgeCheck, Bell, Camera, MapPin, MapPinned, MessageCircle, MessageSquare, ShieldAlert, ShieldCheck, UserPlus, Users, type LucideIcon } from 'lucide-react-native';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Text, cardShadow, useRefreshControl, READABLE } from '../components/ui';
 import { notificationParams, useMarkAllRead, useNotifications, type NotificationRow } from '../features/notifications/api';
+import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
+import { placeDetailSchema, placeKeys } from '../features/places/api';
 import { errorKey } from '../lib/errors';
+import { requireSupabase } from '../lib/supabase';
 import { useTheme } from '../theme';
 
 function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
@@ -49,6 +53,9 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
       return '/verification';
     case 'admin_new_verification':
       return null;
+    case 'admin_place_maybe_closed':
+      // Opened on the map by `openPlace` (needs the place's position first).
+      return null;
     case 'admin_new_feedback':
       return p.feedbackId ? { pathname: '/admin/feedback/[id]', params: { id: p.feedbackId } } : '/admin/feedback';
     default:
@@ -58,6 +65,22 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
 
 export default function Notifications() {
   const t = useTheme();
+  const qc = useQueryClient();
+  const focus = useMapFocus((s) => s.focus);
+  /** "Kapanmış olabilir": show the place on the map (its card opens there). */
+  const openPlace = async (id: string) => {
+    const place = await qc.fetchQuery({
+      queryKey: placeKeys.detail(id),
+      queryFn: async () => {
+        const { data, error } = await requireSupabase().rpc('place_detail', { place_id: id });
+        if (error) throw error;
+        return data === null ? null : placeDetailSchema.parse(data);
+      },
+    }).catch(() => null);
+    if (!place) return;
+    focus({ center: [place.lng, place.lat], zoom: PLACE_FOCUS_ZOOM, placeId: place.id });
+    router.navigate('/');
+  };
   const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const list = useNotifications();
@@ -95,10 +118,11 @@ export default function Notifications() {
         const p = notificationParams(item);
         const unread = !item.read_at;
         const to = target(item);
+        const placeId = item.type === 'admin_place_maybe_closed' ? p.placeId : '';
         return (
           <Pressable
             accessibilityRole="button"
-            onPress={() => to && router.push(to)}
+            onPress={() => (placeId ? void openPlace(placeId) : to && router.push(to))}
             style={[
               {
                 padding: t.spacing.sm,

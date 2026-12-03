@@ -35,6 +35,11 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 - **Takip:** takip, takip edilenler ve ortak arkadaşlar olacak; herkese açık beğeni sayısı olmayacak (PRD §2.2'deki "takip yok" kararı bu şekilde değişti). Gizli profilde takip isteği onaylanır.
 - **Video:** en fazla 30 saniye ve 25 MB; yönetici onayından sonra yayınlanacak. Depolama kotası dolunca proje sahibine bilgi verilecek (Supabase ücretsiz katmanı: 1 GB depolama, ayda 5 GB indirme).
 
+## Rakip karşılaştırmasından 4 iş (2026-12-03, sıra 6 → 7 → 8 → 9)
+Kararlar (proje sahibi): 6) saat/sezon/ücret yalnızca yönetici girer, kullanıcı tek dokunuşla "açık/kapanmış" der; 3+ "kapanmış" (30 gün, "açık"tan fazla) yöneticiye bildirim. 7) aramada küçük resim + sıralama (yakınlık/puan/yorum), kartta tam ekran galeri. 8) uzakta yoğunluk haritası, yakında işaretler; özet sunucuda. 9) ücretsiz, düşük çözünürlük: uydu EOX Sentinel-2 cloudless, topo eşyükselti + gölgelendirme katmanı; anahtar yok.
+- **6: kod tamamlandı, cihaz testi bekleniyor.** Migration 0045 uzakta uygulandı, `push` yeniden yayınlandı. Testler: pgTAP 35 (14 kontrol), bileşen testi `placeInfo.test.tsx`, push metin testi.
+- 7, 8, 9: sırada.
+
 ## Aşama 5 — Mesajlaşma + bildirimler (başladı 2026-12-02)
 **Kararlar (proje sahibi, 2026-12-02):** karşılıklı takip doğrudan, diğerleri mesaj isteği (Ayarlar'dan kapatılabilir); mesajlarda yazı + fotoğraf + konum; telefon bildirimi şimdilik yalnızca iPhone (Android Expo Go'da uzak bildirim yok; APK kararı Aşama 6'da); "Görüldü" var, ayardan kapatılabilir. Yalnızca birebir sohbet (grup yok).
 **Parçalar:** 5a mesajlaşma temeli → 5b fotoğraf + konum mesajı → 5c telefon bildirimleri + tercihler → 5d şikâyet sistemi.

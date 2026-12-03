@@ -4,6 +4,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi — 6: pratik bilgiler ve "bugün buradaydım" (proje sahibi kararı)
+- Migration 0045: yerlere açılış saatleri, sezon ayları, ücret türü (ücretsiz/ücretli/bağış) ve ücret notu. Yalnızca yönetici girer (`admin_set_place_info`, denetim kaydına yazılır): uygulamada yer kartından, web yönetimde Yerler sayfasından.
+- Kullanıcılar yer kartında "Bugün buradaydım: Açıktı / Kapanmış" der (kişi başına günde bir yanıt, değiştirilebilir; `confirm_place_status`, günde 50 sınırı). Kart son "açık" onayını ve son 30 günün "kapanmış" sayısını gösterir. Misafir yalnızca özeti görür.
+- 30 gün içinde en az 3 kişi "kapanmış" der ve bu "açık" yanıtlarından fazlaysa yöneticilere bildirim (`admin_place_maybe_closed`, 30 günde bir); bildirime dokununca yer haritada açılır. Telefon bildirimi metni de eklendi (`push` yeniden yayınlandı).
+- Yanıtlar veri indirmeye eklendi; hesap silinince yanıtlar da silinir (tablo kullanıcıya bağlı, cascade).
+
 ### Değişti — hesap silme her şeyi siler (proje sahibi kararı)
 - Migration 0044: hesap silinirken (`auth.users` silme öncesi tetikleyici) kişinin gönderdiği mesajlar, yer önerileri (fotoğraflarıyla), hatalı bilgi ve içerik şikâyetleri, geri bildirimleri, başkalarına giden ve adını taşıyan bildirimler, yöneticilere giden ilgili bildirimler silinir. Yalnızca onaylanıp haritaya eklenmiş yerler adsız kalır. Sohbetler zaten iki taraftan da siliniyordu.
 - Silme onayına "Önce verilerimi indir" düğmesi; Ayarlar'daki açıklama gerçek davranışa göre düzeltildi (önceki metin mesajların karşı tarafta kaldığını söylüyordu, yanlıştı).

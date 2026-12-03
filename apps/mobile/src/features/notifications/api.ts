@@ -60,5 +60,7 @@ export function notificationParams(n: NotificationRow): Record<string, string> {
     kind: str(d.kind),
     conversationId: str(d.conversation_id),
     routeId: str(d.route_id),
+    placeId: str(d.place_id),
+    closed: typeof d.closed === 'number' ? String(d.closed) : '',
   };
 }

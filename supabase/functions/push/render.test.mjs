@@ -14,6 +14,7 @@ assert.equal(wanted({ places: false, admin: false }, 'account_restricted'), true
 
 assert.deepEqual(renderNotification('new_follower', { username: 'ayse' }).body.includes('@ayse'), true);
 assert.equal(renderNotification('unknown_kind', {}), null);
+assert.equal(renderNotification('admin_place_maybe_closed', { name: 'Şelale', closed: 3 }).body, '"Şelale" kapanmış olabilir: son 30 günde 3 kişi kapanmış dedi.');
 const fb = renderNotification('admin_new_feedback', { kind: 'bug' });
 assert.ok(fb && !fb.body.includes('{{'), 'no raw placeholders');
 

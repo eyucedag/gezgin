@@ -1099,6 +1099,46 @@ export type Database = {
           },
         ]
       }
+      place_status_checks: {
+        Row: {
+          check_day: string
+          created_at: string
+          is_open: boolean
+          place_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          check_day?: string
+          created_at?: string
+          is_open: boolean
+          place_id: string
+          user_id: string
+        }
+        Update: {
+          check_day?: string
+          created_at?: string
+          is_open?: boolean
+          place_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "place_status_checks_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "places"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "place_status_checks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       place_submissions: {
         Row: {
           attributes: NonNullable<Json>
@@ -1194,11 +1234,16 @@ export type Database = {
           created_by: string | null
           description: string
           id: string
+          info_updated_at: string | null
           last_verified_at: string | null
           location: unknown
           merged_into_id: string | null
           name: string
+          opening_hours: string | null
           origin: Database["public"]["Enums"]["place_origin"]
+          price_kind: Database["public"]["Enums"]["place_price_kind"] | null
+          price_note: string | null
+          season_months: number[] | null
           sensitivity: Database["public"]["Enums"]["place_sensitivity"]
           status: Database["public"]["Enums"]["place_status"]
           subcategory: string
@@ -1215,11 +1260,16 @@ export type Database = {
           created_by?: string | null
           description?: string
           id?: string
+          info_updated_at?: string | null
           last_verified_at?: string | null
           location: unknown
           merged_into_id?: string | null
           name: string
+          opening_hours?: string | null
           origin: Database["public"]["Enums"]["place_origin"]
+          price_kind?: Database["public"]["Enums"]["place_price_kind"] | null
+          price_note?: string | null
+          season_months?: number[] | null
           sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
           status?: Database["public"]["Enums"]["place_status"]
           subcategory: string
@@ -1235,11 +1285,16 @@ export type Database = {
           created_by?: string | null
           description?: string
           id?: string
+          info_updated_at?: string | null
           last_verified_at?: string | null
           location?: unknown
           merged_into_id?: string | null
           name?: string
+          opening_hours?: string | null
           origin?: Database["public"]["Enums"]["place_origin"]
+          price_kind?: Database["public"]["Enums"]["place_price_kind"] | null
+          price_note?: string | null
+          season_months?: number[] | null
           sensitivity?: Database["public"]["Enums"]["place_sensitivity"]
           status?: Database["public"]["Enums"]["place_status"]
           subcategory?: string
@@ -2301,6 +2356,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_set_place_info: {
+        Args: {
+          p_opening_hours: string
+          p_place_id: string
+          p_price_kind: Database["public"]["Enums"]["place_price_kind"]
+          p_price_note: string
+          p_season_months: number[]
+        }
+        Returns: undefined
+      }
       admin_set_place_report_status: {
         Args: {
           p_report_id: string
@@ -2378,6 +2443,10 @@ export type Database = {
       check_cleanup_secret: { Args: { p_secret: string }; Returns: boolean }
       clear_conversation: {
         Args: { p_conversation: string }
+        Returns: undefined
+      }
+      confirm_place_status: {
+        Args: { p_open: boolean; p_place_id: string }
         Returns: undefined
       }
       conversation_detail: {
@@ -3227,8 +3296,10 @@ export type Database = {
         | "verification_approved"
         | "verification_rejected"
         | "admin_new_verification"
+        | "admin_place_maybe_closed"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
+      place_price_kind: "free" | "paid" | "donation"
       place_report_reason:
         | "closed_permanently"
         | "wrong_location"
@@ -3466,9 +3537,11 @@ export const Constants = {
         "verification_approved",
         "verification_rejected",
         "admin_new_verification",
+        "admin_place_maybe_closed",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],
+      place_price_kind: ["free", "paid", "donation"],
       place_report_reason: [
         "closed_permanently",
         "wrong_location",

@@ -38,6 +38,7 @@ export function renderNotification(kind: string, data: Record<string, unknown>):
     name: str(data.name),
     feedback: str(data.feedback) || str(data.note),
     username: str(data.username),
+    closed: typeof data.closed === 'number' ? String(data.closed) : '',
     kind: feedbackKind ? ((TEMPLATES.feedbackKinds as Record<string, string>)[feedbackKind] ?? '') : '',
   };
   return { title: TEMPLATES.push.title, body: interpolate(template, values) };
