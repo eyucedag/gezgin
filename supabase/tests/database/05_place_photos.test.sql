@@ -40,8 +40,9 @@ select is((select count(*)::int from public.notifications where type = 'admin_ne
 select throws_ok($$ select public.admin_review_photo((select id from public.place_photos limit 1), false, '') $$, '23514', null, 'reject needs a reason');
 select lives_ok($$ select public.admin_review_photo((select id from public.place_photos limit 1), true) $$, 'admin approves the photo');
 
+select tests.as_user('00000000-0000-4000-8000-00000000000a');
+select is((select count(*)::int from public.place_photos where status = 'approved'), 1, 'approved photo is visible to signed-in users');
 select tests.as_anon();
-select is((select count(*)::int from public.place_photos where status = 'approved'), 1, 'approved photo is public');
 select is((select count(*)::int from storage.objects where bucket_id = 'place-photos'), 1, 'approved file is readable by guests');
 
 select tests.as_user('00000000-0000-4000-8000-00000000000a');
@@ -50,8 +51,10 @@ select is((select count(*)::int from public.notifications where type = 'photo_ap
 -- Archiving the place hides its photos
 select tests.as_user('00000000-0000-4000-8000-0000000000ad');
 select public.admin_archive_place((select id from public.places limit 1));
-select tests.as_anon();
-select is((select count(*)::int from public.place_photos), 0, 'photos of archived places are hidden');
+select tests.as_superuser();
+insert into auth.users (id, email) values ('00000000-0000-4000-8000-00000000000c', 'c@test.invalid');
+select tests.as_user('00000000-0000-4000-8000-00000000000c');
+select is((select count(*)::int from public.place_photos where status = 'approved'), 0, 'photos of archived places are hidden');
 
 select * from finish();
 rollback;

@@ -334,7 +334,7 @@ export default function MapTab() {
           <GuestPrompt compact onClose={() => setGuestHint(false)} />
         </View>
       ) : null}
-      <PlaceSheet placeId={selectedPlace} userLocation={location} isAdmin={isAdmin} availableHeight={areaHeight} onClose={() => setSelectedPlace(null)} />
+      <PlaceSheet placeId={guest ? null : selectedPlace} userLocation={location} isAdmin={isAdmin} availableHeight={areaHeight} onClose={() => setSelectedPlace(null)} />
       <LocationPermissionSheet visible={status === 'needsExplanation'} onAllow={() => void requestPermission().then(flyToLocation)} onClose={dismiss} />
     </View>
   );

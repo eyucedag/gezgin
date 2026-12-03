@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Test turu (misafir modu): misafirin `places`, `place_photos`, `place_sources` tablolarını doğrudan okuyarak yer adlarına ulaşabildiği bulundu ve kapatıldı (migration 0029, yalnızca yetki). Canlıda misafir anahtarıyla doğrulandı: yalnızca `places_in_view` (konum + kategori) ve katalog tabloları açık; ayrıntı, puan, değerlendirme, arama, profil, mesaj, şikâyet ve hava durumu 401. Çıkıştan hemen sonra bekleyen "haritada göster" isteği misafir haritasında yer kartı açamaz.
+
 - Misafir modu daraltıldı (proje sahibi kararı): yalnızca pusula, rakım, acil durum, SOS ışığı ve haritada yer simgeleri; simgeye dokununca giriş çağrısı, arama kapalı. Sunucuda `place_detail`, `place_rating`, `place_review_list`, `search_places`, `nearby_places`, `places_by_ids` misafire kapatıldı (migration 0028, yalnızca yetki). pgTAP ve gezinme testleri güncellendi.
 
 ### Misafir modu (2026-12-03)

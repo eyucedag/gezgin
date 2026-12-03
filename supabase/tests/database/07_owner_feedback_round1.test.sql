@@ -33,7 +33,7 @@ select throws_ok($$ select public.admin_add_place('Fotoğrafsız', 'campsite', 3
 select lives_ok($$ select public.admin_add_place('Orman Kampı', 'campsite', 30.5, 36.5, 'site_visit',
   '[{"storage_path":"00000000-0000-4000-8000-0000000000ad/o1.jpg","thumb_path":"00000000-0000-4000-8000-0000000000ad/o1_t.jpg","width":1600,"height":1200}]'::jsonb) $$,
   'admin adds a place with a photo');
-select tests.as_anon();
+select tests.as_user('00000000-0000-4000-8000-0000000000ad');
 select is((select count(*)::int from public.place_photos ph join public.places p on p.id = ph.place_id where p.name = 'Orman Kampı' and ph.status = 'approved'), 1,
   'admin photo is approved and public');
 select tests.as_user('00000000-0000-4000-8000-0000000000ad');
