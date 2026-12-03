@@ -538,3 +538,6 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 
 ### Rota listesi + durak notları — kodlandı (2026-12-03), cihaz testi bekliyor
 - `route_checklist_items` + `add/set/delete_route_checklist_item`; yetki `private.can_edit_route` (birlikte düzenleme bu fonksiyonu genişletecek).
+
+### Rota bütçesi — kodlandı (2026-12-03), cihaz testi bekliyor
+- `route_budget_items`, `routes.people_count`; duraklar kayıtta yeniden oluşturulduğu için kalem durağın adını tutar.

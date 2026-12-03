@@ -1655,6 +1655,45 @@ export type Database = {
         }
         Relationships: []
       }
+      route_budget_items: {
+        Row: {
+          amount: number
+          category: Database["public"]["Enums"]["budget_category"]
+          created_at: string
+          id: string
+          route_id: string
+          stop_name: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          category: Database["public"]["Enums"]["budget_category"]
+          created_at?: string
+          id?: string
+          route_id: string
+          stop_name?: string | null
+          title: string
+        }
+        Update: {
+          amount?: number
+          category?: Database["public"]["Enums"]["budget_category"]
+          created_at?: string
+          id?: string
+          route_id?: string
+          stop_name?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "route_budget_items_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       route_checklist_items: {
         Row: {
           created_at: string
@@ -1751,6 +1790,7 @@ export type Database = {
           mode: Database["public"]["Enums"]["route_mode"]
           notes: string
           owner_id: string
+          people_count: number | null
           starts_on: string | null
           title: string
           updated_at: string
@@ -1763,6 +1803,7 @@ export type Database = {
           mode?: Database["public"]["Enums"]["route_mode"]
           notes?: string
           owner_id: string
+          people_count?: number | null
           starts_on?: string | null
           title: string
           updated_at?: string
@@ -1774,6 +1815,7 @@ export type Database = {
           mode?: Database["public"]["Enums"]["route_mode"]
           notes?: string
           owner_id?: string
+          people_count?: number | null
           starts_on?: string | null
           title?: string
           updated_at?: string
@@ -2157,6 +2199,7 @@ export type Database = {
       delete_post: { Args: { p_post: string }; Returns: string[] }
       delete_post_photo: { Args: { p_media: string }; Returns: string[] }
       delete_route: { Args: { p_route: string }; Returns: undefined }
+      delete_route_budget_item: { Args: { p_id: string }; Returns: undefined }
       delete_route_checklist_item: {
         Args: { p_id: string }
         Returns: undefined
@@ -2616,6 +2659,17 @@ export type Database = {
         }
         Returns: string
       }
+      save_route_budget_item: {
+        Args: {
+          p_amount: number
+          p_category: Database["public"]["Enums"]["budget_category"]
+          p_id: string
+          p_route: string
+          p_stop_name: string
+          p_title: string
+        }
+        Returns: string
+      }
       search_people: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
@@ -2681,6 +2735,10 @@ export type Database = {
       }
       set_route_checklist_item: {
         Args: { p_done: boolean; p_id: string }
+        Returns: undefined
+      }
+      set_route_people: {
+        Args: { p_count: number; p_route: string }
         Returns: undefined
       }
       shared_with_me: {
@@ -2794,6 +2852,12 @@ export type Database = {
         | "admin"
         | "business_owner"
       attribute_type: "enum" | "boolean" | "text"
+      budget_category:
+        | "accommodation"
+        | "transport"
+        | "food"
+        | "entry"
+        | "other"
       consent_type:
         | "terms"
         | "privacy_notice"
@@ -3025,6 +3089,7 @@ export const Constants = {
         "business_owner",
       ],
       attribute_type: ["enum", "boolean", "text"],
+      budget_category: ["accommodation", "transport", "food", "entry", "other"],
       consent_type: [
         "terms",
         "privacy_notice",

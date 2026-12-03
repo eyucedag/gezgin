@@ -1274,6 +1274,29 @@
       "placeholder": "Ör. çadır, powerbank, rezervasyon",
       "add": "Ekle",
       "remove": "{{item}} maddesini sil"
+    },
+    "budget": {
+      "title": "Bütçe",
+      "empty": "Konaklama, yakıt, yemek gibi giderleri ekle; toplam ve kişi başı tutar hesaplanır.",
+      "perPerson": "Kişi başı {{amount}} ({{count}} kişi)",
+      "people": "Kişi sayısı: {{count}}",
+      "peopleLess": "Kişi sayısını azalt",
+      "peopleMore": "Kişi sayısını artır",
+      "remove": "{{item}} kalemini sil",
+      "addItem": "Gider ekle",
+      "add": "Ekle",
+      "itemTitle": "Açıklama",
+      "itemPlaceholder": "Ör. kamp ücreti, benzin",
+      "amount": "Tutar (₺)",
+      "amountInvalid": "Geçerli bir tutar yaz (ör. 1.250,50).",
+      "stop": "Durak (isteğe bağlı)",
+      "categories": {
+        "accommodation": "Konaklama",
+        "transport": "Yakıt / ulaşım",
+        "food": "Yemek",
+        "entry": "Giriş ücreti",
+        "other": "Diğer"
+      }
     }
   },
   "journeys": {

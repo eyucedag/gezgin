@@ -7,6 +7,7 @@ import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { formatDistance } from '../../features/places/geo';
 import { useDeleteRoute, useRoute } from '../../features/routes/api';
+import { Budget } from '../../features/routes/Budget';
 import { Checklist } from '../../features/routes/Checklist';
 import { draftFromRoute, useRouteDraft } from '../../features/routes/draftStore';
 import { boundsOf, legDistances, toMapRoute, totalDistance } from '../../features/routes/routeGeo';
@@ -116,6 +117,7 @@ export default function RouteDetail() {
           {tr('routes.straightLineNote')}
         </Text>
       </View>
+      <Budget routeId={r.id} people={r.people_count ?? null} stopNames={[...new Set(stops.map((s) => s.name))]} />
       <Checklist routeId={r.id} />
       <OfflineSection routeId={r.id} stops={stops} />
       {stops.length > 0 ? (

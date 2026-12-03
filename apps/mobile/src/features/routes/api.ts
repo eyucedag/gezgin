@@ -27,13 +27,14 @@ export const routeSchema = z.object({
   starts_on: z.string().nullable(),
   ends_on: z.string().nullable(),
   notes: z.string(),
+  people_count: z.number().nullable().optional(),
   updated_at: z.string(),
   route_stops: z.array(stopSchema),
 });
 export type RouteRow = z.infer<typeof routeSchema>;
 export type RouteStopRow = z.infer<typeof stopSchema>;
 
-const SELECT = 'id, title, mode, starts_on, ends_on, notes, updated_at, route_stops(id, position, name, stop_type, place_id, lng, lat, note)';
+const SELECT = 'id, title, mode, starts_on, ends_on, notes, people_count, updated_at, route_stops(id, position, name, stop_type, place_id, lng, lat, note)';
 const sortStops = (r: RouteRow): RouteRow => ({ ...r, route_stops: [...r.route_stops].sort((a, b) => a.position - b.position) });
 
 /** My routes (private to me), newest first. */

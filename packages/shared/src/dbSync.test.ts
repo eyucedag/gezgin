@@ -5,6 +5,7 @@ import {
   APP_ROLES,
   CONTENT_REPORT_REASONS,
   CONSENT_TYPES,
+  BUDGET_CATEGORIES,
   ALERT_SEVERITIES,
   EMERGENCY_KINDS,
   INTERESTS,
@@ -56,6 +57,7 @@ describe('DB ↔ shared constants', () => {
     expect(enumValues('content_report_reason')).toEqual([...CONTENT_REPORT_REASONS]);
     expect(enumValues('emergency_kind')).toEqual([...EMERGENCY_KINDS]);
     expect(enumValues('alert_severity')).toEqual([...ALERT_SEVERITIES]);
+    expect(enumValues('budget_category')).toEqual([...BUDGET_CATEGORIES]);
   });
   it('allowed languages, interests and reserved usernames match', () => {
     expect(arrayAfter('constraint profiles_languages_allowed')).toEqual([...LANGUAGE_CODES]);

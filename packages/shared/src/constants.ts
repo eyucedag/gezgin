@@ -152,3 +152,7 @@ export type EmergencyKind = (typeof EMERGENCY_KINDS)[number];
 /** Area alert severities (labels in i18n `alerts.severity.<s>`). */
 export const ALERT_SEVERITIES = ['info', 'warning', 'danger'] as const;
 export type AlertSeverity = (typeof ALERT_SEVERITIES)[number];
+
+/** Route budget categories (labels in i18n `routes.budget.categories.<c>`). */
+export const BUDGET_CATEGORIES = ['accommodation', 'transport', 'food', 'entry', 'other'] as const;
+export type BudgetCategory = (typeof BUDGET_CATEGORIES)[number];
