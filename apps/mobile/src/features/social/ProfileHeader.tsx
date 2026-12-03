@@ -61,16 +61,16 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
       {view.bio ? <Text>{view.bio}</Text> : null}
       {view.can_see ? (
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: t.spacing.lg }}>
-          <Pressable accessibilityRole="button" onPress={() => openPeople('followers')} style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}>
+          <Pressable accessibilityRole="button" onPress={() => openPeople('followers')} hitSlop={8} style={{ minHeight: 28, justifyContent: 'center' }}>
             <Text>{tr('profile.followers', { count: view.follower_count })}</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => openPeople('following')} style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}>
+          <Pressable accessibilityRole="button" onPress={() => openPeople('following')} hitSlop={8} style={{ minHeight: 28, justifyContent: 'center' }}>
             <Text>{tr('profile.following', { count: view.following_count })}</Text>
           </Pressable>
         </View>
       ) : null}
       {mutual.data && mutual.data.length > 0 ? (
-        <Pressable accessibilityRole="button" onPress={() => openPeople('mutual')} style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}>
+        <Pressable accessibilityRole="button" onPress={() => openPeople('mutual')} hitSlop={8} style={{ minHeight: 28, justifyContent: 'center' }}>
           <Text tone="secondary" align="center">
             {tr(mutual.data.length > 2 ? 'profile.mutualSummaryMore' : 'profile.mutualSummary', {
               names: mutual.data.slice(0, 2).map((p) => p.display_name).join(', '),

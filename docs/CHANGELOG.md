@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Profil başlığında takipçi / takip / ortak arkadaş satırlarının üstü-altı daraltıldı (dokunma alanı hitSlop ile korundu).
+
 - Zenginleştirme (proje sahibi seçimi 2026-12-03): tema renklerinde manzara çizimi (karşılama ekranı, Ayarlar üstü), Ayarlar bölümlerinde renkli simge başlıkları, fotoğrafsız avatarlarda kişiye özel yumuşak renk, sekme başlığının alt kenarında ince dağ çizgisi, Rotalarım kartlarında ulaşım türüne göre renkli simge, rota ve yolculuk kartlarında gölge.
 
 - Görsellik (proje sahibi seçimi 2026-12-03): boş ekranlarda renkli küçük sahne (konu simgesi + güneş + dağ; her ekran farklı renk), paylaşım, paylaşım kutusu, istatistik ve bildirim kartlarında yumuşak gölge, kapak fotoğrafı yokken profil renginde dağ ve güneş deseni, bildirimlerde türe göre renkli simge daireleri.
