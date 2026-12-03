@@ -176,3 +176,9 @@ export const profileSetupSchema = personNameSchema.extend({
 });
 export type ProfileSetupInput = z.input<typeof profileSetupSchema>;
 export type ProfileSetupOutput = z.output<typeof profileSetupSchema>;
+
+/**
+ * Editing an existing profile: the username cannot be changed here (separate 10-day rule), so it is not
+ * re-validated — older usernames that newer rules would refuse (e.g. "admin01") must not block saving.
+ */
+export const profileUpdateSchema = profileSetupSchema.extend({ username: z.string() });

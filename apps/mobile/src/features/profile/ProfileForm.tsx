@@ -8,13 +8,14 @@ import {
   LIMITS,
   TRAVEL_STYLES,
   profileSetupSchema,
+  profileUpdateSchema,
   usernameSchema,
   type ProfileSetupInput,
   type ProfileSetupOutput,
 } from '@gezgin/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm, useWatch, type Resolver } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'expo-image';
 import { Pressable, View } from 'react-native';
@@ -35,6 +36,22 @@ export interface ProfileFormProps {
 
 type UsernameStatus = 'idle' | 'checking' | 'available' | 'taken';
 
+/**
+ * Validation for the profile form. Editing: only fields the user changed can block saving, and the username
+ * (not editable here) is not re-checked against the new-account rules.
+ */
+export function profileResolver(mode: 'create' | 'update', initial: ProfileFormProps['initial']): Resolver<ProfileSetupInput, unknown, ProfileSetupOutput> {
+  return async (values, ctx, opts) => {
+    const result = await zodResolver(mode === 'create' ? profileSetupSchema : profileUpdateSchema)(values, ctx, opts);
+    if (mode === 'create' || !initial || Object.keys(result.errors).length === 0) return result;
+    const changed = (k: string) => JSON.stringify(values[k as keyof typeof values]) !== JSON.stringify(initial[k as keyof typeof initial]);
+    const errors = Object.fromEntries(Object.entries(result.errors).filter(([k]) => changed(k)));
+    if (Object.keys(errors).length > 0) return { values: {}, errors };
+    // Only untouched fields failed: save with the submitted values (the save keeps old values it cannot parse).
+    return { values: values as ProfileSetupOutput, errors: {} };
+  };
+}
+
 export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileFormProps) {
   const t = useTheme();
   const { t: tr } = useTranslation();
@@ -44,7 +61,7 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
   const [photoError, setPhotoError] = useState<string | null>(null);
 
   const { control, handleSubmit, setError, formState } = useForm<ProfileSetupInput, unknown, ProfileSetupOutput>({
-    resolver: zodResolver(profileSetupSchema),
+    resolver: profileResolver(mode, initial),
     defaultValues: initial ?? {
       username: '',
       firstName: '',

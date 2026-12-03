@@ -103,7 +103,8 @@ export function useSaveProfile(mode: 'create' | 'update') {
       const common = {
         bio: values.bio,
         city: values.city.trim() === '' ? null : values.city.trim(),
-        birth_date: birth.ok ? birth.iso : null,
+        // An unparsable old birth date is kept rather than erased.
+        ...(birth.ok ? { birth_date: birth.iso } : mode === 'create' ? { birth_date: null } : {}),
         accent: values.accent,
         ...(coverPath !== undefined ? { cover_path: coverPath } : {}),
         travel_styles: values.travelStyles,
@@ -123,7 +124,11 @@ export function useSaveProfile(mode: 'create' | 'update') {
         throw error;
       }
       // The server stores the private name and derives the public display name ("Ece Y.").
-      await setMyName(values.firstName, values.lastName);
+      const prevName = qc.getQueryData<{ firstName: string; lastName: string } | null>(profileKeys.name(userId));
+      // Only send the name when it changed (or on first setup).
+      if (mode === 'create' || !prevName || prevName.firstName !== values.firstName.trim() || prevName.lastName !== values.lastName.trim()) {
+        await setMyName(values.firstName, values.lastName);
+      }
       if (avatarPath !== undefined && previous?.avatar_path && previous.avatar_path !== avatarPath) {
         await removeAvatar(previous.avatar_path);
       }
