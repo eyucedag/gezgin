@@ -3,7 +3,7 @@ import { Footprints } from 'lucide-react-native';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { EmptyState, ErrorState, InlineMessage, LoadingState, Text, useRefreshControl, cardShadow } from '../components/ui';
+import { EmptyState, ErrorState, InlineMessage, LoadingState, Text, useRefreshControl, cardShadow, READABLE } from '../components/ui';
 import { formatDistance } from '../features/places/geo';
 import { useMyJourneys } from '../features/journeys/api';
 import { useJourneys } from '../features/journeys/store';
@@ -28,7 +28,7 @@ export default function Journeys() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.sm, gap: t.spacing.sm }}
+      contentContainerStyle={[{ padding: t.spacing.sm, gap: t.spacing.sm }, READABLE]}
       data={finished}
       keyExtractor={(j) => j.id}
       ListHeaderComponent={

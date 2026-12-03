@@ -3,7 +3,7 @@ import { MessageCircle } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Avatar, Button, EmptyState, ErrorState, LoadingState, Text, TextField, useRefreshControl } from '../../components/ui';
+import { Avatar, Button, EmptyState, ErrorState, LoadingState, Text, TextField, useRefreshControl, READABLE } from '../../components/ui';
 import { useAuthStore } from '../../features/auth/authStore';
 import { useConversations, type Conversation } from '../../features/messages/api';
 import { ConversationRow } from '../../features/messages/ConversationRow';
@@ -56,7 +56,7 @@ export default function MessagesTab() {
   return (
     <FlatList
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, flexGrow: 1 }}
+      contentContainerStyle={[{ padding: t.spacing.md, flexGrow: 1 }, READABLE]}
       refreshControl={searching ? undefined : refreshControl}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"

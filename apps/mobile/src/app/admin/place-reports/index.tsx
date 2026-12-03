@@ -4,7 +4,7 @@ import { Flag } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Chip, EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../../../components/ui';
+import { Chip, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE } from '../../../components/ui';
 import { usePlaceReports } from '../../../features/places/interactions';
 import { errorKey } from '../../../lib/errors';
 import { useTheme } from '../../../theme';
@@ -36,7 +36,7 @@ export default function PlaceReportList() {
       ) : (
         <FlatList
           refreshControl={refreshControl}
-          contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+          contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
           data={list.data}
           keyExtractor={(r) => r.id}
           renderItem={({ item }) => (

@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, SectionList, View } from 'react-native';
-import { InlineMessage, Text, TextField, useRefreshControl } from '../components/ui';
+import { InlineMessage, Text, TextField, useRefreshControl, READABLE } from '../components/ui';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
@@ -73,7 +73,7 @@ export default function Search() {
         sections={sections}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
-        contentContainerStyle={{ paddingHorizontal: t.spacing.md, paddingBottom: t.spacing.xl, gap: t.spacing.xs }}
+        contentContainerStyle={[{ paddingHorizontal: t.spacing.md, paddingBottom: t.spacing.xl, gap: t.spacing.xs }, READABLE]}
         keyExtractor={(hit) => hit.id}
         renderSectionHeader={({ section }) => (
           <View style={{ paddingTop: t.spacing.md, gap: t.spacing.xs, backgroundColor: t.colors.background }}>

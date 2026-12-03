@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { Route } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, cardShadow } from '../../components/ui';
+import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, cardShadow, READABLE } from '../../components/ui';
 import { useMyRoutes } from '../../features/routes/api';
 import { useJourneys } from '../../features/journeys/store';
 import { emptyDraft, useRouteDraft } from '../../features/routes/draftStore';
@@ -30,7 +30,7 @@ export default function RoutesTab() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.sm, gap: t.spacing.sm }}
+      contentContainerStyle={[{ padding: t.spacing.sm, gap: t.spacing.sm }, READABLE]}
       data={routes.data}
       keyExtractor={(r) => r.id}
       ListHeaderComponent={

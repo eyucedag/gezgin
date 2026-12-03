@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Tablet desteği: `supportsTablet: true`; sayfalar, listeler, sohbet ve yer kartı içeriği geniş ekranda ortada en fazla 720 genişlikte (`READABLE`). Harita ve sekmeler tam ekran.
+
 - Dar ekranlar: yer kartındaki 6 simgenin yazıları sığmazsa kesilmek yerine biraz küçülüyor (iPhone SE gibi 375 genişlik).
 
 - Orantı eşitleme: liste satırları 56 yükseklikte, satır başı renkli simge daireleri 36 (simge 18) her yerde aynı.

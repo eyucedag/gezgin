@@ -1,7 +1,7 @@
 import { Inbox } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
-import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../components/ui';
+import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE } from '../components/ui';
 import { useConversations } from '../features/messages/api';
 import { ConversationRow } from '../features/messages/ConversationRow';
 import { errorKey } from '../lib/errors';
@@ -19,7 +19,7 @@ export default function MessageRequests() {
   return (
     <FlatList
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, flexGrow: 1 }}
+      contentContainerStyle={[{ padding: t.spacing.md, flexGrow: 1 }, READABLE]}
       refreshControl={refreshControl}
       data={requests}
       keyExtractor={(c) => c.id}

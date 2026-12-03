@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Inbox } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../../components/ui';
+import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE } from '../../components/ui';
 import { categoryColor } from '../../features/map/markers';
 import { CatalogIcon } from '../../features/places/CatalogIcon';
 import { StatusBadge } from '../../features/submissions/StatusBadge';
@@ -37,7 +37,7 @@ export default function SubmissionQueue() {
         <FlatList
           refreshControl={refreshControl}
           style={{ backgroundColor: t.colors.background }}
-          contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+          contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
           data={list.data}
           keyExtractor={(s) => s.id}
           renderItem={({ item }) => (

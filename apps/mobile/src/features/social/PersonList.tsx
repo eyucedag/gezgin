@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Lock } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
-import { Avatar, Text, useRefreshControl } from '../../components/ui';
+import { Avatar, Text, useRefreshControl, READABLE } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { avatarPublicUrl } from '../profile/api';
 import type { PersonRow } from './api';
@@ -15,7 +15,7 @@ export function PersonList({ people, right, header, empty }: { people: PersonRow
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md }}
+      contentContainerStyle={[{ padding: t.spacing.md }, READABLE]}
       ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: t.colors.border }} />}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"

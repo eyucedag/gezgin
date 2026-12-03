@@ -3,7 +3,7 @@ import { AtSign, Bell, Camera, MapPin, MapPinned, MessageCircle, MessageSquare, 
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Text, cardShadow, useRefreshControl } from '../components/ui';
+import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Text, cardShadow, useRefreshControl, READABLE } from '../components/ui';
 import { notificationParams, useMarkAllRead, useNotifications, type NotificationRow } from '../features/notifications/api';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
@@ -69,7 +69,7 @@ export default function Notifications() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.sm, gap: t.spacing.sm }}
+      contentContainerStyle={[{ padding: t.spacing.sm, gap: t.spacing.sm }, READABLE]}
       data={list.data}
       keyExtractor={(n) => n.id}
       ListHeaderComponent={

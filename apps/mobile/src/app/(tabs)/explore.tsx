@@ -2,7 +2,7 @@ import { Users } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, FlatList, View } from 'react-native';
-import { Button, EmptyState, InlineMessage, Text, TextField, useRefreshControl } from '../../components/ui';
+import { Button, EmptyState, InlineMessage, Text, TextField, useRefreshControl, READABLE } from '../../components/ui';
 import { useFollowingFeed, type Post } from '../../features/posts/api';
 import { PostCard } from '../../features/posts/PostCard';
 import { useSearchPeople } from '../../features/social/api';
@@ -51,7 +51,7 @@ export default function ExploreTab() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+      contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
       data={posts}

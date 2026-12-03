@@ -10,7 +10,7 @@
     "backgroundColor": "#F7F5EF",
     "ios": {
       "bundleIdentifier": "com.eyucedag.gezgin",
-      "supportsTablet": false,
+      "supportsTablet": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }

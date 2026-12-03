@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActionSheetIOS, ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button, ErrorState, InlineMessage, LoadingState, Text } from '../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Text, READABLE } from '../../components/ui';
 import { useAuthStore } from '../../features/auth/authStore';
 import {
   useConversationDetail,
@@ -298,7 +298,7 @@ function ChatView({
           <FlatList
             inverted
             style={{ flex: 1 }}
-            contentContainerStyle={{ padding: t.spacing.sm, gap: 2 }}
+            contentContainerStyle={[{ padding: t.spacing.sm, gap: 2 }, READABLE]}
             data={rows}
             keyExtractor={(r) => r.id}
             keyboardShouldPersistTaps="handled"

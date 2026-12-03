@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { MapPinPlus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
-import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../components/ui';
+import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE } from '../components/ui';
 import { CatalogIcon } from '../features/places/CatalogIcon';
 import { StatusBadge } from '../features/submissions/StatusBadge';
 import { useMySubmissions } from '../features/submissions/api';
@@ -26,7 +26,7 @@ export default function MySubmissions() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+      contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
       data={list.data}
       keyExtractor={(s) => s.id}
       renderItem={({ item }) => (

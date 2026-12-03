@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, FlatList, Pressable, View } from 'react-native';
-import { Avatar, ErrorState, InlineMessage, LoadingState, Text, TextField } from '../components/ui';
+import { Avatar, ErrorState, InlineMessage, LoadingState, Text, TextField, READABLE } from '../components/ui';
 import { useAuthStore } from '../features/auth/authStore';
 import { useConversations, useSendLocation } from '../features/messages/api';
 import { filterPeople } from '../features/messages/filterPeople';
@@ -57,7 +57,7 @@ export default function SendPlace() {
   return (
     <FlatList
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, flexGrow: 1 }}
+      contentContainerStyle={[{ padding: t.spacing.md, flexGrow: 1 }, READABLE]}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
       data={choices}

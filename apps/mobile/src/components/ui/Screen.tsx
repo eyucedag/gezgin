@@ -2,6 +2,7 @@ import { createContext, useCallback, useRef, type ComponentRef, type ReactNode }
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
+import { READABLE } from './readable';
 import { useRefreshControl } from './useRefreshControl';
 
 /** Lets a text field ask the screen's scroll view to bring it above the keyboard. */
@@ -28,7 +29,7 @@ export function Screen({ children, scroll = true, edges = ['bottom'], center = f
     }, 350);
   }, []);
   const content = (
-    <View ref={contentRef} style={[{ padding: t.spacing.md, gap: t.spacing.sm }, center && styles.center, !scroll && styles.fill]}>
+    <View ref={contentRef} style={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE, center && styles.center, !scroll && styles.fill]}>
       {children}
     </View>
   );

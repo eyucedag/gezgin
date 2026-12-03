@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { Images } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, useWindowDimensions } from 'react-native';
-import { EmptyState, ErrorState, LoadingState, useRefreshControl } from '../../components/ui';
+import { EmptyState, ErrorState, LoadingState, useRefreshControl, READABLE } from '../../components/ui';
 import { usePendingPhotos } from '../../features/photos/api';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
@@ -25,7 +25,7 @@ export default function PendingPhotos() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.xs }}
+      contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.xs }, READABLE]}
       columnWrapperStyle={{ gap: t.spacing.xs }}
       numColumns={cols}
       data={list.data}

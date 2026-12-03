@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Bookmark, CircleCheck } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../components/ui';
+import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE } from '../components/ui';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
@@ -31,7 +31,7 @@ export default function MyPlaces() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+      contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
       data={list.data}
       keyExtractor={(p) => p.id}
       renderItem={({ item }) => (
