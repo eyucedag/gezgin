@@ -76,7 +76,7 @@ export default function SendPlace() {
           accessibilityRole="button"
           disabled={send.isPending}
           onPress={() => pick(item)}
-          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 60, opacity: pressed ? 0.7 : 1 })}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 56, opacity: pressed ? 0.7 : 1 })}
         >
           <Avatar uri={avatarPublicUrl(item.avatar)} name={item.name} size={44} />
           <View style={{ flex: 1 }}>

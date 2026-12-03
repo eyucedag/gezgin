@@ -93,9 +93,9 @@ function PlaceRows({ items }: { items: { id: string; name: string; category: str
             focus({ center: [p.lng, p.lat], zoom: PLACE_FOCUS_ZOOM, placeId: p.id });
             router.navigate('/');
           }}
-          style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 52 }}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 56 }}
         >
-          <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: categoryColor(p.category), alignItems: 'center', justifyContent: 'center' }}>
+          <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: categoryColor(p.category), alignItems: 'center', justifyContent: 'center' }}>
             <CatalogIcon subcategory={p.subcategory} size={16} color="#FFFFFF" />
           </View>
           <View style={{ flex: 1 }}>

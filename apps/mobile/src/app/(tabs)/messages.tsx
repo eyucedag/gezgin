@@ -87,7 +87,7 @@ function PersonToChat({ p }: { p: PersonRow }) {
       accessibilityRole="button"
       accessibilityLabel={tr('chat.startChat', { name: p.display_name })}
       onPress={() => router.push({ pathname: '/chat/[id]', params: { id: 'new', user: p.id, name: p.display_name } })}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 60, opacity: pressed ? 0.7 : 1 })}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 56, opacity: pressed ? 0.7 : 1 })}
     >
       <Avatar uri={avatarPublicUrl(p.avatar_path)} name={p.display_name} size={44} />
       <View style={{ flex: 1 }}>

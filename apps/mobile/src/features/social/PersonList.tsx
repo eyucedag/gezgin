@@ -28,7 +28,7 @@ export function PersonList({ people, right, header, empty }: { people: PersonRow
           <Pressable
             accessibilityRole="button"
             onPress={() => router.push({ pathname: '/u/[username]', params: { username: item.username } })}
-            style={({ pressed }) => ({ flex: 1, flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 60, opacity: pressed ? 0.85 : 1 })}
+            style={({ pressed }) => ({ flex: 1, flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 56, opacity: pressed ? 0.85 : 1 })}
           >
             <Avatar uri={avatarPublicUrl(item.avatar_path)} name={item.display_name} size={44} />
             <View style={{ flex: 1 }}>

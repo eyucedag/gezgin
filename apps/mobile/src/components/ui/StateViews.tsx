@@ -38,7 +38,7 @@ export function EmptyState({ icon: Icon, title, body }: EmptyStateProps) {
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: t.spacing.lg, gap: t.spacing.xs, backgroundColor: t.colors.background }}>
       {/* A small scene: the topic icon in a big circle, a sun and a hill around it (decorative). */}
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 132, height: 104, marginBottom: t.spacing.xs }}>
-        <View style={{ position: 'absolute', right: 6, top: 0, width: 34, height: 34, borderRadius: 17, backgroundColor: sun?.bg, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ position: 'absolute', right: 6, top: 0, width: 36, height: 36, borderRadius: 18, backgroundColor: sun?.bg, alignItems: 'center', justifyContent: 'center' }}>
           <Sun size={18} color={sun?.fg} />
         </View>
         <View style={{ position: 'absolute', left: 0, bottom: 2, width: 40, height: 40, borderRadius: 20, backgroundColor: hill?.bg, alignItems: 'center', justifyContent: 'center' }}>
