@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti — hesap silme her şeyi siler (proje sahibi kararı)
+- Migration 0044: hesap silinirken (`auth.users` silme öncesi tetikleyici) kişinin gönderdiği mesajlar, yer önerileri (fotoğraflarıyla), hatalı bilgi ve içerik şikâyetleri, geri bildirimleri, başkalarına giden ve adını taşıyan bildirimler, yöneticilere giden ilgili bildirimler silinir. Yalnızca onaylanıp haritaya eklenmiş yerler adsız kalır. Sohbetler zaten iki taraftan da siliniyordu.
+- Silme onayına "Önce verilerimi indir" düğmesi; Ayarlar'daki açıklama gerçek davranışa göre düzeltildi (önceki metin mesajların karşı tarafta kaldığını söylüyordu, yanlıştı).
+
 ### Test
 - Canlı sunucuda iki deneme hesabıyla 66 adımlık uçtan uca kullanıcı testi; uygulama hatası bulunmadı (ayrıntı: PROJECT_STATUS). Deneme hesapları ve verileri silindi.
 

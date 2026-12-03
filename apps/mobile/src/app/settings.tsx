@@ -146,6 +146,8 @@ export default function Settings() {
           onPress={() =>
             Alert.alert(t('account.deleteConfirmTitle'), t('account.deleteConfirmBody'), [
               { text: t('common.cancel'), style: 'cancel' },
+              // A copy first: the user comes back here and taps "Hesabımı sil" again when ready.
+              { text: t('account.exportFirst'), onPress: () => exportData.mutate() },
               {
                 text: t('account.deleteContinue'),
                 style: 'destructive',
