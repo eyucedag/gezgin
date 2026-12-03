@@ -74,10 +74,7 @@ export function SkillCards({ skills }: { skills: ProfileSkills }) {
               paddingHorizontal: t.spacing.sm,
               paddingVertical: t.spacing.xs,
               borderRadius: t.radius.card,
-              borderWidth: 1,
-              borderColor: t.colors.border,
-              backgroundColor: t.colors.surface,
-            }}
+              backgroundColor: t.colors.primarySoft }}
           >
             <Icon size={18} color={t.colors.primary} />
             <Text variant="label">{label}</Text>

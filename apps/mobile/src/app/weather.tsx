@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
-import { Screen, Text } from '../components/ui';
+import { Screen, Text, cardShadow } from '../components/ui';
 import { useWeatherPoints } from '../features/tools/useWeatherPoint';
 import { dailySummaries, nextHours, symbolBase, useWeather } from '../features/tools/weather';
 import { WeatherIcon } from '../features/tools/WeatherIcon';
@@ -39,7 +39,7 @@ export default function Weather() {
                 key={h.time}
                 accessible
                 accessibilityLabel={`${hour.format(new Date(h.time))}, ${h.temp !== null ? n0.format(h.temp) : '—'}°, ${tr(`weather.symbols.${symbolBase(h.symbol1h) ?? 'unknown'}`, { defaultValue: '' })}`}
-                style={{ width: 64, alignItems: 'center', gap: 4, paddingVertical: t.spacing.xs, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border }}
+                style={{ width: 64, alignItems: 'center', gap: 4, paddingVertical: t.spacing.xs, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}
               >
                 <Text variant="caption" tone="secondary">
                   {hour.format(new Date(h.time))}

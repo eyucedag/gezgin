@@ -4,7 +4,7 @@ import { Flag } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Chip, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE } from '../../../components/ui';
+import { Chip, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE, cardShadow } from '../../../components/ui';
 import { usePlaceReports } from '../../../features/places/interactions';
 import { errorKey } from '../../../lib/errors';
 import { useTheme } from '../../../theme';
@@ -43,7 +43,7 @@ export default function PlaceReportList() {
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push({ pathname: '/admin/place-reports/[id]', params: { id: item.id } })}
-              style={{ padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, gap: t.spacing.xxs }}
+              style={{ padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, gap: t.spacing.xxs, ...cardShadow(t.scheme) }}
             >
               <Text variant="label" tone="secondary">
                 {tr(`placeReport.reasons.${item.reason}`)} · {label(item.status)} · {fmt.format(new Date(item.created_at))}

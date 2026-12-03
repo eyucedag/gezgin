@@ -3,7 +3,7 @@ import { router, type Href } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { InlineMessage, Screen, Text } from '../../components/ui';
+import { InlineMessage, Screen, Text, cardShadow } from '../../components/ui';
 import { useFeedbackList } from '../../features/feedback/api';
 import { usePlaceReports } from '../../features/places/interactions';
 import { usePendingVideoPosts } from '../../features/posts/api';
@@ -26,10 +26,7 @@ function Row({ label, count, to }: { label: string; count: number | null; to: Hr
         minHeight: 56,
         borderRadius: t.radius.card,
         backgroundColor: t.colors.surface,
-        borderWidth: 1,
-        borderColor: t.colors.border,
-        opacity: pressed ? 0.85 : 1,
-      })}
+        opacity: pressed ? 0.85 : 1, ...cardShadow(t.scheme) })}
     >
       <Text variant="bodyStrong" style={{ flex: 1 }}>
         {label}

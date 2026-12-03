@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, SectionList, View } from 'react-native';
-import { InlineMessage, Text, TextField, useRefreshControl, READABLE } from '../components/ui';
+import { InlineMessage, Text, TextField, useRefreshControl, READABLE, cardShadow } from '../components/ui';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
@@ -95,10 +95,7 @@ export default function Search() {
               minHeight: 56,
               borderRadius: t.radius.card,
               backgroundColor: t.colors.surface,
-              borderWidth: 1,
-              borderColor: t.colors.border,
-              opacity: pressed ? 0.85 : 1,
-            })}
+              opacity: pressed ? 0.85 : 1, ...cardShadow(t.scheme) })}
           >
             <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: categoryColor(item.category), alignItems: 'center', justifyContent: 'center' }}>
               <CatalogIcon subcategory={item.subcategory} size={18} color="#FFFFFF" />

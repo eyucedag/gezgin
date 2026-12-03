@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
-import { Chip } from '../../components/ui';
+import { Chip, cardShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { TRAVELER_BADGE_COLOR, categoryColor } from '../map/markers';
 import { CatalogIcon } from './CatalogIcon';
@@ -49,11 +49,8 @@ export function CategoryRail({ top }: { top: number }) {
             {
               backgroundColor: t.colors.surfaceRaised,
               borderRadius: t.radius.card,
-              borderWidth: 1,
-              borderColor: t.colors.border,
               padding: t.spacing.xxs,
-              gap: t.spacing.xxs,
-            },
+              gap: t.spacing.xxs, ...cardShadow(t.scheme) },
             shadow,
           ]}
         >

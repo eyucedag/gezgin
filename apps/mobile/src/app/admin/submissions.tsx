@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Inbox } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE } from '../../components/ui';
+import { EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE, cardShadow } from '../../components/ui';
 import { categoryColor } from '../../features/map/markers';
 import { CatalogIcon } from '../../features/places/CatalogIcon';
 import { StatusBadge } from '../../features/submissions/StatusBadge';
@@ -48,11 +48,8 @@ export default function SubmissionQueue() {
                 padding: t.spacing.md,
                 borderRadius: t.radius.card,
                 backgroundColor: t.colors.surface,
-                borderWidth: 1,
-                borderColor: t.colors.border,
                 gap: t.spacing.xs,
-                opacity: pressed ? 0.85 : 1,
-              })}
+                opacity: pressed ? 0.85 : 1, ...cardShadow(t.scheme) })}
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}>
                 <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: categoryColor(subcategoryBySlug(item.subcategory)?.category ?? '') }}>

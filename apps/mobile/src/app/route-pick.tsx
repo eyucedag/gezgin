@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable } from 'react-native';
-import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text, cardShadow } from '../components/ui';
 import { useAddPlaceToRoute, useMyRoutes } from '../features/routes/api';
 import { emptyDraft, useRouteDraft } from '../features/routes/draftStore';
 import { errorKey } from '../lib/errors';
@@ -45,7 +45,7 @@ export default function RoutePick() {
               },
             )
           }
-          style={({ pressed }) => ({ padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, opacity: pressed ? 0.85 : 1 })}
+          style={({ pressed }) => ({ padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, opacity: pressed ? 0.85 : 1, ...cardShadow(t.scheme) })}
         >
           <Text variant="bodyStrong">{r.title}</Text>
           <Text variant="caption" tone="secondary">

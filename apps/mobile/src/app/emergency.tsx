@@ -4,7 +4,7 @@ import { Phone } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, View } from 'react-native';
-import { Button, InlineMessage, Screen, Text } from '../components/ui';
+import { Button, InlineMessage, Screen, Text, cardShadow } from '../components/ui';
 import { useTheme } from '../theme';
 
 // Verified 2026-12-01: 112 is the single emergency number in all 81 provinces (https://www.112.gov.tr/hakkimizda).
@@ -56,7 +56,7 @@ export default function Emergency() {
       </Pressable>
       <Text>{tr('emergency.about')}</Text>
 
-      <View style={{ gap: t.spacing.xxs, padding: t.spacing.md, borderRadius: t.radius.card, borderWidth: 1, borderColor: t.colors.border }}>
+      <View style={{ gap: t.spacing.xxs, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
         <Text variant="label" tone="secondary">
           {tr('emergency.myLocation')}
         </Text>

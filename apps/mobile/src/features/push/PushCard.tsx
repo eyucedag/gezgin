@@ -4,7 +4,7 @@ import { BellRing } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Button, Text } from '../../components/ui';
+import { Button, Text, cardShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { PUSH_CARD_DISMISSED_KEY, enablePush } from './push';
 import { usePushPermission, useRefreshPushPermission } from './usePush';
@@ -41,7 +41,7 @@ export function PushCard() {
   };
 
   return (
-    <View style={{ gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, borderWidth: 1, borderColor: t.colors.border, backgroundColor: t.colors.surface }}>
+    <View style={{ gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
         <BellRing size={20} color={t.colors.primary} />
         <Text variant="bodyStrong">{tr('chat.pushCardTitle')}</Text>

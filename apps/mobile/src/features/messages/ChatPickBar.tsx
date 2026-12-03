@@ -4,7 +4,7 @@ import { Crosshair } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { Button, InlineMessage, Text } from '../../components/ui';
+import { Button, InlineMessage, Text, cardShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useSendLocation } from './api';
@@ -44,10 +44,7 @@ export function ChatPickBar({ target, getCenter, bottom }: { target: ChatPickTar
           padding: t.spacing.md,
           gap: t.spacing.sm,
           borderRadius: t.radius.card,
-          backgroundColor: t.colors.surfaceRaised,
-          borderWidth: 1,
-          borderColor: t.colors.border,
-        }}
+          backgroundColor: t.colors.surfaceRaised, ...cardShadow(t.scheme) }}
       >
         <Text tone="secondary">{tr('chat.pickTitle')}</Text>
         {error ? <InlineMessage tone="danger" text={tr(error)} /> : null}

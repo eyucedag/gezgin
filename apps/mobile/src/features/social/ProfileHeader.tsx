@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import { Lock } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { Avatar, Text } from '../../components/ui';
+import { Avatar, Text, cardShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { avatarPublicUrl } from '../profile/api';
 import { useProfilePeople, type ProfileView } from './api';
@@ -100,7 +100,7 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
         </Pressable>
       ) : null}
       {!view.can_see ? (
-        <View style={{ alignItems: 'center', gap: t.spacing.xxs, padding: t.spacing.md, borderRadius: t.radius.card, borderWidth: 1, borderColor: t.colors.border }}>
+        <View style={{ alignItems: 'center', gap: t.spacing.xxs, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
           <Lock size={22} color={t.colors.textSecondary} />
           <Text tone="secondary" align="center">
             {tr('profile.privateNotice')}

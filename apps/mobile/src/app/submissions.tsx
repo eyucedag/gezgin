@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { MapPinPlus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
-import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE } from '../components/ui';
+import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, READABLE, cardShadow } from '../components/ui';
 import { CatalogIcon } from '../features/places/CatalogIcon';
 import { StatusBadge } from '../features/submissions/StatusBadge';
 import { useMySubmissions } from '../features/submissions/api';
@@ -30,7 +30,7 @@ export default function MySubmissions() {
       data={list.data}
       keyExtractor={(s) => s.id}
       renderItem={({ item }) => (
-        <View style={{ padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, gap: t.spacing.xs }}>
+        <View style={{ padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, gap: t.spacing.xs, ...cardShadow(t.scheme) }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}>
             <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: categoryColor(subcategoryBySlug(item.subcategory)?.category ?? '') }}>
               <CatalogIcon subcategory={item.subcategory} size={18} color="#FFFFFF" />

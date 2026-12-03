@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, InlineMessage, Text } from '../../components/ui';
+import { Button, InlineMessage, Text, cardShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { readMeta, stopsSignature, useOfflineDownloads, type OfflineMeta } from './packages';
 import type { LngLat } from './tiles';
@@ -31,7 +31,7 @@ export function OfflineSection({ routeId, stops }: { routeId: string; stops: Lng
     ]);
   if (stops.length === 0) return null;
   return (
-    <View style={{ gap: t.spacing.xs, padding: t.spacing.md, borderRadius: t.radius.card, borderWidth: 1, borderColor: t.colors.border }}>
+    <View style={{ gap: t.spacing.xs, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
       <Text variant="heading">{tr('offline.title')}</Text>
       {progress ? (
         <>

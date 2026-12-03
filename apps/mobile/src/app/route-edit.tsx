@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { Button, Chip, InlineMessage, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
+import { Button, Chip, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow } from '../components/ui';
 import { formatDistance } from '../features/places/geo';
 import { useSaveRoute } from '../features/routes/api';
 import { draftSignature, useRouteDraft } from '../features/routes/draftStore';
@@ -71,7 +71,7 @@ export default function RouteEdit() {
         <Text variant="heading">{tr('routes.stops')}</Text>
         {draft.stops.length === 0 ? <Text tone="secondary">{tr('routes.noStops')}</Text> : null}
         {draft.stops.map((s, i) => (
-          <View key={s.key} style={{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, borderWidth: 1, borderColor: t.colors.border }}>
+          <View key={s.key} style={{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
               <Text variant="label" tone="secondary" style={{ flex: 1 }}>
                 {i === 0 ? tr('routes.start') : i === draft.stops.length - 1 ? tr('routes.end') : tr('routes.stopN', { n: i + 1 })}

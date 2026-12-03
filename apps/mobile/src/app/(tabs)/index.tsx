@@ -6,7 +6,7 @@ import { Crosshair, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, S
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
-import { Button, IconButton, InlineMessage, Text } from '../../components/ui';
+import { Button, IconButton, InlineMessage, Text, cardShadow } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
 import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
@@ -260,10 +260,7 @@ export default function MapTab() {
                   padding: t.spacing.md,
                   gap: t.spacing.sm,
                   borderRadius: t.radius.card,
-                  backgroundColor: t.colors.surfaceRaised,
-                  borderWidth: 1,
-                  borderColor: t.colors.border,
-                }}
+                  backgroundColor: t.colors.surfaceRaised, ...cardShadow(t.scheme) }}
               >
                 <Text tone="secondary">{tr('routes.pickHint')}</Text>
                 <Button
@@ -302,10 +299,7 @@ export default function MapTab() {
                   padding: t.spacing.md,
                   gap: t.spacing.sm,
                   borderRadius: t.radius.card,
-                  backgroundColor: t.colors.surfaceRaised,
-                  borderWidth: 1,
-                  borderColor: t.colors.border,
-                }}
+                  backgroundColor: t.colors.surfaceRaised, ...cardShadow(t.scheme) }}
               >
                 <Text tone="secondary">{tr('place.pick.hint')}</Text>
                 <Button label={tr('place.pick.confirm')} onPress={() => openNewPlace(center.current)} />

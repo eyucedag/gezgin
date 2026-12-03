@@ -2,7 +2,7 @@ import { Film } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField } from '../../components/ui';
+import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField, cardShadow } from '../../components/ui';
 import { usePendingVideoPosts, useReviewVideoPost, type Post } from '../../features/posts/api';
 import { PostHeader, PostPhotos } from '../../features/posts/PostCard';
 import { errorKey } from '../../lib/errors';
@@ -31,7 +31,7 @@ function Review({ post }: { post: Post }) {
   const [reason, setReason] = useState('');
   const [error, setError] = useState<string | null>(null);
   return (
-    <View style={{ gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border }}>
+    <View style={{ gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
       <PostHeader post={post} />
       {post.title ? <Text variant="heading">{post.title}</Text> : null}
       {post.body ? <Text>{post.body}</Text> : null}

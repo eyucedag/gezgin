@@ -1,7 +1,7 @@
 import { TriangleAlert } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
-import { InlineMessage, Text } from '../../components/ui';
+import { InlineMessage, Text, cardShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { currentEntry, forecastWarnings, symbolBase, type Forecast } from './weather';
@@ -42,7 +42,7 @@ export function WeatherNow({ data, isPending, error }: { data: Forecast | undefi
         })}
       </Text>
       {warnings.length > 0 ? (
-        <View style={{ gap: t.spacing.xxs, padding: t.spacing.sm, borderRadius: t.radius.card, borderWidth: 1, borderColor: t.colors.danger }}>
+        <View style={{ gap: t.spacing.xxs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
           {warnings.map((w) => (
             <View key={w.kind} style={{ flexDirection: 'row', gap: t.spacing.xs, alignItems: 'center' }}>
               <TriangleAlert size={18} color={t.colors.danger} />

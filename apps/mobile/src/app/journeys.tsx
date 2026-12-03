@@ -36,7 +36,7 @@ export default function Journeys() {
           <View style={{ gap: t.spacing.sm }}>
             <InlineMessage tone="secondary" text={tr('journeys.pendingUpload', { count: local.length })} />
             {local.map((j) => (
-              <View key={j.id} style={{ padding: t.spacing.sm, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, opacity: 0.8 }}>
+              <View key={j.id} style={{ padding: t.spacing.sm, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, opacity: 0.8, ...cardShadow(t.scheme) }}>
                 <Text variant="bodyStrong">{j.routeTitle ?? tr('journeys.free')}</Text>
                 <Text variant="caption" tone="secondary">
                   {fmt.format(new Date(j.startedAt))} · {formatDistance(j.distanceM, locale)} · {formatDuration(j.movingS, { h: tr('journeys.h'), m: tr('journeys.m') })} · {tr('journeys.uploading')}
