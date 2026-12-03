@@ -28,7 +28,7 @@ export function Screen({ children, scroll = true, edges = ['bottom'], center = f
     }, 350);
   }, []);
   const content = (
-    <View ref={contentRef} style={[{ padding: t.spacing.md, gap: t.spacing.md }, center && styles.center, !scroll && styles.fill]}>
+    <View ref={contentRef} style={[{ padding: t.spacing.md, gap: t.spacing.sm }, center && styles.center, !scroll && styles.fill]}>
       {children}
     </View>
   );

@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Boşluklar daraltıldı: bildirim, paylaşım, rota ve yolculuk kartlarının iç boşlukları, sayfa bölümleri arası boşluk (16→12), çok satırlı yazı kutusu yüksekliği (110→84), boş ekran kenar boşlukları. Dokunma alanları en az 44 korundu.
+
 - Profil başlığında takipçi / takip / ortak arkadaş satırlarının üstü-altı daraltıldı (dokunma alanı hitSlop ile korundu).
 
 - Zenginleştirme (proje sahibi seçimi 2026-12-03): tema renklerinde manzara çizimi (karşılama ekranı, Ayarlar üstü), Ayarlar bölümlerinde renkli simge başlıkları, fotoğrafsız avatarlarda kişiye özel yumuşak renk, sekme başlığının alt kenarında ince dağ çizgisi, Rotalarım kartlarında ulaşım türüne göre renkli simge, rota ve yolculuk kartlarında gölge.

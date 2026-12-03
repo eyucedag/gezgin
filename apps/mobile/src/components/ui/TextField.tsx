@@ -48,7 +48,7 @@ export function TextField({
             borderRadius: t.radius.button,
             borderColor: error ? t.colors.danger : t.colors.border,
             backgroundColor: t.colors.surface,
-            minHeight: multiline ? 110 : t.minTouchTarget + 4,
+            minHeight: multiline ? 84 : t.minTouchTarget,
           },
         ]}
       >

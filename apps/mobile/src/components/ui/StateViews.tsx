@@ -35,7 +35,7 @@ export function EmptyState({ icon: Icon, title, body }: EmptyStateProps) {
   const sun = tints[3] ?? main;
   const hill = tints[0] ?? main;
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: t.spacing.xl, gap: t.spacing.sm, backgroundColor: t.colors.background }}>
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: t.spacing.lg, gap: t.spacing.xs, backgroundColor: t.colors.background }}>
       {/* A small scene: the topic icon in a big circle, a sun and a hill around it (decorative). */}
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 132, height: 104, marginBottom: t.spacing.xs }}>
         <View style={{ position: 'absolute', right: 6, top: 0, width: 34, height: 34, borderRadius: 17, backgroundColor: sun?.bg, alignItems: 'center', justifyContent: 'center' }}>

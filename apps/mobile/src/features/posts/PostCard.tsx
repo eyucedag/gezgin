@@ -184,7 +184,7 @@ export function PostCard({ post }: { post: Post }) {
   const { t: tr } = useTranslation();
   const open = () => router.push({ pathname: '/post/[id]', params: { id: post.id } });
   return (
-    <View style={[{ gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface }, cardShadow(t.scheme)]}>
+    <View style={[{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface }, cardShadow(t.scheme)]}>
       <PostHeader post={post} />
       <Pressable accessibilityRole="button" onPress={open} style={{ gap: t.spacing.xs }}>
         {post.title ? (

@@ -30,7 +30,7 @@ export default function RoutesTab() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+      contentContainerStyle={{ padding: t.spacing.sm, gap: t.spacing.sm }}
       data={routes.data}
       keyExtractor={(r) => r.id}
       ListHeaderComponent={

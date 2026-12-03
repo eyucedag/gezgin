@@ -69,7 +69,7 @@ export default function Notifications() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+      contentContainerStyle={{ padding: t.spacing.sm, gap: t.spacing.sm }}
       data={list.data}
       keyExtractor={(n) => n.id}
       ListHeaderComponent={
@@ -90,7 +90,7 @@ export default function Notifications() {
             onPress={() => to && router.push(to)}
             style={[
               {
-                padding: t.spacing.md,
+                padding: t.spacing.sm,
                 borderRadius: t.radius.card,
                 backgroundColor: t.colors.surface,
                 borderWidth: unread ? 1 : 0,

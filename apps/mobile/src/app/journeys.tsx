@@ -28,7 +28,7 @@ export default function Journeys() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={{ padding: t.spacing.md, gap: t.spacing.sm }}
+      contentContainerStyle={{ padding: t.spacing.sm, gap: t.spacing.sm }}
       data={finished}
       keyExtractor={(j) => j.id}
       ListHeaderComponent={
@@ -36,7 +36,7 @@ export default function Journeys() {
           <View style={{ gap: t.spacing.sm }}>
             <InlineMessage tone="secondary" text={tr('journeys.pendingUpload', { count: local.length })} />
             {local.map((j) => (
-              <View key={j.id} style={{ padding: t.spacing.md, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, opacity: 0.8 }}>
+              <View key={j.id} style={{ padding: t.spacing.sm, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, opacity: 0.8 }}>
                 <Text variant="bodyStrong">{j.routeTitle ?? tr('journeys.free')}</Text>
                 <Text variant="caption" tone="secondary">
                   {fmt.format(new Date(j.startedAt))} · {formatDistance(j.distanceM, locale)} · {formatDuration(j.movingS, { h: tr('journeys.h'), m: tr('journeys.m') })} · {tr('journeys.uploading')}
@@ -51,7 +51,7 @@ export default function Journeys() {
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push({ pathname: '/journey/[id]', params: { id: item.id } })}
-          style={({ pressed }) => [{ padding: t.spacing.md, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, opacity: pressed ? 0.85 : 1 }, cardShadow(t.scheme)]}
+          style={({ pressed }) => [{ padding: t.spacing.sm, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, opacity: pressed ? 0.85 : 1 }, cardShadow(t.scheme)]}
         >
           <Text variant="bodyStrong">{item.route_title ?? tr('journeys.free')}</Text>
           <Text variant="caption" tone="secondary">
