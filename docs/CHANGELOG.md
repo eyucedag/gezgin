@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Misafir modu daraltıldı (proje sahibi kararı): yalnızca pusula, rakım, acil durum, SOS ışığı ve haritada yer simgeleri; simgeye dokununca giriş çağrısı, arama kapalı. Sunucuda `place_detail`, `place_rating`, `place_review_list`, `search_places`, `nearby_places`, `places_by_ids` misafire kapatıldı (migration 0028, yalnızca yetki). pgTAP ve gezinme testleri güncellendi.
+
 ### Misafir modu (2026-12-03)
 - Karşılama ekranında "Kayıt olmadan göz at": harita, yer ayrıntısı, değerlendirmeleri okuma, arama, pusula, rakım, acil durum ve SOS ışığı hesapsız kullanılabilir.
 - Rotalarım, Sosyal, Mesajlar ve Profil sekmelerinde "Bunun için giriş yap" ekranı; yer kartında kaydet/gittim/değerlendir/hatalı bilgi/fotoğraf yerine giriş çağrısı; haritada uzun basarak yer ekleme kapalı; bilgi şeridinde hava durumu yok. Üst çubukta zil/ayarlar yerine "Giriş yap / Kayıt ol".

@@ -10,7 +10,7 @@ import { useAuthStore } from './authStore';
  * Shown to guests where an account is needed. "Giriş yap / Kayıt ol" ends guest mode; the root guard then
  * shows the welcome screen (no manual navigation).
  */
-export function GuestPrompt({ icon = LogIn, compact = false }: { icon?: LucideIcon; compact?: boolean }) {
+export function GuestPrompt({ icon = LogIn, compact = false, onClose }: { icon?: LucideIcon; compact?: boolean; onClose?: () => void }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const setGuest = useAuthStore((s) => s.setGuest);
@@ -18,7 +18,10 @@ export function GuestPrompt({ icon = LogIn, compact = false }: { icon?: LucideIc
     return (
       <View style={{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.primarySoft }}>
         <Text tone="secondary">{tr('guest.body')}</Text>
-        <Button label={tr('guest.signIn')} fullWidth={false} onPress={() => setGuest(false)} />
+        <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
+          <Button label={tr('guest.signIn')} fullWidth={false} onPress={() => setGuest(false)} />
+          {onClose ? <Button label={tr('common.close')} variant="ghost" fullWidth={false} onPress={onClose} /> : null}
+        </View>
       </View>
     );
   return (

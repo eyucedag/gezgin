@@ -404,7 +404,7 @@
   "guest": {
     "browse": "Kayıt olmadan göz at",
     "title": "Bunun için giriş yap",
-    "body": "Haritaya, yerlere ve araçlara hesapsız bakabilirsin. Paylaşım, mesaj, kaydetme ve değerlendirme için giriş yapman ya da kayıt olman gerekiyor.",
+    "body": "Hesapsız olarak haritayı, pusula, rakım, acil durum ve SOS ışığını kullanabilirsin. Yerlerin ayrıntıları, arama, paylaşım ve mesajlar için giriş yapman ya da kayıt olman gerekiyor.",
     "signIn": "Giriş yap / Kayıt ol"
   },
   "chat": {

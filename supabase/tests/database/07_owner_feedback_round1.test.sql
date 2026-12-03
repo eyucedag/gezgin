@@ -36,6 +36,7 @@ select lives_ok($$ select public.admin_add_place('Orman Kampı', 'campsite', 30.
 select tests.as_anon();
 select is((select count(*)::int from public.place_photos ph join public.places p on p.id = ph.place_id where p.name = 'Orman Kampı' and ph.status = 'approved'), 1,
   'admin photo is approved and public');
+select tests.as_user('00000000-0000-4000-8000-0000000000ad');
 select is((select (place_detail((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'campsite')) -> 'sources' -> 0 ->> 'name')), null,
   'source name is optional');
 

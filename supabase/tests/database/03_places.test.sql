@@ -1,6 +1,6 @@
 begin;
 \ir helpers.psql
-select plan(22);
+select plan(23);
 
 insert into auth.users (id, email) values
   ('00000000-0000-4000-8000-0000000000ad', 'admin@test.invalid'),
@@ -59,6 +59,9 @@ select ok((select abs(lng - 32.123456) > 0.001 and abs(lng - 32.12) < 0.0051
            from public.places_in_view(25, 35, 45, 43) where subcategory = 'viewpoint'),
   'approximate place coordinates are snapped to ~1 km');
 select is((select count(*)::int from public.places), 2, 'direct table reads expose exact-public places only');
+select throws_ok($$ select public.place_detail((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'water')) $$, '42501', null,
+  'guests see map icons only, not place details');
+select tests.as_user('00000000-0000-4000-8000-00000000000a');
 select is(public.place_detail((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'water'))->>'has_official_source', 'true',
   'detail exposes official-source flag');
 

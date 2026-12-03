@@ -148,6 +148,7 @@ const routes = {
   'admin/index': stub('admin'),
   'auth/callback': CallbackStub,
   'legal/[doc]': stub('legal'),
+  search: stub('search'),
 };
 
 const fakeSession = { user: { id: 'u1', email: 'a@test.invalid' } } as never;
@@ -235,6 +236,8 @@ describe('root navigation guards', () => {
     expect(await screen.findByText('compass')).toBeTruthy();
     await act(async () => router.push('/notifications'));
     expect(screen).not.toHavePathname('/notifications');
+    await act(async () => router.push('/search'));
+    expect(screen).not.toHavePathname('/search');
     await act(async () => useAuthStore.getState().setGuest(false));
     expect(await screen.findByText('welcome')).toBeTruthy();
   });

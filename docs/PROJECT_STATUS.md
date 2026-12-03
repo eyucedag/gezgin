@@ -463,7 +463,7 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 
 ### Bilinen sınırlamalar / bilinçli ertelemeler
 - Kullanıcı adı oluşturulduktan sonra değiştirilemez (taklit riskine karşı; ileride kontrollü değişiklik eklenebilir)
-- Misafir modu eklendi (2026-12-03, Aşama 6'nın ilk parçası): "Kayıt olmadan göz at" → harita, yer ayrıntısı/değerlendirmeleri okuma, arama, pusula, rakım, acil durum, SOS ışığı. Diğer sekmeler ve yer kartındaki işlemler giriş çağrısı gösterir; hava durumu (sunucu fonksiyonu giriş istiyor) misafire gösterilmez. Misafir modu kalıcı değil: uygulama yeniden açılınca karşılama ekranı gelir. Cihaz testi bekleniyor.
+- Misafir modu (2026-12-03, proje sahibi kararıyla daraltıldı): misafir yalnızca pusula, rakım, acil durum ve SOS ışığını kullanır; haritada gezginlerin eklediği yerleri yalnızca simge olarak görür (dokununca giriş çağrısı). Yer ayrıntısı, puan, değerlendirme, arama, yakındaki yerler sunucuda da misafire kapalı (migration 0028). Misafir modu kalıcı değil. Cihaz testi bekleniyor.
 - Hesap silme ve veri dışa aktarma mağaza yayınından önce (Aşama 6'dan önce) eklenecek
 - CAPTCHA yayın öncesi eklenecek
 - Yasal metinler **TASLAK** ve uygulamada öyle işaretli; hukuki inceleme gerekli

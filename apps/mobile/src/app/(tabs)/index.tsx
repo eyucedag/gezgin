@@ -1,3 +1,4 @@
+import { GuestPrompt } from '../../features/auth/GuestPrompt';
 import { useIsGuest } from '../../features/auth/authStore';
 import { subcategoryBySlug } from '@gezgin/shared';
 import { router, useIsFocused } from 'expo-router';
@@ -53,6 +54,7 @@ export default function MapTab() {
   const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
   const isFocused = useIsFocused();
   const guest = useIsGuest();
+  const [guestHint, setGuestHint] = useState(false);
   const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
   // First map load: go to my location (once per app start; a search / saved-place focus takes priority).
   const autoLocated = useRef(false);
@@ -154,7 +156,9 @@ export default function MapTab() {
         onCameraChange={onCameraChange}
         onPlacePress={(id) => {
           setOsmPoi(null);
-          setSelectedPlace(id);
+          // Guests see the icons only; tapping one asks to sign in.
+          if (guest) setGuestHint(true);
+          else setSelectedPlace(id);
         }}
         osmFilter={osmFilter}
         friends={friends}
@@ -203,6 +207,7 @@ export default function MapTab() {
               </Pressable>
             ) : null}
             <IconButton icon={Siren} tone="danger" label={tr('emergency.open')} onPress={() => router.push('/emergency')} />
+            {guest ? null : (
             <IconButton
               icon={Search}
               label={tr('search.open')}
@@ -212,6 +217,7 @@ export default function MapTab() {
                 router.push({ pathname: '/search', params: { lng: String(lng), lat: String(lat), from } });
               }}
             />
+            )}
             <IconButton icon={Plus} label={tr('map.zoomIn')} onPress={() => mapRef.current?.zoomBy(1)} />
             <IconButton icon={Minus} label={tr('map.zoomOut')} onPress={() => mapRef.current?.zoomBy(-1)} />
             <IconButton
@@ -323,6 +329,11 @@ export default function MapTab() {
 
       {osmPoi && !selectedPlace && !picking ? <OsmPoiCard poi={osmPoi} onClose={() => setOsmPoi(null)} /> : null}
 
+      {guest && guestHint ? (
+        <View style={{ position: 'absolute', left: t.spacing.md, right: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg }}>
+          <GuestPrompt compact onClose={() => setGuestHint(false)} />
+        </View>
+      ) : null}
       <PlaceSheet placeId={selectedPlace} userLocation={location} isAdmin={isAdmin} availableHeight={areaHeight} onClose={() => setSelectedPlace(null)} />
       <LocationPermissionSheet visible={status === 'needsExplanation'} onAllow={() => void requestPermission().then(flyToLocation)} onClose={dismiss} />
     </View>

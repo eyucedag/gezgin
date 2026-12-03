@@ -35,11 +35,12 @@ select throws_ok($$ insert into public.place_reviews (place_id, user_id, rating)
   '42501', null, 'reviews only through the RPC');
 select tests.as_user('00000000-0000-4000-8000-00000000000b');
 select public.upsert_review((select id from public.places where name = 'Şelale Kampı'), 2::smallint, 'Kalabalık', true);
-select tests.as_anon();
+select tests.as_user('00000000-0000-4000-8000-00000000000a');
 select is((select (rating_avg, rating_count)::text from public.place_rating((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'campsite'))),
   '(3.0,2)', 'rating summary averages one review per user');
 select is((select count(*)::int from public.place_review_list((select id from public.places_in_view(25, 35, 45, 43) where subcategory = 'campsite'))), 2,
-  'guests can read reviews through the list RPC');
+  'signed-in users read reviews through the list RPC');
+select tests.as_anon();
 select throws_ok($$ select count(*) from public.place_reviews $$, '42501', null, 'guests cannot read the reviews table (author ids stay private)');
 
 -- Wrong-info reports
@@ -50,8 +51,8 @@ select tests.as_user('00000000-0000-4000-8000-0000000000ad');
 select is((select count(*)::int from public.notifications where type = 'admin_new_place_report'), 1, 'admins are notified');
 select lives_ok($$ select public.admin_set_place_report_status((select id from public.place_reports limit 1), 'resolved') $$, 'admin resolves report');
 
--- Search & nearby (restricted place never appears)
-select tests.as_anon();
+-- Search & nearby (restricted place never appears; guests cannot search)
+select tests.as_user('00000000-0000-4000-8000-00000000000a');
 select is((select name from public.search_places('selale')), 'Şelale Kampı', 'search ignores Turkish accents and case');
 select is((select count(*)::int from public.search_places('gizli')), 0, 'restricted places are not searchable');
 select is((select array_agg(name order by distance_m) from public.nearby_places(30.501, 36.501)), array['Şelale Kampı', 'Çeşme', 'Yayla Evi'], 'nearby places sorted by distance, restricted excluded');

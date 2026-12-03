@@ -116,13 +116,13 @@ function RootNavigator() {
           When a guard flips, Expo Router sends the user to `home`. */}
         <Stack.Protected guard={ready || guest} redirectTo={home}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="altitude" options={{ title: tr('tools.altitudeTitle') }} />
           <Stack.Screen name="compass" options={{ title: tr('tools.compassTitle') }} />
           <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="sos-light" options={{ title: tr('tools.sosTitle') }} />
         </Stack.Protected>
         <Stack.Protected guard={ready} redirectTo={home}>
+          <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="notifications" options={{ title: tr('notifications.title') }} />
           <Stack.Screen name="settings" options={{ title: tr('settings.title') }} />
           <Stack.Screen name="profile-edit" options={{ title: tr('profile.edit.title') }} />
