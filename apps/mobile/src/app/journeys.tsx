@@ -3,7 +3,7 @@ import { Footprints } from 'lucide-react-native';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { EmptyState, ErrorState, InlineMessage, LoadingState, Text, useRefreshControl } from '../components/ui';
+import { EmptyState, ErrorState, InlineMessage, LoadingState, Text, useRefreshControl, cardShadow } from '../components/ui';
 import { formatDistance } from '../features/places/geo';
 import { useMyJourneys } from '../features/journeys/api';
 import { useJourneys } from '../features/journeys/store';
@@ -51,7 +51,7 @@ export default function Journeys() {
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push({ pathname: '/journey/[id]', params: { id: item.id } })}
-          style={({ pressed }) => ({ padding: t.spacing.md, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, opacity: pressed ? 0.85 : 1 })}
+          style={({ pressed }) => [{ padding: t.spacing.md, gap: 2, borderRadius: t.radius.card, backgroundColor: t.colors.surface, opacity: pressed ? 0.85 : 1 }, cardShadow(t.scheme)]}
         >
           <Text variant="bodyStrong">{item.route_title ?? tr('journeys.free')}</Text>
           <Text variant="caption" tone="secondary">

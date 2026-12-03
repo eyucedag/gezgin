@@ -1,9 +1,10 @@
+import { Languages, LifeBuoy, Lock, Palette, Scale, UserRound } from 'lucide-react-native';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Alert } from 'react-native';
-import { Button, Checkbox, Chip, InlineMessage, Screen, Text } from '../components/ui';
+import { Button, Checkbox, Chip, InlineMessage, Screen, Text, Landscape, SectionTitle } from '../components/ui';
 import { useMyProfile, useUpdatePrivacy } from '../features/profile/api';
 import { signOut } from '../features/auth/api';
 import { useAuthStore } from '../features/auth/authStore';
@@ -43,18 +44,15 @@ export default function Settings() {
 
   return (
     <Screen>
-      <Text variant="heading" accessibilityRole="header">
-        {t('settings.appearance')}
-      </Text>
+      <Landscape height={110} />
+      <SectionTitle icon={Palette} tint={3} title={t('settings.appearance')} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
         {THEMES.map((o) => (
           <Chip key={o.value} label={t(o.key)} selected={preference === o.value} onToggle={() => setPreference(o.value)} />
         ))}
       </View>
 
-      <Text variant="heading" accessibilityRole="header">
-        {t('settings.privacy')}
-      </Text>
+      <SectionTitle icon={Lock} tint={1} title={t('settings.privacy')} />
       {p ? (
         <View style={{ gap: th.spacing.sm }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
@@ -89,19 +87,13 @@ export default function Settings() {
 
       {p ? <PushSettings profile={p} /> : null}
 
-      <Text variant="heading" accessibilityRole="header">
-        {t('settings.language')}
-      </Text>
+      <SectionTitle icon={Languages} tint={0} title={t('settings.language')} />
       <Text tone="secondary">{t('settings.languageOnlyTurkish')}</Text>
 
-      <Text variant="heading" accessibilityRole="header">
-        {t('settings.help')}
-      </Text>
+      <SectionTitle icon={LifeBuoy} tint={2} title={t('settings.help')} />
       <Button label={t('settings.feedback')} variant="secondary" fullWidth={false} onPress={() => router.push('/feedback')} />
 
-      <Text variant="heading" accessibilityRole="header">
-        {t('settings.legal')}
-      </Text>
+      <SectionTitle icon={Scale} tint={4} title={t('settings.legal')} />
       {(['terms', 'privacy_notice', 'cross_border_transfer'] as const).map((doc) => (
         <Button
           key={doc}
@@ -112,9 +104,7 @@ export default function Settings() {
         />
       ))}
 
-      <Text variant="heading" accessibilityRole="header">
-        {t('settings.account')}
-      </Text>
+      <SectionTitle icon={UserRound} tint={0} title={t('settings.account')} />
       <Text tone="secondary">{t('settings.signedInAs', { email })}</Text>
       {error ? <InlineMessage tone="danger" text={t(error)} /> : null}
       <Button

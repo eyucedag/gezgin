@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Zenginleştirme (proje sahibi seçimi 2026-12-03): tema renklerinde manzara çizimi (karşılama ekranı, Ayarlar üstü), Ayarlar bölümlerinde renkli simge başlıkları, fotoğrafsız avatarlarda kişiye özel yumuşak renk, sekme başlığının alt kenarında ince dağ çizgisi, Rotalarım kartlarında ulaşım türüne göre renkli simge, rota ve yolculuk kartlarında gölge.
+
 - Görsellik (proje sahibi seçimi 2026-12-03): boş ekranlarda renkli küçük sahne (konu simgesi + güneş + dağ; her ekran farklı renk), paylaşım, paylaşım kutusu, istatistik ve bildirim kartlarında yumuşak gölge, kapak fotoğrafı yokken profil renginde dağ ve güneş deseni, bildirimlerde türe göre renkli simge daireleri.
 
 - Daha renkli tema (proje sahibi seçimi 2026-12-03): koyu orman yeşili başlık ve alt sekme çubuğu, açık adaçayı tonlu kartlar ve ikincil düğmeler, terrakota seçili sekme çizgisi, profil ve yer kartında her biri kendi yumuşak renginde simge daireleri. Yeni tokenlar: header, onHeader, onHeaderMuted, primarySoft, tints. Beğenilmezse bu commit geri alınır.

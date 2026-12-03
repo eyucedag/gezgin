@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Compass } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Button, Screen, Text } from '../../components/ui';
+import { Button, Screen, Text, Landscape } from '../../components/ui';
 import { useTheme } from '../../theme';
 
 export default function Welcome() {
@@ -23,6 +23,7 @@ export default function Welcome() {
         >
           <Compass size={40} color={t.colors.textOnPrimary} />
         </View>
+        <Landscape height={150} />
         <Text variant="display" accessibilityRole="header">
           {tr('auth.welcome.title')}
         </Text>

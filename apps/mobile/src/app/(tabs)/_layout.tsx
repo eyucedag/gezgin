@@ -1,3 +1,4 @@
+import Svg, { Path } from 'react-native-svg';
 import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import { Bell, Compass, Map, MessageCircle, Route, Settings, UserRound, type LucideIcon } from 'lucide-react-native';
@@ -72,6 +73,14 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontFamily: t.fontFamily.medium },
         tabBarStyle: { backgroundColor: t.colors.header, borderTopColor: t.colors.header },
         headerStyle: { backgroundColor: t.colors.header },
+        // Forest band with a faint mountain line along its lower edge.
+        headerBackground: () => (
+          <View style={{ flex: 1, backgroundColor: t.colors.header, overflow: 'hidden' }}>
+            <Svg width="100%" height={18} viewBox="0 0 360 18" preserveAspectRatio="none" style={{ position: 'absolute', bottom: 0 }}>
+              <Path d="M0 18 L40 8 L70 14 L120 2 L170 12 L210 6 L260 14 L310 4 L360 12 L360 18 Z" fill={t.colors.onHeader} opacity={0.08} />
+            </Svg>
+          </View>
+        ),
         headerTintColor: t.colors.onHeader,
       }}
     >

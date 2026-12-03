@@ -1,8 +1,9 @@
+import { ModeIcon } from '../../features/routes/ModeIcon';
 import { router } from 'expo-router';
 import { Route } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
-import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl } from '../../components/ui';
+import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, cardShadow } from '../../components/ui';
 import { useMyRoutes } from '../../features/routes/api';
 import { useJourneys } from '../../features/journeys/store';
 import { emptyDraft, useRouteDraft } from '../../features/routes/draftStore';
@@ -55,8 +56,13 @@ export default function RoutesTab() {
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push({ pathname: '/route/[id]', params: { id: item.id } })}
-          style={({ pressed }) => ({ padding: t.spacing.md, gap: t.spacing.xxs, borderRadius: t.radius.card, backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border, opacity: pressed ? 0.85 : 1 })}
+          style={({ pressed }) => [
+            { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, opacity: pressed ? 0.85 : 1 },
+            cardShadow(t.scheme),
+          ]}
         >
+          <ModeIcon mode={item.mode} />
+          <View style={{ flex: 1, gap: t.spacing.xxs }}>
           <Text variant="bodyStrong">{item.title}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
             <Text variant="caption" tone="secondary">
@@ -64,6 +70,7 @@ export default function RoutesTab() {
                 .filter(Boolean)
                 .join(' · ')}
             </Text>
+          </View>
           </View>
         </Pressable>
       )}
