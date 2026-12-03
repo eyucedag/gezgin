@@ -157,7 +157,7 @@ beforeEach(() => {
   ROUTE_AFTER_SAVE = undefined;
   mockProfileStore.setState({ state: { isPending: false, isError: false, error: null, data: null, refetch: () => undefined } });
   mockNameStore.setState({ state: { isPending: false, isError: false, error: null, data: { firstName: 'Ece', lastName: 'Y' }, refetch: () => undefined } });
-  useAuthStore.setState({ initialized: true, session: null, recovery: false, pendingEmail: null });
+  useAuthStore.setState({ initialized: true, session: null, recovery: false, pendingEmail: null, guest: false });
 });
 
 describe('auth deep link flow', () => {
@@ -223,6 +223,30 @@ describe('root navigation guards', () => {
     await renderRouter(routes, { initialUrl: '/' });
     await act(async () => useAuthStore.setState({ session: null }));
     expect(await screen.findByText('welcome')).toBeTruthy();
+  });
+
+  it('guest: browsing opens the map; account-only screens send back to the map; ending guest mode shows welcome', async () => {
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(await screen.findByText('welcome')).toBeTruthy();
+    await act(async () => useAuthStore.getState().setGuest(true));
+    expect(await screen.findByText('map')).toBeTruthy();
+    expect(screen).toHavePathname('/');
+    await act(async () => router.push('/compass'));
+    expect(await screen.findByText('compass')).toBeTruthy();
+    await act(async () => router.push('/notifications'));
+    expect(screen).not.toHavePathname('/notifications');
+    await act(async () => useAuthStore.getState().setGuest(false));
+    expect(await screen.findByText('welcome')).toBeTruthy();
+  });
+
+  it('signing in from guest mode ends it', async () => {
+    useAuthStore.setState({ guest: true });
+    mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(await screen.findByText('map')).toBeTruthy();
+    await act(async () => useAuthStore.getState().setSession(fakeSession));
+    expect(useAuthStore.getState().guest).toBe(false);
+    expect(await screen.findByText('map')).toBeTruthy();
   });
 
   it('password recovery shows only the reset screen', async () => {

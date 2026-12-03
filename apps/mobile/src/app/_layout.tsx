@@ -74,6 +74,7 @@ function RootNavigator() {
   const initialized = useAuthStore((s) => s.initialized);
   const session = useAuthStore((s) => s.session);
   const recovery = useAuthStore((s) => s.recovery);
+  const guestFlag = useAuthStore((s) => s.guest);
   const profile = useMyProfile();
   const name = useMyName();
   usePresenceHeartbeat(!!session && !!profile.data);
@@ -92,9 +93,13 @@ function RootNavigator() {
   // Accounts created before first/last name became mandatory complete it once.
   const needsName = !!session && !recovery && !!profile.data && name.data === null;
   const ready = !!session && !recovery && !!profile.data && !needsName;
+  // Guest: no session, chose "browse without an account" on the welcome screen.
+  const guest = signedOut && guestFlag;
   // Where a blocked route sends the user. Explicit, so it never depends on route ordering.
   const home: Href = signedOut
-    ? '/welcome'
+    ? guest
+      ? '/'
+      : '/welcome'
     : inRecovery
       ? '/reset-password'
       : needsProfile
@@ -109,8 +114,15 @@ function RootNavigator() {
       <Stack screenOptions={screenOptions}>
         {/* Navigation is driven only by these guards (no Redirects / manual replaces on state change).
           When a guard flips, Expo Router sends the user to `home`. */}
-        <Stack.Protected guard={ready} redirectTo={home}>
+        <Stack.Protected guard={ready || guest} redirectTo={home}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal', ...headerBack }} />
+          <Stack.Screen name="altitude" options={{ title: tr('tools.altitudeTitle') }} />
+          <Stack.Screen name="compass" options={{ title: tr('tools.compassTitle') }} />
+          <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal', ...headerBack }} />
+          <Stack.Screen name="sos-light" options={{ title: tr('tools.sosTitle') }} />
+        </Stack.Protected>
+        <Stack.Protected guard={ready} redirectTo={home}>
           <Stack.Screen name="notifications" options={{ title: tr('notifications.title') }} />
           <Stack.Screen name="settings" options={{ title: tr('settings.title') }} />
           <Stack.Screen name="profile-edit" options={{ title: tr('profile.edit.title') }} />
@@ -119,7 +131,6 @@ function RootNavigator() {
           <Stack.Screen name="feedback" options={{ title: tr('feedback.title') }} />
           <Stack.Screen name="place-review" options={{ title: tr('reviews.formTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal', ...headerBack }} />
-          <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="my-places" options={{ title: '' }} />
           <Stack.Screen name="username-change" options={{ title: tr('usernameChange.title') }} />
           <Stack.Screen name="location-sharing" options={{ title: tr('sharing.title') }} />
@@ -137,8 +148,6 @@ function RootNavigator() {
           <Stack.Screen name="route-edit" options={{ title: tr('routes.editTitle') }} />
           <Stack.Screen name="route/[id]" options={{ title: '' }} />
           <Stack.Screen name="route-pick" options={{ title: tr('routes.addToRoute'), presentation: 'modal', ...headerBack }} />
-          <Stack.Screen name="altitude" options={{ title: tr('tools.altitudeTitle') }} />
-          <Stack.Screen name="compass" options={{ title: tr('tools.compassTitle') }} />
           <Stack.Screen name="u/[username]" options={{ title: '' }} />
           <Stack.Screen name="people" options={{ title: '' }} />
           <Stack.Screen name="post/[id]" options={{ title: '' }} />
@@ -146,8 +155,6 @@ function RootNavigator() {
           <Stack.Screen name="follow-requests" options={{ title: tr('profile.requests.title') }} />
           <Stack.Screen name="blocked" options={{ title: tr('profile.blockedTitle') }} />
           <Stack.Screen name="weather" options={{ title: tr('weather.title') }} />
-          <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal', ...headerBack }} />
-          <Stack.Screen name="sos-light" options={{ title: tr('tools.sosTitle') }} />
           <Stack.Screen name="chat/[id]" options={{ title: '' }} />
           <Stack.Screen name="message-requests" options={{ title: tr('chat.requestsTitle') }} />
           <Stack.Screen name="report" options={{ title: tr('report.title'), presentation: 'modal', ...headerBack }} />
@@ -181,7 +188,7 @@ function RootNavigator() {
             }}
           />
         </Stack.Protected>
-        <Stack.Protected guard={signedOut} redirectTo={home}>
+        <Stack.Protected guard={signedOut && !guest} redirectTo={home}>
           <Stack.Screen name="(auth)" options={{ headerShown: false }} />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" options={{ headerShown: false }} />

@@ -1,3 +1,4 @@
+import { useIsGuest } from '../../features/auth/authStore';
 import { subcategoryBySlug } from '@gezgin/shared';
 import { router, useIsFocused } from 'expo-router';
 import { Crosshair, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
@@ -51,6 +52,7 @@ export default function MapTab() {
   const chatPick = useChatLocationPick((s) => s.target);
   const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
   const isFocused = useIsFocused();
+  const guest = useIsGuest();
   const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
   // First map load: go to my location (once per app start; a search / saved-place focus takes priority).
   const autoLocated = useRef(false);
@@ -112,7 +114,8 @@ export default function MapTab() {
   }, []);
 
   // Everyone signed in can add: admins publish directly, others send a suggestion for review.
-  const onLongPress = openNewPlace;
+  // Adding a place needs an account.
+  const onLongPress = guest ? undefined : openNewPlace;
 
   const retry = () => {
     setMapState('loading');
@@ -135,7 +138,7 @@ export default function MapTab() {
         language={i18n.language}
         userLocation={location}
         places={visiblePlaces}
-        longPressEnabled
+        longPressEnabled={!guest}
         onReady={() => {
           setMapState('ready');
           if (autoLocated.current) return;

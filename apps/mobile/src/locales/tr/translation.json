@@ -401,6 +401,12 @@
     "restrictedBanner": "Hesabın {{date}} tarihine kadar kısıtlı: paylaşım, yorum ve mesaj gönderemezsin.",
     "suspendedBanner": "Hesabın askıya alındı: paylaşım, yorum ve mesaj gönderemezsin."
   },
+  "guest": {
+    "browse": "Kayıt olmadan göz at",
+    "title": "Bunun için giriş yap",
+    "body": "Haritaya, yerlere ve araçlara hesapsız bakabilirsin. Paylaşım, mesaj, kaydetme ve değerlendirme için giriş yapman ya da kayıt olman gerekiyor.",
+    "signIn": "Giriş yap / Kayıt ol"
+  },
   "chat": {
     "pushCardTitle": "Mesajlardan haberdar ol",
     "pushCardBody": "Yeni bir mesaj ya da istek geldiğinde telefonuna bildirim gelsin mi? Hangi bildirimlerin geleceğini Ayarlar'dan seçebilirsin.",

@@ -1,3 +1,5 @@
+import { GuestPrompt } from '../../features/auth/GuestPrompt';
+import { useIsGuest } from '../../features/auth/authStore';
 import { ModeIcon } from '../../features/routes/ModeIcon';
 import { router } from 'expo-router';
 import { Route } from 'lucide-react-native';
@@ -13,6 +15,12 @@ import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 
 export default function RoutesTab() {
+  const guest = useIsGuest();
+  if (guest) return <GuestPrompt />;
+  return <RoutesTabSigned />;
+}
+
+function RoutesTabSigned() {
   const t = useTheme();
   const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();

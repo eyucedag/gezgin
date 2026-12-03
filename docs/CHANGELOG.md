@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Misafir modu (2026-12-03)
+- Karşılama ekranında "Kayıt olmadan göz at": harita, yer ayrıntısı, değerlendirmeleri okuma, arama, pusula, rakım, acil durum ve SOS ışığı hesapsız kullanılabilir.
+- Rotalarım, Sosyal, Mesajlar ve Profil sekmelerinde "Bunun için giriş yap" ekranı; yer kartında kaydet/gittim/değerlendir/hatalı bilgi/fotoğraf yerine giriş çağrısı; haritada uzun basarak yer ekleme kapalı; bilgi şeridinde hava durumu yok. Üst çubukta zil/ayarlar yerine "Giriş yap / Kayıt ol".
+- Gezinme yalnızca kök korumalarla (guest bayrağı `authStore`); giriş yapınca misafir modu biter. 2 yeni gezinme testi.
+
 ### Aşama 5d — Şikâyet ve moderasyon (2026-12-03)
 - Kişi (profil ••• menüsü), paylaşım (paylaşım menüsü), yorum ("Şikâyet et") ve mesaj (başkasının mesajına uzun bas) şikâyet edilebilir. Nedenler: spam, uygunsuz içerik, taciz, diğer (açıklama zorunlu). Şikâyet edilen kimin şikâyet ettiğini görmez.
 - Şikâyet anındaki içeriğin kopyası saklanır; yönetici yalnızca şikâyet edilen mesajı görür, sohbetin geri kalanını göremez.

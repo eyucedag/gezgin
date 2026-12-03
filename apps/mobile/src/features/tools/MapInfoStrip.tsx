@@ -1,3 +1,4 @@
+import { useIsGuest } from '../auth/authStore';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { Mountain, Navigation2, TriangleAlert } from 'lucide-react-native';
@@ -70,7 +71,9 @@ export function MapInfoStrip({ active }: { active: boolean }) {
   const center = useMapCenter((s) => s.center);
   // Weather for where I am; without location permission, for the area shown on the map.
   const point = pos ? { lat: pos.lat, lng: pos.lng } : center ? { lat: center[1], lng: center[0] } : null;
-  const weather = useWeather(active ? point : null);
+  // The weather service needs an account (guests see the rest of the strip).
+  const guest = useIsGuest();
+  const weather = useWeather(active && !guest ? point : null);
   const now = new Date();
   const cur = weather.data ? currentEntry(weather.data.series, now) : null;
   const warn = weather.data ? forecastWarnings(weather.data.series, now).length > 0 : false;

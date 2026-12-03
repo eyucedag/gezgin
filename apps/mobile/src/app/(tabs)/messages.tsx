@@ -1,3 +1,5 @@
+import { GuestPrompt } from '../../features/auth/GuestPrompt';
+import { useIsGuest } from '../../features/auth/authStore';
 import { router } from 'expo-router';
 import { MessageCircle } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
@@ -16,6 +18,12 @@ import { useTheme } from '../../theme';
 
 /** Messages tab: search among the people I follow to start a chat; otherwise my chats and the requests link. */
 export default function MessagesTab() {
+  const guest = useIsGuest();
+  if (guest) return <GuestPrompt />;
+  return <MessagesTabSigned />;
+}
+
+function MessagesTabSigned() {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const refreshControl = useRefreshControl();

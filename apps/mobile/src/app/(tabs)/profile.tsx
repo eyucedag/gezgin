@@ -1,3 +1,5 @@
+import { GuestPrompt } from '../../features/auth/GuestPrompt';
+import { useIsGuest } from '../../features/auth/authStore';
 import { Footprints, Lightbulb, MapPinned, Pencil, ShieldCheck, type LucideIcon } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +16,12 @@ import { useTheme } from '../../theme';
 
 /** My profile: the same header others see, plus my own shortcuts. */
 export default function ProfileTab() {
+  const guest = useIsGuest();
+  if (guest) return <GuestPrompt />;
+  return <ProfileTabSigned />;
+}
+
+function ProfileTabSigned() {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const profile = useMyProfile();

@@ -1,3 +1,5 @@
+import { GuestPrompt } from '../../features/auth/GuestPrompt';
+import { useIsGuest } from '../../features/auth/authStore';
 import { Users } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +15,12 @@ import { useTheme } from '../../theme';
 
 /** Explore: people search on top; without a search, the posts of the people I follow. */
 export default function ExploreTab() {
+  const guest = useIsGuest();
+  if (guest) return <GuestPrompt />;
+  return <ExploreTabSigned />;
+}
+
+function ExploreTabSigned() {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const refreshControl = useRefreshControl();

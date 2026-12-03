@@ -8,6 +8,9 @@ interface AuthState {
   recovery: boolean;
   /** Email used at sign-up, shown on the "verify your email" screen. */
   pendingEmail: string | null;
+  /** Browsing without an account ("Kayıt olmadan göz at"): map, search and tools only. Not persisted. */
+  guest: boolean;
+  setGuest: (guest: boolean) => void;
   setSession: (session: Session | null) => void;
   setInitialized: () => void;
   setRecovery: (recovery: boolean) => void;
@@ -19,8 +22,14 @@ export const useAuthStore = create<AuthState>()((set) => ({
   session: null,
   recovery: false,
   pendingEmail: null,
-  setSession: (session) => set({ session }),
+  guest: false,
+  setGuest: (guest) => set({ guest }),
+  // Signing in ends guest mode.
+  setSession: (session) => set(session ? { session, guest: false } : { session }),
   setInitialized: () => set({ initialized: true }),
   setRecovery: (recovery) => set({ recovery }),
   setPendingEmail: (pendingEmail) => set({ pendingEmail }),
 }));
+
+/** True while browsing as a guest (no session). */
+export const useIsGuest = () => useAuthStore((s) => !s.session && s.guest);

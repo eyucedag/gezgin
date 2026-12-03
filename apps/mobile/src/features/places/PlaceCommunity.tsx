@@ -1,3 +1,4 @@
+import { useIsGuest } from '../auth/authStore';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
@@ -43,14 +44,17 @@ export function ReviewSection({ placeId, name }: { placeId: string; name: string
   const mine = useMyPlaceState(placeId);
   const fmt = useDateFormat();
   const hasMine = !!mine.data?.review;
+  const guest = useIsGuest();
   return (
     <View style={{ gap: t.spacing.xs }}>
       <Text variant="heading">{tr('reviews.title')}</Text>
+      {guest ? null : (
       <Button
         label={hasMine ? tr('reviews.editMine') : tr('reviews.write')}
         variant="secondary"
         onPress={() => router.push({ pathname: '/place-review', params: sectionParams(placeId, name) })}
       />
+      )}
       {reviews.isPending ? <ActivityIndicator color={t.colors.primary} /> : null}
       {reviews.isError ? <InlineMessage tone="danger" text={tr(errorKey(reviews.error))} /> : null}
       {reviews.data?.length === 0 ? <Text tone="secondary">{tr('reviews.empty')}</Text> : null}

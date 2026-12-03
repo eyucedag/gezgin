@@ -1,3 +1,4 @@
+import { useAuthStore, useIsGuest } from '../../features/auth/authStore';
 import Svg, { Path } from 'react-native-svg';
 import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
@@ -10,6 +11,26 @@ import { useUnreadCount } from '../../features/notifications/api';
 import { useTheme } from '../../theme';
 
 function HeaderButtons() {
+  const guest = useIsGuest();
+  if (guest) return <GuestSignInButton />;
+  return <SignedHeaderButtons />;
+}
+
+/** Guests: one "Giriş yap" button instead of notifications / settings. */
+function GuestSignInButton() {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const setGuest = useAuthStore((s) => s.setGuest);
+  return (
+    <Pressable accessibilityRole="button" onPress={() => setGuest(false)} hitSlop={6} style={{ marginRight: t.spacing.md, minHeight: t.minTouchTarget, justifyContent: 'center' }}>
+      <Text variant="label" style={{ color: t.colors.onHeader }}>
+        {tr('guest.signIn')}
+      </Text>
+    </Pressable>
+  );
+}
+
+function SignedHeaderButtons() {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const unread = useUnreadCount();

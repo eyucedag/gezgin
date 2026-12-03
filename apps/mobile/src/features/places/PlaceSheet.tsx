@@ -1,3 +1,5 @@
+import { GuestPrompt } from '../auth/GuestPrompt';
+import { useIsGuest } from '../auth/authStore';
 import { ATTRIBUTE_DEFS, OFFICIAL_SOURCE_KINDS, attributesFor, type SourceKind } from '@gezgin/shared';
 import { BadgeCheck, ExternalLink, X } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -183,6 +185,7 @@ function PlaceBody({
   onArchived: () => void;
 }) {
   const t = useTheme();
+  const guest = useIsGuest();
   const { t: tr, i18n } = useTranslation();
   const archive = useArchivePlace();
   const color = categoryColor(place.category);
@@ -244,7 +247,7 @@ function PlaceBody({
 
       <RatingSummary placeId={place.id} />
 
-      <PlaceActions placeId={place.id} name={place.name} lat={place.lat} lng={place.lng} />
+      {guest ? <GuestPrompt compact /> : <PlaceActions placeId={place.id} name={place.name} lat={place.lat} lng={place.lng} />}
 
       {place.approximate ? <InlineMessage tone="secondary" text={tr('place.approximate')} /> : null}
 
@@ -265,7 +268,7 @@ function PlaceBody({
         </View>
       ) : null}
 
-      <PlacePhotos placeId={place.id} placeName={place.name} />
+      {guest ? null : <PlacePhotos placeId={place.id} placeName={place.name} />}
 
       <ReviewSection placeId={place.id} name={place.name} />
 
@@ -302,11 +305,13 @@ function PlaceBody({
         ) : null}
       </View>
 
+      {guest ? null : (
       <Button
         label={tr('placeReport.open')}
         variant="ghost"
         onPress={() => router.push({ pathname: '/place-report', params: { id: place.id, name: place.name } })}
       />
+      )}
 
       {isAdmin ? (
         <View style={{ gap: t.spacing.xs }}>
