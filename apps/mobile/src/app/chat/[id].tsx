@@ -276,7 +276,7 @@ function ChatView({
   if (conversationId && detail.isError) return <ErrorState messageKey={errorKey(detail.error)} onRetry={() => void detail.refetch()} />;
 
   return (
-    <SafeAreaView edges={['bottom']} style={{ flex: 1, backgroundColor: t.colors.background }}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={{ flex: 1, backgroundColor: t.colors.background }}>
       <Stack.Screen
         options={{
           title: otherName,

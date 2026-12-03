@@ -15,7 +15,7 @@ export interface ScreenProps {
   center?: boolean;
 }
 
-export function Screen({ children, scroll = true, edges = ['bottom'], center = false }: ScreenProps) {
+export function Screen({ children, scroll = true, edges = ['bottom', 'left', 'right'], center = false }: ScreenProps) {
   const t = useTheme();
   const refreshControl = useRefreshControl();
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);

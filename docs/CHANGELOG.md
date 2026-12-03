@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Yatay kullanım açıldı (`orientation: default`); sayfalar ve sohbet yan güvenli alanlara (çentik, yuvarlak köşe) uyuyor, içerik ortada en fazla 720 genişlikte.
+
 - Tablet desteği: `supportsTablet: true`; sayfalar, listeler, sohbet ve yer kartı içeriği geniş ekranda ortada en fazla 720 genişlikte (`READABLE`). Harita ve sekmeler tam ekran.
 
 - Dar ekranlar: yer kartındaki 6 simgenin yazıları sığmazsa kesilmek yerine biraz küçülüyor (iPhone SE gibi 375 genişlik).
