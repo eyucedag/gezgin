@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
 import { ActivityIndicator, Alert, Animated, Linking, PanResponder, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, InlineMessage, Text, READABLE } from '../../components/ui';
+import { Button, InlineMessage, Text, READABLE, sheetShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import type { UserLocation } from '../map/bridge';
@@ -95,11 +95,7 @@ function PlaceSheetInner({ placeId, userLocation, isAdmin, availableHeight, onCl
         backgroundColor: t.colors.surface,
         borderTopLeftRadius: t.radius.sheet,
         borderTopRightRadius: t.radius.sheet,
-        shadowColor: '#000',
-        shadowOpacity: 0.2,
-        shadowRadius: 12,
-        shadowOffset: { width: 0, height: -2 },
-        elevation: 12,
+        ...sheetShadow,
       }}
     >
       <View {...pan.panHandlers} style={{ paddingTop: t.spacing.xs, paddingHorizontal: t.spacing.md }}>

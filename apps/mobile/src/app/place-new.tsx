@@ -401,8 +401,8 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
                 onPress={() => setPhotos((all) => all.filter((_, j) => j !== i))}
               >
                 <Image source={{ uri: p.uri }} style={{ width: 88, height: 88, borderRadius: t.radius.card }} contentFit="cover" />
-                <View style={{ position: 'absolute', top: 4, right: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center' }}>
-                  <X size={16} color="#FFFFFF" />
+                <View style={{ position: 'absolute', top: 4, right: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: t.colors.mediaControl, alignItems: 'center', justifyContent: 'center' }}>
+                  <X size={16} color={t.colors.onMedia} />
                 </View>
               </Pressable>
             ))}

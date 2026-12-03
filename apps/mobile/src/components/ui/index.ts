@@ -17,3 +17,5 @@ export * from './SectionTitle';
 export * from './readable';
 export * from './Hero';
 export * from './SectionCard';
+export * from './CountBadge';
+export * from './PhotoViewer';

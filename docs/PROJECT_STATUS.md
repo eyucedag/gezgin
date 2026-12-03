@@ -622,3 +622,10 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - **Ayarlar:** doğrulanmış gezgin eşikleri (0–3650 tam sayı).
 - **Yapılan testler:** 23 pgTAP (yalnızca admin; arama, `_` joker değil, roller; birleştirme: kopya silinmiyor, çift kayıt kopyada kalıyor, asıl yerin değerlendirmesi korunuyor, taşınan değerlendirmenin tarihi değişmiyor, rota durağı yeni yere bağlanıyor, denetim kaydı sayılarla; birleştirilmiş yere birleştirme reddi; değerlendirme gizleme, yazarın düzenlemesinde gizli kalma, kayıt, geçersiz durum); tüm pgTAP 488 kontrol 0 hata; `pnpm check` (yönetim 4 test: koşullu kullanılan metin anahtarları dahil hepsi var); yönetim sitesi derlendi ve beş yeni sayfa gerçek Chromium'da sahte verilerle açıldı (konsol hatası yok). Canlıda migration uygulandı.
 - **Yapılmayan testler:** gerçek yönetici hesabıyla web sitesinde onay/ret, gizleme, birleştirme, rol verme (bu ortamdan yönetici oturumu açılamıyor; ilk denemeler proje sahibince yapılmalı — birleştirme geri alınamadığı için önce deneme yerleriyle).
+
+### Tema tutarlılığı taraması (2026-12-03, proje sahibi: "hepsi")
+- **Koyu tema kontrastı düzeltildi:** kırmızı zemin üstündeki beyaz yazı (1.71:1) — 112 düğmesi, okunmamış rozetleri, tehlike düğmeleri, uyarı şeridi; yeşil zemin üstündeki beyaz (2.09:1) — uyarı şeridi, hizmet (tuvalet/su vb.) düğmeleri. Artık renk eşi token'ları kullanılıyor.
+- **Birleştirildi:** üç ayrı fotoğraf görüntüleyici → `PhotoViewer` (gönderi ve sohbet fotoğraflarına da kapatma düğmesi geldi); iki rozet ("9+" ve "99+") → `CountBadge` (99+); satır içi gölgeler → `floatShadow` / `sheetShadow`; silme X'i her yerde 24 pt; karartma ve sekme rengi token'a bağlandı; kart/çip köşeleri token'a bağlandı (mesaj balonu, uyarı şeridi, bilgi kutusu, sohbet fotoğrafı).
+- Kullanılmayan sekme çubuğu ayarları ve `chat.closePhoto` metni kaldırıldı.
+- **Yapılan testler:** `pnpm check` (yeni kontrast testi: dört renk eşi iki temada ≥ 4.5:1; mobil 152 test).
+- **Yapılmayan testler:** cihazda açık/koyu temada görsel kontrol (rozetler, 112 düğmesi, uyarı şeridi, fotoğraf görüntüleyiciler).

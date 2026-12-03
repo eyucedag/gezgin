@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
-import { Chip, cardShadow } from '../../components/ui';
+import { Chip, cardShadow, floatShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { TRAVELER_BADGE_COLOR, categoryColor } from '../map/markers';
 import { CatalogIcon } from './CatalogIcon';
@@ -23,7 +23,7 @@ export function CategoryRail({ top }: { top: number }) {
   const hasFilter = categories.length > 0 || subcategories.length > 0 || travelerOnly || amenities.length > 0;
   const showAmenities = !guest && categories.includes(AMENITY_CATEGORY);
 
-  const shadow = { shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 3 };
+  const shadow = floatShadow;
 
   return (
     <View style={{ position: 'absolute', right: t.spacing.sm, top, alignItems: 'flex-end', gap: t.spacing.xs }}>
@@ -127,7 +127,7 @@ export function CategoryRail({ top }: { top: number }) {
                       opacity: pressed ? 0.8 : 1,
                     })}
                   >
-                    <Icon size={20} color={on ? '#FFFFFF' : t.colors.textSecondary} />
+                    <Icon size={20} color={on ? t.colors.textOnPrimary : t.colors.textSecondary} />
                   </Pressable>
                 );
               })

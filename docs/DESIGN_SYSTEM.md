@@ -59,6 +59,9 @@ Türkçe karakter (ğ, ü, ş, ı, İ, ö, ç) desteği şarttır.
 - Boşluk ölçeği: 4 · 8 · 12 · 16 · 24 · 32 · 48
 - Köşe yarıçapı: çip 999, buton 12, kart 16, sheet 24 (üst köşeler)
 - Gölge: tek seviye `elevation.1` (harita üstü kontroller), `elevation.2` (sheet)
+  - Kodda: `cardShadow` (kart), `floatShadow` (harita üstü düğmeler), `sheetShadow` (alt sayfalar) — `components/ui/cardShadow.ts`. Satır içi gölge yazılmaz.
+- Renk eşleri (2026-12-03, açık + koyu temada kontrast testli): `danger` üstünde `onDanger`, `warning` üstünde `onWarning`, `primary` üstünde `textOnPrimary`. Seçili sekme zemini `tabActive`. Karartma `scrim`; fotoğraf görüntüleyici `mediaBackdrop` / `mediaControl` / `onMedia`. Kategori renkleri üstündeki beyaz ikon ve SOS ışığı değişmez.
+- Ortak bileşenler: okunmamış sayısı `CountBadge` (99+), tam ekran fotoğraf `PhotoViewer`. Fotoğraf silme X'i 24 pt.
 - Dokunma hedefi minimum 44×44 pt
 - Hareket: 150–250 ms, `ease-out`. Sheet'te yaylı animasyon. "Hareketi azalt" sistem ayarına uyulur.
 

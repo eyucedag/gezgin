@@ -474,7 +474,6 @@
     "previewLocation": "📍 {{label}}",
     "openOnMap": "Haritada göster",
     "photoOpen": "Fotoğrafı büyüt",
-    "closePhoto": "Kapat",
     "locationPermission": "Konumunu gönderebilmek için konum izni gerekiyor.",
     "pickTitle": "Göndermek istediğin noktayı artı işaretinin altına getir.",
     "pickConfirm": "Bu konumu gönder",

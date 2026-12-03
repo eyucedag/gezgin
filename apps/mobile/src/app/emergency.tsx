@@ -49,8 +49,8 @@ export default function Emergency() {
           opacity: pressed ? 0.85 : 1,
         })}
       >
-        <Phone size={32} color="#FFFFFF" />
-        <Text variant="title" style={{ color: '#FFFFFF' }}>
+        <Phone size={32} color={t.colors.onDanger} />
+        <Text variant="title" style={{ color: t.colors.onDanger }}>
           {tr('emergency.call', { number: EMERGENCY_NUMBER })}
         </Text>
       </Pressable>

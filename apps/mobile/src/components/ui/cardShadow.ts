@@ -9,6 +9,24 @@ export const cardShadow = (scheme: 'light' | 'dark'): ViewStyle => ({
   elevation: 2,
 });
 
+/** Buttons floating over the map (rail buttons, round map buttons). */
+export const floatShadow: ViewStyle = {
+  shadowColor: '#000000',
+  shadowOpacity: 0.15,
+  shadowRadius: 6,
+  shadowOffset: { width: 0, height: 2 },
+  elevation: 3,
+};
+
+/** Cards and sheets lying over the map (place card, map POI card). */
+export const sheetShadow: ViewStyle = {
+  shadowColor: '#000000',
+  shadowOpacity: 0.2,
+  shadowRadius: 12,
+  shadowOffset: { width: 0, height: -2 },
+  elevation: 12,
+};
+
 /** Stable colour pick for a string (each empty screen / kind gets its own tint). */
 export const tintIndex = (key: string, count: number) => {
   let h = 0;

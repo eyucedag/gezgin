@@ -148,8 +148,8 @@ export function Composer() {
               onPress={() => setPhotos((all) => all.filter((_, j) => j !== i))}
             >
               <Image source={{ uri: p.uri }} style={{ width: 72, height: 72, borderRadius: t.radius.button }} contentFit="cover" />
-              <View style={{ position: 'absolute', top: 2, right: 2, width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center' }}>
-                <X size={14} color="#FFFFFF" />
+              <View style={{ position: 'absolute', top: 4, right: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: t.colors.mediaControl, alignItems: 'center', justifyContent: 'center' }}>
+                <X size={16} color={t.colors.onMedia} />
               </View>
             </Pressable>
           ))}

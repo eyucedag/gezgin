@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Keyboard, Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
-import { Text } from '../../components/ui';
+import { CountBadge, Text } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { useUnreadMessages } from '../messages/api';
 
@@ -93,19 +93,13 @@ export function AppTabBar({ enabled }: { enabled: boolean }) {
               justifyContent: 'center',
               paddingVertical: 6,
               minHeight: 52,
-              backgroundColor: on ? (t.scheme === 'dark' ? '#25382F' : '#4A7764') : 'transparent',
+              backgroundColor: on ? t.colors.tabActive : 'transparent',
               opacity: pressed ? 0.8 : 1,
             })}
           >
             <View>
               <Icon size={24} color={color} />
-              {badge ? (
-                <View style={{ position: 'absolute', top: -4, right: -12, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: t.colors.danger, alignItems: 'center', justifyContent: 'center' }}>
-                  <Text variant="caption" style={{ color: '#FFFFFF', fontSize: 11, lineHeight: 14 }}>
-                    {badge}
-                  </Text>
-                </View>
-              ) : null}
+              {name === 'messages' ? <CountBadge count={unread} style={{ position: 'absolute', top: -4, right: -12 }} /> : null}
             </View>
             <Text variant="caption" numberOfLines={1} style={{ color, fontFamily: t.fontFamily.medium, marginTop: 2 }}>
               {tr(LABEL[name])}

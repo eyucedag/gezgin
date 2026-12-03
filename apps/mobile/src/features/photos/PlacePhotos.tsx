@@ -1,10 +1,10 @@
 import { Image } from 'expo-image';
-import { Camera, X } from 'lucide-react-native';
+import { Camera } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Modal, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Checkbox, InlineMessage, Text, TextField } from '../../components/ui';
+import { Button, Checkbox, InlineMessage, PhotoViewer, Text, TextField } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useAuthStore } from '../auth/authStore';
@@ -40,8 +40,8 @@ export function PlacePhotos({ placeId, placeName }: { placeId: string; placeName
             >
               {p.thumbUrl ? <Image source={{ uri: p.thumbUrl }} style={{ width: THUMB, height: THUMB }} contentFit="cover" transition={120} /> : null}
               {p.status === 'pending' && p.uploader_id === me ? (
-                <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.55)', padding: 2 }}>
-                  <Text variant="caption" style={{ color: '#FFFFFF', fontSize: 11, textAlign: 'center' }}>
+                <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: t.colors.mediaControl, padding: 2 }}>
+                  <Text variant="caption" style={{ color: t.colors.onMedia, fontSize: 11, textAlign: 'center' }}>
                     {tr('photos.pending')}
                   </Text>
                 </View>
@@ -54,32 +54,9 @@ export function PlacePhotos({ placeId, placeName }: { placeId: string; placeName
       ) : null}
       <Button label={tr('photos.add')} variant="secondary" onPress={() => setAdding(true)} />
 
-      <PhotoViewer photo={viewing} onClose={() => setViewing(null)} />
+      <PhotoViewer uri={viewing?.fullUrl ?? null} caption={viewing?.caption} onClose={() => setViewing(null)} />
       <AddPhotoModal visible={adding} placeId={placeId} placeName={placeName} onClose={() => setAdding(false)} />
     </View>
-  );
-}
-
-function PhotoViewer({ photo, onClose }: { photo: PhotoWithUrls | null; onClose: () => void }) {
-  const { t: tr } = useTranslation();
-  const insets = useSafeAreaInsets();
-  return (
-    <Modal visible={photo !== null} transparent animationType="fade" onRequestClose={onClose}>
-      <View style={{ flex: 1, backgroundColor: '#000000' }}>
-        {photo?.fullUrl ? <Image source={{ uri: photo.fullUrl }} style={{ flex: 1 }} contentFit="contain" /> : null}
-        {photo?.caption ? (
-          <Text style={{ color: '#FFFFFF', padding: 16, paddingBottom: 16 + insets.bottom }}>{photo.caption}</Text>
-        ) : null}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={tr('common.close')}
-          onPress={onClose}
-          style={{ position: 'absolute', top: insets.top + 8, right: 12, width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center' }}
-        >
-          <X size={24} color="#FFFFFF" />
-        </Pressable>
-      </View>
-    </Modal>
   );
 }
 
@@ -130,7 +107,7 @@ function AddPhotoModal({ visible, placeId, placeName, onClose }: { visible: bool
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={close}>
-      <Pressable accessibilityLabel={tr('common.close')} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={close} />
+      <Pressable accessibilityLabel={tr('common.close')} style={{ flex: 1, backgroundColor: t.colors.scrim }} onPress={close} />
       <View
         accessibilityViewIsModal
         style={{

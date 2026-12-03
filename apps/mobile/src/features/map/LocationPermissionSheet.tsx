@@ -12,7 +12,7 @@ export function LocationPermissionSheet({ visible, onAllow, onClose }: { visible
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable accessibilityLabel={tr('common.close')} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' }} onPress={onClose} />
+      <Pressable accessibilityLabel={tr('common.close')} style={{ flex: 1, backgroundColor: t.colors.scrim }} onPress={onClose} />
       <View
         accessibilityViewIsModal
         style={{

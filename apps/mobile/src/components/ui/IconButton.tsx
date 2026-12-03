@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { ActivityIndicator, Pressable } from 'react-native';
+import { floatShadow } from './cardShadow';
 import { useTheme } from '../../theme';
 
 export interface IconButtonProps {
@@ -34,14 +35,10 @@ export function IconButton({ icon: Icon, label, onPress, busy = false, disabled 
         alignItems: 'center',
         justifyContent: 'center',
         opacity: disabled ? 0.5 : pressed ? 0.85 : 1,
-        shadowColor: '#000',
-        shadowOpacity: 0.15,
-        shadowRadius: 6,
-        shadowOffset: { width: 0, height: 2 },
-        elevation: 3,
+        ...floatShadow,
       })}
     >
-      {busy ? <ActivityIndicator color={t.colors.primary} /> : <Icon size={22} color={tone === 'danger' ? '#FFFFFF' : t.colors.textPrimary} />}
+      {busy ? <ActivityIndicator color={t.colors.primary} /> : <Icon size={22} color={tone === 'danger' ? t.colors.onDanger : t.colors.textPrimary} />}
     </Pressable>
   );
 }

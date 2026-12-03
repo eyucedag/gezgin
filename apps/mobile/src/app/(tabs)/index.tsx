@@ -331,14 +331,14 @@ export default function MapTab() {
                   gap: t.spacing.xs,
                   paddingHorizontal: t.spacing.sm,
                   minHeight: 40,
-                  borderRadius: 20,
+                  borderRadius: t.radius.chip,
                   backgroundColor: alertLevel === 'danger' ? t.colors.danger : alertLevel === 'warning' ? t.colors.warning : t.colors.primary,
                   opacity: pressed ? 0.85 : 1,
                 })}
               >
-                {/* Amber needs dark text for contrast; red / green take white. */}
-                <TriangleAlert size={16} color={alertLevel === 'warning' ? '#1F1A10' : '#FFFFFF'} />
-                <Text variant="label" numberOfLines={1} style={{ color: alertLevel === 'warning' ? '#1F1A10' : '#FFFFFF', flex: 1 }}>
+                {/* Text colour paired with each fill (light and dark theme). */}
+                <TriangleAlert size={16} color={alertLevel === 'danger' ? t.colors.onDanger : alertLevel === 'warning' ? t.colors.onWarning : t.colors.textOnPrimary} />
+                <Text variant="label" numberOfLines={1} style={{ color: alertLevel === 'danger' ? t.colors.onDanger : alertLevel === 'warning' ? t.colors.onWarning : t.colors.textOnPrimary, flex: 1 }}>
                   {alertList.length === 1 ? (alertList[0]?.title ?? '') : tr('alerts.banner', { count: alertList.length })}
                 </Text>
               </Pressable>

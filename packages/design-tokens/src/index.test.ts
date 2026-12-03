@@ -31,6 +31,12 @@ describe('contrast', () => {
       expect(contrastRatio(c.textSecondary, c.surface)).toBeGreaterThanOrEqual(AA_TEXT);
       for (const tint of c.tints) expect(contrastRatio(tint.fg, tint.bg)).toBeGreaterThanOrEqual(AA_TEXT);
     });
+    it(`${scheme}: text on danger / warning / primary fills and on the selected tab meets AA`, () => {
+      expect(contrastRatio(c.onDanger, c.danger)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.onWarning, c.warning)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.textOnPrimary, c.primary)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.onHeader, c.tabActive)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
   }
 
   it('documents that sage is not a text color', () => {

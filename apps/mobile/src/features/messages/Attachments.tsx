@@ -3,8 +3,8 @@ import { ROUTE_MODES } from '@gezgin/shared';
 import { MapPin, Route } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Modal, Pressable, View } from 'react-native';
-import { Text } from '../../components/ui';
+import { ActivityIndicator, Pressable, View } from 'react-native';
+import { PhotoViewer, Text } from '../../components/ui';
 import { useTheme } from '../../theme';
 import type { RouteSnapshot } from './api';
 
@@ -18,20 +18,14 @@ export function PhotoAttachment({ uri, width, height }: { uri: string | null; wi
     <>
       <Pressable accessibilityRole="imagebutton" accessibilityLabel={tr('chat.photoOpen')} disabled={!uri} onPress={() => setOpen(true)}>
         {uri ? (
-          <Image source={{ uri }} style={{ width: 220, aspectRatio: ratio, borderRadius: 12 }} contentFit="cover" />
+          <Image source={{ uri }} style={{ width: 220, aspectRatio: ratio, borderRadius: t.radius.button }} contentFit="cover" />
         ) : (
-          <View style={{ width: 220, aspectRatio: ratio, borderRadius: 12, backgroundColor: t.colors.surfaceMuted, alignItems: 'center', justifyContent: 'center' }}>
+          <View style={{ width: 220, aspectRatio: ratio, borderRadius: t.radius.button, backgroundColor: t.colors.surfaceMuted, alignItems: 'center', justifyContent: 'center' }}>
             <ActivityIndicator color={t.colors.primary} />
           </View>
         )}
       </Pressable>
-      {uri ? (
-        <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-          <Pressable accessibilityRole="button" accessibilityLabel={tr('chat.closePhoto')} onPress={() => setOpen(false)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.95)', justifyContent: 'center' }}>
-            <Image source={{ uri }} style={{ width: '100%', height: '80%' }} contentFit="contain" />
-          </Pressable>
-        </Modal>
-      ) : null}
+      <PhotoViewer uri={open && uri ? uri : null} onClose={() => setOpen(false)} />
     </>
   );
 }

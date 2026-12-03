@@ -78,7 +78,7 @@ export function InlineMessage({ text, tone }: { text: string; tone: 'danger' | '
     <View
       accessibilityRole={tone === 'danger' ? 'alert' : 'text'}
       accessibilityLiveRegion="polite"
-      style={{ borderLeftWidth: 4, borderLeftColor: border, backgroundColor: t.colors.surface, padding: t.spacing.sm, borderRadius: 8 }}
+      style={{ borderLeftWidth: 4, borderLeftColor: border, backgroundColor: t.colors.surface, padding: t.spacing.sm, borderRadius: t.radius.button }}
     >
       <Text variant="caption" tone={tone === 'secondary' ? 'secondary' : tone}>
         {text}

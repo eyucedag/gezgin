@@ -1,7 +1,7 @@
 import { X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform, Pressable, View } from 'react-native';
-import { Button, Text } from '../../components/ui';
+import { Button, Text, sheetShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { directionsUrl } from '../places/directions';
 import { INFO_STRIP_HEIGHT } from '../tools/MapInfoStrip';
@@ -40,11 +40,7 @@ export function OsmPoiCard({ poi, onClose }: { poi: OsmPoi; onClose: () => void 
         backgroundColor: t.colors.surfaceRaised,
         borderWidth: 1,
         borderColor: t.colors.border,
-        shadowColor: '#000',
-        shadowOpacity: 0.15,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 2 },
-        elevation: 8,
+        ...sheetShadow,
       }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.sm }}>

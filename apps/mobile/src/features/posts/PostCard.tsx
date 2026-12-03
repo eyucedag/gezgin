@@ -3,8 +3,8 @@ import { router } from 'expo-router';
 import { Heart, MessageCircle, MoreHorizontal } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActionSheetIOS, Alert, Modal, Platform, Pressable, View } from 'react-native';
-import { Avatar, InlineMessage, Text, cardShadow } from '../../components/ui';
+import { ActionSheetIOS, Alert, Platform, Pressable, View } from 'react-native';
+import { Avatar, InlineMessage, Text, cardShadow, PhotoViewer } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useIsAdmin } from '../places/api';
@@ -49,11 +49,7 @@ export function PostPhotos({ post }: { post: Post }) {
           </Pressable>
         );
       })}
-      <Modal visible={open !== null} transparent animationType="fade" onRequestClose={() => setOpen(null)}>
-        <Pressable accessibilityRole="button" accessibilityLabel={tr('common.close')} onPress={() => setOpen(null)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.95)', justifyContent: 'center' }}>
-          {open ? <Image source={{ uri: open }} style={{ width: '100%', height: '80%' }} contentFit="contain" /> : null}
-        </Pressable>
-      </Modal>
+      <PhotoViewer uri={open} onClose={() => setOpen(null)} />
     </View>
   );
 }
@@ -69,7 +65,7 @@ export function PostVideo({ path, width, height }: { path: string; width: number
   const ratio = Math.max(0.56, Math.min(1.78, width / height));
   if (url.isError) return <InlineMessage tone="danger" text={tr(errorKey(url.error))} />;
   return (
-    <View style={{ width: '100%', aspectRatio: ratio, borderRadius: t.radius.button, overflow: 'hidden', backgroundColor: '#000000' }} accessibilityLabel={tr('posts.video')}>
+    <View style={{ width: '100%', aspectRatio: ratio, borderRadius: t.radius.button, overflow: 'hidden', backgroundColor: t.colors.mediaBackdrop }} accessibilityLabel={tr('posts.video')}>
       {url.data ? <VideoView player={player} style={{ flex: 1 }} nativeControls contentFit="contain" /> : null}
     </View>
   );

@@ -58,6 +58,19 @@ export interface SemanticColors {
   onHeaderMuted: string;
   /** Soft tinted background for secondary buttons and selected states. */
   primarySoft: string;
+  /** Text / icons on `danger` (112 button, unread badges, alert strip). */
+  onDanger: string;
+  /** Text / icons on `warning`. */
+  onWarning: string;
+  /** Selected tab in the bottom bar (on `header`). */
+  tabActive: string;
+  /** Dimmed backdrop behind bottom sheets. */
+  scrim: string;
+  /** Behind full-screen photos and videos, and small controls laid over a photo. */
+  mediaBackdrop: string;
+  mediaControl: string;
+  /** Text and icons on mediaBackdrop / mediaControl. */
+  onMedia: string;
   /** Soft colour pairs (background + icon) for icon circles. */
   tints: readonly { bg: string; fg: string }[];
 }
@@ -83,6 +96,13 @@ export const colors: Record<ColorScheme, SemanticColors> = {
     onHeader: palette.offWhite,
     onHeaderMuted: '#D6E0D9',
     primarySoft: '#DCE8DB',
+    onDanger: palette.white,
+    onWarning: '#1F1A10',
+    tabActive: '#4A7764',
+    scrim: 'rgba(0,0,0,0.35)',
+    mediaBackdrop: '#000000',
+    mediaControl: 'rgba(0,0,0,0.6)',
+    onMedia: palette.white,
     tints: [
       { bg: '#DCE8DB', fg: '#2F5A47' },
       { bg: '#DCE7F1', fg: '#2F6690' },
@@ -111,6 +131,13 @@ export const colors: Record<ColorScheme, SemanticColors> = {
     onHeader: palette.darkText,
     onHeaderMuted: '#9FB0A7',
     primarySoft: '#283A32',
+    onDanger: palette.darkBase,
+    onWarning: '#1F1A10',
+    tabActive: '#25382F',
+    scrim: 'rgba(0,0,0,0.55)',
+    mediaBackdrop: '#000000',
+    mediaControl: 'rgba(0,0,0,0.6)',
+    onMedia: palette.white,
     tints: [
       { bg: '#283A32', fg: '#96BCA8' },
       { bg: '#24323F', fg: '#9CC3E6' },
