@@ -1418,5 +1418,51 @@
       "fire_station": "İtfaiye",
       "afad": "AFAD"
     }
+  },
+  "alerts": {
+    "title": "Uyarılar",
+    "editTitle": "Uyarı yayınla",
+    "banner": "{{count}} uyarı var",
+    "bannerA11y": "Uyarılar: {{count}}. Listeyi aç",
+    "atMe": "Bulunduğun yer",
+    "inView": "Haritada baktığın bölge",
+    "emptyTitle": "Uyarı yok",
+    "emptyBody": "Konumun ve haritada baktığın bölge için şu an yayında bir uyarı yok.",
+    "meta": "{{area}} · {{ends}} tarihine kadar",
+    "radiusArea": "Harita noktasının {{km}} km çevresi",
+    "weatherNote": "Hava durumu uyarıları tahmine dayanır; resmî meteoroloji uyarısı değildir.",
+    "weatherButton": "Hava durumu uyarılarını gör",
+    "add": "Uyarı yayınla",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteTitle": "Uyarı silinsin mi?",
+    "publish": "Yayınla",
+    "modsOnly": "Uyarıları yalnızca moderatör ve yöneticiler yayınlayabilir.",
+    "titleLabel": "Başlık",
+    "bodyLabel": "Açıklama (isteğe bağlı)",
+    "severityLabel": "Önem",
+    "severity": {
+      "info": "Bilgi",
+      "warning": "Uyarı",
+      "danger": "Tehlike"
+    },
+    "areaLabel": "Bölge",
+    "areaMode": {
+      "provinces": "İller",
+      "circle": "Harita ortasının çevresi"
+    },
+    "radiusLabel": "Yarıçap",
+    "km": "{{km}} km",
+    "provincesLabel": "İller",
+    "pickProvinces": "En az bir il seç.",
+    "durationLabel": "Süre",
+    "durationFromNow": "Süre, kaydettiğin andan itibaren yeniden başlar.",
+    "duration": {
+      "h6": "6 saat",
+      "h24": "1 gün",
+      "h72": "3 gün",
+      "h168": "1 hafta",
+      "h720": "30 gün"
+    }
   }
 }

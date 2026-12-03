@@ -531,3 +531,7 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 - Tablo `emergency_points` (RLS, doğrudan okunmaz), `emergency_points_in_bbox` (misafir dahil herkes; güvenlik), `mod_save_emergency_point` / `mod_delete_emergency_point` (moderatör + admin, moderation_logs).
 - İçe aktarma: bulut oturumundan Overpass'a bağlanılamadı (tünel kesiliyor); bu yüzden Edge Function `emergency-import` Supabase sunucusundan çalışır. Yönetici uygulamada Yönetim → "Acil noktaları içe aktar" ile grup grup başlatır. Moderatörün düzenlediği noktalar üzerine yazılmaz. **Henüz hiç çalıştırılmadı** (yönetici oturumu gerekiyor); Overpass Supabase'ten gelen isteği reddederse başka çözüm gerekir.
 - Simgeler: harf + renkli daire (H, S, E, P, J, İ, A). Kaynak notu kartta.
+
+### Bölge uyarıları — kodlandı (2026-12-03), cihaz testi bekliyor
+- `area_alerts` (il listesi ya da daire, en çok 31 gün), `area_alerts_for` (misafir dahil), `province_list`, `mod_save_area_alert` / `mod_delete_area_alert` / `mod_area_alerts`.
+- **Resmî hava uyarıları henüz yok:** MeteoAlarm ve MGM bu ortamdan engelli; Supabase sunucusundan erişimi denemek için geçici bir yoklama fonksiyonu kurulması izin denetiminde reddedildi. Şimdilik uyarılar listesinde tahmine dayalı hava uyarılarına bağlantı ve "resmî değildir" notu var. Proje sahibi onaylarsa kaynak denenip eklenecek.

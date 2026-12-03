@@ -148,3 +148,7 @@ export const INTERACTION_LIMITS = {
 /** Emergency map layer point kinds (labels in i18n `emergency.kinds.<kind>`). */
 export const EMERGENCY_KINDS = ['hospital', 'health_center', 'pharmacy', 'police', 'gendarmerie', 'fire_station', 'afad'] as const;
 export type EmergencyKind = (typeof EMERGENCY_KINDS)[number];
+
+/** Area alert severities (labels in i18n `alerts.severity.<s>`). */
+export const ALERT_SEVERITIES = ['info', 'warning', 'danger'] as const;
+export type AlertSeverity = (typeof ALERT_SEVERITIES)[number];

@@ -2,7 +2,7 @@ import { GuestPrompt } from '../../features/auth/GuestPrompt';
 import { useIsGuest } from '../../features/auth/authStore';
 import { subcategoryBySlug } from '@gezgin/shared';
 import { router, useIsFocused } from 'expo-router';
-import { Cross, Crosshair, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
+import { Cross, Crosshair, TriangleAlert, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
@@ -12,6 +12,7 @@ import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/foc
 import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
 import type { MapFriend } from '../../features/map/bridge';
+import { topSeverity, useAreaAlerts } from '../../features/alerts/api';
 import { EmergencyPointCard } from '../../features/emergencyPoints/EmergencyPointCard';
 import { EMERGENCY_MIN_ZOOM, useEmergencyPoints, useIsModerator } from '../../features/emergencyPoints/api';
 import { useRouteDraft } from '../../features/routes/draftStore';
@@ -94,6 +95,10 @@ export default function MapTab() {
   const isMod = useIsModerator();
   const emergencyQuery = useEmergencyPoints(bbox, emergencyOn && zoom >= EMERGENCY_MIN_ZOOM);
   const emergencyPoints = useMemo(() => (emergencyOn && zoom >= EMERGENCY_MIN_ZOOM ? (emergencyQuery.data ?? []) : []), [emergencyOn, zoom, emergencyQuery.data]);
+  // Alerts for my position and the visible map area (banner opens the list).
+  const areaAlerts = useAreaAlerts(location, bbox);
+  const alertList = areaAlerts.data ?? [];
+  const alertLevel = topSeverity(alertList);
   const [emergencyId, setEmergencyId] = useState<string | null>(null);
   const emergencyPoint = emergencyPoints.find((e) => e.id === emergencyId) ?? null;
   const pendingFocus = useMapFocus((s) => s.pending);
@@ -289,6 +294,40 @@ export default function MapTab() {
 
           <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.xs }}>
             {places.isError ? <InlineMessage tone="danger" text={tr(errorKey(places.error))} /> : null}
+            {alertLevel && !picking && !routePicking && !chatPick ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={tr('alerts.bannerA11y', { count: alertList.length })}
+                onPress={() =>
+                  router.push({
+                    pathname: '/alerts',
+                    params: {
+                      lng: location ? String(location.lng) : '',
+                      lat: location ? String(location.lat) : '',
+                      bbox: bbox ? bbox.join(',') : '',
+                      clng: String(center.current[0]),
+                      clat: String(center.current[1]),
+                    },
+                  })
+                }
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: t.spacing.xs,
+                  paddingHorizontal: t.spacing.sm,
+                  minHeight: 40,
+                  borderRadius: 20,
+                  backgroundColor: alertLevel === 'danger' ? t.colors.danger : alertLevel === 'warning' ? t.colors.warning : t.colors.primary,
+                  opacity: pressed ? 0.85 : 1,
+                })}
+              >
+                {/* Amber needs dark text for contrast; red / green take white. */}
+                <TriangleAlert size={16} color={alertLevel === 'warning' ? '#1F1A10' : '#FFFFFF'} />
+                <Text variant="label" numberOfLines={1} style={{ color: alertLevel === 'warning' ? '#1F1A10' : '#FFFFFF', flex: 1 }}>
+                  {alertList.length === 1 ? (alertList[0]?.title ?? '') : tr('alerts.banner', { count: alertList.length })}
+                </Text>
+              </Pressable>
+            ) : null}
             {emergencyOn && zoom < EMERGENCY_MIN_ZOOM ? <InlineMessage tone="secondary" text={tr('emergencyLayer.zoomIn')} /> : null}
             {emergencyOn && emergencyQuery.isError ? <InlineMessage tone="danger" text={tr(errorKey(emergencyQuery.error))} /> : null}
             {emergencyOn && isMod && zoom >= EMERGENCY_MIN_ZOOM && !emergencyPoint ? (

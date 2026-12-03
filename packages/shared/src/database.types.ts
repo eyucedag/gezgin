@@ -41,6 +41,55 @@ export type Database = {
         }
         Relationships: []
       }
+      area_alerts: {
+        Row: {
+          body: string
+          created_at: string
+          created_by: string | null
+          ends_at: string
+          id: string
+          lat: number | null
+          lng: number | null
+          province_codes: string[] | null
+          radius_km: number | null
+          severity: Database["public"]["Enums"]["alert_severity"]
+          starts_at: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          ends_at: string
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          province_codes?: string[] | null
+          radius_km?: number | null
+          severity?: Database["public"]["Enums"]["alert_severity"]
+          starts_at?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          province_codes?: string[] | null
+          radius_km?: number | null
+          severity?: Database["public"]["Enums"]["alert_severity"]
+          starts_at?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       attribute_definitions: {
         Row: {
           categories: string[]
@@ -1997,6 +2046,29 @@ export type Database = {
         Args: { p_id: string; p_points: Json }
         Returns: undefined
       }
+      area_alerts_for: {
+        Args: {
+          p_east?: number
+          p_lat?: number
+          p_lng?: number
+          p_north?: number
+          p_south?: number
+          p_west?: number
+        }
+        Returns: {
+          area_label: string
+          at_me: boolean
+          body: string
+          ends_at: string
+          id: string
+          lat: number
+          lng: number
+          province_codes: string[]
+          radius_km: number
+          severity: Database["public"]["Enums"]["alert_severity"]
+          title: string
+        }[]
+      }
       assign_role: {
         Args: {
           new_role: Database["public"]["Enums"]["app_role"]
@@ -2105,6 +2177,7 @@ export type Database = {
           title: string
         }[]
       }
+      import_emergency_points: { Args: { p_rows: Json }; Returns: number }
       is_username_available: { Args: { candidate: string }; Returns: boolean }
       mark_conversation_read: {
         Args: { p_conversation: string }
@@ -2112,7 +2185,46 @@ export type Database = {
       }
       mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined }
       message_permission: { Args: { p_user: string }; Returns: string }
+      mod_area_alerts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          body: string
+          created_at: string
+          created_by: string | null
+          ends_at: string
+          id: string
+          lat: number | null
+          lng: number | null
+          province_codes: string[] | null
+          radius_km: number | null
+          severity: Database["public"]["Enums"]["alert_severity"]
+          starts_at: string
+          title: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "area_alerts"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      mod_delete_area_alert: { Args: { p_id: string }; Returns: undefined }
       mod_delete_emergency_point: { Args: { p_id: string }; Returns: undefined }
+      mod_save_area_alert: {
+        Args: {
+          p_body: string
+          p_hours: number
+          p_id: string
+          p_lat: number
+          p_lng: number
+          p_province_codes: string[]
+          p_radius_km: number
+          p_severity: Database["public"]["Enums"]["alert_severity"]
+          p_title: string
+        }
+        Returns: string
+      }
       mod_save_emergency_point: {
         Args: {
           p_id: string
@@ -2379,6 +2491,13 @@ export type Database = {
           visited_on: string
         }[]
       }
+      province_list: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          code: string
+          name_tr: string
+        }[]
+      }
       record_consent: {
         Args: {
           doc_version: string
@@ -2619,6 +2738,7 @@ export type Database = {
       }
     }
     Enums: {
+      alert_severity: "info" | "warning" | "danger"
       app_role:
         | "traveler"
         | "verified_traveler"
@@ -2848,6 +2968,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      alert_severity: ["info", "warning", "danger"],
       app_role: [
         "traveler",
         "verified_traveler",
