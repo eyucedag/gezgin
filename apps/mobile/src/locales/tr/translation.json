@@ -214,6 +214,8 @@
     },
     "joined": "{{date}} tarihinde katıldı",
     "noBio": "Henüz bir şey yazılmamış.",
+    "bioMore": "Tamamını göstermek için dokun",
+    "bioAdd": "Kendinden kısaca bahset",
     "editButton": "Profili düzenle",
     "quick": {
       "edit": "Düzenle",

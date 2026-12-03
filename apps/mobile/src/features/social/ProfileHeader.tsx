@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { profileAccents, type ProfileAccent } from '@gezgin/design-tokens';
 import { Image } from 'expo-image';
@@ -14,6 +15,7 @@ const accentColor = (key: string) => profileAccents[(key in profileAccents ? key
 
 /** Cover / accent band, avatar, name, @username, city · age, online status, bio, follow counts, mutual friends. */
 export function ProfileHeader({ view }: { view: ProfileView }) {
+  const [bioOpen, setBioOpen] = useState(false);
   const t = useTheme();
   const { t: tr } = useTranslation();
   const cover = avatarPublicUrl(view.cover_path);
@@ -58,7 +60,25 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
         ) : null}
         {meta ? <Text tone="secondary">{meta}</Text> : null}
       </View>
-      {view.bio ? <Text>{view.bio}</Text> : null}
+      {/* Minimal "about": two centred lines (tap for all), travel styles in one line. */}
+      {view.bio ? (
+        <Pressable accessibilityRole="button" accessibilityHint={tr('profile.bioMore')} onPress={() => setBioOpen((v) => !v)}>
+          <Text align="center" numberOfLines={bioOpen ? undefined : 2}>
+            {view.bio}
+          </Text>
+        </Pressable>
+      ) : view.is_me ? (
+        <Pressable accessibilityRole="link" onPress={() => router.push('/profile-edit')} hitSlop={6}>
+          <Text variant="caption" tone="brand" align="center">
+            {tr('profile.bioAdd')}
+          </Text>
+        </Pressable>
+      ) : null}
+      {(view.travel_styles ?? []).length > 0 ? (
+        <Text variant="caption" tone="secondary" align="center" numberOfLines={1}>
+          {(view.travel_styles ?? []).map((s) => tr(`travelStyles.${s}`)).join(' · ')}
+        </Text>
+      ) : null}
       {view.can_see ? (
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: t.spacing.lg }}>
           <Pressable accessibilityRole="button" onPress={() => openPeople('followers')} hitSlop={8} style={{ minHeight: 28, justifyContent: 'center' }}>
