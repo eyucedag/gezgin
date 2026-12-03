@@ -193,19 +193,6 @@ export default function MapTab() {
           <CategoryRail top={t.spacing.sm} />
 
           <View style={[styles.controls, { left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: picking || routePicking || chatPick ? 'none' : 'flex' }]}>
-            {bearing !== 0 ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={tr('map.resetNorth')}
-                onPress={() => mapRef.current?.resetNorth()}
-                style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: t.colors.surfaceRaised, borderWidth: 1, borderColor: t.colors.border, alignItems: 'center', justifyContent: 'center' }}
-              >
-                {/* The arrow keeps pointing to north while the map is rotated. */}
-                <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
-                  <Navigation2 size={22} color={t.colors.danger} fill={t.colors.danger} />
-                </View>
-              </Pressable>
-            ) : null}
             <IconButton icon={Siren} tone="danger" label={tr('emergency.open')} onPress={() => router.push('/emergency')} />
             {guest ? null : (
             <IconButton
@@ -235,6 +222,24 @@ export default function MapTab() {
               onPress={() => void locate().then(flyToLocation)}
             />
           </View>
+
+          {bearing !== 0 && !(picking || routePicking || chatPick) ? (
+            /* Sits right above the compass segment of the info strip (its right third). */
+            <View pointerEvents="box-none" style={{ position: 'absolute', right: 0, width: '33.34%', alignItems: 'center', bottom: INFO_STRIP_HEIGHT + t.spacing.sm }}>
+
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={tr('map.resetNorth')}
+                onPress={() => mapRef.current?.resetNorth()}
+                style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: t.colors.surfaceRaised, borderWidth: 1, borderColor: t.colors.border, alignItems: 'center', justifyContent: 'center' }}
+              >
+                {/* The arrow keeps pointing to north while the map is rotated. */}
+                <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
+                  <Navigation2 size={22} color={t.colors.danger} fill={t.colors.danger} />
+                </View>
+              </Pressable>
+            </View>
+          ) : null}
 
           <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.xs }}>
             {places.isError ? <InlineMessage tone="danger" text={tr(errorKey(places.error))} /> : null}
