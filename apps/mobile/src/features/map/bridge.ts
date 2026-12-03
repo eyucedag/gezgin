@@ -13,6 +13,7 @@ export const mapEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ready') }),
   z.object({ type: z.literal('camera'), center: lngLat, zoom: z.number().min(0).max(24), bearing: z.number().min(-360).max(360).optional(), bounds }),
   z.object({ type: z.literal('placePress'), id: z.uuid() }),
+  z.object({ type: z.literal('friendPress'), username: z.string().regex(/^[a-z0-9_.]{1,40}$/) }),
   // Base-map (OpenStreetMap) point of interest: plain data, never rendered as HTML.
   z.object({
     type: z.literal('osmPress'),
@@ -50,6 +51,8 @@ export interface MapFriend {
   lng: number;
   lat: number;
   label: string;
+  /** opens their profile when tapped */
+  username: string;
 }
 
 export type UserLocation = { lng: number; lat: number; accuracy: number | null };

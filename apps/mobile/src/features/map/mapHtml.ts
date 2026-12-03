@@ -235,10 +235,16 @@ export function buildMapHtml(config: MapPageConfig): string {
     var f = e.features && e.features[0];
     if (f && f.properties && f.properties.id) post({ type: 'placePress', id: String(f.properties.id) });
   });
+  ['friends-dot', 'friends-label'].forEach(function (id) {
+    map.on('click', id, function (e) {
+      var f = e.features && e.features[0];
+      if (f && f.properties && f.properties.username) post({ type: 'friendPress', username: String(f.properties.username) });
+    });
+  });
   ['osm-poi', 'osm-peak'].forEach(function (id) {
     map.on('click', id, function (e) {
       // Gezgin's own places win when both are under the finger.
-      if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters'] }).length > 0) return;
+      if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters', 'friends-dot', 'friends-label'] }).length > 0) return;
       var f = e.features && e.features[0]; if (!f || !f.properties) return;
       var p = f.properties;
       var name = p['name:' + cfg.language] || p.name || null;
@@ -284,7 +290,7 @@ export function buildMapHtml(config: MapPageConfig): string {
       case 'offlineResponse': offlineResponse(cmd.id, cmd.data); break;
       case 'setFriends':
         friendsData = { type: 'FeatureCollection', features: (cmd.friends || []).map(function (f) {
-          return { type: 'Feature', properties: { label: String(f.label).slice(0, 40) }, geometry: { type: 'Point', coordinates: [f.lng, f.lat] } };
+          return { type: 'Feature', properties: { label: String(f.label).slice(0, 40), username: String(f.username).slice(0, 40) }, geometry: { type: 'Point', coordinates: [f.lng, f.lat] } };
         }) };
         if (map.getSource('friends')) map.getSource('friends').setData(friendsData);
         break;

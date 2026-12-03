@@ -11,6 +11,7 @@ import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
 import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
+import type { MapFriend } from '../../features/map/bridge';
 import { useRouteDraft } from '../../features/routes/draftStore';
 import { useSharedWithMe } from '../../features/sharing/api';
 import { osmFilterFor } from '../../features/map/osmPois';
@@ -81,9 +82,10 @@ export default function MapTab() {
   // map is ready: a WebView in a background tab may drop injected commands (seen on device).
   const shared = useSharedWithMe();
   const friends = useMemo(
-    () => (shared.data ?? []).flatMap((s) => (s.lng !== null && s.lat !== null ? [{ lng: s.lng, lat: s.lat, label: s.display_name }] : [])),
+    () => (shared.data ?? []).flatMap((s) => (s.lng !== null && s.lat !== null ? [{ lng: s.lng, lat: s.lat, label: s.display_name, username: s.username }] : [])),
     [shared.data],
   );
+  const [friend, setFriend] = useState<MapFriend | null>(null);
   const pendingFocus = useMapFocus((s) => s.pending);
   const applyFocus = useCallback((f: MapFocus | null) => {
     if (!f) return;
@@ -162,6 +164,11 @@ export default function MapTab() {
         }}
         osmFilter={osmFilter}
         friends={friends}
+        onFriendPress={(username) => {
+          setSelectedPlace(null);
+          setOsmPoi(null);
+          setFriend(friends.find((f) => f.username === username) ?? null);
+        }}
         onOsmPress={(poi) => {
           setSelectedPlace(null);
           setOsmPoi(poi);
@@ -326,6 +333,38 @@ export default function MapTab() {
 
       {mapState === 'ready' ? <MapInfoStrip active={isFocused} /> : null}
 
+      {friend && !selectedPlace && !osmPoi && !picking ? (
+        <View
+          style={{
+            position: 'absolute',
+            left: t.spacing.md,
+            right: t.spacing.md,
+            bottom: INFO_STRIP_HEIGHT + t.spacing.lg,
+            padding: t.spacing.md,
+            gap: t.spacing.sm,
+            borderRadius: t.radius.card,
+            backgroundColor: t.colors.surfaceRaised,
+            borderWidth: 1,
+            borderColor: t.colors.border,
+          }}
+        >
+          <Text variant="bodyStrong" numberOfLines={1}>
+            {tr('map.friendSharing', { name: friend.label })}
+          </Text>
+          <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
+            <Button
+              label={tr('map.friendProfile')}
+              fullWidth={false}
+              onPress={() => {
+                const username = friend.username;
+                setFriend(null);
+                router.push({ pathname: '/u/[username]', params: { username } });
+              }}
+            />
+            <Button label={tr('common.close')} variant="ghost" fullWidth={false} onPress={() => setFriend(null)} />
+          </View>
+        </View>
+      ) : null}
       {osmPoi && !selectedPlace && !picking ? <OsmPoiCard poi={osmPoi} onClose={() => setOsmPoi(null)} /> : null}
 
       {guest && guestHint ? (

@@ -51,6 +51,7 @@ export interface MapViewProps {
   onError?: (event: Extract<MapEvent, { type: 'error' }>) => void;
   onCameraChange?: (camera: { center: [number, number]; zoom: number; bearing: number; bounds: [number, number, number, number] }) => void;
   onPlacePress?: (id: string) => void;
+  onFriendPress?: (username: string) => void;
   onOsmPress?: (poi: Omit<Extract<MapEvent, { type: 'osmPress' }>, 'type'>) => void;
   onLongPress?: (lngLat: [number, number]) => void;
 }
@@ -77,6 +78,7 @@ export function MapView({
   onCameraChange,
   onPlacePress,
   onOsmPress,
+  onFriendPress,
   onLongPress,
 }: MapViewProps) {
   const webRef = useRef<WebViewImperative>(null);
@@ -153,6 +155,7 @@ export function MapView({
         onReady?.();
       } else if (event.type === 'camera') onCameraChange?.({ center: event.center, zoom: event.zoom, bearing: event.bearing ?? 0, bounds: event.bounds });
       else if (event.type === 'placePress') onPlacePress?.(event.id);
+      else if (event.type === 'friendPress') onFriendPress?.(event.username);
       else if (event.type === 'osmPress') onOsmPress?.({ name: event.name, cls: event.cls, sub: event.sub, lngLat: event.lngLat });
       else if (event.type === 'longPress') onLongPress?.(event.lngLat);
       else if (event.type === 'offlineRequest') {
@@ -164,7 +167,7 @@ export function MapView({
       }
       else onError?.(event);
     },
-    [onReady, onError, onCameraChange, onPlacePress, onOsmPress, onLongPress, initial.offlineRouteId, send],
+    [onReady, onError, onCameraChange, onPlacePress, onOsmPress, onFriendPress, onLongPress, initial.offlineRouteId, send],
   );
 
   return (

@@ -3,6 +3,7 @@
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler SemVer'e göre numaralandırılır.
 
 ## [Yayınlanmadı]
+- Konum paylaşımı: haritada paylaşan arkadaşa dokununca "Profile git" kartı açılır. Konum yalnızca hareket edince (≥50 m, en sık 15 sn) gönderilir; dururken gönderilmez. Görüntüleyen taraf 20 sn'de bir yeniler (2026-12-03).
 - Sosyal: kişi aramada 2. harften sonra arama kutusu yeniden oluşup klavyeyi kapatıyordu; akış ve sonuçlar tek listede. Mesajlar: aramada liste yeniden kurulmuyor (2026-12-03).
 - Harita: kuzeye çevirme düğmesi alt şeritteki pusulanın hemen üstüne taşındı (2026-12-03).
 

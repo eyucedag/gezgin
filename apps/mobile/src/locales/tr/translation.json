@@ -584,7 +584,9 @@
       "unavailable": "Konumun şu anda alınamadı. Açık alanda tekrar dene.",
       "openSettings": "Ayarları aç"
     },
-    "resetNorth": "Kuzeyi yukarı al"
+    "resetNorth": "Kuzeyi yukarı al",
+    "friendSharing": "{{name}} konumunu paylaşıyor",
+    "friendProfile": "Profile git"
   },
   "categories": {
     "accommodation": "Konaklama ve Kamp",
