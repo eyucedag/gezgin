@@ -36,7 +36,7 @@ export function PlaceReportList() {
         <div className="card">
           <table>
             <thead>
-              <tr><th>Yer</th><th>Sebep</th><th>Açıklama</th><th>Bildiren</th><th>Tarih</th><th>Durum</th></tr>
+              <tr><th>{t('web.fields.place')}</th><th>{t('web.fields.reason')}</th><th>{t('web.fields.details')}</th><th>{t('web.fields.reporter')}</th><th>{t('web.fields.date')}</th><th>{t('web.fields.status')}</th></tr>
             </thead>
             <tbody>
               {list.data.map((r) => (
@@ -72,11 +72,11 @@ export function PlaceReportDetail({ id }: { id: string }) {
       <h1>{r.place_name ?? '—'}</h1>
       <div className="grid">
         <div className="card kv">
-          <span className="muted">Durum</span><span><StatusBadge status={r.status} label={label(r.status)} /></span>
-          <span className="muted">Sebep</span><span>{t(`placeReport.reasons.${r.reason}`)}</span>
-          <span className="muted">Bildiren</span><span>{r.reporter_id ? (names.data?.[r.reporter_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(r.created_at))}</span>
-          <span className="muted">Açıklama</span><span style={{ whiteSpace: 'pre-wrap' }}>{r.details ?? t('admin.placeReports.noDetails')}</span>
-          {place.data ? (<><span className="muted">Yer açıklaması</span><span style={{ whiteSpace: 'pre-wrap' }}>{place.data.description || '—'}</span></>) : null}
+          <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={r.status} label={label(r.status)} /></span>
+          <span className="muted">{t('web.fields.reason')}</span><span>{t(`placeReport.reasons.${r.reason}`)}</span>
+          <span className="muted">{t('web.fields.reporter')}</span><span>{r.reporter_id ? (names.data?.[r.reporter_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(r.created_at))}</span>
+          <span className="muted">{t('web.fields.details')}</span><span style={{ whiteSpace: 'pre-wrap' }}>{r.details ?? t('admin.placeReports.noDetails')}</span>
+          {place.data ? (<><span className="muted">{t('web.fields.placeDescription')}</span><span style={{ whiteSpace: 'pre-wrap' }}>{place.data.description || '—'}</span></>) : null}
         </div>
         {place.data ? (
           <Suspense fallback={<Loading />}>

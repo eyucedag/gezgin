@@ -167,7 +167,18 @@ export function useUpdatePrivacy() {
       const { error } = await requireSupabase().from('profiles').update(patch).eq('id', userId ?? '');
       if (error) throw error;
     },
-    onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: profileKeys.mine(userId) }), qc.invalidateQueries({ queryKey: ['social'] })]),
+    // The switch moves at once; a failed save puts it back.
+    onMutate: async (patch) => {
+      const key = profileKeys.mine(userId);
+      await qc.cancelQueries({ queryKey: key });
+      const previous = qc.getQueryData<ProfileRow | null>(key);
+      if (previous) qc.setQueryData<ProfileRow | null>(key, { ...previous, ...patch } as ProfileRow);
+      return { previous };
+    },
+    onError: (_e, _patch, ctx) => {
+      if (ctx?.previous) qc.setQueryData(profileKeys.mine(userId), ctx.previous);
+    },
+    onSettled: () => Promise.all([qc.invalidateQueries({ queryKey: profileKeys.mine(userId) }), qc.invalidateQueries({ queryKey: ['social'] })]),
   });
 }
 

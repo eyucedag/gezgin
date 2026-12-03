@@ -3,6 +3,7 @@ import { subcategoryBySlug } from '@gezgin/shared';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef } from 'react';
+import { t } from '../lib/i18n';
 
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 
@@ -23,5 +24,5 @@ export function MiniMap({ lng, lat, subcategory }: { lng: number; lat: number; s
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
     return () => map.remove();
   }, [lng, lat, subcategory]);
-  return <div ref={ref} className="map" role="img" aria-label="Harita" />;
+  return <div ref={ref} className="map" role="img" aria-label={t('web.fields.map')} />;
 }

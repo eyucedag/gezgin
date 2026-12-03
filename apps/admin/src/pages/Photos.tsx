@@ -50,10 +50,10 @@ export function PhotoDetail({ id }: { id: string }) {
       <div className="grid">
         {p.fullUrl ? <img className="full-img" src={p.fullUrl} alt={p.caption ?? ''} /> : null}
         <div className="card kv">
-          <span className="muted">Yükleyen</span><span>{p.uploader_id ? (names.data?.[p.uploader_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(p.created_at))}</span>
-          <span className="muted">Açıklama</span><span>{p.caption ?? '—'}</span>
-          <span className="muted">Beyan</span><span>{t('admin.photoDetail.stayed')}</span>
-          <span className="muted">Boyut</span><span>{p.width} × {p.height}</span>
+          <span className="muted">{t('web.fields.uploader')}</span><span>{p.uploader_id ? (names.data?.[p.uploader_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(p.created_at))}</span>
+          <span className="muted">{t('web.fields.details')}</span><span>{p.caption ?? '—'}</span>
+          <span className="muted">{t('web.fields.declaration')}</span><span>{t('admin.photoDetail.stayed')}</span>
+          <span className="muted">{t('web.fields.size')}</span><span>{p.width} × {p.height}</span>
         </div>
         {p.status !== 'pending' ? (
           <div className="alert">{t('admin.photoDetail.notAwaiting')}</div>

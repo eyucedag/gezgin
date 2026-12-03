@@ -28,19 +28,19 @@ function VideoReview({ post }: { post: PendingVideoPost }) {
   const [localError, setLocalError] = useState<string | null>(null);
   return (
     <div className="card kv">
-      <span className="muted">Paylaşan</span>
+      <span className="muted">{t('web.fields.sharer')}</span>
       <span>
         {post.author_name} (@{post.author_username}) · {dateTime.format(new Date(post.created_at))}
       </span>
       {post.title ? (
         <>
-          <span className="muted">Başlık</span>
+          <span className="muted">{t('web.fields.title')}</span>
           <span>{post.title}</span>
         </>
       ) : null}
-      <span className="muted">Metin</span>
+      <span className="muted">{t('web.fields.text')}</span>
       <span style={{ whiteSpace: 'pre-wrap' }}>{post.body || '—'}</span>
-      <span className="muted">Video</span>
+      <span className="muted">{t('web.fields.video')}</span>
       <span>{url.data ? <video src={url.data} controls preload="metadata" style={{ maxWidth: '100%', maxHeight: 480, borderRadius: 10 }} /> : url.isError ? errorMessage(url.error) : <Loading />}</span>
       <span className="muted">{t('admin.videos.reason')}</span>
       <span>

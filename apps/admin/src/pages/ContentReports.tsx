@@ -49,13 +49,13 @@ function ReportCard({ r }: { r: ContentReportRow }) {
         {r.target_username ?? '—'} · {t('admin.contentReports.by', { username: r.reporter_username ?? '—' })} · {dateTime.format(new Date(r.created_at))}
         {r.open_reports_on_user > 1 ? ` · ${t('admin.contentReports.openOnUser', { count: r.open_reports_on_user })}` : ''}
       </span>
-      <span className="muted">İçerik</span>
+      <span className="muted">{t('web.fields.content')}</span>
       <span style={{ whiteSpace: 'pre-wrap' }}>{content || (s('photo_path') ? t('chat.previewPhoto') : '—')}</span>
-      {r.details ? (<><span className="muted">Açıklama</span><span style={{ whiteSpace: 'pre-wrap' }}>{r.details}</span></>) : null}
+      {r.details ? (<><span className="muted">{t('web.fields.details')}</span><span style={{ whiteSpace: 'pre-wrap' }}>{r.details}</span></>) : null}
       {r.target_suspended ? <><span /><span className="alert bad">{t('admin.contentReports.suspended')}</span></> : null}
       {r.target_restricted_until ? <><span /><span className="alert bad">{t('admin.contentReports.restrictedUntil', { date: dateTime.format(new Date(r.target_restricted_until)) })}</span></> : null}
       {r.status !== 'open' ? (
-        <><span className="muted">Sonuç</span><span>{r.action ? t(`admin.contentReports.actions.${r.action}`) : '—'}{r.admin_note ? ` · ${r.admin_note}` : ''}</span></>
+        <><span className="muted">{t('web.fields.result')}</span><span>{r.action ? t(`admin.contentReports.actions.${r.action}`) : '—'}{r.admin_note ? ` · ${r.admin_note}` : ''}</span></>
       ) : (
         <>
           <span className="muted">{t('admin.contentReports.note')}</span>

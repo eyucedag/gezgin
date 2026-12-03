@@ -1,3 +1,4 @@
+import { Alert } from 'react-native';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { newPasswordSchema, type NewPasswordInput } from '@gezgin/shared';
 import { useState } from 'react';
@@ -20,6 +21,7 @@ export default function ResetPassword() {
     setError(null);
     try {
       await updatePassword(password);
+      Alert.alert(t('auth.reset.done'));
       // Leaving recovery flips the route guards; the router moves on by itself.
       useAuthStore.getState().setRecovery(false);
     } catch (e) {

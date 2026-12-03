@@ -623,6 +623,13 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - **Yapılan testler:** 23 pgTAP (yalnızca admin; arama, `_` joker değil, roller; birleştirme: kopya silinmiyor, çift kayıt kopyada kalıyor, asıl yerin değerlendirmesi korunuyor, taşınan değerlendirmenin tarihi değişmiyor, rota durağı yeni yere bağlanıyor, denetim kaydı sayılarla; birleştirilmiş yere birleştirme reddi; değerlendirme gizleme, yazarın düzenlemesinde gizli kalma, kayıt, geçersiz durum); tüm pgTAP 488 kontrol 0 hata; `pnpm check` (yönetim 4 test: koşullu kullanılan metin anahtarları dahil hepsi var); yönetim sitesi derlendi ve beş yeni sayfa gerçek Chromium'da sahte verilerle açıldı (konsol hatası yok). Canlıda migration uygulandı.
 - **Yapılmayan testler:** gerçek yönetici hesabıyla web sitesinde onay/ret, gizleme, birleştirme, rol verme (bu ortamdan yönetici oturumu açılamıyor; ilk denemeler proje sahibince yapılmalı — birleştirme geri alınamadığı için önce deneme yerleriyle).
 
+### Uzman kullanıcı incelemesi (2026-12-03, kod üzerinden; proje sahibi: "yalnızca uzman inceleme", "bariz hataları hemen düzelt")
+- Kapsam: kayıt/giriş/doğrulama/şifre sıfırlama, harita sekmesi, yer ekleme formu, sohbet, ayarlar + hesap silme; tüm ekranlarda erişilebilirlik etiketi, metin sınırı (`maxLength`), sabit metin, `tr-TR` küçük harf taraması.
+- **Düzeltilenler:** arka plandan dönüşte veri yenileme yoktu; gizlilik anahtarları sunucu yanıtına kadar eski hâlde duruyordu; şifre sıfırlama sonrası onay yoktu; yönetim sitesinde sabit Türkçe etiketler.
+- **Sağlam bulunanlar:** çift gönderim koruması (yükleniyor durumları), kaydedilmemiş değişiklik uyarısı, geri bağlantıları, tüm metin alanlarında uzunluk sınırı, ikon düğmelerinde erişilebilirlik etiketleri, hata/yeniden dene durumları.
+- **Not edilen küçük konular (düzeltilmedi):** sohbette "konumumu gönder" konum alınırken bekleme göstergesi yok; gönderilemeyen mesajlar sohbetten çıkınca kayboluyor; giriş formunda e-postadan şifreye "ileri" tuşu yok; doğrulama e-postasını yeniden gönder düğmesinde bekleme süresi yok.
+- **Yapılan testler:** `pnpm check`. **Yapılmayan testler:** gerçek cihazda hiçbir akış denenmedi (bu ortamda cihaz/simülatör yok).
+
 ### Kullanılmayan kod/veri temizliği (2026-12-03)
 - Tarama: uygulamanın, Edge Function'ların ve diğer SQL'in hiç çağırmadığı fonksiyonlar; hiçbir yerde geçmeyen metin anahtarları ve dışa aktarımlar.
 - **Kaldırılanlar:** migration 0043 ile `place_review_list`, `my_push_status`, `mod_area_alerts` (yalnızca fonksiyon, veri yok; onaylı). Kod: 10 metin anahtarı, `offlineUsage`, `DEFAULT_STOP_TYPE`, 5 tip.

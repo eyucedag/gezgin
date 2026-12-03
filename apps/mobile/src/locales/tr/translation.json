@@ -153,7 +153,8 @@
       "title": "Yeni şifre belirle",
       "password": "Yeni şifre",
       "passwordConfirm": "Yeni şifre (tekrar)",
-      "submit": "Şifreyi güncelle"
+      "submit": "Şifreyi güncelle",
+      "done": "Şifren güncellendi."
     },
     "callback": {
       "working": "Bağlantı doğrulanıyor…"

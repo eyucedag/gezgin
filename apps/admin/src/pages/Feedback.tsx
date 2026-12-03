@@ -26,7 +26,7 @@ export function FeedbackList() {
         <div className="card">
           <table>
             <thead>
-              <tr><th>Tür</th><th>Açıklama</th><th>Gönderen</th><th>Tarih</th><th>Durum</th></tr>
+              <tr><th>{t('web.fields.kind')}</th><th>{t('web.fields.details')}</th><th>{t('web.fields.sender')}</th><th>{t('web.fields.date')}</th><th>{t('web.fields.status')}</th></tr>
             </thead>
             <tbody>
               {list.data.map((f) => (
@@ -61,12 +61,12 @@ export function FeedbackDetail({ id }: { id: string }) {
       <h1>{t(`feedback.kinds.${f.kind}`)}</h1>
       <div className="grid">
         <div className="card kv">
-          <span className="muted">Durum</span><span><StatusBadge status={f.status} label={label(f.status)} /></span>
-          <span className="muted">Gönderen</span><span>{f.reporter_id ? (names.data?.[f.reporter_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(f.created_at))}</span>
-          <span className="muted">Açıklama</span><span style={{ whiteSpace: 'pre-wrap' }}>{f.description}</span>
-          <span className="muted">Cihaz</span><span>{f.device_model ?? '-'} · {f.platform ?? '-'} {f.os_version ?? ''} · sürüm {f.app_version ?? '-'}</span>
+          <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={f.status} label={label(f.status)} /></span>
+          <span className="muted">{t('web.fields.sender')}</span><span>{f.reporter_id ? (names.data?.[f.reporter_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(f.created_at))}</span>
+          <span className="muted">{t('web.fields.details')}</span><span style={{ whiteSpace: 'pre-wrap' }}>{f.description}</span>
+          <span className="muted">{t('web.fields.device')}</span><span>{f.device_model ?? '-'} · {f.platform ?? '-'} {f.os_version ?? ''} · {t('web.fields.version', { v: f.app_version ?? '-' })}</span>
         </div>
-        {f.screenshot_path ? (shot.data ? <img className="full-img" src={shot.data} alt="Ekran görüntüsü" /> : shot.isError ? <ErrorBox message={errorMessage(shot.error)} /> : <Loading />) : null}
+        {f.screenshot_path ? (shot.data ? <img className="full-img" src={shot.data} alt={t('web.fields.screenshot')} /> : shot.isError ? <ErrorBox message={errorMessage(shot.error)} /> : <Loading />) : null}
         {setStatus.error ? <div className="alert bad">{errorMessage(setStatus.error)}</div> : null}
         <div className="row">
           {f.status === 'open' ? (

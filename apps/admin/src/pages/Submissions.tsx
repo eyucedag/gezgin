@@ -23,11 +23,11 @@ export function Submissions({ status }: { status: 'pending' | 'changes' }) {
           <table>
             <thead>
               <tr>
-                <th>Ad</th>
-                <th>Alt kategori</th>
-                <th>Öneren</th>
-                <th>Tarih</th>
-                <th>Durum</th>
+                <th>{t('web.fields.name')}</th>
+                <th>{t('web.fields.subcategory')}</th>
+                <th>{t('web.fields.submitter')}</th>
+                <th>{t('web.fields.date')}</th>
+                <th>{t('web.fields.status')}</th>
               </tr>
             </thead>
             <tbody>
@@ -98,23 +98,23 @@ export function SubmissionDetail({ id }: { id: string }) {
           <MiniMap lng={s.lng} lat={s.lat} subcategory={s.subcategory} />
         </Suspense>
         <div className="card kv">
-          <span className="muted">Kategori</span><span>{t(`subcategories.${s.subcategory}`)} · {t(`categories.${category}`)}</span>
-          <span className="muted">Durum</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></span>
-          <span className="muted">Öneren</span><span>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(s.created_at))}</span>
-          <span className="muted">Konum</span><span>{coord.format(s.lat)}, {coord.format(s.lng)} {s.sensitivity === 'approximate' ? '(yaklaşık gösterilecek)' : ''}</span>
-          <span className="muted">Açıklama</span><span>{s.description || '—'}</span>
+          <span className="muted">{t('web.fields.category')}</span><span>{t(`subcategories.${s.subcategory}`)} · {t(`categories.${category}`)}</span>
+          <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></span>
+          <span className="muted">{t('web.fields.submitter')}</span><span>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(s.created_at))}</span>
+          <span className="muted">{t('web.fields.location')}</span><span>{coord.format(s.lat)}, {coord.format(s.lng)} {s.sensitivity === 'approximate' ? t('web.fields.approxShown') : ''}</span>
+          <span className="muted">{t('web.fields.details')}</span><span>{s.description || '—'}</span>
           {attrs.map((d) => (
             <span key={d.key} style={{ display: 'contents' }}>
               <span className="muted">{t(`attributes.${d.key}.label`)}</span>
               <span>{attrValue(d.key, (s.attributes as Record<string, unknown>)[d.key])}</span>
             </span>
           ))}
-          <span className="muted">Kaynak</span>
+          <span className="muted">{t('web.fields.source')}</span>
           <span>
             {t(`sourceKinds.${s.source_kind}`)}{s.source_name ? ` · ${s.source_name}` : ''}{' '}
-            {s.source_url?.startsWith('https://') ? <a href={s.source_url} target="_blank" rel="noopener noreferrer">bağlantı</a> : null}
+            {s.source_url?.startsWith('https://') ? <a href={s.source_url} target="_blank" rel="noopener noreferrer">{t('web.fields.link')}</a> : null}
           </span>
-          {s.reviewer_feedback ? (<><span className="muted">Önceki not</span><span>{s.reviewer_feedback}</span></>) : null}
+          {s.reviewer_feedback ? (<><span className="muted">{t('web.fields.previousNote')}</span><span>{s.reviewer_feedback}</span></>) : null}
         </div>
 
         <div className="card">

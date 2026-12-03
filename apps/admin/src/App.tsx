@@ -125,7 +125,7 @@ function Shell() {
 
   return (
     <div className="layout">
-      <nav className="sidebar" aria-label="Menü">
+      <nav className="sidebar" aria-label={t('web.fields.menu')}>
         <div className="brand">{t('web.appName')}</div>
         {nav.map((n) => (
           <a key={n.to} href={`#${n.to}`} className={`nav-link${n.active ? ' active' : ''}`} aria-current={n.active ? 'page' : undefined}>

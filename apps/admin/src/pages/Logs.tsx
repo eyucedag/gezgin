@@ -15,7 +15,7 @@ export function Logs() {
         <div className="card">
           <table>
             <thead>
-              <tr><th>{t('web.logs.when')}</th><th>{t('web.logs.actor')}</th><th>{t('web.logs.action')}</th><th>{t('web.logs.entity')}</th><th>Not</th></tr>
+              <tr><th>{t('web.logs.when')}</th><th>{t('web.logs.actor')}</th><th>{t('web.logs.action')}</th><th>{t('web.logs.entity')}</th><th>{t('web.fields.note')}</th></tr>
             </thead>
             <tbody>
               {logs.data.map((l) => (

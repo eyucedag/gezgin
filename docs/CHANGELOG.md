@@ -4,6 +4,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Düzeltildi — uzman kullanıcı incelemesi
+- Uygulama arka plandan dönünce bayat veriler yenileniyor (TanStack Query `focusManager` ↔ `AppState`).
+- Gizlilik ve bildirim anahtarları dokunulduğu anda değişiyor; kayıt başarısız olursa eski hâline dönüyor.
+- Şifre sıfırlama sonrası "Şifren güncellendi." onayı.
+- Yönetim sitesindeki 35 sabit Türkçe etiket `strings.tr.json`'a taşındı (kural gereği).
+
 ### Kaldırıldı — kullanılmayan kod ve veritabanı fonksiyonları
 - Migration 0043 (proje sahibi onayı): `place_review_list` (yerini `place_review_page` aldı), `my_push_status`, `mod_area_alerts` fonksiyonları kaldırıldı. Tablo ve veriye dokunulmadı.
 - Kullanılmayan 10 arayüz metni, `offlineUsage`, `DEFAULT_STOP_TYPE` ve beş kullanılmayan tip kaldırıldı.

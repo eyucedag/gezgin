@@ -1,4 +1,5 @@
-import { QueryClient } from '@tanstack/react-query';
+import { QueryClient, focusManager } from '@tanstack/react-query';
+import { AppState, Platform } from 'react-native';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -14,3 +15,12 @@ export const queryClient = new QueryClient({
     mutations: { retry: 0 },
   },
 });
+
+// React Native has no window focus: coming back to the app counts as focus, so stale lists
+// (notifications, chats, profile …) refresh when the user returns.
+if (Platform.OS !== 'web') {
+  focusManager.setEventListener((setFocused) => {
+    const sub = AppState.addEventListener('change', (state) => setFocused(state === 'active'));
+    return () => sub.remove();
+  });
+}
