@@ -16,7 +16,7 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
   const isDisabled = disabled === true || loading;
   const bg: Record<ButtonVariant, string> = {
     primary: t.colors.primary,
-    secondary: t.colors.surface,
+    secondary: t.colors.primarySoft,
     ghost: 'transparent',
     danger: t.colors.surface,
   };
@@ -26,7 +26,7 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
     ghost: t.colors.primary,
     danger: t.colors.danger,
   };
-  const border = variant === 'secondary' ? t.colors.border : variant === 'danger' ? t.colors.danger : 'transparent';
+  const border = variant === 'secondary' ? t.colors.primarySoft : variant === 'danger' ? t.colors.danger : 'transparent';
   return (
     <Pressable
       accessibilityRole="button"

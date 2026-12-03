@@ -61,7 +61,8 @@ function NavigationTheme({ children }: { children: React.ReactNode }) {
   }, [t]);
   return (
     <NavigationThemeProvider value={navTheme}>
-      <StatusBar style={t.scheme === 'dark' ? 'light' : 'dark'} />
+      {/* Light status bar text: the header band is dark green in both themes. */}
+      <StatusBar style="light" />
       {children}
     </NavigationThemeProvider>
   );

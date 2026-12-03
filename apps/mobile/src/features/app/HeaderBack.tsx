@@ -16,7 +16,7 @@ export function HeaderBack() {
       onPress={() => (router.canGoBack() ? router.back() : router.navigate('/'))}
       style={({ pressed }) => ({ minWidth: 36, minHeight: 36, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
-      <ChevronLeft size={28} color={t.colors.textPrimary} />
+      <ChevronLeft size={28} color={t.colors.onHeader} />
     </Pressable>
   );
 }

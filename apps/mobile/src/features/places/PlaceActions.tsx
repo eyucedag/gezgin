@@ -8,9 +8,10 @@ import { useTheme } from '../../theme';
 import { directionsUrl, shareMessage } from './directions';
 import { useMyPlaceState, useToggleMyPlace } from './interactions';
 
-function Action({ icon: Icon, label, active, busy, onPress }: { icon: LucideIcon; label: string; active?: boolean; busy?: boolean; onPress: () => void }) {
+function Action({ icon: Icon, label, active, busy, tint = 0, onPress }: { icon: LucideIcon; label: string; active?: boolean; busy?: boolean; tint?: number; onPress: () => void }) {
   const t = useTheme();
-  const color = active ? t.colors.textOnPrimary : t.colors.primary;
+  const c = t.colors.tints[tint % t.colors.tints.length] ?? { bg: t.colors.primarySoft, fg: t.colors.primary };
+  const color = active ? t.colors.textOnPrimary : c.fg;
   return (
     <Pressable
       accessibilityRole="button"
@@ -27,8 +28,8 @@ function Action({ icon: Icon, label, active, busy, onPress }: { icon: LucideIcon
         paddingVertical: t.spacing.xs,
         borderRadius: t.radius.card,
         borderWidth: 1,
-        borderColor: active ? t.colors.primary : t.colors.border,
-        backgroundColor: active ? t.colors.primary : t.colors.surface,
+        borderColor: active ? t.colors.primary : c.bg,
+        backgroundColor: active ? t.colors.primary : c.bg,
         opacity: pressed ? 0.85 : 1,
       })}
     >
@@ -68,14 +69,15 @@ export function PlaceActions({ placeId, name, lat, lng }: { placeId: string; nam
           busy={mine.isPending || visit.isPending}
           onPress={() => visit.mutate({ placeId, on: !visited })}
         />
-        <Action icon={Navigation} label={tr('place.actions.directions')} onPress={() => void Linking.openURL(directionsUrl(Platform.OS, { lat, lng }))} />
+        <Action icon={Navigation} tint={1} label={tr('place.actions.directions')} onPress={() => void Linking.openURL(directionsUrl(Platform.OS, { lat, lng }))} />
         <Action
           icon={Route}
+          tint={2}
           label={tr('place.actions.route')}
           onPress={() => router.push({ pathname: '/route-pick', params: { placeId, name, lng: String(lng), lat: String(lat) } })}
         />
-        <Action icon={Send} label={tr('place.actions.message')} onPress={() => router.push({ pathname: '/send-place', params: { placeId, name } })} />
-        <Action icon={Share2} label={tr('place.actions.share')} onPress={() => void Share.share({ message: shareMessage(name, { lat, lng }) })} />
+        <Action icon={Send} tint={4} label={tr('place.actions.message')} onPress={() => router.push({ pathname: '/send-place', params: { placeId, name } })} />
+        <Action icon={Share2} tint={3} label={tr('place.actions.share')} onPress={() => void Share.share({ message: shareMessage(name, { lat, lng }) })} />
       </View>
       {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
     </View>

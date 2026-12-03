@@ -10,8 +10,8 @@ export function useStackScreenOptions() {
     headerTitleStyle: { fontFamily: t.fontFamily.semibold },
     headerBackButtonDisplayMode: 'minimal' as const,
     headerTransparent: false,
-    headerStyle: { backgroundColor: t.colors.background },
-    headerTintColor: t.colors.textPrimary,
+    headerStyle: { backgroundColor: t.colors.header },
+    headerTintColor: t.colors.onHeader,
     contentStyle: { backgroundColor: t.colors.background },
   };
 }

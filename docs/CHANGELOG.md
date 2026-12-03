@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Daha renkli tema (proje sahibi seçimi 2026-12-03): koyu orman yeşili başlık ve alt sekme çubuğu, açık adaçayı tonlu kartlar ve ikincil düğmeler, terrakota seçili sekme çizgisi, profil ve yer kartında her biri kendi yumuşak renginde simge daireleri. Yeni tokenlar: header, onHeader, onHeaderMuted, primarySoft, tints. Beğenilmezse bu commit geri alınır.
+
 - Temizlik: kullanılmayan 13 arayüz metni kaldırıldı.
 
 - Klavye açılınca odaklanan yazı kutusu görünür yere kaydırılıyor (Screen kullanan tüm sayfalar: paylaşım kutusu, profil düzenleme, yer ekleme, rota, değerlendirme, geri bildirim …).

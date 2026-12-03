@@ -52,12 +52,20 @@ export interface SemanticColors {
   warning: string;
   danger: string;
   info: string;
+  /** Header and tab bar (forest band) and the text / icons on it. */
+  header: string;
+  onHeader: string;
+  onHeaderMuted: string;
+  /** Soft tinted background for secondary buttons and selected states. */
+  primarySoft: string;
+  /** Soft colour pairs (background + icon) for icon circles. */
+  tints: readonly { bg: string; fg: string }[];
 }
 
 export const colors: Record<ColorScheme, SemanticColors> = {
   light: {
     background: palette.offWhite,
-    surface: palette.paper,
+    surface: '#EEF3EC',
     surfaceRaised: palette.paper,
     surfaceMuted: palette.sand,
     textPrimary: palette.anthracite,
@@ -71,10 +79,21 @@ export const colors: Record<ColorScheme, SemanticColors> = {
     warning: palette.warning,
     danger: palette.danger,
     info: palette.info,
+    header: palette.forest,
+    onHeader: palette.offWhite,
+    onHeaderMuted: '#C9D6CD',
+    primarySoft: '#DCE8DB',
+    tints: [
+      { bg: '#DCE8DB', fg: '#2F5A47' },
+      { bg: '#DCE7F1', fg: '#2F6690' },
+      { bg: '#F3DED3', fg: '#9A4F33' },
+      { bg: '#F4E7C8', fg: '#8A5A12' },
+      { bg: '#E8DDEE', fg: '#6B4C9A' },
+    ],
   },
   dark: {
     background: palette.darkBase,
-    surface: palette.darkSurface,
+    surface: '#1F2A25',
     surfaceRaised: palette.darkRaised,
     surfaceMuted: palette.darkRaised,
     textPrimary: palette.darkText,
@@ -88,6 +107,17 @@ export const colors: Record<ColorScheme, SemanticColors> = {
     warning: '#E3B341',
     danger: palette.darkDanger,
     info: '#9CC3E6',
+    header: '#1C2A24',
+    onHeader: palette.darkText,
+    onHeaderMuted: '#9FB0A7',
+    primarySoft: '#283A32',
+    tints: [
+      { bg: '#283A32', fg: '#96BCA8' },
+      { bg: '#24323F', fg: '#9CC3E6' },
+      { bg: '#3B2A23', fg: '#E0A184' },
+      { bg: '#3A3222', fg: '#E3B341' },
+      { bg: '#322A3B', fg: '#C3A9E0' },
+    ],
   },
 };
 

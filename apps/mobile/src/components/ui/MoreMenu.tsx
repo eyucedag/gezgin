@@ -29,7 +29,7 @@ export function MoreMenu({ actions, title }: { actions: MenuAction[]; title?: st
   };
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={title ?? tr('common.more')} onPress={open} hitSlop={8} style={{ padding: 6 }}>
-      <MoreHorizontal size={22} color={t.colors.textPrimary} />
+      <MoreHorizontal size={22} color={t.colors.onHeader} />
     </Pressable>
   );
 }

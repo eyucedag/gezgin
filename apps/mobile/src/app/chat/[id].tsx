@@ -283,7 +283,7 @@ function ChatView({
           headerRight: d
             ? () => (
                 <Pressable accessibilityRole="button" accessibilityLabel={tr('chat.menu')} onPress={openMenu} hitSlop={8} style={{ padding: 6 }}>
-                  <MoreHorizontal size={22} color={t.colors.textPrimary} />
+                  <MoreHorizontal size={22} color={t.colors.onHeader} />
                 </Pressable>
               )
             : undefined,

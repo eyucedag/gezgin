@@ -40,7 +40,7 @@ export function ProfileTabs({ view }: { view: ProfileView }) {
             accessibilityRole="tab"
             accessibilityState={{ selected: tab === k }}
             onPress={() => setTab(k)}
-            style={{ paddingHorizontal: t.spacing.sm, paddingVertical: t.spacing.xs, borderBottomWidth: 2, borderBottomColor: tab === k ? t.colors.primary : 'transparent' }}
+            style={{ paddingHorizontal: t.spacing.sm, paddingVertical: t.spacing.xs, borderBottomWidth: 2, borderBottomColor: tab === k ? t.colors.accent : 'transparent' }}
           >
             <Text variant="label" tone={tab === k ? 'primary' : 'secondary'}>
               {tr(`profile.tabs.${k}`)}

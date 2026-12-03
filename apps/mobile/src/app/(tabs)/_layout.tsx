@@ -22,7 +22,7 @@ function HeaderButtons() {
         hitSlop={4}
         style={box}
       >
-        <Bell size={22} color={t.colors.textPrimary} />
+        <Bell size={22} color={t.colors.onHeader} />
         {unread > 0 ? (
           <View
             style={{
@@ -45,7 +45,7 @@ function HeaderButtons() {
         ) : null}
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={tr('settings.open')} onPress={() => router.push('/settings')} hitSlop={4} style={box}>
-        <Settings size={22} color={t.colors.textPrimary} />
+        <Settings size={22} color={t.colors.onHeader} />
       </Pressable>
     </View>
   );
@@ -67,10 +67,12 @@ export default function TabsLayout() {
       screenOptions={{
         headerRight: () => <HeaderButtons />,
         headerTitleStyle: { fontFamily: t.fontFamily.semibold },
-        tabBarActiveTintColor: t.colors.primary,
-        tabBarInactiveTintColor: t.colors.textSecondary,
+        tabBarActiveTintColor: t.colors.onHeader,
+        tabBarInactiveTintColor: t.colors.onHeaderMuted,
         tabBarLabelStyle: { fontFamily: t.fontFamily.medium },
-        tabBarStyle: { backgroundColor: t.colors.surface, borderTopColor: t.colors.border },
+        tabBarStyle: { backgroundColor: t.colors.header, borderTopColor: t.colors.header },
+        headerStyle: { backgroundColor: t.colors.header },
+        headerTintColor: t.colors.onHeader,
       }}
     >
       <Tabs.Screen name="index" options={{ title: tr('tabs.map'), tabBarIcon: icon(Map) }} />

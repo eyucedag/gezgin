@@ -27,11 +27,11 @@ export default function ProfileTab() {
     <Screen edges={[]}>
       <ProfileHeader view={view.data} />
       <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-        <QuickAction icon={Pencil} label={tr('profile.quick.edit')} onPress={() => router.push('/profile-edit')} />
-        <QuickAction icon={Footprints} label={tr('profile.quick.journeys')} onPress={() => router.push('/journeys')} />
-        <QuickAction icon={MapPinned} label={tr('profile.quick.sharing')} onPress={() => router.push('/location-sharing')} />
-        <QuickAction icon={Lightbulb} label={tr('profile.quick.submissions')} onPress={() => router.push('/submissions')} />
-        {isAdmin ? <QuickAction icon={ShieldCheck} label={tr('profile.quick.admin')} onPress={() => router.push('/admin')} /> : null}
+        <QuickAction icon={Pencil} tint={0} label={tr('profile.quick.edit')} onPress={() => router.push('/profile-edit')} />
+        <QuickAction icon={Footprints} tint={1} label={tr('profile.quick.journeys')} onPress={() => router.push('/journeys')} />
+        <QuickAction icon={MapPinned} tint={2} label={tr('profile.quick.sharing')} onPress={() => router.push('/location-sharing')} />
+        <QuickAction icon={Lightbulb} tint={3} label={tr('profile.quick.submissions')} onPress={() => router.push('/submissions')} />
+        {isAdmin ? <QuickAction icon={ShieldCheck} tint={4} label={tr('profile.quick.admin')} onPress={() => router.push('/admin')} /> : null}
       </View>
       {pending > 0 ? <Button label={tr('profile.requests.button', { count: pending })} fullWidth={false} onPress={() => router.push('/follow-requests')} /> : null}
       <ProfileTabs view={view.data} />
@@ -40,12 +40,13 @@ export default function ProfileTab() {
 }
 
 /** Round icon with a short label underneath (profile quick actions). */
-function QuickAction({ icon: Icon, label, onPress }: { icon: LucideIcon; label: string; onPress: () => void }) {
+function QuickAction({ icon: Icon, label, tint, onPress }: { icon: LucideIcon; label: string; tint: number; onPress: () => void }) {
   const t = useTheme();
+  const c = t.colors.tints[tint % t.colors.tints.length] ?? { bg: t.colors.primarySoft, fg: t.colors.primary };
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => ({ alignItems: 'center', gap: 4, minWidth: 60, opacity: pressed ? 0.6 : 1 })}>
-      <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.border }}>
-        <Icon size={20} color={t.colors.primary} />
+      <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: c.bg }}>
+        <Icon size={20} color={c.fg} />
       </View>
       <Text variant="caption" tone="secondary" numberOfLines={1}>
         {label}
