@@ -191,6 +191,19 @@ describe('root navigation guards', () => {
     expect(screen.getByText('map')).toBeTruthy();
   });
 
+  it('the tab bar stays on pushed pages and its tabs go back to the tab', async () => {
+    useAuthStore.setState({ session: fakeSession });
+    mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+    await renderRouter(routes, { initialUrl: '/' });
+    await act(async () => router.push('/u/ayse'));
+    expect(await screen.findByText('user')).toBeTruthy();
+    expect(screen.getAllByRole('tab')).toHaveLength(5);
+    await fireEvent.press(screen.getAllByRole('tab')[4]!);
+    expect(screen).toHavePathname('/profile');
+    await act(async () => router.push('/chat/x'));
+    expect(screen.queryAllByRole('tab')).toHaveLength(0);
+  });
+
   it('a stale manual replace after saving does not loop', async () => {
     ROUTE_AFTER_SAVE = () => router.replace('/');
     useAuthStore.setState({ session: fakeSession });

@@ -6,6 +6,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { View } from 'react-native';
+import { AppTabBar } from '../features/app/AppTabBar';
 import { KeyboardDismissButton, ErrorState, LoadingState } from '../components/ui';
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
@@ -111,6 +113,7 @@ function RootNavigator() {
   return (
     <>
       <JourneyTracker enabled={ready} />
+      <View style={{ flex: 1 }}>
       <Stack screenOptions={screenOptions}>
         {/* Navigation is driven only by these guards (no Redirects / manual replaces on state change).
           When a guard flips, Expo Router sends the user to `home`. */}
@@ -197,6 +200,8 @@ function RootNavigator() {
         <Stack.Screen name="auth/callback" options={{ headerShown: false }} />
         <Stack.Screen name="legal/[doc]" options={{ presentation: 'modal', ...headerBack, title: '' }} />
       </Stack>
+      </View>
+      <AppTabBar enabled={ready || guest} />
       <KeyboardDismissButton />
     </>
   );

@@ -541,3 +541,6 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 
 ### Rota bütçesi — kodlandı (2026-12-03), cihaz testi bekliyor
 - `route_budget_items`, `routes.people_count`; duraklar kayıtta yeniden oluşturulduğu için kalem durağın adını tutar.
+
+### Sabit alt sekme çubuğu — kodlandı (2026-12-03), cihaz testi bekliyor
+- Her sekmeye ayrı yığın yerine tek kök yığın + ortak çubuk seçildi (daha az yapı değişikliği). Sekmeye basınca kök yığın tabs ekranına döner; sekme başına geçmiş tutulmaz.

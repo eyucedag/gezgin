@@ -86,6 +86,8 @@ export default function TabsLayout() {
   const unreadMessages = useUnreadMessages();
   return (
     <Tabs
+      // The bar is drawn once in the root layout (AppTabBar) so it also stays on pushed screens.
+      tabBar={() => null}
       screenOptions={{
         headerRight: () => <HeaderButtons />,
         headerTitleStyle: { fontFamily: t.fontFamily.semibold },
