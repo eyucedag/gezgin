@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Alert } from 'react-native';
-import { Button, Checkbox, Chip, InlineMessage, Screen, Text, Landscape, SectionTitle } from '../components/ui';
+import { Button, Checkbox, Chip, InlineMessage, Screen, Text, SectionTitle } from '../components/ui';
 import { useMyProfile, useUpdatePrivacy } from '../features/profile/api';
 import { signOut } from '../features/auth/api';
 import { useAuthStore } from '../features/auth/authStore';
@@ -44,7 +44,6 @@ export default function Settings() {
 
   return (
     <Screen>
-      <Landscape height={110} />
       <SectionTitle icon={Palette} tint={3} title={t('settings.appearance')} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
         {THEMES.map((o) => (

@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Manzara çizimi kaldırıldı (karşılama ve Ayarlar; proje sahibi kararı 2026-12-03). Diğer görsel eklemeler duruyor.
+
 - Manzara çizimi daha gerçekçi: gökyüzü renk geçişi, parıltılı güneş, karlı uzak dağlar, sis, göl, katmanlı tepeler, farklı boyda çamlar, patika (açık ve koyu temaya ayrı renkler).
 
 - Test turu düzeltmeleri: karşılama ekranında (üst çubuk yok) durum çubuğu açık temada koyu; manzara çiziminde güneş açık temada parlak sarı, patika koyu temada açık renk.
