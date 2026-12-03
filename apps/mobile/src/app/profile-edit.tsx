@@ -16,6 +16,8 @@ export default function ProfileEdit() {
   return (
     <Screen>
       <Button label={t('usernameChange.title')} variant="secondary" onPress={() => router.push('/username-change')} />
+      <Button label={t('profileLinks.title')} variant="secondary" onPress={() => router.push('/profile-links')} />
+      <Button label={t('profileVerify.title')} variant="secondary" onPress={() => router.push('/verification')} />
       <ProfileForm
         mode="update"
         submitLabel={t('profile.edit.submit')}

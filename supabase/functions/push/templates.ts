@@ -27,7 +27,10 @@ export const TEMPLATES = {
     "mentioned": "@{{username}} seni etiketledi.",
     "comment_reply": "@{{username}} yorumuna yanıt verdi.",
     "route_invite": "@{{username}} seni \"{{name}}\" rotasını birlikte planlamaya davet etti.",
-    "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı."
+    "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı.",
+    "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",
+    "verification_rejected": "Doğrulama başvurun şimdilik kabul edilmedi. {{feedback}}",
+    "admin_new_verification": "Yeni doğrulama başvurusu (@{{username}}) — web yönetim sitesinden incelenir."
   },
   "feedbackKinds": {
     "bug": "Uygulama hatası",

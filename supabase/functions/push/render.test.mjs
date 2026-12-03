@@ -24,4 +24,7 @@ assert.ok(renderMessage('Ayşe Y.', { kind: 'location', body: '', deleted_at: nu
 assert.equal(truncate('a'.repeat(200)).length, 140);
 assert.equal(pathOf('message', { conversation_id: 'c1' }), '/chat/c1');
 assert.equal(pathOf('new_comment', {}), '/notifications');
+assert.equal(pathOf('verification_approved', {}), '/verification');
+assert.equal(categoryOf('verification_rejected'), 'account');
+assert.match(renderNotification('verification_rejected', { note: 'Az katkı' }).body, /Az katkı/);
 console.log('push render: all ok');

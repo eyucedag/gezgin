@@ -49,7 +49,8 @@ export function notificationParams(n: NotificationRow): Record<string, string> {
   const str = (v: unknown) => (typeof v === 'string' ? v : '');
   return {
     name: str(d.name),
-    feedback: str(d.feedback),
+    // Verification decisions carry the moderator's note as `note`.
+    feedback: str(d.feedback) || str(d.note),
     submissionId: str(d.submission_id),
     feedbackId: str(d.feedback_id),
     photoId: str(d.photo_id),

@@ -596,3 +596,11 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Değerlendirmeler 20'şer sayfalanıyor (`place_review_page`, zaman + id ile), "Daha fazla değerlendirme".
 - **Yapılan testler:** 7 pgTAP (güncel sürümle kayıt, sürüm artışı, eski sürüm reddi P0412, zorla kayıt, yetkisiz kişi, iki sayfa); pnpm check.
 - **Yapılmayan testler:** iki telefonda çakışma uyarısı, bütçe düzenleme ve "Daha fazla" düğmesi cihazda.
+
+### C2 — Profil: kodlandı, cihaz testi bekliyor (migration 0040)
+- Kapak fotoğrafı zaten vardı (profil düzenleme); bu parçada değişmedi.
+- Sosyal bağlantılar: en çok 5, yalnızca https; türler web sitesi, Instagram, YouTube, TikTok, Strava, X (platform bağlantısı kendi alan adında olmalı). Profil düzenleme → "Bağlantılarım". Profilde simge düğmeleri (marka logosu yok, genel simgeler). Gizli profilde bağlantılar yalnızca görebilenlere gider (`profile_extras`).
+- Doğrulanmış gezgin: eşikler `app_settings` tablosunda (30 gün hesap yaşı + 3 onaylı yer **ya da** 5 değerlendirme; C4'te web sitesinden değiştirilecek). Profil düzenleme → "Doğrulanmış gezgin" ekranı ilerlemeyi gösterir, koşullar sağlanınca not ile başvurulur; moderatör onaylarsa profilde yeşil rozet. Başvurular web yönetim sitesinde incelenecek (C4).
+- Bildirimler: `verification_approved` / `verification_rejected` (hesap kategorisi, her zaman gelir) doğrulama ekranını açar; `admin_new_verification` yöneticilere. `push` fonksiyonu yeniden yayınlandı.
+- **Yapılan testler:** 13 pgTAP (bağlantı kuralları, gizli profil, eşik, başvuru tekrarı, moderatör onay/ret, yetkisiz erişim); paylaşılan bağlantı şeması (4 test, SQL listesiyle eşleşme dahil); push metin/yönlendirme testleri; pnpm check.
+- **Yapılmayan testler:** cihazda bağlantı ekleme/açma, rozet görünümü, başvuru akışı ve telefon bildirimi; moderatör onayı C4'teki web ekranı gelene kadar uçtan uca denenemez.

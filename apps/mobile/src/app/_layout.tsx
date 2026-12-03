@@ -136,6 +136,8 @@ function RootNavigator() {
           <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="my-places" options={{ title: '' }} />
           <Stack.Screen name="username-change" options={{ title: tr('usernameChange.title') }} />
+          <Stack.Screen name="profile-links" options={{ title: tr('profileLinks.title') }} />
+          <Stack.Screen name="verification" options={{ title: tr('profileVerify.title') }} />
           <Stack.Screen name="location-sharing" options={{ title: tr('sharing.title') }} />
           <Stack.Screen
             name="journey-start"

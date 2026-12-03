@@ -9,7 +9,7 @@ export function categoryOf(kind: string): Category {
   if (kind === 'new_follower' || kind === 'follow_request' || kind === 'follow_accepted') return 'follows';
   if (kind === 'new_comment' || kind === 'comment_reply' || kind === 'mentioned') return 'comments';
   if (kind === 'location_shared') return 'location';
-  if (kind.startsWith('account_')) return 'account';
+  if (kind.startsWith('account_') || kind.startsWith('verification_')) return 'account';
   if (kind.startsWith('admin_')) return 'admin';
   return 'places';
 }
@@ -36,7 +36,7 @@ export function renderNotification(kind: string, data: Record<string, unknown>):
   const feedbackKind = str(data.kind);
   const values = {
     name: str(data.name),
-    feedback: str(data.feedback),
+    feedback: str(data.feedback) || str(data.note),
     username: str(data.username),
     kind: feedbackKind ? ((TEMPLATES.feedbackKinds as Record<string, string>)[feedbackKind] ?? '') : '',
   };
@@ -67,5 +67,6 @@ export function pathOf(kind: string, data: Record<string, unknown>): string {
   if (kind === 'message_request') return '/message-requests';
   if (kind === 'route_invite') return '/routes';
   if (kind === 'route_invite_accepted') return `/route/${str(data.route_id)}`;
+  if (kind === 'verification_approved' || kind === 'verification_rejected') return '/verification';
   return '/notifications';
 }

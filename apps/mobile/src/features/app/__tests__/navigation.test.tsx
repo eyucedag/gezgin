@@ -131,6 +131,8 @@ const routes = {
   journeys: stub('journeys'),
   'location-sharing': stub('location-sharing'),
   'username-change': stub('username-change'),
+  'profile-links': stub('profile-links'),
+  verification: stub('verification'),
   'route/[id]': stub('route'),
   'route-pick': stub('route-pick'),
   compass: stub('compass'),

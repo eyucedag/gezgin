@@ -41,6 +41,28 @@ export type Database = {
         }
         Relationships: []
       }
+      app_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       area_alerts: {
         Row: {
           body: string
@@ -1469,6 +1491,7 @@ export type Database = {
           is_verified: boolean
           languages: string[]
           last_seen_at: string | null
+          links: NonNullable<Json>
           locale: string
           messaging_policy: Database["public"]["Enums"]["messaging_policy"]
           push_prefs: NonNullable<Json>
@@ -1505,6 +1528,7 @@ export type Database = {
           is_verified?: boolean
           languages?: string[]
           last_seen_at?: string | null
+          links?: NonNullable<Json>
           locale?: string
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
           push_prefs?: NonNullable<Json>
@@ -1540,6 +1564,7 @@ export type Database = {
           is_verified?: boolean
           languages?: string[]
           last_seen_at?: string | null
+          links?: NonNullable<Json>
           locale?: string
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
           push_prefs?: NonNullable<Json>
@@ -1961,6 +1986,51 @@ export type Database = {
         }
         Relationships: []
       }
+      verification_requests: {
+        Row: {
+          created_at: string
+          id: string
+          note: string
+          reviewed_at: string | null
+          reviewer_id: string | null
+          reviewer_note: string | null
+          stats: NonNullable<Json>
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          note?: string
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          reviewer_note?: string | null
+          stats?: NonNullable<Json>
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          note?: string
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          reviewer_note?: string | null
+          stats?: NonNullable<Json>
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "verification_requests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       visited_places: {
         Row: {
           created_at: string
@@ -2150,6 +2220,10 @@ export type Database = {
       }
       admin_set_post_status: {
         Args: { p_post: string; p_status: string }
+        Returns: undefined
+      }
+      admin_set_setting: {
+        Args: { p_key: string; p_value: Json }
         Returns: undefined
       }
       admin_storage_usage: {
@@ -2347,6 +2421,10 @@ export type Database = {
       }
       mod_delete_area_alert: { Args: { p_id: string }; Returns: undefined }
       mod_delete_emergency_point: { Args: { p_id: string }; Returns: undefined }
+      mod_review_verification: {
+        Args: { p_approve: boolean; p_id: string; p_note: string }
+        Returns: undefined
+      }
       mod_save_area_alert: {
         Args: {
           p_body: string
@@ -2371,6 +2449,26 @@ export type Database = {
           p_phone: string
         }
         Returns: string
+      }
+      mod_set_verified: {
+        Args: { p_note: string; p_user: string; p_verified: boolean }
+        Returns: undefined
+      }
+      mod_verification_requests: {
+        Args: { p_status?: string }
+        Returns: {
+          created_at: string
+          display_name: string
+          id: string
+          note: string
+          reviewed_at: string
+          reviewer_note: string
+          stats_now: Json
+          stats_then: Json
+          status: string
+          user_id: string
+          username: string
+        }[]
       }
       my_account_status: {
         Args: Record<PropertyKey, never>
@@ -2449,6 +2547,7 @@ export type Database = {
           title: string
         }[]
       }
+      my_verification: { Args: Record<PropertyKey, never>; Returns: Json }
       nearby_places: {
         Args: {
           p_categories?: string[]
@@ -2580,6 +2679,13 @@ export type Database = {
           title: string
         }[]
       }
+      profile_extras: {
+        Args: { p_user: string }
+        Returns: {
+          is_verified: boolean
+          links: Json
+        }[]
+      }
       profile_people: {
         Args: { p_kind: string; p_user: string }
         Returns: {
@@ -2705,6 +2811,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      request_verification: { Args: { p_note: string }; Returns: undefined }
       respond_follow: {
         Args: { p_accept: boolean; p_follower: string }
         Returns: undefined
@@ -3023,6 +3130,9 @@ export type Database = {
         | "account_reinstated"
         | "route_invite"
         | "route_invite_accepted"
+        | "verification_approved"
+        | "verification_rejected"
+        | "admin_new_verification"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
@@ -3259,6 +3369,9 @@ export const Constants = {
         "account_reinstated",
         "route_invite",
         "route_invite_accepted",
+        "verification_approved",
+        "verification_rejected",
+        "admin_new_verification",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

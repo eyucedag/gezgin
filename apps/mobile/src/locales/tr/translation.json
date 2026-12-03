@@ -102,6 +102,9 @@
     },
     "date": {
       "format": "Tarihi GG.AA.YYYY biçiminde yaz."
+    },
+    "profileLink": {
+      "invalid": "Bağlantı geçersiz."
     }
   },
   "auth": {
@@ -514,7 +517,10 @@
       "mentioned": "@{{username}} seni etiketledi.",
       "comment_reply": "@{{username}} yorumuna yanıt verdi.",
       "route_invite": "@{{username}} seni \"{{name}}\" rotasını birlikte planlamaya davet etti.",
-      "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı."
+      "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı.",
+      "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",
+      "verification_rejected": "Doğrulama başvurun şimdilik kabul edilmedi. {{feedback}}",
+      "admin_new_verification": "Yeni doğrulama başvurusu (@{{username}}) — web yönetim sitesinden incelenir."
     }
   },
   "settings": {
@@ -1619,5 +1625,54 @@
     "deleteFinalTitle": "Son onay",
     "deleteFinalBody": "Hesabın ve tüm dosyaların şimdi kalıcı olarak silinecek.",
     "deleteFinal": "Kalıcı olarak sil"
+  },
+  "profileLinks": {
+    "title": "Bağlantılarım",
+    "intro": "Profilinde en çok {{max}} bağlantı gösterebilirsin. Yalnızca https adresleri kabul edilir.",
+    "empty": "Henüz bağlantı eklemedin.",
+    "add": "Bağlantı ekle",
+    "addButton": "Listeye ekle",
+    "url": "Adres",
+    "remove": "Bağlantıyı kaldır",
+    "full": "En çok {{max}} bağlantı ekleyebilirsin.",
+    "open": "{{kind}} bağlantısını aç",
+    "invalidWebsite": "Geçerli bir https adresi gir.",
+    "invalidKind": "Adres seçtiğin hizmete ait olmalı (ör. https://instagram.com/kullanici).",
+    "kinds": {
+      "website": "Web sitesi",
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "strava": "Strava",
+      "x": "X"
+    },
+    "placeholders": {
+      "website": "https://ornek.com",
+      "instagram": "https://instagram.com/kullanici",
+      "youtube": "https://youtube.com/@kanal",
+      "tiktok": "https://tiktok.com/@kullanici",
+      "strava": "https://strava.com/athletes/…",
+      "x": "https://x.com/kullanici"
+    }
+  },
+  "profileVerify": {
+    "title": "Doğrulanmış gezgin",
+    "badge": "Doğrulanmış gezgin",
+    "verified": "Profilin doğrulandı",
+    "notVerified": "Profilin henüz doğrulanmadı",
+    "intro": "Rozet, toplulukta düzenli katkı veren gezginlere moderatör onayıyla verilir. Belge istenmez.",
+    "rulesTitle": "Başvuru koşulları",
+    "ruleDays": "Hesap yaşı: {{have}} / {{need}} gün",
+    "rulePlaces": "Onaylanan yer önerisi: {{have}} / {{need}}",
+    "ruleReviews": "Yayındaki değerlendirme: {{have}} / {{need}}",
+    "rulesHint": "Hesap yaşı koşulu ve diğer iki koşuldan biri yeterli.",
+    "notEligible": "Koşullar sağlandığında buradan başvurabilirsin.",
+    "note": "Moderatöre not",
+    "notePlaceholder": "Kendini ve gezilerini kısaca anlat",
+    "request": "Doğrulama iste",
+    "pending": "Başvurun {{date}} tarihinden beri inceleniyor.",
+    "alreadyPending": "Zaten incelenen bir başvurun var.",
+    "rejected": "Önceki başvurun kabul edilmedi. Yeniden başvurabilirsin.",
+    "rejectedNote": "Önceki başvurun kabul edilmedi. Moderatör notu: {{note}}"
   }
 }

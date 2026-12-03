@@ -3,12 +3,14 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { profileAccents, type ProfileAccent } from '@gezgin/design-tokens';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Lock } from 'lucide-react-native';
+import { BadgeCheck, Lock } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 import { Avatar, Text, cardShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { avatarPublicUrl } from '../profile/api';
+import { useProfileExtras } from '../profile/extras';
+import { LINK_ICON } from '../profile/linkIcons';
 import { useProfilePeople, type ProfileView } from './api';
 
 const accentColor = (key: string) => profileAccents[(key in profileAccents ? key : 'forest') as ProfileAccent];
@@ -20,6 +22,8 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
   const { t: tr } = useTranslation();
   const cover = avatarPublicUrl(view.cover_path);
   const accent = accentColor(view.accent);
+  const extras = useProfileExtras(view.id);
+  const links = extras.data?.links ?? [];
   const mutual = useProfilePeople(!view.is_me && view.can_see ? view.id : undefined, 'mutual');
   const meta = [view.city, view.age !== null ? tr('profile.age', { age: view.age }) : null].filter(Boolean).join(' · ');
   const openPeople = (kind: 'followers' | 'following' | 'mutual') =>
@@ -47,6 +51,11 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
           <Text variant="title" accessibilityRole="header">
             {view.display_name}
           </Text>
+          {extras.data?.isVerified ? (
+            <Pressable accessibilityRole="button" accessibilityLabel={tr('profileVerify.badge')} hitSlop={8} onPress={() => (view.is_me ? router.push('/verification') : undefined)} disabled={!view.is_me}>
+              <BadgeCheck size={20} color={t.colors.success} />
+            </Pressable>
+          ) : null}
           {view.is_private ? <Lock size={16} color={t.colors.textSecondary} accessibilityLabel={tr('profile.private')} /> : null}
         </View>
         <Text tone="secondary">@{view.username}</Text>
@@ -78,6 +87,26 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
         <Text variant="caption" tone="secondary" align="center" numberOfLines={1}>
           {(view.travel_styles ?? []).map((s) => tr(`travelStyles.${s}`)).join(' · ')}
         </Text>
+      ) : null}
+      {links.length > 0 ? (
+        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: t.spacing.sm }}>
+          {links.map((l, i) => {
+            const Icon = LINK_ICON[l.kind];
+            return (
+              <Pressable
+                key={`${l.kind}-${i}`}
+                accessibilityRole="link"
+                accessibilityLabel={tr('profileLinks.open', { kind: tr(`profileLinks.kinds.${l.kind}`) })}
+                accessibilityHint={l.url}
+                hitSlop={4}
+                onPress={() => void Linking.openURL(l.url)}
+                style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: t.colors.primarySoft, opacity: pressed ? 0.6 : 1 })}
+              >
+                <Icon size={18} color={t.colors.primary} />
+              </Pressable>
+            );
+          })}
+        </View>
       ) : null}
       {view.can_see ? (
         <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
