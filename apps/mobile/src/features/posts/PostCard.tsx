@@ -130,6 +130,9 @@ export function PostHeader({ post }: { post: Post }) {
           { label: tr('posts.delete'), destructive: true, run: confirmDelete },
         ]
       : []),
+    ...(!post.is_mine
+      ? [{ label: tr('report.action'), run: () => router.push({ pathname: '/report', params: { kind: 'post', id: post.id, name: post.author_name } }) }]
+      : []),
     ...(isAdmin && !post.is_mine
       ? [{ label: post.status === 'hidden' ? tr('posts.unhide') : tr('posts.hide'), destructive: post.status !== 'hidden', run: () => setStatus.mutate({ id: post.id, status: post.status === 'hidden' ? 'published' : 'hidden' }) }]
       : []),

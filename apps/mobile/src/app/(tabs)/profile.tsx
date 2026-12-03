@@ -2,7 +2,8 @@ import { Footprints, Lightbulb, MapPinned, Pencil, ShieldCheck, type LucideIcon 
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { Button, ErrorState, LoadingState, Screen, Text } from '../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
+import { useAccountStatus } from '../../features/reports/api';
 import { useIsAdmin } from '../../features/places/api';
 import { useMyProfile } from '../../features/profile/api';
 import { useFollowRequests, useProfileView } from '../../features/social/api';
@@ -19,6 +20,7 @@ export default function ProfileTab() {
   const view = useProfileView(profile.data?.username);
   const requests = useFollowRequests();
   const isAdmin = useIsAdmin();
+  const status = useAccountStatus();
   if (profile.isPending || view.isPending) return <LoadingState />;
   if (profile.isError || view.isError || !view.data)
     return <ErrorState messageKey={errorKey(profile.error ?? view.error)} onRetry={() => void view.refetch()} />;
@@ -26,6 +28,11 @@ export default function ProfileTab() {
   return (
     <Screen edges={[]}>
       <ProfileHeader view={view.data} />
+      {status.data?.suspended ? (
+        <InlineMessage tone="danger" text={tr('report.suspendedBanner')} />
+      ) : status.data?.restrictedUntil ? (
+        <InlineMessage tone="danger" text={tr('report.restrictedBanner', { date: new Date(status.data.restrictedUntil).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) })} />
+      ) : null}
       <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
         <QuickAction icon={Pencil} tint={0} label={tr('profile.quick.edit')} onPress={() => router.push('/profile-edit')} />
         <QuickAction icon={Footprints} tint={1} label={tr('profile.quick.journeys')} onPress={() => router.push('/journeys')} />

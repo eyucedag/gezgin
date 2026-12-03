@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   APP_ROLES,
+  CONTENT_REPORT_REASONS,
   CONSENT_TYPES,
   INTERESTS,
   LANGUAGE_CODES,
@@ -50,6 +51,7 @@ describe('DB ↔ shared constants', () => {
     expect(enumValues('place_report_status')).toEqual([...PLACE_REPORT_STATUSES]);
     expect(enumValues('route_mode')).toEqual([...ROUTE_MODES]);
     expect(enumValues('route_stop_type')).toEqual([...ROUTE_STOP_TYPES]);
+    expect(enumValues('content_report_reason')).toEqual([...CONTENT_REPORT_REASONS]);
   });
   it('allowed languages, interests and reserved usernames match', () => {
     expect(arrayAfter('constraint profiles_languages_allowed')).toEqual([...LANGUAGE_CODES]);

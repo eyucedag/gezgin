@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { AtSign, Bell, Camera, MapPin, MapPinned, MessageCircle, MessageSquare, ShieldCheck, UserPlus, type LucideIcon } from 'lucide-react-native';
+import { AtSign, Bell, Camera, MapPin, MapPinned, MessageCircle, MessageSquare, ShieldAlert, ShieldCheck, UserPlus, type LucideIcon } from 'lucide-react-native';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
@@ -38,6 +38,8 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
       return '/follow-requests';
     case 'message_request':
       return '/message-requests';
+    case 'admin_new_content_report':
+      return '/admin/content-reports';
     case 'admin_new_feedback':
       return p.feedbackId ? { pathname: '/admin/feedback/[id]', params: { id: p.feedbackId } } : '/admin/feedback';
     default:
@@ -119,7 +121,9 @@ export default function Notifications() {
 /** Coloured icon circle by notification kind (follow, comment, message, place …). */
 function KindIcon({ type }: { type: string }) {
   const t = useTheme();
-  const [Icon, tint]: [LucideIcon, number] = type.startsWith('admin_')
+  const [Icon, tint]: [LucideIcon, number] = type.startsWith('account_')
+    ? [ShieldAlert, 2]
+    : type.startsWith('admin_')
     ? [ShieldCheck, 4]
     : type === 'message_request'
       ? [MessageCircle, 4]

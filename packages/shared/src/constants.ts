@@ -54,6 +54,10 @@ export const SKILLS = [
 ] as const;
 export type Skill = (typeof SKILLS)[number];
 
+/** Report reasons for people / posts / comments / messages. Must match DB enum `content_report_reason`. Labels: `report.reasons.<key>`. */
+export const CONTENT_REPORT_REASONS = ['spam', 'inappropriate', 'harassment', 'other'] as const;
+export type ContentReportReason = (typeof CONTENT_REPORT_REASONS)[number];
+
 /** Languages offered in the picker (ISO 639-1). Labels live in i18n (`languages.<code>`). */
 export const LANGUAGE_CODES = [
   'tr', 'en', 'de', 'fr', 'es', 'it', 'nl', 'pt', 'ru', 'ar', 'fa', 'ku', 'el', 'bg', 'ka', 'ja', 'zh',

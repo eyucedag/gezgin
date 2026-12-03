@@ -325,7 +325,17 @@ function ChatView({
                     time={clock.format(new Date(item.created_at))}
                     state={item.state}
                     footer={mine ? seenFooter(item) : undefined}
-                    onLongPress={mine && item.state === 'sent' && !item.deleted_at ? () => confirmDelete(item) : undefined}
+                    onLongPress={
+                      item.state !== 'sent' || item.deleted_at
+                        ? undefined
+                        : mine
+                          ? () => confirmDelete(item)
+                          : () =>
+                              Alert.alert(tr('chat.menu'), undefined, [
+                                { text: tr('report.action'), onPress: () => router.push({ pathname: '/report', params: { kind: 'message', id: item.id, name: otherName } }) },
+                                { text: tr('common.cancel'), style: 'cancel' },
+                              ])
+                    }
                     onRetry={
                       item.state === 'failed'
                         ? () => {

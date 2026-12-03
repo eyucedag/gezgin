@@ -78,7 +78,14 @@ function Actions({ view }: { view: ProfileView }) {
   return (
     <View style={{ gap: t.spacing.sm }}>
       {act.error ? <InlineMessage tone="danger" text={tr(errorKey(act.error))} /> : null}
-      <Stack.Screen options={{ headerRight: () => <MoreMenu actions={[{ label: tr('profile.block'), destructive: true, run: confirmBlock }]} /> }} />
+      <Stack.Screen options={{ headerRight: () => (
+            <MoreMenu
+              actions={[
+                { label: tr('report.action'), run: () => router.push({ pathname: '/report', params: { kind: 'user', id: view.id, name: view.display_name } }) },
+                { label: tr('profile.block'), destructive: true, run: confirmBlock },
+              ]}
+            />
+          ), }} />
       <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
         <View style={{ flex: 1 }}>
           <Button

@@ -1,7 +1,7 @@
 // Pure helpers of the `push` Edge Function (no Deno APIs), tested with render.test.mjs.
 import { TEMPLATES } from './templates.ts';
 
-export type Category = 'messages' | 'follows' | 'comments' | 'places' | 'location' | 'admin';
+export type Category = 'messages' | 'follows' | 'comments' | 'places' | 'location' | 'admin' | 'account';
 
 /** Which preference switch controls a notification kind. */
 export function categoryOf(kind: string): Category {
@@ -9,12 +9,15 @@ export function categoryOf(kind: string): Category {
   if (kind === 'new_follower' || kind === 'follow_request' || kind === 'follow_accepted') return 'follows';
   if (kind === 'new_comment' || kind === 'comment_reply' || kind === 'mentioned') return 'comments';
   if (kind === 'location_shared') return 'location';
+  if (kind.startsWith('account_')) return 'account';
   if (kind.startsWith('admin_')) return 'admin';
   return 'places';
 }
 
 /** Off only when the user switched the category off (missing key = on). */
 export function wanted(prefs: unknown, kind: string): boolean {
+  // Warnings, restrictions and suspensions about one's own account always arrive.
+  if (categoryOf(kind) === 'account') return true;
   const p = prefs && typeof prefs === 'object' ? (prefs as Record<string, unknown>) : {};
   return p[categoryOf(kind)] !== false;
 }

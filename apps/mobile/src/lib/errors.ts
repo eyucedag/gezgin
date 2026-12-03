@@ -28,6 +28,7 @@ export function errorKey(e: unknown): string {
   if (code === 'P0429') return 'errors.rateLimitedDaily';
   if (code === 'P0409') return 'errors.lockedByOther';
   if (code === 'P0410') return 'errors.usernameCooldown';
+  if (code === 'P0403') return 'errors.restricted';
   if (err.name === 'AuthRetryableFetchError' || msg.includes('network request failed') || msg.includes('failed to fetch'))
     return 'errors.network';
   return 'errors.generic';

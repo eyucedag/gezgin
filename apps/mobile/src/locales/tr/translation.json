@@ -32,6 +32,7 @@
     "weakPassword": "Bu şifre yeterince güçlü değil. Daha uzun veya farklı bir şifre dene.",
     "rateLimited": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.",
     "usernameTaken": "Bu kullanıcı adı alınmış.",
+    "restricted": "Hesabın şu an kısıtlı olduğu için bunu yapamazsın.",
     "linkInvalid": "Bağlantı geçersiz veya süresi dolmuş. Yeni bir bağlantı iste.",
     "photoTooLarge": "Fotoğraf çok büyük. Lütfen başka bir fotoğraf seç.",
     "photoPermissionDenied": "Fotoğraflarına erişim izni verilmedi. İzni cihaz ayarlarından açabilirsin.",
@@ -376,6 +377,30 @@
     "messageLocation": "📍 Konum",
     "deleted": "Mesaj silindi"
   },
+  "report": {
+    "action": "Şikâyet et",
+    "title": "Şikâyet et",
+    "intro": "Neden şikâyet ediyorsun? Şikâyetini yalnızca yöneticiler görür; şikâyet ettiğin kişi kimin şikâyet ettiğini öğrenmez.",
+    "messageNote": "Yöneticiler yalnızca bu mesajı görür, sohbetin geri kalanını göremez.",
+    "details": "Açıklama",
+    "detailsHint": "\"Diğer\" seçtiysen en az 10 karakterle anlat.",
+    "send": "Şikâyeti gönder",
+    "sent": "Şikâyetin alındı. Teşekkürler.",
+    "reasons": {
+      "spam": "Spam veya dolandırıcılık",
+      "inappropriate": "Uygunsuz içerik",
+      "harassment": "Taciz veya zorbalık",
+      "other": "Diğer"
+    },
+    "kinds": {
+      "user": "Kişi",
+      "post": "Paylaşım",
+      "comment": "Yorum",
+      "message": "Mesaj"
+    },
+    "restrictedBanner": "Hesabın {{date}} tarihine kadar kısıtlı: paylaşım, yorum ve mesaj gönderemezsin.",
+    "suspendedBanner": "Hesabın askıya alındı: paylaşım, yorum ve mesaj gönderemezsin."
+  },
   "chat": {
     "pushCardTitle": "Mesajlardan haberdar ol",
     "pushCardBody": "Yeni bir mesaj ya da istek geldiğinde telefonuna bildirim gelsin mi? Hangi bildirimlerin geleceğini Ayarlar'dan seçebilirsin.",
@@ -465,6 +490,11 @@
       "video_rejected": "Videolu paylaşımın yayınlanmadı. Sebep: {{feedback}}",
       "location_shared": "@{{username}} konumunu seninle paylaşıyor.",
       "message_request": "@{{username}} sana mesaj göndermek istiyor.",
+      "admin_new_content_report": "Yeni bir şikâyet var.",
+      "account_warning": "Yöneticilerden uyarı: {{feedback}}",
+      "account_restricted": "Hesabın {{name}} gün boyunca paylaşım, yorum ve mesaj gönderemez. Not: {{feedback}}",
+      "account_suspended": "Hesabın askıya alındı; paylaşım, yorum ve mesaj gönderemezsin. Not: {{feedback}}",
+      "account_reinstated": "Hesabındaki kısıtlama kaldırıldı.",
       "mentioned": "@{{username}} seni etiketledi.",
       "comment_reply": "@{{username}} yorumuna yanıt verdi."
     }
@@ -811,6 +841,29 @@
       "reasonRequired": "Reddetmek için sebep yaz.",
       "stayed": "Yükleyen \"Burada konakladım\" beyanında bulundu.",
       "notAwaiting": "Bu fotoğraf artık onay beklemiyor."
+    },
+    "contentReports": {
+      "title": "Şikâyetler",
+      "open": "Açık şikâyetler",
+      "empty": "Bu listede şikâyet yok.",
+      "by": "şikâyet eden @{{username}}",
+      "openOnUser": "bu kişi hakkında {{count}} açık şikâyet",
+      "note": "Not (kişiye gider)",
+      "noteHint": "Uyarı, kısıtlama ve askıda kişiye bildirimle gösterilir.",
+      "apply": "Uygula",
+      "restrictDays": "{{days}} gün kısıtla",
+      "reinstate": "Kısıtlamayı / askıyı kaldır",
+      "suspended": "Bu hesap askıda.",
+      "restrictedUntil": "Bu hesap {{date}} tarihine kadar kısıtlı.",
+      "filters": { "open": "Açık", "resolved": "Çözüldü", "dismissed": "Kapatıldı", "all": "Tümü" },
+      "actions": { "hide": "İçeriği gizle", "warn": "Uyar", "restrict": "Kısıtla", "suspend": "Askıya al", "dismiss": "Şikâyeti kapat" },
+      "confirm": {
+        "hide": "İçerik gizlensin mi? Paylaşım gizlenir; yorum silinir; mesaj herkes için silinir.",
+        "warn": "Kişiye uyarı bildirimi gönderilsin mi?",
+        "restrict": "Kişi {{days}} gün boyunca paylaşım, yorum ve mesaj gönderemesin mi?",
+        "suspend": "Hesap askıya alınsın mı? Kişi kaldırılana kadar paylaşım, yorum ve mesaj gönderemez.",
+        "dismiss": "Şikâyet işlem yapılmadan kapatılsın mı?"
+      }
     },
     "placeReports": {
       "open": "Hatalı bilgi bildirimleri",

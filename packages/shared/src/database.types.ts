@@ -199,6 +199,80 @@ export type Database = {
         }
         Relationships: []
       }
+      content_reports: {
+        Row: {
+          action: string | null
+          admin_note: string | null
+          created_at: string
+          details: string | null
+          id: string
+          reason: Database["public"]["Enums"]["content_report_reason"]
+          reporter_id: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          snapshot: NonNullable<Json>
+          status: string
+          target_id: string
+          target_kind: string
+          target_user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action?: string | null
+          admin_note?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          reason: Database["public"]["Enums"]["content_report_reason"]
+          reporter_id?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          snapshot?: NonNullable<Json>
+          status?: string
+          target_id: string
+          target_kind: string
+          target_user_id?: string | null
+        }
+        Update: {
+          action?: string | null
+          admin_note?: string | null
+          created_at?: string
+          details?: string | null
+          id?: string
+          reason?: Database["public"]["Enums"]["content_report_reason"]
+          reporter_id?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          snapshot?: NonNullable<Json>
+          status?: string
+          target_id?: string
+          target_kind?: string
+          target_user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "content_reports_resolved_by_fkey"
+            columns: ["resolved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "content_reports_target_user_id_fkey"
+            columns: ["target_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversation_members: {
         Row: {
           cleared_at: string | null
@@ -1310,12 +1384,14 @@ export type Database = {
           messaging_policy: Database["public"]["Enums"]["messaging_policy"]
           push_prefs: NonNullable<Json>
           push_show_preview: boolean
+          restricted_until: string | null
           show_age: boolean
           show_online: boolean
           show_read_receipts: boolean
           show_travel_stats: boolean
           skills: string[]
           stats_visibility: NonNullable<Json>
+          suspended_at: string | null
           travel_styles: Database["public"]["Enums"]["travel_style"][]
           trust_score: number
           updated_at: string
@@ -1344,12 +1420,14 @@ export type Database = {
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
           push_prefs?: NonNullable<Json>
           push_show_preview?: boolean
+          restricted_until?: string | null
           show_age?: boolean
           show_online?: boolean
           show_read_receipts?: boolean
           show_travel_stats?: boolean
           skills?: string[]
           stats_visibility?: NonNullable<Json>
+          suspended_at?: string | null
           travel_styles: Database["public"]["Enums"]["travel_style"][]
           trust_score?: number
           updated_at?: string
@@ -1377,12 +1455,14 @@ export type Database = {
           messaging_policy?: Database["public"]["Enums"]["messaging_policy"]
           push_prefs?: NonNullable<Json>
           push_show_preview?: boolean
+          restricted_until?: string | null
           show_age?: boolean
           show_online?: boolean
           show_read_receipts?: boolean
           show_travel_stats?: boolean
           skills?: string[]
           stats_visibility?: NonNullable<Json>
+          suspended_at?: string | null
           travel_styles?: Database["public"]["Enums"]["travel_style"][]
           trust_score?: number
           updated_at?: string
@@ -1759,6 +1839,29 @@ export type Database = {
         Args: { p_submission_id: string }
         Returns: undefined
       }
+      admin_content_reports: {
+        Args: { p_status?: string }
+        Returns: {
+          action: string
+          admin_note: string
+          created_at: string
+          details: string
+          id: string
+          open_reports_on_user: number
+          reason: Database["public"]["Enums"]["content_report_reason"]
+          reporter_username: string
+          resolved_at: string
+          snapshot: Json
+          status: string
+          target_id: string
+          target_kind: string
+          target_name: string
+          target_restricted_until: string
+          target_suspended: boolean
+          target_user_id: string
+          target_username: string
+        }[]
+      }
       admin_create_place: {
         Args: {
           p_attributes?: Json
@@ -1794,6 +1897,16 @@ export type Database = {
           status: string
           title: string
         }[]
+      }
+      admin_reinstate_user: { Args: { p_user: string }; Returns: undefined }
+      admin_resolve_report: {
+        Args: {
+          p_action: string
+          p_days?: number
+          p_id: string
+          p_note?: string
+        }
+        Returns: undefined
       }
       admin_review_photo: {
         Args: { p_approve: boolean; p_photo_id: string; p_reason?: string }
@@ -1943,6 +2056,13 @@ export type Database = {
       }
       mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined }
       message_permission: { Args: { p_user: string }; Returns: string }
+      my_account_status: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          restricted_until: string
+          suspended: boolean
+        }[]
+      }
       my_blocked_people: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -2202,6 +2322,15 @@ export type Database = {
         Args: { p_platform: string; p_token: string }
         Returns: undefined
       }
+      report_content: {
+        Args: {
+          p_details?: string
+          p_id: string
+          p_kind: string
+          p_reason: Database["public"]["Enums"]["content_report_reason"]
+        }
+        Returns: undefined
+      }
       report_place: {
         Args: {
           p_details?: string
@@ -2435,6 +2564,7 @@ export type Database = {
         | "location"
         | "cross_border_transfer"
         | "marketing"
+      content_report_reason: "spam" | "inappropriate" | "harassment" | "other"
       feedback_kind: "bug" | "wrong_info" | "suggestion"
       feedback_status: "open" | "resolved" | "dismissed"
       messaging_policy: "everyone" | "verified_only" | "nobody"
@@ -2459,6 +2589,11 @@ export type Database = {
         | "mentioned"
         | "comment_reply"
         | "message_request"
+        | "admin_new_content_report"
+        | "account_warning"
+        | "account_restricted"
+        | "account_suspended"
+        | "account_reinstated"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_report_reason:
@@ -2652,6 +2787,7 @@ export const Constants = {
         "cross_border_transfer",
         "marketing",
       ],
+      content_report_reason: ["spam", "inappropriate", "harassment", "other"],
       feedback_kind: ["bug", "wrong_info", "suggestion"],
       feedback_status: ["open", "resolved", "dismissed"],
       messaging_policy: ["everyone", "verified_only", "nobody"],
@@ -2676,6 +2812,11 @@ export const Constants = {
         "mentioned",
         "comment_reply",
         "message_request",
+        "admin_new_content_report",
+        "account_warning",
+        "account_restricted",
+        "account_suspended",
+        "account_reinstated",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

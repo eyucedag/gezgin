@@ -4,6 +4,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Aşama 5d — Şikâyet ve moderasyon (2026-12-03)
+- Kişi (profil ••• menüsü), paylaşım (paylaşım menüsü), yorum ("Şikâyet et") ve mesaj (başkasının mesajına uzun bas) şikâyet edilebilir. Nedenler: spam, uygunsuz içerik, taciz, diğer (açıklama zorunlu). Şikâyet edilen kimin şikâyet ettiğini görmez.
+- Şikâyet anındaki içeriğin kopyası saklanır; yönetici yalnızca şikâyet edilen mesajı görür, sohbetin geri kalanını göremez.
+- Yönetici (uygulama → Yönetim paneli → Şikâyetler; web → Şikâyetler): içeriği gizle (paylaşım gizlenir, yorum silinir, mesaj herkes için silinir), uyar, 1/7/30 gün kısıtla, askıya al, kapat; kısıtlamayı/askıyı kaldır. Kişiye bildirim gider (not ile); bu bildirimler kapatılamaz.
+- Kısıtlı/askıdaki hesap paylaşım, yorum ve mesaj gönderemez (veritabanında tetikleyiciyle); profilinde uyarı bandı görünür.
+- Migration 0027, 17 pgTAP testi, 1 mobil test, push fonksiyonu yeniden yayınlandı (hesap bildirimleri her zaman gider).
+
 - Test turu: açık temada alt sekmelerdeki seçili olmayan yazının kontrastı 4.42→AA (4.5+) düzeltildi; yeni renkler (üst çubuk, yumuşak düğmeler, renkli simge daireleri) için kalıcı kontrast testleri ve yazı kutusu odak (paylaşım kutusu + klavye kaydırma) testi eklendi.
 
 - Yatay kullanım açıldı (`orientation: default`); sayfalar ve sohbet yan güvenli alanlara (çentik, yuvarlak köşe) uyuyor, içerik ortada en fazla 720 genişlikte.

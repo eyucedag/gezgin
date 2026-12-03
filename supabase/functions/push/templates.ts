@@ -19,6 +19,11 @@ export const TEMPLATES = {
     "video_rejected": "Videolu paylaşımın yayınlanmadı. Sebep: {{feedback}}",
     "location_shared": "@{{username}} konumunu seninle paylaşıyor.",
     "message_request": "@{{username}} sana mesaj göndermek istiyor.",
+    "admin_new_content_report": "Yeni bir şikâyet var.",
+    "account_warning": "Yöneticilerden uyarı: {{feedback}}",
+    "account_restricted": "Hesabın {{name}} gün boyunca paylaşım, yorum ve mesaj gönderemez. Not: {{feedback}}",
+    "account_suspended": "Hesabın askıya alındı; paylaşım, yorum ve mesaj gönderemezsin. Not: {{feedback}}",
+    "account_reinstated": "Hesabındaki kısıtlama kaldırıldı.",
     "mentioned": "@{{username}} seni etiketledi.",
     "comment_reply": "@{{username}} yorumuna yanıt verdi."
   },

@@ -141,6 +141,17 @@ function CommentRow({ comment: c, onReply }: { comment: Comment; onReply?: () =>
                 </Text>
               </Pressable>
             ) : null}
+            {!c.is_mine ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push({ pathname: '/report', params: { kind: 'comment', id: c.id, name: c.author_name } })}
+                style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}
+              >
+                <Text variant="caption" tone="secondary">
+                  {tr('report.action')}
+                </Text>
+              </Pressable>
+            ) : null}
             {c.is_mine ? (
               <Pressable accessibilityRole="button" onPress={() => setEditing(true)} style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}>
                 <Text variant="caption" tone="brand">

@@ -39,6 +39,13 @@ Proje sahibinin listesi üç parçaya ayrıldı; sıra kararı: **A: Araçlar + 
 **Kararlar (proje sahibi, 2026-12-02):** karşılıklı takip doğrudan, diğerleri mesaj isteği (Ayarlar'dan kapatılabilir); mesajlarda yazı + fotoğraf + konum; telefon bildirimi şimdilik yalnızca iPhone (Android Expo Go'da uzak bildirim yok; APK kararı Aşama 6'da); "Görüldü" var, ayardan kapatılabilir. Yalnızca birebir sohbet (grup yok).
 **Parçalar:** 5a mesajlaşma temeli → 5b fotoğraf + konum mesajı → 5c telefon bildirimleri + tercihler → 5d şikâyet sistemi.
 
+### 5d — Şikâyet ve moderasyon: kod tamamlandı, cihaz testi bekleniyor
+**Kararlar (2026-12-03):** kısa neden listesi (spam, uygunsuz, taciz, diğer); yaptırımlar: gizle, uyar, süreli kısıtla (1/7/30 gün), askıya al (+ kaldırma).
+- `content_reports` (anlık kopya, aynı kişi aynı içeriği bir kez şikâyet eder, günde 20), `profiles.restricted_until` / `suspended_at` (yalnızca yönetici RPC'si değiştirir), yazma engeli tetikleyicileri (posts, post_comments, messages; hata P0403). Her işlem `moderation_logs`'a yazılır.
+- Not: "Yorumu gizle" yorumu siler (yorumlarda gizli durumu yok); paylaşım gizlenir, mesaj herkes için silinir.
+- **Yapılan testler:** 17 pgTAP (mesaj/paylaşım/kişi şikâyeti, "diğer" açıklaması, kendini şikâyet edememe, tabloya doğrudan erişim yok, yalnızca yönetici listesi, sohbet dışındakinin mesajı şikâyet edememesi, yöneticinin yalnızca o mesajı görmesi, yönetici bildirimi, gizleme, kısıtlama → paylaşım/mesaj engeli + bildirim, kaldırma); 1 mobil test (şikâyet ekranı kuralları). Web panel typecheck/lint/test.
+- **Yapılmayan testler:** Telefonda dört yerden şikâyet etme, yönetim panelinde (uygulama + web) işlem yapma, kısıtlanan hesabın uyarı bandı ve bildirimleri.
+
 ### 5c — Telefon bildirimleri: kod tamamlandı, cihaz testi bekleniyor
 **Kararlar (2026-12-02):** mesaj içeriği bildirimde görünür, Ayarlar'dan gizlenebilir; izin Mesajlar sekmesindeki kart + Ayarlar'dan istenir. Android Expo Go'da uzak bildirim yok (paketin kendi uyarısıyla doğrulandı); APK kararı Aşama 6'da.
 - Altyapı: `push_tokens` (bir telefon bir hesaba bağlı), `push_outbox` (gönderim kaydı, hata nedeni), `profiles.push_prefs` / `push_show_preview`. Tetikleyiciler: `notifications` ekleme ve `messages` ekleme (yalnızca kabul edilmiş sohbetler; istekler bir kez "mesaj isteği" olarak gider). `pg_net` ile Edge Function çağrısı; URL ve gizli anahtar Vault'ta, fonksiyonda `PUSH_WEBHOOK_SECRET`.

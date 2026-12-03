@@ -10,6 +10,7 @@ assert.equal(categoryOf('submission_approved'), 'places');
 assert.equal(wanted({}, 'message'), true);
 assert.equal(wanted({ messages: false }, 'message_request'), false);
 assert.equal(wanted({ messages: false }, 'new_follower'), true);
+assert.equal(wanted({ places: false, admin: false }, 'account_restricted'), true);
 
 assert.deepEqual(renderNotification('new_follower', { username: 'ayse' }).body.includes('@ayse'), true);
 assert.equal(renderNotification('unknown_kind', {}), null);

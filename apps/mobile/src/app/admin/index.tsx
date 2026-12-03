@@ -1,3 +1,4 @@
+import { useContentReports } from '../../features/reports/api';
 import { router, type Href } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
@@ -52,6 +53,7 @@ export default function AdminHome() {
   const feedback = useFeedbackList('open');
   const photos = usePendingPhotos();
   const reports = usePlaceReports('open');
+  const contentReports = useContentReports('open');
   const videos = usePendingVideoPosts();
   const storage = useStorageUsage();
   return (
@@ -60,6 +62,7 @@ export default function AdminHome() {
       <Row label={tr('admin.changes')} count={changes.data?.length ?? null} to={{ pathname: '/admin/submissions', params: { status: 'changes' } }} />
       <Row label={tr('admin.photosPending')} count={photos.data?.length ?? null} to="/admin/photos" />
       <Row label={tr('admin.videos.title')} count={videos.data?.length ?? null} to="/admin/videos" />
+      <Row label={tr('admin.contentReports.open')} count={contentReports.data?.length ?? null} to="/admin/content-reports" />
       <Row label={tr('admin.placeReports.open')} count={reports.data?.length ?? null} to="/admin/place-reports" />
       <Row label={tr('admin.feedbackOpen')} count={feedback.data?.length ?? null} to="/admin/feedback" />
       {storage.data ? (
