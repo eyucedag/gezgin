@@ -3,6 +3,7 @@
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler SemVer'e göre numaralandırılır.
 
 ## [Yayınlanmadı]
+- Düzeltme: sohbet ekranında yazı kutusu görünmüyordu — iOS klavye üst çubuğu (InputAccessoryView) düzenin içine çizilip kutuyu kapatıyordu. Artık iki platformda da tek bir kökte yüzen "klavyeyi kapat" düğmesi var. Başlık bandı (Hero) ölçülen boyutla çiziliyor; bant kısa kalıp alt yazıyı kesmiyor. Haritada konum paylaşan arkadaş, profil fotoğrafıyla görünüyor (2026-12-03).
 - Rota bütçesi: kategorili gider kalemleri (konaklama, yakıt/ulaşım, yemek, giriş ücreti, diğer; ₺; isteğe bağlı durak), toplam, kategori dağılımı, kişi sayısı ve kişi başı tutar (migration 0034, pgTAP 25) (2026-12-03).
 - Rota listesi ve durak notları: rota sayfasında işaretlenebilir yapılacaklar/eşya listesi (ekle, işaretle, sil); rota düzenlemede her durağa not (migration 0033, pgTAP 24). Yetki tek yerde: `private.can_edit_route` (2026-12-03).
 - Bölge uyarıları: moderatör/yönetici il seçerek ya da harita ortasının çevresine (5–100 km) süreli uyarı yayınlar (bilgi / uyarı / tehlike). Haritada konumunu veya baktığın bölgeyi kapsayan uyarılar renkli bir şeritle görünür; dokununca liste açılır (migration 0032, pgTAP 23) (2026-12-03).

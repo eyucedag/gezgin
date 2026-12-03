@@ -13,6 +13,7 @@ import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
 import type { MapFriend } from '../../features/map/bridge';
 import { topSeverity, useAreaAlerts } from '../../features/alerts/api';
+import { avatarPublicUrl } from '../../features/profile/api';
 import { EmergencyPointCard } from '../../features/emergencyPoints/EmergencyPointCard';
 import { EMERGENCY_MIN_ZOOM, useEmergencyPoints, useIsModerator } from '../../features/emergencyPoints/api';
 import { useRouteDraft } from '../../features/routes/draftStore';
@@ -85,7 +86,7 @@ export default function MapTab() {
   // map is ready: a WebView in a background tab may drop injected commands (seen on device).
   const shared = useSharedWithMe();
   const friends = useMemo(
-    () => (shared.data ?? []).flatMap((s) => (s.lng !== null && s.lat !== null ? [{ lng: s.lng, lat: s.lat, label: s.display_name, username: s.username }] : [])),
+    () => (shared.data ?? []).flatMap((s) => (s.lng !== null && s.lat !== null ? [{ lng: s.lng, lat: s.lat, label: s.display_name, username: s.username, avatarUrl: avatarPublicUrl(s.avatar_path) }] : [])),
     [shared.data],
   );
   const [friend, setFriend] = useState<MapFriend | null>(null);

@@ -1,9 +1,8 @@
 import { Eye, EyeOff } from 'lucide-react-native';
-import { useContext, useId, useRef, useState, type ComponentRef } from 'react';
+import { useContext, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../theme';
-import { KeyboardAccessory } from './KeyboardDismiss';
 import { ScrollToInputContext } from './Screen';
 import { Text } from './Text';
 
@@ -34,7 +33,6 @@ export function TextField({
   const t = useTheme();
   const { t: tr } = useTranslation();
   const [hidden, setHidden] = useState(secureTextEntry ?? secureToggle);
-  const accessoryId = `kb-${useId()}`;
   const describe = error ? tr(error) : (status ?? hint);
   return (
     <View ref={boxRef} style={{ gap: t.spacing.xxs }}>
@@ -59,7 +57,6 @@ export function TextField({
           secureTextEntry={hidden}
           multiline={multiline}
           maxFontSizeMultiplier={2}
-          inputAccessoryViewID={accessoryId}
           onFocus={(e) => {
             onFocus?.(e);
             scrollToInput?.(boxRef.current);
@@ -95,7 +92,6 @@ export function TextField({
           </Pressable>
         ) : null}
       </View>
-      <KeyboardAccessory nativeID={accessoryId} />
       {describe ? (
         <Text variant="caption" tone={error ? 'danger' : 'secondary'} accessibilityLiveRegion={error ? 'polite' : 'none'}>
           {describe}

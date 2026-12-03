@@ -54,6 +54,8 @@ export interface MapFriend {
   label: string;
   /** opens their profile when tapped */
   username: string;
+  /** public profile photo (https), drawn as a small round picture instead of the dot */
+  avatarUrl: string | null;
 }
 
 /** A point of the emergency layer (hospital, police …). */

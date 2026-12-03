@@ -82,6 +82,30 @@ export function buildMapHtml(config: MapPageConfig): string {
   var placesData = empty;
   var friendsData = empty;
   var emergencyData = empty;
+  // Friends' profile photos as round map images ("fa-<username>"); the coloured dot shows until one loads.
+  var avatarLoaded = {};
+  function loadFriendAvatar(username, url) {
+    if (!url || typeof url !== 'string' || url.indexOf('https://') !== 0 || avatarLoaded[username] === url) return;
+    avatarLoaded[username] = url;
+    var img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = function () {
+      var s = 72, c = document.createElement('canvas'); c.width = s; c.height = s;
+      var g = c.getContext('2d');
+      g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 4, 0, Math.PI * 2); g.closePath(); g.save(); g.clip();
+      var side = Math.min(img.width, img.height);
+      g.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, s, s);
+      g.restore();
+      g.lineWidth = 5; g.strokeStyle = '#FFFFFF'; g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 4, 0, Math.PI * 2); g.stroke();
+      var id = 'fa-' + username;
+      try {
+        var data = g.getImageData(0, 0, s, s);
+        if (map.hasImage(id)) map.updateImage(id, data); else map.addImage(id, data, { pixelRatio: 1 });
+      } catch (e) { avatarLoaded[username] = null; }
+    };
+    img.onerror = function () { avatarLoaded[username] = null; };
+    img.src = url;
+  }
   var longPressEnabled = false;
   var map = new maplibregl.Map({
     container: 'map', style: cfg.styleUrl, center: cfg.center, zoom: cfg.zoom,
@@ -210,8 +234,10 @@ export function buildMapHtml(config: MapPageConfig): string {
       map.addSource('friends', { type: 'geojson', data: friendsData });
       map.addLayer({ id: 'friends-dot', type: 'circle', source: 'friends', paint: {
         'circle-radius': 8, 'circle-color': cfg.travelerBadgeColor, 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF' } });
+      map.addLayer({ id: 'friends-avatar', type: 'symbol', source: 'friends', layout: {
+        'icon-image': ['concat', 'fa-', ['get', 'username']], 'icon-size': 0.5, 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
       map.addLayer({ id: 'friends-label', type: 'symbol', source: 'friends', layout: {
-        'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 1] },
+        'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 1.6] },
         paint: { 'text-color': '#293330', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.5 } });
     }
     if (!map.getSource('user')) {
@@ -255,7 +281,7 @@ export function buildMapHtml(config: MapPageConfig): string {
       if (f && f.properties && f.properties.id) post({ type: 'emergencyPress', id: String(f.properties.id) });
     });
   });
-  ['friends-dot', 'friends-label'].forEach(function (id) {
+  ['friends-dot', 'friends-avatar', 'friends-label'].forEach(function (id) {
     map.on('click', id, function (e) {
       var f = e.features && e.features[0];
       if (f && f.properties && f.properties.username) post({ type: 'friendPress', username: String(f.properties.username) });
@@ -264,7 +290,7 @@ export function buildMapHtml(config: MapPageConfig): string {
   ['osm-poi', 'osm-peak'].forEach(function (id) {
     map.on('click', id, function (e) {
       // Gezgin's own places win when both are under the finger.
-      if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters', 'friends-dot', 'friends-label', 'emergency-dot', 'emergency-letter'] }).length > 0) return;
+      if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters', 'friends-dot', 'friends-avatar', 'friends-label', 'emergency-dot', 'emergency-letter'] }).length > 0) return;
       var f = e.features && e.features[0]; if (!f || !f.properties) return;
       var p = f.properties;
       var name = p['name:' + cfg.language] || p.name || null;
@@ -318,6 +344,7 @@ export function buildMapHtml(config: MapPageConfig): string {
         friendsData = { type: 'FeatureCollection', features: (cmd.friends || []).map(function (f) {
           return { type: 'Feature', properties: { label: String(f.label).slice(0, 40), username: String(f.username).slice(0, 40) }, geometry: { type: 'Point', coordinates: [f.lng, f.lat] } };
         }) };
+        (cmd.friends || []).forEach(function (f) { loadFriendAvatar(String(f.username).slice(0, 40), f.avatarUrl); });
         if (map.getSource('friends')) map.getSource('friends').setData(friendsData);
         break;
       case 'fitBounds':

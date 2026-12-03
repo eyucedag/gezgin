@@ -1,7 +1,7 @@
 import { ChevronDown, Keyboard as KeyboardIcon } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InputAccessoryView, Keyboard, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Keyboard, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '../../theme';
 
 function DismissButton() {
@@ -33,33 +33,23 @@ function DismissButton() {
   );
 }
 
-/** iOS: a bar above the keyboard of one text field (works inside modal sheets too). */
-export function KeyboardAccessory({ nativeID }: { nativeID: string }) {
-  const t = useTheme();
-  if (Platform.OS !== 'ios') return null;
-  return (
-    <InputAccessoryView nativeID={nativeID} backgroundColor={t.colors.surface}>
-      <View style={[styles.bar, { padding: t.spacing.xs, borderTopColor: t.colors.border }]}>
-        <DismissButton />
-      </View>
-    </InputAccessoryView>
-  );
-}
-
-/** Android: one floating button just above the open keyboard, mounted once at the root. */
-export function AndroidKeyboardDismiss() {
+/**
+ * One floating "hide keyboard" button just above the open keyboard, mounted once at the root (iOS and Android).
+ * iOS used to attach an InputAccessoryView to every field; on device it was drawn inside the layout and covered
+ * the chat input (2026-12-03), so both platforms now use this.
+ */
+export function KeyboardDismissButton() {
   const t = useTheme();
   const [top, setTop] = useState<number | null>(null);
   useEffect(() => {
-    if (Platform.OS !== 'android') return;
-    const show = Keyboard.addListener('keyboardDidShow', (e) => setTop(e.endCoordinates.screenY));
-    const hide = Keyboard.addListener('keyboardDidHide', () => setTop(null));
+    const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', (e) => setTop(e.endCoordinates.screenY));
+    const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setTop(null));
     return () => {
       show.remove();
       hide.remove();
     };
   }, []);
-  if (Platform.OS !== 'android' || top === null) return null;
+  if (top === null) return null;
   return (
     <View pointerEvents="box-none" style={[styles.floating, { top: top - 36 - t.spacing.xs, right: t.spacing.md }]}>
       <DismissButton />
@@ -68,6 +58,5 @@ export function AndroidKeyboardDismiss() {
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', justifyContent: 'flex-end', borderTopWidth: StyleSheet.hairlineWidth },
   floating: { position: 'absolute' },
 });

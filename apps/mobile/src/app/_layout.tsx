@@ -6,7 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { AndroidKeyboardDismiss, ErrorState, LoadingState } from '../components/ui';
+import { KeyboardDismissButton, ErrorState, LoadingState } from '../components/ui';
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
@@ -197,7 +197,7 @@ function RootNavigator() {
         <Stack.Screen name="auth/callback" options={{ headerShown: false }} />
         <Stack.Screen name="legal/[doc]" options={{ presentation: 'modal', ...headerBack, title: '' }} />
       </Stack>
-      <AndroidKeyboardDismiss />
+      <KeyboardDismissButton />
     </>
   );
 }

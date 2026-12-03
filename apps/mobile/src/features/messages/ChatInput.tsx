@@ -1,8 +1,6 @@
 import { Plus, SendHorizontal } from 'lucide-react-native';
-import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, TextInput, View } from 'react-native';
-import { KeyboardAccessory } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { MESSAGE_MAX } from './api';
 
@@ -22,7 +20,6 @@ export function ChatInput({
 }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  const accessoryId = `chat-${useId()}`;
   const canSend = value.trim().length > 0 && !busy;
   return (
     <View
@@ -55,7 +52,6 @@ export function ChatInput({
         multiline
         maxLength={MESSAGE_MAX}
         maxFontSizeMultiplier={2}
-        inputAccessoryViewID={accessoryId}
         style={{
           flex: 1,
           minHeight: t.minTouchTarget,
@@ -90,7 +86,6 @@ export function ChatInput({
       >
         {busy ? <ActivityIndicator color={t.colors.textOnPrimary} /> : <SendHorizontal size={20} color={canSend ? t.colors.textOnPrimary : t.colors.textSecondary} />}
       </Pressable>
-      <KeyboardAccessory nativeID={accessoryId} />
     </View>
   );
 }
