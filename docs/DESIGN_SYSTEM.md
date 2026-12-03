@@ -89,3 +89,17 @@ Button (primary / secondary / ghost / danger) · IconButton · Chip (filtre) · 
 └─────────────────────────────┘
 ```
 Rayın sağda mı solda mı olacağı açık karardır (sağ el kullanımı için sağ önerilir).
+
+## Boşluk ve satır yüksekliği standardı (2026-12-03)
+- **Satır yüksekliği:** 20 pt altı yazılar (gövde, etiket, alt yazı) 1.4×; 20 pt ve üstü (başlıklar) 1.25×. (`lineHeight` token'ı.)
+- **Sayfa:** kenar 16, bölümler arası 12 (`Screen`). İçerik geniş ekranda en fazla 720 (`READABLE`).
+- **Kart:** iç boşluk 12, kart içi öğeler arası 8; kartlar arası 8–12. Çerçeve yerine yumuşak gölge (`cardShadow`).
+- **Liste satırı:** en az 56 yükseklik; satır başı simge dairesi 36 (simge 18).
+- **Dokunma:** düğmeler en az 44; satır içi yazı bağlantıları (Yanıtla, Düzenle, Sil, Şikâyet et) 32 yükseklik + 6 dokunma payı (`hitSlop`).
+
+## Boşluk ve satır yüksekliği standardı (2026-12-03)
+- **Satır yüksekliği:** 20 pt altı yazılar (gövde, etiket, alt yazı) 1.4×; 20 pt ve üstü (başlıklar) 1.25× (`lineHeight` token'ı).
+- **Sayfa:** kenar 16, bölümler arası 12 (`Screen`). İçerik geniş ekranda en fazla 720 (`READABLE`).
+- **Kart:** iç boşluk 12, kart içi öğeler arası 8; kartlar arası 8–12. Çerçeve yerine yumuşak gölge (`cardShadow`).
+- **Liste satırı:** en az 56 yükseklik; satır başı simge dairesi 36 (simge 18).
+- **Dokunma:** düğmeler en az 44; satır içi yazı bağlantıları (Yanıtla, Düzenle, Sil, Şikâyet et) 32 yükseklik + 6 dokunma payı (`hitSlop`).

@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Boşluk standardı: başlıklarda satır yüksekliği 1.45→1.25, gövde yazılarında 1.45→1.4 (yazıların üstü-altı daha az boş); yorumlardaki Yanıtla/Düzenle/Sil/Şikâyet et bağlantıları 44→32 yükseklik (+dokunma payı). Kurallar `docs/DESIGN_SYSTEM.md` içinde.
+
 - Profil başlığında sade "Hakkımda": metin ortalı en fazla 2 satır (dokununca tamamı), altında tek satır seyahat biçimleri; kendi profilinde metin boşsa "Kendinden kısaca bahset" bağlantısı.
 
 - Zengin tema (proje sahibi seçimi 2026-12-03): Sosyal, Mesajlar ve Rotalarım üstünde yeşilden deniz mavisine renkli bant (başlık + özet), sayfa zemininde silik topoğrafya çizgileri, Ayarlar ve profil "Hakkımda" bölümleri başlıklı kartlarda, yer listelerinde kategori renginde sol şerit ve renkli alt kategori yazısı, alt sekme çubuğunda seçili sekme vurgusu. Yeni bileşenler: Hero, Topo, SectionCard.

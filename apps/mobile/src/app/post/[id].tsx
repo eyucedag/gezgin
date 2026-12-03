@@ -135,7 +135,7 @@ function CommentRow({ comment: c, onReply }: { comment: Comment; onReply?: () =>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.md }}>
             <LikeButton liked={c.liked_by_me} count={c.like_count} target={{ commentId: c.id }} small />
             {onReply ? (
-              <Pressable accessibilityRole="button" onPress={onReply} style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}>
+              <Pressable accessibilityRole="button" onPress={onReply} hitSlop={6} style={{ minHeight: 32, justifyContent: 'center' }}>
                 <Text variant="caption" tone="brand">
                   {tr('posts.reply')}
                 </Text>
@@ -145,7 +145,7 @@ function CommentRow({ comment: c, onReply }: { comment: Comment; onReply?: () =>
               <Pressable
                 accessibilityRole="button"
                 onPress={() => router.push({ pathname: '/report', params: { kind: 'comment', id: c.id, name: c.author_name } })}
-                style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}
+                hitSlop={6} style={{ minHeight: 32, justifyContent: 'center' }}
               >
                 <Text variant="caption" tone="secondary">
                   {tr('report.action')}
@@ -153,14 +153,14 @@ function CommentRow({ comment: c, onReply }: { comment: Comment; onReply?: () =>
               </Pressable>
             ) : null}
             {c.is_mine ? (
-              <Pressable accessibilityRole="button" onPress={() => setEditing(true)} style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}>
+              <Pressable accessibilityRole="button" onPress={() => setEditing(true)} hitSlop={6} style={{ minHeight: 32, justifyContent: 'center' }}>
                 <Text variant="caption" tone="brand">
                   {tr('posts.edit')}
                 </Text>
               </Pressable>
             ) : null}
             {c.can_delete ? (
-              <Pressable accessibilityRole="button" onPress={remove} style={{ minHeight: t.minTouchTarget, justifyContent: 'center' }}>
+              <Pressable accessibilityRole="button" onPress={remove} hitSlop={6} style={{ minHeight: 32, justifyContent: 'center' }}>
                 <Text variant="caption" tone="danger">
                   {tr('posts.delete')}
                 </Text>

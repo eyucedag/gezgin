@@ -155,7 +155,8 @@ export const radius = { chip: 999, button: 12, card: 16, sheet: 24 } as const;
 
 export const fontSize = { xs: 12, sm: 14, md: 16, lg: 18, xl: 22, xxl: 28, display: 34 } as const;
 
-export const lineHeight = (size: number): number => Math.round(size * 1.45);
+/** Line height: roomy for reading sizes, tighter for headings so titles do not float in empty space. */
+export const lineHeight = (size: number): number => Math.round(size * (size >= 20 ? 1.25 : 1.4));
 
 export const fontFamily = {
   regular: 'Inter_400Regular',
