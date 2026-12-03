@@ -2461,6 +2461,18 @@ export type Database = {
           subcategory: string
         }[]
       }
+      place_amenities_in_view: {
+        Args: {
+          max_lat: number
+          max_lng: number
+          min_lat: number
+          min_lng: number
+        }
+        Returns: {
+          amenities: string[]
+          id: string
+        }[]
+      }
       place_detail: { Args: { place_id: string }; Returns: Json }
       place_rating: {
         Args: { p_place_id: string }

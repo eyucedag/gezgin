@@ -6,6 +6,9 @@ interface FilterState {
   subcategories: string[];
   /** "Gezgin Keşifleri": source filter, combinable with category filters. */
   travelerOnly: boolean;
+  /** Amenity keys a place must all have (accommodation only). */
+  amenities: string[];
+  toggleAmenity: (key: string) => void;
   toggleTravelerOnly: () => void;
   toggleCategory: (slug: string) => void;
   toggleSubcategory: (slug: string) => void;
@@ -16,6 +19,9 @@ export const usePlaceFilters = create<FilterState>()((set) => ({
   categories: [],
   subcategories: [],
   travelerOnly: false,
+  amenities: [],
+  toggleAmenity: (key) =>
+    set((s) => ({ amenities: s.amenities.includes(key) ? s.amenities.filter((x) => x !== key) : [...s.amenities, key] })),
   toggleTravelerOnly: () => set((s) => ({ travelerOnly: !s.travelerOnly })),
   toggleCategory: (slug) =>
     set((s) => {
@@ -26,7 +32,7 @@ export const usePlaceFilters = create<FilterState>()((set) => ({
     set((s) => ({
       subcategories: s.subcategories.includes(slug) ? s.subcategories.filter((x) => x !== slug) : [...s.subcategories, slug],
     })),
-  clear: () => set({ categories: [], subcategories: [], travelerOnly: false }),
+  clear: () => set({ categories: [], subcategories: [], travelerOnly: false, amenities: [] }),
 }));
 
 /**
@@ -58,5 +64,18 @@ function filterByCategory(
     if (!categories.includes(p.c)) return false;
     if (!narrowed.has(p.c)) return true;
     return subcategories.includes(p.s);
+  });
+}
+
+/** Keeps only places that have every selected amenity; while amenity data is loading, nothing is dropped. */
+export function applyAmenityFilter(
+  points: readonly MapPlacePoint[],
+  amenities: readonly string[],
+  byPlace: ReadonlyMap<string, readonly string[]> | undefined,
+): MapPlacePoint[] {
+  if (amenities.length === 0 || !byPlace) return [...points];
+  return points.filter((p) => {
+    const has = byPlace.get(p.id);
+    return !!has && amenities.every((a) => has.includes(a));
   });
 }

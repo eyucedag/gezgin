@@ -1,5 +1,6 @@
 import { GuestPrompt } from '../auth/GuestPrompt';
 import { useIsGuest } from '../auth/authStore';
+import { AmenityList, amenitiesOf, isAmenity } from './amenities';
 import { ATTRIBUTE_DEFS, OFFICIAL_SOURCE_KINDS, attributesFor, type SourceKind } from '@gezgin/shared';
 import { BadgeCheck, ExternalLink, X } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -192,7 +193,8 @@ function PlaceBody({
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const distance = userLocation ? formatDistance(distanceMeters(userLocation, place), locale) : null;
   const attrDefs = attributesFor(place.subcategory);
-  const attrs = attrDefs.filter((d) => place.attributes[d.key] !== undefined);
+  const attrs = attrDefs.filter((d) => !isAmenity(d.key) && place.attributes[d.key] !== undefined);
+  const amenities = amenitiesOf(place.attributes);
   const verified = place.verification_level === 'official';
 
   const attrValue = (key: string, value: string | boolean) => {
@@ -252,6 +254,8 @@ function PlaceBody({
       {place.approximate ? <InlineMessage tone="secondary" text={tr('place.approximate')} /> : null}
 
       <Text tone={place.description ? 'primary' : 'secondary'}>{place.description || tr('place.noDescription')}</Text>
+
+      <AmenityList keys={amenities} />
 
       {attrs.length > 0 ? (
         <View style={{ gap: t.spacing.xs }}>

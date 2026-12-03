@@ -1,4 +1,4 @@
-import { activeCategories, subcategoriesOf } from '@gezgin/shared';
+import { AMENITY_KEYS, activeCategories, subcategoriesOf } from '@gezgin/shared';
 import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,8 @@ import { Chip, cardShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { TRAVELER_BADGE_COLOR, categoryColor } from '../map/markers';
 import { CatalogIcon } from './CatalogIcon';
+import { useIsGuest } from '../auth/authStore';
+import { AMENITY_ICON } from './amenities';
 import { usePlaceFilters } from './filterStore';
 
 const RAIL_BUTTON = 48;
@@ -16,8 +18,10 @@ export function CategoryRail({ top }: { top: number }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const [open, setOpen] = useState(true);
-  const { categories, subcategories, travelerOnly, toggleCategory, toggleTravelerOnly, clear } = usePlaceFilters();
-  const hasFilter = categories.length > 0 || subcategories.length > 0 || travelerOnly;
+  const { categories, subcategories, travelerOnly, amenities, toggleAmenity, toggleCategory, toggleTravelerOnly, clear } = usePlaceFilters();
+  const guest = useIsGuest();
+  const hasFilter = categories.length > 0 || subcategories.length > 0 || travelerOnly || amenities.length > 0;
+  const showAmenities = !guest && categories.includes('accommodation');
 
   const shadow = { shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 3 };
 
@@ -101,6 +105,33 @@ export function CategoryRail({ top }: { top: number }) {
           >
             <Sparkles size={24} color={travelerOnly ? '#FFFFFF' : TRAVELER_BADGE_COLOR} />
           </Pressable>
+          {showAmenities
+            ? AMENITY_KEYS.map((k) => {
+                const Icon = AMENITY_ICON[k];
+                const on = amenities.includes(k);
+                return (
+                  <Pressable
+                    key={k}
+                    accessibilityRole="switch"
+                    accessibilityLabel={`${tr('amenities.filterTitle')}: ${tr(`attributes.${k}.label`)}`}
+                    accessibilityState={{ checked: on }}
+                    onPress={() => toggleAmenity(k)}
+                    style={({ pressed }) => ({
+                      width: RAIL_BUTTON,
+                      height: 40,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: on ? t.colors.primary : 'transparent',
+                      borderTopWidth: 1,
+                      borderTopColor: t.colors.border,
+                      opacity: pressed ? 0.8 : 1,
+                    })}
+                  >
+                    <Icon size={20} color={on ? '#FFFFFF' : t.colors.textSecondary} />
+                  </Pressable>
+                );
+              })
+            : null}
           {hasFilter ? (
             <Pressable
               accessibilityRole="button"

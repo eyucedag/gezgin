@@ -547,3 +547,7 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 
 ### Rotayı birlikte planlama — kodlandı (2026-12-03), cihaz testi bekliyor
 - `route_members`, `invite_to_route` / `respond_route_invite` / `remove_route_member` / `route_people` / `my_route_invites`; `private.can_edit_route` sahip + kabul eden üyeler; save_route ve add_route_stop üyelere açıldı. Realtime: routes, route_stops, route_checklist_items, route_budget_items. Aynı anda iki kişi durak düzenlerse son kaydeden kazanır (uyarı yok).
+
+### Yer imkanları — kodlandı (2026-12-03), cihaz testi bekliyor
+- 8 imkan (elektrik, su, tuvalet, duş, sıcak su, çamaşır makinesi, mutfak, karavan atık boşaltma) konaklama kategorisinde evet/hayır özelliği olarak katalogda (migration 0036). Yer eklemede "İmkanlar" çip satırı; kartta simge + ad. Düzeltme mevcut "hatalı bilgi" akışıyla.
+- Harita: Konaklama seçiliyken sağ sütunda imkan düğmeleri; seçilenlerin hepsi olan yerler kalır (`place_amenities_in_view`, yalnızca giriş yapmış kullanıcı). Haritanın kendi (OSM) konaklama simgeleri bu süzgeçten etkilenmez — imkan bilgisi yok.

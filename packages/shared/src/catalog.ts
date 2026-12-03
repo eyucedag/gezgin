@@ -95,6 +95,19 @@ export const SUBCATEGORY_DEFS: readonly SubcategoryDef[] = [
 
 export type AttributeType = 'enum' | 'boolean' | 'text';
 
+/** Amenity attributes of accommodation places (camps, caravan parks, lodging …). */
+export const AMENITY_KEYS = [
+  'amenity_electricity',
+  'amenity_water',
+  'amenity_toilet',
+  'amenity_shower',
+  'amenity_hot_water',
+  'amenity_laundry',
+  'amenity_kitchen',
+  'amenity_dump_station',
+] as const;
+export type AmenityKey = (typeof AMENITY_KEYS)[number];
+
 export interface AttributeDef {
   key: string;
   type: AttributeType;
@@ -117,6 +130,9 @@ export const ATTRIBUTE_DEFS: readonly AttributeDef[] = [
   { key: 'internet', type: 'enum', options: ['none', 'weak', 'good', 'unknown'], categories: ['accommodation'], subcategories: [], sort: 5 },
   { key: 'season', type: 'text', categories: ['accommodation', 'nature'], subcategories: [], maxLength: 120, sort: 6 },
   { key: 'opening_hours', type: 'text', categories: ['culture'], subcategories: ['shower', 'toilet'], maxLength: 120, sort: 7 },
+  // Amenities (owner decision 2026-12-03): yes/no, shown as icons on the card and usable as map filters.
+  // "Water" means a tap is there; drinkability stays the official-only `potability` attribute.
+  ...AMENITY_KEYS.map((key, i) => ({ key, type: 'boolean' as const, categories: ['accommodation'], subcategories: [], sort: 20 + i })),
 ];
 
 export const SOURCE_KINDS = [

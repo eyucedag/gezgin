@@ -25,6 +25,7 @@ import { formatDistance } from '../features/places/geo';
 import { useDuplicateCandidates, useResubmitPlace, useSubmission, useSubmitPlace } from '../features/submissions/api';
 import { useDebouncedValue } from '../lib/useDebouncedValue';
 import { errorKey } from '../lib/errors';
+import { isAmenity } from '../features/places/amenities';
 import { useTheme } from '../theme';
 
 const num = (v: string | string[] | undefined) => {
@@ -248,7 +249,21 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
             return (
               <Section title={tr('place.new.attributes')}>
                 <View style={{ gap: t.spacing.md }}>
-                  {attrDefs.map((d) => (
+                  {attrDefs.some((d) => isAmenity(d.key)) ? (
+                    <View style={{ gap: t.spacing.xxs }}>
+                      <Text variant="label" tone="secondary">
+                        {tr('amenities.pick')}
+                      </Text>
+                      <ChipRow>
+                        {attrDefs
+                          .filter((d) => isAmenity(d.key))
+                          .map((d) => (
+                            <Chip key={d.key} label={tr(`attributes.${d.key}.label`)} selected={value[d.key] === true} onToggle={() => set(d.key, value[d.key] === true ? undefined : true)} />
+                          ))}
+                      </ChipRow>
+                    </View>
+                  ) : null}
+                  {attrDefs.filter((d) => !isAmenity(d.key)).map((d) => (
                     <View key={d.key} style={{ gap: t.spacing.xxs }}>
                       {d.type === 'text' ? (
                         <TextField

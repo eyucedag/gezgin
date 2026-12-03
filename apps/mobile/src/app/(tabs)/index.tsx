@@ -22,9 +22,9 @@ import { osmFilterFor } from '../../features/map/osmPois';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
-import { useIsAdmin, usePlacesInView } from '../../features/places/api';
+import { useIsAdmin, usePlaceAmenitiesInView, usePlacesInView } from '../../features/places/api';
 import { CategoryRail, SubcategoryChips } from '../../features/places/CategoryRail';
-import { applyFilters, usePlaceFilters } from '../../features/places/filterStore';
+import { applyAmenityFilter, applyFilters, usePlaceFilters } from '../../features/places/filterStore';
 import { quantizeBbox, type Bbox } from '../../features/places/geo';
 import { PlaceSheet } from '../../features/places/PlaceSheet';
 import { errorKey } from '../../lib/errors';
@@ -65,15 +65,21 @@ export default function MapTab() {
   const autoLocated = useRef(false);
   const isAdmin = useIsAdmin();
   const places = usePlacesInView(bbox);
-  const { categories, subcategories, travelerOnly } = usePlaceFilters();
+  const { categories, subcategories, travelerOnly, amenities } = usePlaceFilters();
+  const amenityData = usePlaceAmenitiesInView(bbox, amenities.length > 0 && !guest);
   const message = STATUS_MESSAGE[status];
 
   // Base-map (OpenStreetMap) places for the chosen categories, drawn with the map's own icons.
   const osmFilter = useMemo(() => osmFilterFor(categories), [categories]);
 
   const visiblePlaces = useMemo(
-    () => applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory, travelerOnly),
-    [places.data, categories, subcategories, travelerOnly],
+    () =>
+      applyAmenityFilter(
+        applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory, travelerOnly),
+        amenities,
+        amenityData.data,
+      ),
+    [places.data, categories, subcategories, travelerOnly, amenities, amenityData.data],
   );
 
   useEffect(() => {

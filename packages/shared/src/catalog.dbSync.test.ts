@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ATTRIBUTE_DEFS, CATEGORY_DEFS, OFFICIAL_SOURCE_KINDS, SOURCE_KINDS, SUBCATEGORY_DEFS, attributesFor } from './catalog';
+import { AMENITY_KEYS, ATTRIBUTE_DEFS, CATEGORY_DEFS, OFFICIAL_SOURCE_KINDS, SOURCE_KINDS, SUBCATEGORY_DEFS, attributesFor } from './catalog';
 import { placeCreateSchema } from './placeSchemas';
 
 /** The SQL seed is generated from catalog.ts (scripts/gen-catalog-sql.mjs); this guards against drift. */
@@ -14,8 +14,9 @@ const sql = readdirSync(dir)
 
 const seeded = (tag: string): unknown => {
   const marker = `$${tag}$`;
-  const start = sql.indexOf(marker);
-  const end = sql.indexOf(marker, start + marker.length);
+  // The latest migration that re-seeds a block wins.
+  const end = sql.lastIndexOf(marker);
+  const start = sql.lastIndexOf(marker, end - 1);
   if (start < 0 || end < 0) throw new Error(`seed ${tag} not found`);
   return JSON.parse(sql.slice(start + marker.length, end));
 };
@@ -62,7 +63,7 @@ describe('catalog integrity', () => {
   });
   it('resolves attributes per subcategory', () => {
     expect(attributesFor('water').map((a) => a.key)).toEqual(['potability']);
-    expect(attributesFor('campsite').map((a) => a.key)).toEqual(['fee', 'caravan_suitable', 'vehicle_access', 'internet', 'season']);
+    expect(attributesFor('campsite').map((a) => a.key)).toEqual(['fee', 'caravan_suitable', 'vehicle_access', 'internet', 'season', ...AMENITY_KEYS]);
   });
 });
 

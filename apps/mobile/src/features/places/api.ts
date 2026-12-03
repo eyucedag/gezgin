@@ -30,6 +30,23 @@ export function usePlacesInView(bbox: Bbox | null) {
   });
 }
 
+/** Amenities of places in view; fetched only while an amenity filter is active (signed-in users). */
+export function usePlaceAmenitiesInView(bbox: Bbox | null, enabled: boolean) {
+  return useQuery({
+    queryKey: ['places', 'amenities', bbox] as const,
+    enabled: enabled && bbox !== null,
+    placeholderData: keepPreviousData,
+    staleTime: 5 * 60_000,
+    queryFn: async (): Promise<Map<string, string[]>> => {
+      if (!bbox) return new Map();
+      const [w, s, e, n] = bbox;
+      const { data, error } = await requireSupabase().rpc('place_amenities_in_view', { min_lng: w, min_lat: s, max_lng: e, max_lat: n });
+      if (error) throw error;
+      return new Map((data ?? []).map((r) => [r.id, r.amenities]));
+    },
+  });
+}
+
 /** Server JSON is validated before use. */
 export const placeDetailSchema = z.object({
   id: z.uuid(),

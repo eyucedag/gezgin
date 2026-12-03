@@ -688,6 +688,62 @@
     },
     "opening_hours": {
       "label": "Çalışma saatleri"
+    },
+    "amenity_electricity": {
+      "label": "Elektrik",
+      "options": {
+        "true": "Var",
+        "false": "Yok"
+      }
+    },
+    "amenity_water": {
+      "label": "Su (musluk)",
+      "options": {
+        "true": "Var",
+        "false": "Yok"
+      }
+    },
+    "amenity_toilet": {
+      "label": "Tuvalet",
+      "options": {
+        "true": "Var",
+        "false": "Yok"
+      }
+    },
+    "amenity_shower": {
+      "label": "Duş",
+      "options": {
+        "true": "Var",
+        "false": "Yok"
+      }
+    },
+    "amenity_hot_water": {
+      "label": "Sıcak su",
+      "options": {
+        "true": "Var",
+        "false": "Yok"
+      }
+    },
+    "amenity_laundry": {
+      "label": "Çamaşır makinesi",
+      "options": {
+        "true": "Var",
+        "false": "Yok"
+      }
+    },
+    "amenity_kitchen": {
+      "label": "Mutfak",
+      "options": {
+        "true": "Var",
+        "false": "Yok"
+      }
+    },
+    "amenity_dump_station": {
+      "label": "Karavan atık boşaltma",
+      "options": {
+        "true": "Var",
+        "false": "Yok"
+      }
     }
   },
   "sourceKinds": {
@@ -1524,5 +1580,11 @@
       "h168": "1 hafta",
       "h720": "30 gün"
     }
+  },
+  "amenities": {
+    "title": "İmkanlar",
+    "pick": "İmkanlar (olanları seç)",
+    "filterTitle": "İmkana göre süz",
+    "filterHint": "Yalnızca seçtiğin imkanların hepsi olan konaklama yerleri gösterilir."
   }
 }
