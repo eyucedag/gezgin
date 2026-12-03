@@ -2201,6 +2201,41 @@ export type Database = {
         }
         Returns: string
       }
+      admin_find_places: {
+        Args: { p_query: string }
+        Returns: {
+          created_at: string
+          id: string
+          lat: number
+          lng: number
+          merged_into_id: string
+          name: string
+          photos: number
+          reviews: number
+          saves: number
+          status: string
+          subcategory: string
+        }[]
+      }
+      admin_find_users: {
+        Args: { p_query: string }
+        Returns: {
+          avatar_path: string
+          created_at: string
+          deleted_at: string
+          display_name: string
+          id: string
+          is_verified: boolean
+          restricted_until: string
+          roles: string[]
+          suspended_at: string
+          username: string
+        }[]
+      }
+      admin_merge_place: {
+        Args: { p_note?: string; p_source: string; p_target: string }
+        Returns: Json
+      }
       admin_pending_video_posts: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -2244,6 +2279,21 @@ export type Database = {
         Args: { p_approve: boolean; p_post: string; p_reason?: string }
         Returns: undefined
       }
+      admin_reviews: {
+        Args: { p_before?: string; p_query?: string; p_status?: string }
+        Returns: {
+          body: string
+          id: string
+          is_anonymous: boolean
+          place_id: string
+          place_name: string
+          rating: number
+          status: string
+          updated_at: string
+          user_id: string
+          username: string
+        }[]
+      }
       admin_set_feedback_status: {
         Args: {
           p_feedback_id: string
@@ -2260,6 +2310,10 @@ export type Database = {
       }
       admin_set_post_status: {
         Args: { p_post: string; p_status: string }
+        Returns: undefined
+      }
+      admin_set_review_status: {
+        Args: { p_id: string; p_note?: string; p_status: string }
         Returns: undefined
       }
       admin_set_setting: {

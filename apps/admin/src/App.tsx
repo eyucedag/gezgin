@@ -1,7 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Loading } from './components/ui';
-import { useContentReports, useFeedbackList, usePendingPhotos, usePendingVideos, usePlaceReports, useRoles, useSubmissions } from './lib/api';
+import { useContentReports, useFeedbackList, useVerificationRequests, usePendingPhotos, usePendingVideos, usePlaceReports, useRoles, useSubmissions } from './lib/api';
 import { t } from './lib/i18n';
 import { match, useRoute } from './lib/router';
 import { supabase } from './lib/supabase';
@@ -13,6 +13,11 @@ import { Videos } from './pages/Videos';
 import { Logs } from './pages/Logs';
 import { PhotoDetail, Photos } from './pages/Photos';
 import { SubmissionDetail, Submissions } from './pages/Submissions';
+import { Verifications } from './pages/Verifications';
+import { Reviews } from './pages/Reviews';
+import { Users } from './pages/Users';
+import { Places } from './pages/Places';
+import { Settings } from './pages/Settings';
 
 export function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -79,6 +84,7 @@ function Shell() {
   const reports = usePlaceReports('open');
   const videos = usePendingVideos();
   const contentReports = useContentReports('open');
+  const verifications = useVerificationRequests('pending');
 
   const nav: { to: string; label: string; count?: number; active: boolean }[] = [
     { to: '/', label: t('web.nav.dashboard'), active: route.path === '/' },
@@ -89,6 +95,11 @@ function Shell() {
     { to: '/content-reports', label: t('admin.contentReports.title'), count: contentReports.data?.length, active: route.path === '/content-reports' },
     { to: '/reports', label: t('web.nav.reports'), count: reports.data?.length, active: route.path.startsWith('/report') },
     { to: '/feedback', label: t('web.nav.feedback'), count: feedback.data?.length, active: route.path.startsWith('/feedback') },
+    { to: '/verifications', label: t('web.nav.verifications'), count: verifications.data?.length, active: route.path === '/verifications' },
+    { to: '/reviews', label: t('web.nav.reviews'), active: route.path === '/reviews' },
+    { to: '/places', label: t('web.nav.places'), active: route.path === '/places' },
+    { to: '/users', label: t('web.nav.users'), active: route.path === '/users' },
+    { to: '/settings', label: t('web.nav.settings'), active: route.path === '/settings' },
     { to: '/logs', label: t('web.nav.logs'), active: route.path === '/logs' },
   ];
 
@@ -105,6 +116,11 @@ function Shell() {
   else if ((p = match('/feedback/:id', route.path))) page = <FeedbackDetail id={p.id ?? ''} />;
   else if (route.path === '/feedback') page = <FeedbackList />;
   else if (route.path === '/logs') page = <Logs />;
+  else if (route.path === '/verifications') page = <Verifications />;
+  else if (route.path === '/reviews') page = <Reviews />;
+  else if (route.path === '/places') page = <Places />;
+  else if (route.path === '/users') page = <Users />;
+  else if (route.path === '/settings') page = <Settings />;
   else page = <Dashboard />;
 
   return (

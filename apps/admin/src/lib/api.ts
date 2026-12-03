@@ -429,3 +429,172 @@ export function useModerate() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['content-reports'] }),
   });
 }
+
+// ---------- Verification requests (C2 "doğrulanmış gezgin") ----------
+export interface VerificationStats {
+  account_days?: number;
+  approved_places?: number;
+  reviews?: number;
+  min_days?: number;
+  min_places?: number;
+  min_reviews?: number;
+}
+export interface VerificationRow {
+  id: string;
+  user_id: string;
+  username: string;
+  display_name: string;
+  status: 'pending' | 'approved' | 'rejected';
+  note: string | null;
+  stats_then: VerificationStats;
+  stats_now: VerificationStats;
+  reviewer_note: string | null;
+  created_at: string;
+  reviewed_at: string | null;
+}
+
+export function useVerificationRequests(status: 'pending' | 'approved' | 'rejected' | 'all') {
+  return useQuery({
+    queryKey: ['verifications', status],
+    refetchInterval: 60_000,
+    queryFn: async (): Promise<VerificationRow[]> => {
+      const { data, error } = await supabase.rpc('mod_verification_requests', { p_status: status });
+      if (error) raise(error);
+      return (data ?? []) as VerificationRow[];
+    },
+  });
+}
+
+export function useReviewVerification() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { id: string; approve: boolean; note: string }) => {
+      const { error } = await supabase.rpc('mod_review_verification', { p_id: v.id, p_approve: v.approve, p_note: v.note });
+      if (error) raise(error);
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['verifications'] }),
+  });
+}
+
+// ---------- Users ----------
+export type UserRow = Database['public']['Functions']['admin_find_users']['Returns'][number];
+
+export function useFindUsers(query: string) {
+  return useQuery({
+    queryKey: ['users', query],
+    queryFn: async (): Promise<UserRow[]> => {
+      const { data, error } = await supabase.rpc('admin_find_users', { p_query: query });
+      if (error) raise(error);
+      return data ?? [];
+    },
+  });
+}
+
+export function useUserAction() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (
+      v: { kind: 'moderator'; userId: string; on: boolean } | { kind: 'verified'; userId: string; on: boolean; note: string } | { kind: 'reinstate'; userId: string },
+    ) => {
+      const { error } =
+        v.kind === 'moderator'
+          ? v.on
+            ? await supabase.rpc('assign_role', { target_user: v.userId, new_role: 'moderator' })
+            : await supabase.rpc('revoke_role', { target_user: v.userId, old_role: 'moderator' })
+          : v.kind === 'verified'
+            ? await supabase.rpc('mod_set_verified', { p_user: v.userId, p_verified: v.on, p_note: v.note })
+            : await supabase.rpc('admin_reinstate_user', { p_user: v.userId });
+      if (error) raise(error);
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['users'] }),
+  });
+}
+
+// ---------- Reviews ----------
+export type AdminReviewRow = Database['public']['Functions']['admin_reviews']['Returns'][number];
+
+export function useAdminReviews(status: 'published' | 'hidden' | 'all', query: string) {
+  return useQuery({
+    queryKey: ['reviews', status, query],
+    queryFn: async (): Promise<AdminReviewRow[]> => {
+      const { data, error } = await supabase.rpc('admin_reviews', { p_status: status, p_query: query });
+      if (error) raise(error);
+      return data ?? [];
+    },
+  });
+}
+
+export function useSetReviewStatus() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { id: string; status: 'published' | 'hidden'; note: string }) => {
+      const { error } = await supabase.rpc('admin_set_review_status', { p_id: v.id, p_status: v.status, p_note: v.note });
+      if (error) raise(error);
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['reviews'] }),
+  });
+}
+
+// ---------- Places: search and merge duplicates ----------
+export type AdminPlaceRow = Database['public']['Functions']['admin_find_places']['Returns'][number];
+
+export function useFindPlaces(query: string) {
+  return useQuery({
+    queryKey: ['admin-places', query],
+    enabled: query.trim().length >= 2,
+    queryFn: async (): Promise<AdminPlaceRow[]> => {
+      const { data, error } = await supabase.rpc('admin_find_places', { p_query: query.trim() });
+      if (error) raise(error);
+      return data ?? [];
+    },
+  });
+}
+
+/** Nearby published places of the same category (the duplicate check used for submissions), without the place itself. */
+export function usePlaceDuplicates(p: AdminPlaceRow | null | undefined) {
+  return useQuery({
+    queryKey: ['place-duplicates', p?.id],
+    enabled: !!p,
+    queryFn: async () => {
+      if (!p) return [];
+      const { data, error } = await supabase.rpc('find_duplicate_candidates', { p_lng: p.lng, p_lat: p.lat, p_subcategory: p.subcategory, p_name: p.name });
+      if (error) raise(error);
+      return (data ?? []).filter((d) => d.id !== p.id);
+    },
+  });
+}
+
+export function useMergePlace() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { source: string; target: string; note: string }) => {
+      const { data, error } = await supabase.rpc('admin_merge_place', { p_source: v.source, p_target: v.target, p_note: v.note });
+      if (error) raise(error);
+      return (data ?? {}) as Record<string, number | string>;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin-places'] }),
+  });
+}
+
+// ---------- Settings ----------
+export function useSettings() {
+  return useQuery({
+    queryKey: ['settings'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('app_settings').select('key, value, updated_at').order('key');
+      if (error) raise(error);
+      return data ?? [];
+    },
+  });
+}
+
+export function useSetSetting() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { key: string; value: number }) => {
+      const { error } = await supabase.rpc('admin_set_setting', { p_key: v.key, p_value: v.value });
+      if (error) raise(error);
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['settings'] }),
+  });
+}

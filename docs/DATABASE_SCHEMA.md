@@ -280,6 +280,11 @@ Kısaltmalar: **PK** birincil anahtar · **FK** yabancı anahtar · **IX** indek
 - `messages.kind` + `route`; `route_id` (rota silinince boşalır), `route_snapshot` (başlık, ulaşım, tarihler, duraklar; not/bütçe/liste yok), `location_label` = rota adı. Mesaj silinince kopya da silinir (`messages_clear_route`). RPC `send_route_message` (sahip ya da üye gönderebilir).
 - `conversation_members.archived_at`; RPC `archive_conversation(id, bool)`. `my_conversations` / `conversation_detail` `archived` döndürür (arşivden sonra yeni mesaj gelince false).
 
+### 3.18 Web yönetim: kullanıcılar, değerlendirmeler, yer birleştirme (migration 0042)
+- RPC (yalnızca admin): `admin_find_users(query)` (roller, rozet, askı/kısıtlama; e-posta yok), `admin_reviews(status, query, before)`, `admin_set_review_status(id, published|hidden, note)`, `admin_find_places(query)`, `admin_merge_place(source, target, note)`. Hepsi `moderation_logs`'a yazar.
+- Birleştirme: kopya yer `status = 'merged'`, `merged_into_id = asıl`; kaydetme/ziyaret/değerlendirme (kişi başına tek kayıt kuralıyla), fotoğraflar, rota duraklarının ve mesajların yer bağlantısı taşınır; çakışan kayıtlar kopyada kalır. Silme yok.
+- `upsert_review` artık gizli değerlendirmeyi yeniden yayınlamaz; `place_reviews.updated_at` yalnızca puan/metin/adsızlık değişince güncellenir (`private.place_reviews_touch`).
+
 ## 4. Storage Bucket'ları
 
 | Bucket | Erişim | Limit | Not |

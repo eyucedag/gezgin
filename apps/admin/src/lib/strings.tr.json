@@ -18,9 +18,134 @@
     "videos": "Videolar",
     "feedback": "Geri bildirimler",
     "logs": "Son işlemler",
-    "signOut": "Çıkış yap"
+    "signOut": "Çıkış yap",
+    "verifications": "Doğrulama başvuruları",
+    "reviews": "Değerlendirmeler",
+    "users": "Kullanıcılar",
+    "places": "Yerler ve birleştirme",
+    "settings": "Ayarlar"
   },
-  "dashboard": { "title": "Özet", "open": "Aç", "storage": "Depolama: {{mb}} MB / 1 GB (ücretsiz katman)" },
-  "common": { "loading": "Yükleniyor…", "error": "Bir hata oluştu: {{message}}", "retry": "Tekrar dene", "back": "← Geri", "empty": "Burada şu an bir şey yok." },
-  "logs": { "title": "Son işlemler (denetim kaydı)", "actor": "Yapan", "action": "İşlem", "entity": "Kayıt", "when": "Zaman", "system": "sistem" }
+  "dashboard": {
+    "title": "Özet",
+    "open": "Aç",
+    "storage": "Depolama: {{mb}} MB / 1 GB (ücretsiz katman)"
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "error": "Bir hata oluştu: {{message}}",
+    "retry": "Tekrar dene",
+    "back": "← Geri",
+    "empty": "Burada şu an bir şey yok.",
+    "search": "Ara",
+    "note": "Not (isteğe bağlı)",
+    "confirm": "Emin misin?"
+  },
+  "logs": {
+    "title": "Son işlemler (denetim kaydı)",
+    "actor": "Yapan",
+    "action": "İşlem",
+    "entity": "Kayıt",
+    "when": "Zaman",
+    "system": "sistem"
+  },
+  "verifications": {
+    "title": "Doğrulama başvuruları",
+    "filters": {
+      "pending": "Bekleyen",
+      "approved": "Onaylanan",
+      "rejected": "Reddedilen",
+      "all": "Tümü"
+    },
+    "applied": "Başvuru: {{date}}",
+    "then": "Başvururken",
+    "now": "Şimdi",
+    "stats": "{{days}} günlük hesap · {{places}} onaylı yer · {{reviews}} değerlendirme",
+    "thresholds": "Eşik: {{days}} gün ve {{places}} yer ya da {{reviews}} değerlendirme",
+    "userNote": "Başvuranın notu",
+    "reviewerNote": "Karar notu",
+    "rejectHint": "Ret gerekçesi kişiye bildirimde gösterilir.",
+    "approve": "Onayla",
+    "reject": "Reddet",
+    "confirmApprove": "@{{username}} doğrulansın mı? Profilinde rozet görünecek.",
+    "confirmReject": "@{{username}} başvurusu reddedilsin mi?"
+  },
+  "reviews": {
+    "title": "Değerlendirmeler",
+    "filters": {
+      "all": "Tümü",
+      "published": "Yayında",
+      "hidden": "Gizli"
+    },
+    "searchHint": "Yer adı, kullanıcı adı veya metin",
+    "anonymous": "adsız gösteriliyor",
+    "hide": "Gizle",
+    "publish": "Yeniden yayınla",
+    "hidden": "Gizli",
+    "published": "Yayında",
+    "confirmHide": "Bu değerlendirme gizlensin mi? Silinmez; yazarı düzenlese de gizli kalır.",
+    "confirmPublish": "Bu değerlendirme yeniden yayınlansın mı?",
+    "note": "Son 50 kayıt gösterilir; daraltmak için ara."
+  },
+  "users": {
+    "title": "Kullanıcılar",
+    "searchHint": "Kullanıcı adı veya görünen ad",
+    "joined": "Katılım: {{date}}",
+    "roles": {
+      "traveler": "Gezgin",
+      "verified_traveler": "Doğrulanmış",
+      "moderator": "Moderatör",
+      "admin": "Yönetici",
+      "business_owner": "İşletme"
+    },
+    "verified": "Doğrulanmış rozet",
+    "suspended": "Askıya alındı",
+    "restricted": "Kısıtlı: {{date}} tarihine kadar",
+    "deleted": "Silinmiş hesap",
+    "makeModerator": "Moderatör yap",
+    "removeModerator": "Moderatörlüğü al",
+    "removeBadge": "Rozeti kaldır",
+    "reinstate": "Hesabı yeniden aç",
+    "confirmMakeModerator": "@{{username}} moderatör olsun mu? Moderatörler acil noktaları, bölge uyarılarını ve doğrulama başvurularını yönetebilir.",
+    "confirmRemoveModerator": "@{{username}} moderatörlükten çıkarılsın mı?",
+    "confirmRemoveBadge": "@{{username}} profilinden doğrulanmış rozeti kaldırılsın mı?",
+    "confirmReinstate": "@{{username}} hesabındaki kısıtlama/askı kaldırılsın mı?",
+    "noEmail": "E-posta adresleri kişisel veri olduğu için burada gösterilmez.",
+    "note": "En çok 50 sonuç gösterilir.",
+    "roleLabel": "Rol"
+  },
+  "places": {
+    "title": "Yerler ve mükerrer birleştirme",
+    "searchHint": "Yer adı (en az 2 harf) ya da yer kimliği",
+    "counts": "{{reviews}} değerlendirme · {{saves}} kaydeden · {{photos}} fotoğraf",
+    "status": {
+      "published": "Yayında",
+      "hidden": "Gizli",
+      "archived": "Arşivde",
+      "merged": "Birleştirildi"
+    },
+    "candidates": "Yakındaki benzer yerler",
+    "noCandidates": "Yakında aynı kategoride benzer yer yok. Birleştirilecek yerin kimliğini aşağıya yapıştırabilirsin.",
+    "distance": "{{m}} m",
+    "mergeInto": "Bunu bu yere birleştir",
+    "targetId": "Asıl yerin kimliği",
+    "explain": "Birleştirince bu yer silinmez, \"birleştirildi\" olarak arşivlenir. Kaydedenler, ziyaretler, değerlendirmeler, fotoğraflar, rota durakları ve mesajlardaki yer bağlantısı asıl yere taşınır. Aynı kişinin iki yerde de kaydı ya da değerlendirmesi varsa asıl yerdeki kalır, diğeri bu yerde saklı kalır. Geri alma ekranı yoktur.",
+    "confirmMerge": "\"{{source}}\" yeri \"{{target}}\" yerine birleştirilsin mi? Bu yer haritadan kalkar.",
+    "merged": "Birleştirildi: {{saved}} kaydetme, {{visited}} ziyaret, {{reviews}} değerlendirme, {{photos}} fotoğraf, {{route_stops}} rota durağı, {{messages}} mesaj taşındı.",
+    "mergedInto": "Bu yer şuna birleştirildi: {{id}}",
+    "id": "Kimlik"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "verification": "Doğrulanmış gezgin eşikleri",
+    "verificationNote": "Başvuru için: hesap en az şu kadar gün eski olmalı ve şu kadar onaylı yer önerisi YA DA şu kadar değerlendirme olmalı.",
+    "keys": {
+      "verification_min_account_days": "En az hesap yaşı (gün)",
+      "verification_min_approved_places": "En az onaylı yer",
+      "verification_min_reviews": "En az değerlendirme"
+    },
+    "save": "Kaydet",
+    "saved": "Kaydedildi.",
+    "updated": "Son değişiklik: {{date}}",
+    "invalid": "0 ile 3650 arasında bir tam sayı gir."
+  }
 }

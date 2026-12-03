@@ -22,6 +22,12 @@ describe('admin i18n', () => {
     );
     expect([...keys].filter((k) => t(k) === k)).toEqual([]);
   });
+  it('every quoted web.* key (also inside conditions) resolves', () => {
+    const src = walk(join(__dirname, '..', '..'));
+    const keys = new Set(src.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/'(web\.[a-zA-Z_.]+[a-zA-Z_])'/g)].map((m) => m[1] as string)));
+    expect(keys.size).toBeGreaterThan(50);
+    expect([...keys].filter((k) => t(k) === k)).toEqual([]);
+  });
 });
 
 describe('hash router', () => {

@@ -3,6 +3,7 @@
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler SemVer'e göre numaralandırılır.
 
 ## [Yayınlanmadı]
+- Web yönetim sitesi: doğrulama başvuruları, değerlendirmeleri gizleme/yeniden yayınlama, mükerrer yer birleştirme (kopya arşivlenir), kullanıcı arama + moderatör rolü + rozet kaldırma + hesabı yeniden açma, doğrulama eşikleri ayarı. Düzeltme: gizlenen değerlendirme yazarı düzenleyince yeniden yayına girmiyor; gizleme/taşıma değerlendirme tarihini değiştirmiyor (migration 0042).
 - Paylaşımlarda `#etiket`: etikete dokununca o etiketli paylaşımlar listelenir; Sosyal aramasında `#` ile başlayınca etiket önerisi. Rotayı mesajla gönderme (alıcı gönderildiği andaki kopyayı haritada ve durak listesiyle görür). Sohbet arşivi (yeni mesaj gelince sohbet listeye döner) (migration 0041).
 - Profilde sosyal bağlantılar (en çok 5) ve "doğrulanmış gezgin" rozeti: etkinlik eşiği + moderatör onayı ile başvuru (migration 0040).
 - Bütçe kalemi düzenleme, rotada eşzamanlı düzenleme uyarısı, değerlendirmelerde sayfalama (migration 0039).
