@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Profil: takipçi / takip sayıları küçük yazı yerine yan yana dokunulabilir kutucuk (büyük sayı + etiket); dokununca listeler açılır.
+
 - Tutarlılık taraması: 20 ekrandaki çerçeveli kartlar standart gölgeli karta çevrildi (arama, öneriler, yolculuklar, hava durumu, acil durum, rota durakları, çevrimdışı harita, yönetim listeleri, harita üstü çubuklar …). Harita çerçeveleri, etiketler, çipler ve yazı kutuları bilinçli olarak çerçeveli; kart içindeki beceri kartları gölgesiz açık yeşil.
 
 - Boşluk standardı: başlıklarda satır yüksekliği 1.45→1.25, gövde yazılarında 1.45→1.4 (yazıların üstü-altı daha az boş); yorumlardaki Yanıtla/Düzenle/Sil/Şikâyet et bağlantıları 44→32 yükseklik (+dokunma payı). Kurallar `docs/DESIGN_SYSTEM.md` içinde.

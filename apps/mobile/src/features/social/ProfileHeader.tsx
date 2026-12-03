@@ -80,13 +80,9 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
         </Text>
       ) : null}
       {view.can_see ? (
-        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: t.spacing.lg }}>
-          <Pressable accessibilityRole="button" onPress={() => openPeople('followers')} hitSlop={8} style={{ minHeight: 28, justifyContent: 'center' }}>
-            <Text>{tr('profile.followers', { count: view.follower_count })}</Text>
-          </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => openPeople('following')} hitSlop={8} style={{ minHeight: 28, justifyContent: 'center' }}>
-            <Text>{tr('profile.following', { count: view.following_count })}</Text>
-          </Pressable>
+        <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
+          <CountTile value={view.follower_count} label={tr('profile.lists.followers')} onPress={() => openPeople('followers')} />
+          <CountTile value={view.following_count} label={tr('profile.lists.following')} onPress={() => openPeople('following')} />
         </View>
       ) : null}
       {mutual.data && mutual.data.length > 0 ? (
@@ -108,5 +104,32 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
         </View>
       ) : null}
     </View>
+  );
+}
+
+/** Tappable count tile (big number, small label) that opens the people list. */
+function CountTile({ value, label, onPress }: { value: number; label: string; onPress: () => void }) {
+  const t = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${value} ${label}`}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flex: 1,
+        alignItems: 'center',
+        paddingVertical: t.spacing.xs,
+        borderRadius: t.radius.card,
+        backgroundColor: t.colors.primarySoft,
+        opacity: pressed ? 0.7 : 1,
+      })}
+    >
+      <Text variant="heading" style={{ color: t.colors.primary }}>
+        {String(value)}
+      </Text>
+      <Text variant="caption" tone="secondary">
+        {label}
+      </Text>
+    </Pressable>
   );
 }
