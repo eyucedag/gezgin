@@ -7,8 +7,8 @@ import { ActivityIndicator, FlatList, View } from 'react-native';
 import { Button, EmptyState, InlineMessage, Text, TextField, useRefreshControl, READABLE, Hero } from '../../components/ui';
 import { useFollowingFeed, type Post } from '../../features/posts/api';
 import { PostCard } from '../../features/posts/PostCard';
-import { useSearchPeople } from '../../features/social/api';
-import { PersonList } from '../../features/social/PersonList';
+import { useSearchPeople, type PersonRow } from '../../features/social/api';
+import { PersonItem } from '../../features/social/PersonList';
 import { errorKey } from '../../lib/errors';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useTheme } from '../../theme';
@@ -48,12 +48,9 @@ function ExploreTabSigned() {
     </View>
   );
 
-  if (searching)
-    return (
-      <View style={{ flex: 1, backgroundColor: t.colors.background }}>
-        <PersonList people={results.data ?? []} header={search} />
-      </View>
-    );
+  // One list for feed and search, so the search box (in the header) never remounts and keeps focus while typing.
+  type Item = { kind: 'person'; p: PersonRow } | { kind: 'post'; post: Post };
+  const items: Item[] = searching ? (results.data ?? []).map((p) => ({ kind: 'person', p })) : posts.map((post) => ({ kind: 'post', post }));
 
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.background }}>
@@ -63,24 +60,28 @@ function ExploreTabSigned() {
         style={{ flex: 1 }}
         contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
         keyboardShouldPersistTaps="handled"
-      automaticallyAdjustKeyboardInsets
+        automaticallyAdjustKeyboardInsets
         keyboardDismissMode="on-drag"
-        data={posts}
-        keyExtractor={(p) => p.id}
+        data={items}
+        keyExtractor={(i) => (i.kind === 'person' ? `p:${i.p.id}` : i.post.id)}
         ListHeaderComponent={
           <View style={{ gap: t.spacing.md }}>
             {search}
-            <Text variant="heading">{tr('explore.feedTitle')}</Text>
-            {feed.isPending ? <ActivityIndicator color={t.colors.primary} /> : null}
-            {feed.isError ? <InlineMessage tone="danger" text={tr(errorKey(feed.error))} /> : null}
+            {searching ? null : (
+              <>
+                <Text variant="heading">{tr('explore.feedTitle')}</Text>
+                {feed.isPending ? <ActivityIndicator color={t.colors.primary} /> : null}
+                {feed.isError ? <InlineMessage tone="danger" text={tr(errorKey(feed.error))} /> : null}
+              </>
+            )}
           </View>
         }
         ListEmptyComponent={
-          feed.isSuccess ? <EmptyState icon={Users} title={tr('explore.emptyTitle')} body={tr('explore.emptyBody')} /> : undefined
+          !searching && feed.isSuccess ? <EmptyState icon={Users} title={tr('explore.emptyTitle')} body={tr('explore.emptyBody')} /> : undefined
         }
-        renderItem={({ item }) => <PostCard post={item} />}
+        renderItem={({ item }) => (item.kind === 'person' ? <PersonItem item={item.p} /> : <PostCard post={item.post} />)}
         ListFooterComponent={
-          feed.hasNextPage ? (
+          !searching && feed.hasNextPage ? (
             <Button label={tr('posts.more')} variant="ghost" loading={feed.isFetchingNextPage} onPress={() => void feed.fetchNextPage()} />
           ) : undefined
         }

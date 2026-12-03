@@ -24,7 +24,15 @@ export function PersonList({ people, right, header, empty }: { people: PersonRow
       keyExtractor={(p) => p.id}
       ListHeaderComponent={header ? <View style={{ marginBottom: t.spacing.sm }}>{header}</View> : undefined}
       ListEmptyComponent={empty ? <>{empty}</> : undefined}
-      renderItem={({ item }) => (
+      renderItem={({ item }) => <PersonItem item={item} right={right} />}
+    />
+  );
+}
+
+/** One person row: avatar, name, @username; tapping opens the profile. */
+export function PersonItem({ item, right }: { item: PersonRow; right?: ((p: PersonRow) => ReactNode) | undefined }) {
+  const t = useTheme();
+  return (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}>
           <Pressable
             accessibilityRole="button"
@@ -46,7 +54,5 @@ export function PersonList({ people, right, header, empty }: { people: PersonRow
           </Pressable>
           {right?.(item)}
         </View>
-      )}
-    />
   );
 }
