@@ -158,6 +158,7 @@ function RootNavigator() {
           <Stack.Screen name="chat/[id]" options={{ title: '' }} />
           <Stack.Screen name="message-requests" options={{ title: tr('chat.requestsTitle') }} />
           <Stack.Screen name="report" options={{ title: tr('report.title'), presentation: 'modal', ...headerBack }} />
+          <Stack.Screen name="emergency-point" options={{ title: tr('emergencyLayer.editTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="send-place" options={{ title: tr('chat.sendPlaceTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="admin" options={{ headerShown: false }} />
         </Stack.Protected>

@@ -366,6 +366,46 @@ export type Database = {
           },
         ]
       }
+      emergency_points: {
+        Row: {
+          created_at: string
+          id: string
+          kind: Database["public"]["Enums"]["emergency_kind"]
+          lat: number
+          lng: number
+          name: string
+          osm_ref: string | null
+          phone: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: Database["public"]["Enums"]["emergency_kind"]
+          lat: number
+          lng: number
+          name: string
+          osm_ref?: string | null
+          phone?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["emergency_kind"]
+          lat?: number
+          lng?: number
+          name?: string
+          osm_ref?: string | null
+          phone?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       feedback_reports: {
         Row: {
           app_version: string | null
@@ -2013,6 +2053,22 @@ export type Database = {
         Args: { p_body: string; p_post: string; p_title?: string }
         Returns: undefined
       }
+      emergency_points_in_bbox: {
+        Args: {
+          p_east: number
+          p_north: number
+          p_south: number
+          p_west: number
+        }
+        Returns: {
+          id: string
+          kind: Database["public"]["Enums"]["emergency_kind"]
+          lat: number
+          lng: number
+          name: string
+          phone: string
+        }[]
+      }
       find_duplicate_candidates: {
         Args: {
           p_lat: number
@@ -2056,6 +2112,18 @@ export type Database = {
       }
       mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined }
       message_permission: { Args: { p_user: string }; Returns: string }
+      mod_delete_emergency_point: { Args: { p_id: string }; Returns: undefined }
+      mod_save_emergency_point: {
+        Args: {
+          p_id: string
+          p_kind: Database["public"]["Enums"]["emergency_kind"]
+          p_lat: number
+          p_lng: number
+          p_name: string
+          p_phone: string
+        }
+        Returns: string
+      }
       my_account_status: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -2565,6 +2633,14 @@ export type Database = {
         | "cross_border_transfer"
         | "marketing"
       content_report_reason: "spam" | "inappropriate" | "harassment" | "other"
+      emergency_kind:
+        | "hospital"
+        | "health_center"
+        | "pharmacy"
+        | "police"
+        | "gendarmerie"
+        | "fire_station"
+        | "afad"
       feedback_kind: "bug" | "wrong_info" | "suggestion"
       feedback_status: "open" | "resolved" | "dismissed"
       messaging_policy: "everyone" | "verified_only" | "nobody"
@@ -2788,6 +2864,15 @@ export const Constants = {
         "marketing",
       ],
       content_report_reason: ["spam", "inappropriate", "harassment", "other"],
+      emergency_kind: [
+        "hospital",
+        "health_center",
+        "pharmacy",
+        "police",
+        "gendarmerie",
+        "fire_station",
+        "afad",
+      ],
       feedback_kind: ["bug", "wrong_info", "suggestion"],
       feedback_status: ["open", "resolved", "dismissed"],
       messaging_policy: ["everyone", "verified_only", "nobody"],

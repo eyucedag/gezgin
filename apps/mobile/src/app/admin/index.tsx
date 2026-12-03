@@ -61,6 +61,7 @@ export default function AdminHome() {
       <Row label={tr('admin.videos.title')} count={videos.data?.length ?? null} to="/admin/videos" />
       <Row label={tr('admin.contentReports.open')} count={contentReports.data?.length ?? null} to="/admin/content-reports" />
       <Row label={tr('admin.placeReports.open')} count={reports.data?.length ?? null} to="/admin/place-reports" />
+      <Row label={tr('emergencyLayer.importTitle')} count={null} to="/admin/emergency-import" />
       <Row label={tr('admin.feedbackOpen')} count={feedback.data?.length ?? null} to="/admin/feedback" />
       {storage.data ? (
         <InlineMessage

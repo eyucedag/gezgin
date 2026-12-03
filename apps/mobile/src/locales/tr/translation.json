@@ -873,8 +873,19 @@
       "reinstate": "Kısıtlamayı / askıyı kaldır",
       "suspended": "Bu hesap askıda.",
       "restrictedUntil": "Bu hesap {{date}} tarihine kadar kısıtlı.",
-      "filters": { "open": "Açık", "resolved": "Çözüldü", "dismissed": "Kapatıldı", "all": "Tümü" },
-      "actions": { "hide": "İçeriği gizle", "warn": "Uyar", "restrict": "Kısıtla", "suspend": "Askıya al", "dismiss": "Şikâyeti kapat" },
+      "filters": {
+        "open": "Açık",
+        "resolved": "Çözüldü",
+        "dismissed": "Kapatıldı",
+        "all": "Tümü"
+      },
+      "actions": {
+        "hide": "İçeriği gizle",
+        "warn": "Uyar",
+        "restrict": "Kısıtla",
+        "suspend": "Askıya al",
+        "dismiss": "Şikâyeti kapat"
+      },
       "confirm": {
         "hide": "İçerik gizlensin mi? Paylaşım gizlenir; yorum silinir; mesaj herkes için silinir.",
         "warn": "Kişiye uyarı bildirimi gönderilsin mi?",
@@ -1368,5 +1379,44 @@
     "waitUntil": "Bir sonraki değişiklik: {{date}}",
     "new": "Yeni kullanıcı adı",
     "save": "Kaydet"
+  },
+  "emergencyLayer": {
+    "toggle": "Acil noktaları göster",
+    "zoomIn": "Acil noktaları görmek için haritayı yakınlaştır.",
+    "addHere": "Harita ortasına acil nokta ekle",
+    "editTitle": "Acil nokta",
+    "kind": "Tür",
+    "name": "Ad",
+    "phone": "Telefon (isteğe bağlı)",
+    "phoneInvalid": "Telefon yalnızca rakam, boşluk, +, ( ) ve - içerebilir.",
+    "positionCenter": "Nokta, haritanın ortasındaki konuma eklenir.",
+    "positionKept": "Noktanın konumu değişmez.",
+    "modsOnly": "Acil noktaları yalnızca moderatör ve yöneticiler düzenleyebilir.",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteTitle": "Acil noktayı sil",
+    "deleteBody": "\"{{name}}\" haritadan kaldırılsın mı?",
+    "callPhone": "Ara: {{phone}}",
+    "source": "Veri: © OpenStreetMap katkıcıları (ODbL); Gezgin moderatörlerince düzenlenir. Acil durumda 112'yi ara.",
+    "importTitle": "Acil noktaları içe aktar",
+    "importBody": "Türkiye'deki noktaları OpenStreetMap'ten alır. Moderatörlerin düzenlediği noktalar değiştirilmez. Her grup bir dakika kadar sürebilir.",
+    "importDone": "{{group}}: {{found}} bulundu, {{saved}} kaydedildi",
+    "importGroups": {
+      "hospital": "Hastaneler",
+      "health_center": "Sağlık merkezleri",
+      "pharmacy": "Eczaneler",
+      "police": "Polis ve jandarma",
+      "fire_station": "İtfaiye",
+      "afad": "AFAD"
+    },
+    "kinds": {
+      "hospital": "Hastane",
+      "health_center": "Sağlık merkezi",
+      "pharmacy": "Eczane",
+      "police": "Polis",
+      "gendarmerie": "Jandarma",
+      "fire_station": "İtfaiye",
+      "afad": "AFAD"
+    }
   }
 }

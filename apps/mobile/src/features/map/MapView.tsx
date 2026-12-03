@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ComponentType, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
-import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type MapFriend, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
+import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type MapEmergencyPoint, type MapFriend, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
 import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
 import { buildMarkerImages } from './markers';
@@ -17,6 +17,7 @@ interface WebViewImperative {
   injectJavaScript: (script: string) => void;
 }
 const NO_FRIENDS: MapFriend[] = [];
+const NO_EMERGENCY: MapEmergencyPoint[] = [];
 const RefWebView = WebView as unknown as ComponentType<WebViewProps & { ref?: Ref<WebViewImperative> }>;
 
 export interface MapViewHandle {
@@ -44,6 +45,9 @@ export interface MapViewProps {
   offlineRouteId?: string | null;
   /** people sharing their location with me */
   friends?: MapFriend[];
+  /** emergency layer points (empty when the layer is off) */
+  emergency?: MapEmergencyPoint[];
+  onEmergencyPress?: (id: string) => void;
   /** planned route (and recorded track) to draw */
   route?: MapRoute | null;
   longPressEnabled: boolean;
@@ -71,6 +75,8 @@ export function MapView({
   osmFilter = EMPTY_OSM_FILTER,
   route = null,
   friends = NO_FRIENDS,
+  emergency = NO_EMERGENCY,
+  onEmergencyPress,
   offlineRouteId = null,
   longPressEnabled,
   onReady,
@@ -133,6 +139,9 @@ export function MapView({
   useEffect(() => {
     if (ready) send({ type: 'setFriends', friends });
   }, [ready, friends, send]);
+  useEffect(() => {
+    if (ready) send({ type: 'setEmergency', points: emergency });
+  }, [ready, emergency, send]);
 
   useEffect(() => {
     if (ready) send({ type: 'setRoute', route });
@@ -155,6 +164,7 @@ export function MapView({
         onReady?.();
       } else if (event.type === 'camera') onCameraChange?.({ center: event.center, zoom: event.zoom, bearing: event.bearing ?? 0, bounds: event.bounds });
       else if (event.type === 'placePress') onPlacePress?.(event.id);
+      else if (event.type === 'emergencyPress') onEmergencyPress?.(event.id);
       else if (event.type === 'friendPress') onFriendPress?.(event.username);
       else if (event.type === 'osmPress') onOsmPress?.({ name: event.name, cls: event.cls, sub: event.sub, lngLat: event.lngLat });
       else if (event.type === 'longPress') onLongPress?.(event.lngLat);
@@ -167,7 +177,7 @@ export function MapView({
       }
       else onError?.(event);
     },
-    [onReady, onError, onCameraChange, onPlacePress, onOsmPress, onFriendPress, onLongPress, initial.offlineRouteId, send],
+    [onReady, onError, onCameraChange, onPlacePress, onOsmPress, onFriendPress, onEmergencyPress, onLongPress, initial.offlineRouteId, send],
   );
 
   return (

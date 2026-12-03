@@ -2,7 +2,7 @@ import { GuestPrompt } from '../../features/auth/GuestPrompt';
 import { useIsGuest } from '../../features/auth/authStore';
 import { subcategoryBySlug } from '@gezgin/shared';
 import { router, useIsFocused } from 'expo-router';
-import { Crosshair, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
+import { Cross, Crosshair, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
@@ -12,6 +12,8 @@ import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/foc
 import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
 import type { MapFriend } from '../../features/map/bridge';
+import { EmergencyPointCard } from '../../features/emergencyPoints/EmergencyPointCard';
+import { EMERGENCY_MIN_ZOOM, useEmergencyPoints, useIsModerator } from '../../features/emergencyPoints/api';
 import { useRouteDraft } from '../../features/routes/draftStore';
 import { useSharedWithMe } from '../../features/sharing/api';
 import { osmFilterFor } from '../../features/map/osmPois';
@@ -86,6 +88,14 @@ export default function MapTab() {
     [shared.data],
   );
   const [friend, setFriend] = useState<MapFriend | null>(null);
+  // Emergency layer (hospital, police, fire …): toggled from the left button column.
+  const [emergencyOn, setEmergencyOn] = useState(false);
+  const [zoom, setZoom] = useState(0);
+  const isMod = useIsModerator();
+  const emergencyQuery = useEmergencyPoints(bbox, emergencyOn && zoom >= EMERGENCY_MIN_ZOOM);
+  const emergencyPoints = useMemo(() => (emergencyOn && zoom >= EMERGENCY_MIN_ZOOM ? (emergencyQuery.data ?? []) : []), [emergencyOn, zoom, emergencyQuery.data]);
+  const [emergencyId, setEmergencyId] = useState<string | null>(null);
+  const emergencyPoint = emergencyPoints.find((e) => e.id === emergencyId) ?? null;
   const pendingFocus = useMapFocus((s) => s.pending);
   const applyFocus = useCallback((f: MapFocus | null) => {
     if (!f) return;
@@ -106,6 +116,7 @@ export default function MapTab() {
 
   const onCameraChange = useCallback((c: { center: [number, number]; zoom: number; bearing: number; bounds: Bbox }) => {
     center.current = c.center;
+    setZoom(Math.round(c.zoom * 2) / 2);
     setBearing(Math.abs(c.bearing) < 0.5 ? 0 : c.bearing);
     useMapCenter.getState().setCenter(c.center);
     const next = quantizeBbox(c.bounds, c.zoom);
@@ -164,6 +175,13 @@ export default function MapTab() {
         }}
         osmFilter={osmFilter}
         friends={friends}
+        emergency={emergencyPoints}
+        onEmergencyPress={(id) => {
+          setSelectedPlace(null);
+          setOsmPoi(null);
+          setFriend(null);
+          setEmergencyId(id);
+        }}
         onFriendPress={(username) => {
           setSelectedPlace(null);
           setOsmPoi(null);
@@ -200,6 +218,27 @@ export default function MapTab() {
           <CategoryRail top={t.spacing.sm} />
 
           <View style={[styles.controls, { left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: picking || routePicking || chatPick ? 'none' : 'flex' }]}>
+            <Pressable
+              accessibilityRole="switch"
+              accessibilityState={{ checked: emergencyOn }}
+              accessibilityLabel={tr('emergencyLayer.toggle')}
+              onPress={() => {
+                setEmergencyOn((v) => !v);
+                setEmergencyId(null);
+              }}
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: 24,
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderWidth: 1,
+                borderColor: emergencyOn ? t.colors.danger : t.colors.border,
+                backgroundColor: emergencyOn ? t.colors.danger : t.colors.surfaceRaised,
+              }}
+            >
+              <Cross size={22} color={emergencyOn ? t.colors.textOnPrimary : t.colors.danger} />
+            </Pressable>
             <IconButton icon={Siren} tone="danger" label={tr('emergency.open')} onPress={() => router.push('/emergency')} />
             {guest ? null : (
             <IconButton
@@ -250,6 +289,18 @@ export default function MapTab() {
 
           <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.xs }}>
             {places.isError ? <InlineMessage tone="danger" text={tr(errorKey(places.error))} /> : null}
+            {emergencyOn && zoom < EMERGENCY_MIN_ZOOM ? <InlineMessage tone="secondary" text={tr('emergencyLayer.zoomIn')} /> : null}
+            {emergencyOn && emergencyQuery.isError ? <InlineMessage tone="danger" text={tr(errorKey(emergencyQuery.error))} /> : null}
+            {emergencyOn && isMod && zoom >= EMERGENCY_MIN_ZOOM && !emergencyPoint ? (
+              <Button
+                label={tr('emergencyLayer.addHere')}
+                variant="secondary"
+                fullWidth={false}
+                onPress={() =>
+                  router.push({ pathname: '/emergency-point', params: { lng: String(center.current[0]), lat: String(center.current[1]) } })
+                }
+              />
+            ) : null}
             {filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
             {nothingSelected && !picking && !selectedPlace ? <InlineMessage tone="secondary" text={tr('filters.chooseHint')} /> : null}
           </View>
@@ -333,6 +384,7 @@ export default function MapTab() {
 
       {mapState === 'ready' ? <MapInfoStrip active={isFocused} /> : null}
 
+      {emergencyPoint && !selectedPlace && !picking ? <EmergencyPointCard point={emergencyPoint} onClose={() => setEmergencyId(null)} /> : null}
       {friend && !selectedPlace && !osmPoi && !picking ? (
         <View
           style={{

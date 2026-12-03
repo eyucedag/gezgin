@@ -5,6 +5,7 @@ import {
   APP_ROLES,
   CONTENT_REPORT_REASONS,
   CONSENT_TYPES,
+  EMERGENCY_KINDS,
   INTERESTS,
   LANGUAGE_CODES,
   PLACE_REPORT_REASONS,
@@ -52,6 +53,7 @@ describe('DB ↔ shared constants', () => {
     expect(enumValues('route_mode')).toEqual([...ROUTE_MODES]);
     expect(enumValues('route_stop_type')).toEqual([...ROUTE_STOP_TYPES]);
     expect(enumValues('content_report_reason')).toEqual([...CONTENT_REPORT_REASONS]);
+    expect(enumValues('emergency_kind')).toEqual([...EMERGENCY_KINDS]);
   });
   it('allowed languages, interests and reserved usernames match', () => {
     expect(arrayAfter('constraint profiles_languages_allowed')).toEqual([...LANGUAGE_CODES]);

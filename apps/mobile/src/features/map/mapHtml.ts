@@ -81,6 +81,7 @@ export function buildMapHtml(config: MapPageConfig): string {
   var userData = empty;
   var placesData = empty;
   var friendsData = empty;
+  var emergencyData = empty;
   var longPressEnabled = false;
   var map = new maplibregl.Map({
     container: 'map', style: cfg.styleUrl, center: cfg.center, zoom: cfg.zoom,
@@ -192,6 +193,19 @@ export function buildMapHtml(config: MapPageConfig): string {
         'circle-radius': 5, 'circle-color': cfg.travelerBadgeColor, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2,
         'circle-translate': [11, -11] } });
     }
+    if (!map.getSource('emergency')) {
+      // Emergency layer: a coloured disc with a letter per kind (hospital H, police P …).
+      map.addSource('emergency', { type: 'geojson', data: emergencyData });
+      map.addLayer({ id: 'emergency-dot', type: 'circle', source: 'emergency', paint: {
+        'circle-radius': 11, 'circle-stroke-width': 2, 'circle-stroke-color': '#FFFFFF',
+        'circle-color': ['match', ['get', 'kind'], 'hospital', '#C62828', 'health_center', '#AD1457', 'pharmacy', '#2E7D32',
+          'police', '#1565C0', 'gendarmerie', '#33691E', 'fire_station', '#E65100', 'afad', '#6A1B9A', '#455A64'] } });
+      map.addLayer({ id: 'emergency-letter', type: 'symbol', source: 'emergency', layout: {
+        'text-field': ['match', ['get', 'kind'], 'hospital', 'H', 'health_center', 'S', 'pharmacy', 'E', 'police', 'P',
+          'gendarmerie', 'J', 'fire_station', 'İ', 'afad', 'A', '?'],
+        'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true, 'text-ignore-placement': true },
+        paint: { 'text-color': '#FFFFFF' } });
+    }
     if (!map.getSource('friends')) {
       map.addSource('friends', { type: 'geojson', data: friendsData });
       map.addLayer({ id: 'friends-dot', type: 'circle', source: 'friends', paint: {
@@ -235,6 +249,12 @@ export function buildMapHtml(config: MapPageConfig): string {
     var f = e.features && e.features[0];
     if (f && f.properties && f.properties.id) post({ type: 'placePress', id: String(f.properties.id) });
   });
+  ['emergency-dot', 'emergency-letter'].forEach(function (id) {
+    map.on('click', id, function (e) {
+      var f = e.features && e.features[0];
+      if (f && f.properties && f.properties.id) post({ type: 'emergencyPress', id: String(f.properties.id) });
+    });
+  });
   ['friends-dot', 'friends-label'].forEach(function (id) {
     map.on('click', id, function (e) {
       var f = e.features && e.features[0];
@@ -244,7 +264,7 @@ export function buildMapHtml(config: MapPageConfig): string {
   ['osm-poi', 'osm-peak'].forEach(function (id) {
     map.on('click', id, function (e) {
       // Gezgin's own places win when both are under the finger.
-      if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters', 'friends-dot', 'friends-label'] }).length > 0) return;
+      if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters', 'friends-dot', 'friends-label', 'emergency-dot', 'emergency-letter'] }).length > 0) return;
       var f = e.features && e.features[0]; if (!f || !f.properties) return;
       var p = f.properties;
       var name = p['name:' + cfg.language] || p.name || null;
@@ -288,6 +308,12 @@ export function buildMapHtml(config: MapPageConfig): string {
       case 'setOsmFilter': osmFilter = cmd.filter; applyOsmFilter(); break;
       case 'setRoute': setRoute(cmd.route); break;
       case 'offlineResponse': offlineResponse(cmd.id, cmd.data); break;
+      case 'setEmergency':
+        emergencyData = { type: 'FeatureCollection', features: (cmd.points || []).map(function (p) {
+          return { type: 'Feature', properties: { id: String(p.id), kind: String(p.kind) }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
+        }) };
+        if (map.getSource('emergency')) map.getSource('emergency').setData(emergencyData);
+        break;
       case 'setFriends':
         friendsData = { type: 'FeatureCollection', features: (cmd.friends || []).map(function (f) {
           return { type: 'Feature', properties: { label: String(f.label).slice(0, 40), username: String(f.username).slice(0, 40) }, geometry: { type: 'Point', coordinates: [f.lng, f.lat] } };

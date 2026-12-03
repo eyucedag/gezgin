@@ -144,3 +144,7 @@ export const INTERACTION_LIMITS = {
   searchQueryMin: 2,
   searchQueryMax: 100,
 } as const;
+
+/** Emergency map layer point kinds (labels in i18n `emergency.kinds.<kind>`). */
+export const EMERGENCY_KINDS = ['hospital', 'health_center', 'pharmacy', 'police', 'gendarmerie', 'fire_station', 'afad'] as const;
+export type EmergencyKind = (typeof EMERGENCY_KINDS)[number];

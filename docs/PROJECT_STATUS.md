@@ -526,3 +526,8 @@ Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (hari
 - Kuzeye çevirme düğmesi pusulanın üstünde — yapıldı.
 - Uyarılar: konum ve haritada bakılan bölge için resmî hava uyarıları + moderatör/yöneticinin il veya alan seçerek yayınladığı duyurular.
 - Acil noktalar katmanı: hastane, sağlık ocağı, eczane, polis, jandarma, itfaiye, AFAD; OSM'den bir kez içe aktarılır, yalnızca moderatör/yönetici düzenler; haritadaki sol düğme sütununda aç/kapa.
+
+### Acil noktalar katmanı — kodlandı (2026-12-03), cihaz testi bekliyor
+- Tablo `emergency_points` (RLS, doğrudan okunmaz), `emergency_points_in_bbox` (misafir dahil herkes; güvenlik), `mod_save_emergency_point` / `mod_delete_emergency_point` (moderatör + admin, moderation_logs).
+- İçe aktarma: bulut oturumundan Overpass'a bağlanılamadı (tünel kesiliyor); bu yüzden Edge Function `emergency-import` Supabase sunucusundan çalışır. Yönetici uygulamada Yönetim → "Acil noktaları içe aktar" ile grup grup başlatır. Moderatörün düzenlediği noktalar üzerine yazılmaz. **Henüz hiç çalıştırılmadı** (yönetici oturumu gerekiyor); Overpass Supabase'ten gelen isteği reddederse başka çözüm gerekir.
+- Simgeler: harf + renkli daire (H, S, E, P, J, İ, A). Kaynak notu kartta.
