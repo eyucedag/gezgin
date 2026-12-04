@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti — başlık silüetleri yeniden çizildi, tüm başlıklarda (proje sahibi geri bildirimi)
+- Silüetler daha yüksek ve iki katmanlı: Orman uzak dağ + çam ağaçları, Deniz iki dalga + yelkenli, Gün batımı tepeler + güneş, Zeytin tepeler + zeytin ağaçları, Buzul uzak/yakın zirveler + kar, Lavanta tepeler + lavanta sıraları.
+- Silüet artık Ayarlar ve diğer açılan sayfaların başlığında da görünüyor (önceden yalnızca sekme sayfalarında).
+
 ### Değişti — tutarlılık turu (proje sahibi isteği)
 - Kartlar her ekranda aynı zemin rengini kullanıyor (önceden bir kısmı açık yeşil, bir kısmı beyazdı); açık temada beyaz, koyu temada tek kart tonu.
 - Kodda temaya bağlı olmayan renk taraması yapıldı: kalanlar yalnızca kategori rengi üstündeki beyaz simgeler ve SOS ışığı (bilerek sabit).

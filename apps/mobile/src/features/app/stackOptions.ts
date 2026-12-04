@@ -1,3 +1,5 @@
+import { createElement } from 'react';
+import { HeaderBackground } from '../../components/ui/HeaderSilhouette';
 import { useTheme } from '../../theme';
 
 /**
@@ -11,6 +13,8 @@ export function useStackScreenOptions() {
     headerBackButtonDisplayMode: 'minimal' as const,
     headerTransparent: false,
     headerStyle: { backgroundColor: t.colors.header },
+    // Same theme landscape as the tab screens (Settings and every pushed screen).
+    headerBackground: () => createElement(HeaderBackground),
     headerTintColor: t.colors.onHeader,
     contentStyle: { backgroundColor: t.colors.background },
   };

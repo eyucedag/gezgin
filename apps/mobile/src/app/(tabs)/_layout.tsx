@@ -4,7 +4,7 @@ import { Tabs } from 'expo-router/js-tabs';
 import { Bell, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { CountBadge, HeaderSilhouette, Text } from '../../components/ui';
+import { CountBadge, HeaderBackground, Text } from '../../components/ui';
 import { useUnreadCount } from '../../features/notifications/api';
 import { useTheme } from '../../theme';
 
@@ -64,11 +64,7 @@ export default function TabsLayout() {
         headerTitleStyle: { fontFamily: t.fontFamily.semibold },
         headerStyle: { backgroundColor: t.colors.header },
         // Theme-coloured band with a faint landscape (per theme) along its lower edge.
-        headerBackground: () => (
-          <View style={{ flex: 1, backgroundColor: t.colors.header, overflow: 'hidden' }}>
-            <HeaderSilhouette />
-          </View>
-        ),
+        headerBackground: () => <HeaderBackground />,
         headerTintColor: t.colors.onHeader,
       }}
     >
