@@ -589,7 +589,10 @@
     "themes": {
       "forest": "Orman",
       "sea": "Deniz",
-      "sunset": "Gün batımı"
+      "sunset": "Gün batımı",
+      "olive": "Zeytin",
+      "glacier": "Buzul",
+      "lavender": "Lavanta"
     }
   },
   "map": {

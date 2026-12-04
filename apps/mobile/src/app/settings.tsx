@@ -57,7 +57,7 @@ export default function Settings() {
         ))}
       </View>
       <Text variant="label">{t('settings.colorTheme')}</Text>
-      <View style={{ flexDirection: 'row', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
         {THEME_NAMES.map((n) => {
           const c = themes[n][th.scheme];
           const on = palette === n;
@@ -68,7 +68,7 @@ export default function Settings() {
               accessibilityState={{ selected: on }}
               accessibilityLabel={t(`settings.themes.${n}`)}
               onPress={() => setPalette(n)}
-              style={{ flex: 1, alignItems: 'center', gap: th.spacing.xxs, padding: th.spacing.xs, borderRadius: th.radius.button, borderWidth: 2, borderColor: on ? th.colors.primary : th.colors.border }}
+              style={{ width: '31%', flexGrow: 1, alignItems: 'center', gap: th.spacing.xxs, padding: th.spacing.xs, borderRadius: th.radius.button, borderWidth: 2, borderColor: on ? th.colors.primary : th.colors.border }}
             >
               {/* Swatch: header colour with the accent as a small dot. */}
               <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.header, alignItems: 'flex-end', justifyContent: 'flex-end' }}>

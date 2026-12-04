@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi — üç tema daha ve temaya göre başlık silüeti (proje sahibi isteği)
+- Renk temalarına Zeytin, Buzul, Lavanta eklendi (toplam altı; hepsi açık/koyu, okunabilirlik testli).
+- Üst banttaki dağ çizgisi temaya göre değişiyor: çam ormanı, dalga, gün batımı, zeytin ağaçları, buzul tepeleri, lavanta tarlası.
+
 ### Eklendi — renk temaları (proje sahibi kararı)
 - Ayarlar → Görünüm → Renk teması: Orman (varsayılan), Deniz, Gün batımı. Seçim cihazda saklanır; açık/koyu seçimiyle birlikte çalışır.
 - Orman tazelendi: biraz daha canlı yeşil, daha sıcak kiremit vurgu, beyaz kartlar.
