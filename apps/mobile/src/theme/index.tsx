@@ -1,5 +1,7 @@
 import {
-  colors,
+  DEFAULT_THEME,
+  themes,
+  type ThemeName,
   fontFamily,
   fontSize,
   lineHeight,
@@ -16,6 +18,7 @@ import { useThemeStore } from './themeStore';
 
 export interface Theme {
   scheme: ColorScheme;
+  name: ThemeName;
   colors: SemanticColors;
   spacing: typeof spacing;
   radius: typeof radius;
@@ -26,9 +29,10 @@ export interface Theme {
   minTouchTarget: number;
 }
 
-export const buildTheme = (scheme: ColorScheme): Theme => ({
+export const buildTheme = (scheme: ColorScheme, name: ThemeName = DEFAULT_THEME): Theme => ({
   scheme,
-  colors: colors[scheme],
+  name,
+  colors: themes[name][scheme],
   spacing,
   radius,
   fontSize,
@@ -43,8 +47,9 @@ const ThemeContext = createContext<Theme>(buildTheme('light'));
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
   const preference = useThemeStore((s) => s.preference);
+  const name = useThemeStore((s) => s.palette);
   const scheme: ColorScheme = preference === 'system' ? (system === 'dark' ? 'dark' : 'light') : preference;
-  const theme = useMemo(() => buildTheme(scheme), [scheme]);
+  const theme = useMemo(() => buildTheme(scheme, name), [scheme, name]);
   return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 }
 

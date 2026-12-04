@@ -584,7 +584,13 @@
     "messageRequestsOff": "Kapalı: Sana yalnızca karşılıklı takipleştiğin kişiler yazabilir. Diğerleri profilinde \"Mesaj gönder\" düğmesini görmez. Daha önce başlamış sohbetlerin etkilenmez.",
     "readReceipts": "\"Görüldü\" bilgisini göster",
     "readReceiptsHint": "Kapatırsan başkalarının \"Görüldü\" bilgisini de göremezsin.",
-    "blocked": "Engellenenler"
+    "blocked": "Engellenenler",
+    "colorTheme": "Renk teması",
+    "themes": {
+      "forest": "Orman",
+      "sea": "Deniz",
+      "sunset": "Gün batımı"
+    }
   },
   "map": {
     "loading": "Harita yükleniyor",

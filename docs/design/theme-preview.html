@@ -26,6 +26,7 @@ h1{font-size:22px;margin:0 0 4px}p.lead{margin:0 0 16px;color:#555;max-width:900
 .aa{font-size:11px;color:#555;margin-top:6px}
 </style></head><body>
 <h1>Tema önerileri</h1>
+<p class="lead"><b>Onaylanan:</b> Orman (varsayılan), Deniz, Gün batımı. <b>Yeni seçenekler:</b> Zeytin, Buzul, Lavanta.</p>
 <p class="lead">Her temanın açık ve koyu hali var. Ortak "zenginleştirme" hepsinde aynı: başlıkta silik dağ/eşyükselti çizgisi, renkli simge daireleri, beyaz kartlar ve hafif gölge, seçili çipte tema rengi. Kullanıcı Ayarlar'dan temayı seçer; varsayılan sen hangisini seçersen o olur. Her kutunun altında okunabilirlik (WCAG AA) denetimi var.</p>
 <div class="themes" id="t"></div>
 <script>
@@ -38,7 +39,16 @@ const T=[
  d:{bg:'#11181B',raised:'#1B252A',text:'#E3E9EB',text2:'#A3B2B8',border:'#2E3D44',primary:'#8CC5DA',onPrimary:'#0F1E25',accent:'#EE9378',soft:'#1F3640',chip:'#1F3640',header:'#14232A',onHeader:'#E3E9EB',onHeaderMuted:'#9FB5BE',tabActive:'#21404C',tints:[['#1F3640','#8CC5DA'],['#22352A','#93CFA0'],['#3D2621','#EE9C85']]}},
 {n:'Gün batımı',ds:'Koyu erik başlık, kehribar vurgu. En "sıcak" ve en farklı seçenek.',
  l:{bg:'#F6F1EC',raised:'#FFFFFF',text:'#2E2528',text2:'#62565A',border:'#E3D7CE',primary:'#6E3552',onPrimary:'#FFFFFF',accent:'#A65E0B',soft:'#EEDDE5',chip:'#F1E2E9',header:'#6E3552',onHeader:'#FBF6F2',onHeaderMuted:'#EAD3DE',tabActive:'#874B69',tints:[['#EEDDE5','#6E3552'],['#F6E6C8','#7E4C08'],['#DCE7F1','#2B6290']]},
- d:{bg:'#18131A',raised:'#241C25',text:'#EDE5E8',text2:'#B6A8AE',border:'#3E3140',primary:'#E2A8C4',onPrimary:'#2A1420',accent:'#F0B35C',soft:'#3A2433',chip:'#3A2433',header:'#24161F',onHeader:'#EDE5E8',onHeaderMuted:'#C1A9B5',tabActive:'#40263A',tints:[['#3A2433','#E2A8C4'],['#3A2E1C','#F0B35C'],['#24323F','#9CC3E6']]}}];
+ d:{bg:'#18131A',raised:'#241C25',text:'#EDE5E8',text2:'#B6A8AE',border:'#3E3140',primary:'#E2A8C4',onPrimary:'#2A1420',accent:'#F0B35C',soft:'#3A2433',chip:'#3A2433',header:'#24161F',onHeader:'#EDE5E8',onHeaderMuted:'#C1A9B5',tabActive:'#40263A',tints:[['#3A2433','#E2A8C4'],['#3A2E1C','#F0B35C'],['#24323F','#9CC3E6']]}},
+{n:'Zeytin',ds:'Zeytin yeşili ve hardal; Ege ve toprak tonları. Orman’dan daha sarımsı ve kuru.',
+ l:{bg:'#F5F3EA',raised:'#FFFFFF',text:'#2B2C22',text2:'#5C5D4E',border:'#DFDBC8',primary:'#4F5B24',onPrimary:'#FFFFFF',accent:'#9A5F0E',soft:'#E6E9D2',chip:'#ECEFD9',header:'#4F5B24',onHeader:'#F8F7EE',onHeaderMuted:'#E0E4CB',tabActive:'#5F6C30',tints:[['#E6E9D2','#4F5B24'],['#F5E5C5','#7B4C09'],['#DCE7F1','#2B6290']]},
+ d:{bg:'#16170F',raised:'#222419',text:'#ECEADF',text2:'#B1B19F',border:'#3A3C2C',primary:'#C4CF8E',onPrimary:'#1C2009',accent:'#E9B866',soft:'#303520',chip:'#303520',header:'#1E2113',onHeader:'#ECEADF',onHeaderMuted:'#B9BEA0',tabActive:'#343A21',tints:[['#303520','#C4CF8E'],['#3A3020','#E9B866'],['#24323F','#9CC3E6']]}},
+{n:'Buzul',ds:'Gri-mavi ve buz tonları, turkuaz vurgu. Sakin, serin ve sade; dağ ve kar hissi.',
+ l:{bg:'#F2F4F6',raised:'#FFFFFF',text:'#1F262D',text2:'#4E5964',border:'#D6DCE2',primary:'#3A5068',onPrimary:'#FFFFFF',accent:'#0F7470',soft:'#DCE4EC',chip:'#E2E9F0',header:'#3A5068',onHeader:'#F5F7F9',onHeaderMuted:'#D5DEE7',tabActive:'#4D6680',tints:[['#DCE4EC','#3A5068'],['#D3ECEA','#0D6763'],['#EDE3F0','#6B4C9A']]},
+ d:{bg:'#12161A',raised:'#1C2228',text:'#E4E8EC',text2:'#A6B0BA',border:'#303943',primary:'#A9C1DA',onPrimary:'#14202C',accent:'#6FD0C8',soft:'#233140',chip:'#233140',header:'#17202A',onHeader:'#E4E8EC',onHeaderMuted:'#A5B4C3',tabActive:'#26384A',tints:[['#233140','#A9C1DA'],['#1C3634','#6FD0C8'],['#322A3B','#C3A9E0']]}},
+{n:'Lavanta',ds:'Yumuşak lavanta moru ve adaçayı yeşili. Isparta lavanta tarlaları; en yumuşak seçenek.',
+ l:{bg:'#F5F3F7',raised:'#FFFFFF',text:'#28242E',text2:'#5B5563',border:'#DFD9E5',primary:'#5B4A85',onPrimary:'#FFFFFF',accent:'#3F6B4E',soft:'#E6E0F0',chip:'#ECE6F4',header:'#5B4A85',onHeader:'#F8F6FB',onHeaderMuted:'#E0D9EC',tabActive:'#6E5C99',tints:[['#E6E0F0','#5B4A85'],['#DCEADF','#2C5C47'],['#F5DDD1','#94492B']]},
+ d:{bg:'#16141B',raised:'#211E28',text:'#EAE6EF',text2:'#AFA8B9',border:'#37323F',primary:'#C7B8EC',onPrimary:'#1F1830',accent:'#9CC7B0',soft:'#2F2840',chip:'#2F2840',header:'#1D1926',onHeader:'#EAE6EF',onHeaderMuted:'#B3AAC4',tabActive:'#342B47',tints:[['#2F2840','#C7B8EC'],['#263A30','#9CC7B0'],['#3B2A22','#E6A487']]}}];
 const lum=h=>{const c=[1,3,5].map(i=>{let v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const check=c=>{const p=[[c.text,c.bg],[c.text2,c.bg],[c.text2,c.raised],[c.onPrimary,c.primary],[c.onHeader,c.header],[c.onHeaderMuted,c.header],[c.primary,c.soft],[c.onHeader,c.tabActive],...c.tints.map(t=>[t[1],t[0]])];const m=Math.min(...p.map(q=>cr(q[0],q[1])));return `En düşük yazı zıtlığı ${m.toFixed(1)}:1 ${m>=4.5?'✓ AA':'✗'}`};

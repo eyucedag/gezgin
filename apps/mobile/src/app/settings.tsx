@@ -3,13 +3,14 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Alert } from 'react-native';
+import { View, Alert, Pressable } from 'react-native';
 import { Button, Checkbox, Chip, InlineMessage, Screen, Text, SectionCard } from '../components/ui';
 import { useMyProfile, useUpdatePrivacy } from '../features/profile/api';
 import { signOut } from '../features/auth/api';
 import { useAuthStore } from '../features/auth/authStore';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
+import { THEME_NAMES, themes } from '@gezgin/design-tokens';
 import { useThemeStore, type ThemePreference } from '../theme/themeStore';
 import { PushSettings } from '../features/push/PushSettings';
 import { useDeleteAccount, useExportMyData } from '../features/account/api';
@@ -26,6 +27,8 @@ export default function Settings() {
   const email = useAuthStore((s) => s.session?.user.email ?? '');
   const preference = useThemeStore((s) => s.preference);
   const setPreference = useThemeStore((s) => s.setPreference);
+  const palette = useThemeStore((s) => s.palette);
+  const setPalette = useThemeStore((s) => s.setPalette);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const profile = useMyProfile();
@@ -53,7 +56,31 @@ export default function Settings() {
           <Chip key={o.value} label={t(o.key)} selected={preference === o.value} onToggle={() => setPreference(o.value)} />
         ))}
       </View>
-
+      <Text variant="label">{t('settings.colorTheme')}</Text>
+      <View style={{ flexDirection: 'row', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+        {THEME_NAMES.map((n) => {
+          const c = themes[n][th.scheme];
+          const on = palette === n;
+          return (
+            <Pressable
+              key={n}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={t(`settings.themes.${n}`)}
+              onPress={() => setPalette(n)}
+              style={{ flex: 1, alignItems: 'center', gap: th.spacing.xxs, padding: th.spacing.xs, borderRadius: th.radius.button, borderWidth: 2, borderColor: on ? th.colors.primary : th.colors.border }}
+            >
+              {/* Swatch: header colour with the accent as a small dot. */}
+              <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.header, alignItems: 'flex-end', justifyContent: 'flex-end' }}>
+                <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: c.accent, borderWidth: 2, borderColor: th.colors.surfaceRaised }} />
+              </View>
+              <Text variant="caption" style={{ fontFamily: on ? th.fontFamily.semibold : th.fontFamily.regular }}>
+                {t(`settings.themes.${n}`)}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
       </SectionCard>
 
       <SectionCard icon={Lock} tint={1} title={t('settings.privacy')}>

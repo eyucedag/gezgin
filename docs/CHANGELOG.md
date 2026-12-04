@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi — renk temaları (proje sahibi kararı)
+- Ayarlar → Görünüm → Renk teması: Orman (varsayılan), Deniz, Gün batımı. Seçim cihazda saklanır; açık/koyu seçimiyle birlikte çalışır.
+- Orman tazelendi: biraz daha canlı yeşil, daha sıcak kiremit vurgu, beyaz kartlar.
+
 ### Düzeltildi — Rotalarım, Sosyal, Mesajlar şeridinin rengi (proje sahibi bildirimi)
 - Bu sayfaların üstündeki şerit yeşilden turkuaza geçişliydi ve başlık / sekme çubuğundan farklı görünüyordu; artık aynı düz yeşil.
 

@@ -75,78 +75,150 @@ export interface SemanticColors {
   tints: readonly { bg: string; fg: string }[];
 }
 
-export const colors: Record<ColorScheme, SemanticColors> = {
-  light: {
-    background: palette.offWhite,
-    surface: '#EEF3EC',
-    surfaceRaised: palette.paper,
-    surfaceMuted: palette.sand,
-    textPrimary: palette.anthracite,
-    textSecondary: palette.slate,
-    textOnPrimary: palette.offWhite,
-    border: palette.borderSubtle,
-    primary: palette.forest,
-    accent: palette.terracotta,
-    selectedChip: palette.sage,
-    success: palette.success,
-    warning: palette.warning,
-    danger: palette.danger,
-    info: palette.info,
-    header: palette.forest,
-    onHeader: palette.offWhite,
-    onHeaderMuted: '#D6E0D9',
-    primarySoft: '#DCE8DB',
-    onDanger: palette.white,
-    onWarning: '#1F1A10',
-    tabActive: '#4A7764',
-    scrim: 'rgba(0,0,0,0.35)',
-    mediaBackdrop: '#000000',
-    mediaControl: 'rgba(0,0,0,0.6)',
-    onMedia: palette.white,
-    tints: [
-      { bg: '#DCE8DB', fg: '#2F5A47' },
-      { bg: '#DCE7F1', fg: '#2F6690' },
-      { bg: '#F3DED3', fg: '#9A4F33' },
-      { bg: '#F4E7C8', fg: '#8A5A12' },
-      { bg: '#E8DDEE', fg: '#6B4C9A' },
-    ],
+/** Compact description of one colour theme in one scheme; the rest of SemanticColors is derived or shared. */
+interface ThemeSpec {
+  background: string;
+  surface: string;
+  surfaceRaised: string;
+  surfaceMuted: string;
+  textPrimary: string;
+  textSecondary: string;
+  border: string;
+  primary: string;
+  textOnPrimary: string;
+  accent: string;
+  primarySoft: string;
+  selectedChip: string;
+  header: string;
+  onHeader: string;
+  onHeaderMuted: string;
+  tabActive: string;
+  /** First tint pair follows the theme; the others are shared so icon colours stay recognisable. */
+  tint: { bg: string; fg: string };
+}
+
+const sharedLight = {
+  success: palette.success,
+  warning: palette.warning,
+  danger: palette.danger,
+  info: palette.info,
+  onDanger: palette.white,
+  onWarning: '#1F1A10',
+  scrim: 'rgba(0,0,0,0.35)',
+  mediaBackdrop: '#000000',
+  mediaControl: 'rgba(0,0,0,0.6)',
+  onMedia: palette.white,
+  tints: [
+    { bg: '#DCE7F1', fg: '#2F6690' },
+    { bg: '#F3DED3', fg: '#9A4F33' },
+    { bg: '#F4E7C8', fg: '#8A5A12' },
+    { bg: '#E8DDEE', fg: '#6B4C9A' },
+  ],
+} as const;
+
+const sharedDark = {
+  success: palette.darkSuccess,
+  warning: '#E3B341',
+  danger: palette.darkDanger,
+  info: '#9CC3E6',
+  onDanger: palette.darkBase,
+  onWarning: '#1F1A10',
+  scrim: 'rgba(0,0,0,0.55)',
+  mediaBackdrop: '#000000',
+  mediaControl: 'rgba(0,0,0,0.6)',
+  onMedia: palette.white,
+  tints: [
+    { bg: '#24323F', fg: '#9CC3E6' },
+    { bg: '#3B2A23', fg: '#E0A184' },
+    { bg: '#3A3222', fg: '#E3B341' },
+    { bg: '#322A3B', fg: '#C3A9E0' },
+  ],
+} as const;
+
+const build = (spec: ThemeSpec, shared: typeof sharedLight | typeof sharedDark): SemanticColors => {
+  const { tint, ...rest } = spec;
+  return { ...shared, ...rest, tints: [tint, ...shared.tints] };
+};
+
+/**
+ * Colour themes the user can pick in Settings (owner decision 2026-12-04; forest is the default).
+ * Values are the approved previews in docs/design/theme-preview.html; tests check WCAG AA for each.
+ */
+export const THEME_NAMES = ['forest', 'sea', 'sunset'] as const;
+export type ThemeName = (typeof THEME_NAMES)[number];
+export const DEFAULT_THEME: ThemeName = 'forest';
+
+export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
+  forest: {
+    light: build(
+      {
+        background: palette.offWhite, surface: '#EDF3EE', surfaceRaised: palette.white, surfaceMuted: palette.sand,
+        textPrimary: '#24302B', textSecondary: '#55625C', border: '#DED8C9',
+        primary: '#2F6650', textOnPrimary: palette.white, accent: '#B4613F', primarySoft: '#DCEADF', selectedChip: '#E3EFE5',
+        header: '#2F6650', onHeader: '#F7F5EE', onHeaderMuted: '#D3E2D8', tabActive: '#3D705A',
+        tint: { bg: '#DCEADF', fg: '#2C5C47' },
+      },
+      sharedLight,
+    ),
+    dark: build(
+      {
+        background: '#141A17', surface: '#1B2420', surfaceRaised: '#1F2824', surfaceMuted: '#27302C',
+        textPrimary: '#E8E5DD', textSecondary: '#A9B3AD', border: '#33403A',
+        primary: '#9CC7B0', textOnPrimary: '#122019', accent: '#E0946F', primarySoft: '#263A30', selectedChip: '#263A30',
+        header: '#18261F', onHeader: '#E8E5DD', onHeaderMuted: '#A2B5AA', tabActive: '#28402F',
+        tint: { bg: '#263A30', fg: '#9CC7B0' },
+      },
+      sharedDark,
+    ),
   },
-  dark: {
-    background: palette.darkBase,
-    surface: '#1F2A25',
-    surfaceRaised: palette.darkRaised,
-    surfaceMuted: palette.darkRaised,
-    textPrimary: palette.darkText,
-    textSecondary: palette.darkTextSecondary,
-    textOnPrimary: palette.darkBase,
-    border: palette.darkBorder,
-    primary: palette.darkPrimary,
-    accent: palette.darkAccent,
-    selectedChip: palette.darkRaised,
-    success: palette.darkSuccess,
-    warning: '#E3B341',
-    danger: palette.darkDanger,
-    info: '#9CC3E6',
-    header: '#1C2A24',
-    onHeader: palette.darkText,
-    onHeaderMuted: '#9FB0A7',
-    primarySoft: '#283A32',
-    onDanger: palette.darkBase,
-    onWarning: '#1F1A10',
-    tabActive: '#25382F',
-    scrim: 'rgba(0,0,0,0.55)',
-    mediaBackdrop: '#000000',
-    mediaControl: 'rgba(0,0,0,0.6)',
-    onMedia: palette.white,
-    tints: [
-      { bg: '#283A32', fg: '#96BCA8' },
-      { bg: '#24323F', fg: '#9CC3E6' },
-      { bg: '#3B2A23', fg: '#E0A184' },
-      { bg: '#3A3222', fg: '#E3B341' },
-      { bg: '#322A3B', fg: '#C3A9E0' },
-    ],
+  sea: {
+    light: build(
+      {
+        background: '#F1F4F4', surface: '#E8F0F2', surfaceRaised: palette.white, surfaceMuted: '#DCE6E8',
+        textPrimary: '#1F2C33', textSecondary: '#4F616A', border: '#D4DEE0',
+        primary: '#1D5A70', textOnPrimary: palette.white, accent: '#C2553A', primarySoft: '#D7E8EE', selectedChip: '#DDEDF2',
+        header: '#1D5A70', onHeader: '#F4F8F9', onHeaderMuted: '#CFE1E8', tabActive: '#34748B',
+        tint: { bg: '#D7E8EE', fg: '#1D5A70' },
+      },
+      sharedLight,
+    ),
+    dark: build(
+      {
+        background: '#11181B', surface: '#172126', surfaceRaised: '#1B252A', surfaceMuted: '#243138',
+        textPrimary: '#E3E9EB', textSecondary: '#A3B2B8', border: '#2E3D44',
+        primary: '#8CC5DA', textOnPrimary: '#0F1E25', accent: '#EE9378', primarySoft: '#1F3640', selectedChip: '#1F3640',
+        header: '#14232A', onHeader: '#E3E9EB', onHeaderMuted: '#9FB5BE', tabActive: '#21404C',
+        tint: { bg: '#1F3640', fg: '#8CC5DA' },
+      },
+      sharedDark,
+    ),
+  },
+  sunset: {
+    light: build(
+      {
+        background: '#F6F1EC', surface: '#F3EAEC', surfaceRaised: palette.white, surfaceMuted: '#EADFD8',
+        textPrimary: '#2E2528', textSecondary: '#62565A', border: '#E3D7CE',
+        primary: '#6E3552', textOnPrimary: palette.white, accent: '#A65E0B', primarySoft: '#EEDDE5', selectedChip: '#F1E2E9',
+        header: '#6E3552', onHeader: '#FBF6F2', onHeaderMuted: '#EAD3DE', tabActive: '#874B69',
+        tint: { bg: '#EEDDE5', fg: '#6E3552' },
+      },
+      sharedLight,
+    ),
+    dark: build(
+      {
+        background: '#18131A', surface: '#201921', surfaceRaised: '#241C25', surfaceMuted: '#2E2430',
+        textPrimary: '#EDE5E8', textSecondary: '#B6A8AE', border: '#3E3140',
+        primary: '#E2A8C4', textOnPrimary: '#2A1420', accent: '#F0B35C', primarySoft: '#3A2433', selectedChip: '#3A2433',
+        header: '#24161F', onHeader: '#EDE5E8', onHeaderMuted: '#C1A9B5', tabActive: '#40263A',
+        tint: { bg: '#3A2433', fg: '#E2A8C4' },
+      },
+      sharedDark,
+    ),
   },
 };
+
+/** The default theme's colours (web admin and older imports). */
+export const colors: Record<ColorScheme, SemanticColors> = themes[DEFAULT_THEME];
 
 /**
  * Map category color families (separate token family from UI colors).

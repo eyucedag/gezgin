@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colors, contrastRatio, palette } from './index';
+import { THEME_NAMES, contrastRatio, palette, themes } from './index';
 
 const AA_TEXT = 4.5;
 const AA_LARGE = 3;
@@ -10,28 +10,31 @@ describe('contrast', () => {
     expect(contrastRatio('#FFFFFF', '#FFFFFF')).toBeCloseTo(1, 5);
   });
 
-  for (const scheme of ['light', 'dark'] as const) {
-    const c = colors[scheme];
-    it(`${scheme}: body text meets AA on background and surface`, () => {
+  for (const name of THEME_NAMES) for (const scheme of ['light', 'dark'] as const) {
+    const c = themes[name][scheme];
+    it(`${name} ${scheme}: body text meets AA on background and surface`, () => {
       expect(contrastRatio(c.textPrimary, c.background)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.textPrimary, c.surface)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.textSecondary, c.background)).toBeGreaterThanOrEqual(AA_TEXT);
     });
-    it(`${scheme}: primary button text meets AA`, () => {
+    it(`${name} ${scheme}: primary button text meets AA`, () => {
       expect(contrastRatio(c.textOnPrimary, c.primary)).toBeGreaterThanOrEqual(AA_TEXT);
     });
-    it(`${scheme}: danger and accent usable for large text / icons`, () => {
+    it(`${name} ${scheme}: danger and accent usable for large text / icons`, () => {
       expect(contrastRatio(c.danger, c.background)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.accent, c.background)).toBeGreaterThanOrEqual(AA_LARGE);
     });
-    it(`${scheme}: header band, soft buttons and tinted icon circles are readable`, () => {
+    it(`${name} ${scheme}: header band, soft buttons and tinted icon circles are readable`, () => {
       expect(contrastRatio(c.onHeader, c.header)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.onHeaderMuted, c.header)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.primary, c.primarySoft)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.textSecondary, c.surface)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.textSecondary, c.surfaceRaised)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.primary, c.background)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(c.primary, c.selectedChip)).toBeGreaterThanOrEqual(AA_TEXT);
       for (const tint of c.tints) expect(contrastRatio(tint.fg, tint.bg)).toBeGreaterThanOrEqual(AA_TEXT);
     });
-    it(`${scheme}: text on danger / warning / primary fills and on the selected tab meets AA`, () => {
+    it(`${name} ${scheme}: text on danger / warning / primary fills and on the selected tab meets AA`, () => {
       expect(contrastRatio(c.onDanger, c.danger)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.onWarning, c.warning)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.textOnPrimary, c.primary)).toBeGreaterThanOrEqual(AA_TEXT);
