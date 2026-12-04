@@ -1643,7 +1643,12 @@
   "amenities": {
     "title": "İmkanlar",
     "pick": "İmkanlar (olanları seç)",
-    "filterTitle": "İmkana göre süz"
+    "filterTitle": "İmkana göre süz",
+    "filterOpen": "İmkan filtresi",
+    "filterOpenWithCount": "İmkan filtresi, {{count}} seçili",
+    "filterHint": "Yalnızca seçtiğin imkanların hepsi olan konaklama yerleri gösterilir.",
+    "filterClear": "Temizle",
+    "filterDone": "Tamam"
   },
   "account": {
     "dataTitle": "Verilerin ve hesabın",

@@ -12,6 +12,7 @@ interface FilterState {
   toggleAmenity: (key: string) => void;
   toggleCategory: (slug: string) => void;
   toggleSubcategory: (slug: string) => void;
+  clearAmenities: () => void;
   clear: () => void;
 }
 
@@ -32,6 +33,7 @@ export const usePlaceFilters = create<FilterState>()((set) => ({
     set((s) => ({
       subcategories: s.subcategories.includes(slug) ? s.subcategories.filter((x) => x !== slug) : [...s.subcategories, slug],
     })),
+  clearAmenities: () => set({ amenities: [] }),
   clear: () => set({ categories: [], subcategories: [], amenities: [] }),
 }));
 

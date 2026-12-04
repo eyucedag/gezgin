@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti — imkan filtresi tek düğme, simgeler kaldırıldı (proje sahibi isteği)
+- Haritadaki filtre şeridinde imkan simgeleri (Konaklama seçilince alt alta çıkıyordu, kategorilerle karışıyordu) kaldırıldı; yerine tek bir filtre düğmesi (seçili sayısını gösterir). Dokununca alttan yazılı seçenekler açılır: seç, Temizle, Tamam.
+- Yer kartında imkanlar simgesiz, yazılı etiketler olarak ayrı kartta.
+
 ### Değişti — yer kartında İmkanlar ayrı kart (proje sahibi isteği)
 - İmkanlar (elektrik, su, tuvalet…) artık başlıklı ayrı bir kartta, simgeli kutucuklar halinde; düğme ve bilgi satırlarıyla karışmıyor. Pratik bilgilerin (açık/kapanmış düğmeleri) üstüne taşındı.
 

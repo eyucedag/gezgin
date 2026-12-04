@@ -1,14 +1,14 @@
 import { AMENITY_KEYS, activeCategories, subcategoriesOf } from '@gezgin/shared';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, SlidersHorizontal, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, View } from 'react-native';
-import { Chip, cardShadow, floatShadow } from '../../components/ui';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Button, Chip, CountBadge, Text, cardShadow, floatShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { categoryColor } from '../map/markers';
 import { CatalogIcon } from './CatalogIcon';
 import { useIsGuest } from '../auth/authStore';
-import { AMENITY_ICON } from './amenities';
 import { AMENITY_CATEGORY, usePlaceFilters } from './filterStore';
 
 const RAIL_BUTTON = 48;
@@ -18,6 +18,7 @@ export function CategoryRail({ top }: { top: number }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const [open, setOpen] = useState(true);
+  const [picking, setPicking] = useState(false);
   const { categories, subcategories, amenities, toggleAmenity, toggleCategory, clear } = usePlaceFilters();
   const guest = useIsGuest();
   const hasFilter = categories.length > 0 || subcategories.length > 0 || amenities.length > 0;
@@ -85,33 +86,26 @@ export function CategoryRail({ top }: { top: number }) {
               </Pressable>
             );
           })}
-          {showAmenities
-            ? AMENITY_KEYS.map((k) => {
-                const Icon = AMENITY_ICON[k];
-                const on = amenities.includes(k);
-                return (
-                  <Pressable
-                    key={k}
-                    accessibilityRole="switch"
-                    accessibilityLabel={`${tr('amenities.filterTitle')}: ${tr(`attributes.${k}.label`)}`}
-                    accessibilityState={{ checked: on }}
-                    onPress={() => toggleAmenity(k)}
-                    style={({ pressed }) => ({
-                      width: RAIL_BUTTON,
-                      height: 40,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      backgroundColor: on ? t.colors.primary : 'transparent',
-                      borderTopWidth: 1,
-                      borderTopColor: t.colors.border,
-                      opacity: pressed ? 0.8 : 1,
-                    })}
-                  >
-                    <Icon size={20} color={on ? t.colors.textOnPrimary : t.colors.textSecondary} />
-                  </Pressable>
-                );
-              })
-            : null}
+          {showAmenities ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={amenities.length > 0 ? tr('amenities.filterOpenWithCount', { count: amenities.length }) : tr('amenities.filterOpen')}
+              onPress={() => setPicking(true)}
+              style={({ pressed }) => ({
+                width: RAIL_BUTTON,
+                height: 40,
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: amenities.length > 0 ? t.colors.primary : 'transparent',
+                borderTopWidth: 1,
+                borderTopColor: t.colors.border,
+                opacity: pressed ? 0.8 : 1,
+              })}
+            >
+              <SlidersHorizontal size={20} color={amenities.length > 0 ? t.colors.textOnPrimary : t.colors.textSecondary} />
+              <CountBadge count={amenities.length} style={{ position: 'absolute', top: 2, right: 2 }} />
+            </Pressable>
+          ) : null}
           {hasFilter ? (
             <Pressable
               accessibilityRole="button"
@@ -124,7 +118,50 @@ export function CategoryRail({ top }: { top: number }) {
           ) : null}
         </View>
       ) : null}
+      <AmenityPicker visible={picking && showAmenities} onClose={() => setPicking(false)} />
     </View>
+  );
+}
+
+/** Bottom sheet with the facilities as text choices (accommodation only). */
+function AmenityPicker({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const { amenities, toggleAmenity, clearAmenities } = usePlaceFilters();
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable accessibilityLabel={tr('common.close')} style={{ flex: 1, backgroundColor: t.colors.scrim }} onPress={onClose} />
+      <View
+        accessibilityViewIsModal
+        style={{
+          backgroundColor: t.colors.surface,
+          borderTopLeftRadius: t.radius.sheet,
+          borderTopRightRadius: t.radius.sheet,
+          padding: t.spacing.lg,
+          paddingBottom: t.spacing.lg + insets.bottom,
+          gap: t.spacing.md,
+        }}
+      >
+        <Text variant="title" accessibilityRole="header">
+          {tr('amenities.filterTitle')}
+        </Text>
+        <Text tone="secondary">{tr('amenities.filterHint')}</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
+          {AMENITY_KEYS.map((k) => (
+            <Chip key={k} label={tr(`attributes.${k}.label`)} selected={amenities.includes(k)} onToggle={() => toggleAmenity(k)} />
+          ))}
+        </View>
+        <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
+          <View style={{ flex: 1 }}>
+            <Button label={tr('amenities.filterClear')} variant="ghost" disabled={amenities.length === 0} onPress={clearAmenities} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Button label={tr('amenities.filterDone')} onPress={onClose} />
+          </View>
+        </View>
+      </View>
+    </Modal>
   );
 }
 
