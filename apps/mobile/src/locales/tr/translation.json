@@ -1301,7 +1301,9 @@
     "reply": "Yanıtla",
     "replyingTo": "{{name}} kişisine yanıt",
     "replyLabel": "Yanıtın",
-    "composeHint": "Birini anmak için @kullanıcıadı, konu eklemek için #etiket yaz."
+    "composeHint": "Birini anmak için @kullanıcıadı, konu eklemek için #etiket yaz.",
+    "playVideo": "Videoyu oynat",
+    "videoTag": "Video"
   },
   "infoStrip": {
     "weatherA11y": "Hava durumu {{temp}} {{warn}}. Ayrıntılar",

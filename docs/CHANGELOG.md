@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Düzeltildi — paylaşımdaki video fotoğraf gibi görünüyordu (proje sahibi bildirimi)
+- Oynatılmamış videonun üstünde ortada oynat düğmesi ve sol üstte "Video" etiketi var; dokununca oynar ve oynatıcı denetimleri o zaman görünür.
+
 ### Değişti — imkan filtresi tek düğme, simgeler kaldırıldı (proje sahibi isteği)
 - Haritadaki filtre şeridinde imkan simgeleri (Konaklama seçilince alt alta çıkıyordu, kategorilerle karışıyordu) kaldırıldı; yerine tek bir filtre düğmesi (seçili sayısını gösterir). Dokununca alttan yazılı seçenekler açılır: seç, Temizle, Tamam.
 - Yer kartında imkanlar simgesiz, yazılı etiketler olarak ayrı kartta.

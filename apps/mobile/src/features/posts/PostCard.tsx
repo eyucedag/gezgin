@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Heart, MessageCircle, MoreHorizontal } from 'lucide-react-native';
+import { Heart, MessageCircle, MoreHorizontal, Play, Video } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActionSheetIOS, Alert, Platform, Pressable, View } from 'react-native';
@@ -62,11 +62,48 @@ export function PostVideo({ path, width, height }: { path: string; width: number
   const player = useVideoPlayer(url.data ?? null, (p) => {
     p.loop = false;
   });
+  const [started, setStarted] = useState(false);
   const ratio = Math.max(0.56, Math.min(1.78, width / height));
   if (url.isError) return <InlineMessage tone="danger" text={tr(errorKey(url.error))} />;
   return (
     <View style={{ width: '100%', aspectRatio: ratio, borderRadius: t.radius.button, overflow: 'hidden', backgroundColor: t.colors.mediaBackdrop }} accessibilityLabel={tr('posts.video')}>
-      {url.data ? <VideoView player={player} style={{ flex: 1 }} nativeControls contentFit="contain" /> : null}
+      {url.data ? <VideoView player={player} style={{ flex: 1 }} nativeControls={started} contentFit="contain" /> : null}
+      {/* Until it plays, a still frame looks like a photo: show a play button and a "Video" tag. */}
+      {started ? null : (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tr('posts.playVideo')}
+          disabled={!url.data}
+          onPress={() => {
+            setStarted(true);
+            player.play();
+          }}
+          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: t.colors.mediaControl, alignItems: 'center', justifyContent: 'center' }}>
+            <Play size={30} color={t.colors.onMedia} fill={t.colors.onMedia} style={{ marginLeft: 4 }} />
+          </View>
+          <View
+            style={{
+              position: 'absolute',
+              top: t.spacing.xs,
+              left: t.spacing.xs,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 4,
+              paddingHorizontal: t.spacing.xs,
+              paddingVertical: 2,
+              borderRadius: t.radius.chip,
+              backgroundColor: t.colors.mediaControl,
+            }}
+          >
+            <Video size={14} color={t.colors.onMedia} />
+            <Text variant="caption" style={{ color: t.colors.onMedia }}>
+              {tr('posts.videoTag')}
+            </Text>
+          </View>
+        </Pressable>
+      )}
     </View>
   );
 }
