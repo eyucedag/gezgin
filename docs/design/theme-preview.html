@@ -1,0 +1,57 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tema Önerileri</title>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#ECEAE4;color:#222;padding:16px}
+h1{font-size:22px;margin:0 0 4px}p.lead{margin:0 0 16px;color:#555;max-width:900px}
+.themes{display:flex;flex-wrap:wrap;gap:28px}
+.theme h2{font-size:17px;margin:0 0 2px}.theme .d{font-size:13px;color:#555;margin:0 0 8px;max-width:560px}
+.pair{display:flex;gap:14px;flex-wrap:wrap}
+.phone{width:260px;border-radius:28px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.18);background:var(--bg);color:var(--text);font-size:13px;position:relative}
+.hdr{background:var(--header);color:var(--onHeader);padding:30px 14px 0;position:relative;overflow:hidden}
+.hdr .bar{display:flex;justify-content:space-between;font-weight:600;font-size:16px;padding-bottom:6px}
+.hdr svg{position:absolute;left:0;bottom:0;width:100%;height:16px;opacity:.10}
+.hero{background:var(--header);color:var(--onHeader);padding:4px 14px 14px}
+.hero b{font-size:19px;display:block}.hero span{color:var(--onHeaderMuted);font-size:12px}
+.body{padding:12px;display:grid;gap:10px}
+.card{background:var(--raised);border-radius:16px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;gap:10px;align-items:center}
+.card .ic{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;font-size:16px}
+.card small{color:var(--text2);display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--border);border-radius:99px;padding:4px 10px;font-size:12px}
+.chip.on{background:var(--chip);border-color:var(--primary);color:var(--primary);font-weight:600}
+.btn{background:var(--primary);color:var(--onPrimary);border-radius:12px;padding:10px;text-align:center;font-weight:600}
+.btn2{background:var(--soft);color:var(--primary);border-radius:12px;padding:10px;text-align:center;font-weight:600}
+.accent{color:var(--accent);font-weight:600}
+.tabs{display:flex;justify-content:space-around;background:var(--header);color:var(--onHeaderMuted);padding:8px 4px 16px;font-size:11px}
+.tabs .on{background:var(--tabActive);color:var(--onHeader);border-radius:10px;padding:3px 8px}
+.aa{font-size:11px;color:#555;margin-top:6px}
+</style></head><body>
+<h1>Tema önerileri</h1>
+<p class="lead">Her temanın açık ve koyu hali var. Ortak "zenginleştirme" hepsinde aynı: başlıkta silik dağ/eşyükselti çizgisi, renkli simge daireleri, beyaz kartlar ve hafif gölge, seçili çipte tema rengi. Kullanıcı Ayarlar'dan temayı seçer; varsayılan sen hangisini seçersen o olur. Her kutunun altında okunabilirlik (WCAG AA) denetimi var.</p>
+<div class="themes" id="t"></div>
+<script>
+const T=[
+{n:'Orman (mevcut, tazelenmiş)',ds:'Bugünkü yeşil biraz daha canlı, kiremit vurgu daha sıcak. Görünüm tanıdık kalır.',
+ l:{bg:'#F4F2EB',raised:'#FFFFFF',text:'#24302B',text2:'#55625C',border:'#DED8C9',primary:'#2F6650',onPrimary:'#FFFFFF',accent:'#B4613F',soft:'#DCEADF',chip:'#E3EFE5',header:'#2F6650',onHeader:'#F7F5EE',onHeaderMuted:'#D3E2D8',tabActive:'#3D705A',tints:[['#DCEADF','#2C5C47'],['#DCE7F1','#2B6290'],['#F5DDD1','#94492B']]},
+ d:{bg:'#141A17',raised:'#1F2824',text:'#E8E5DD',text2:'#A9B3AD',border:'#33403A',primary:'#9CC7B0',onPrimary:'#122019',accent:'#E0946F',soft:'#263A30',chip:'#263A30',header:'#18261F',onHeader:'#E8E5DD',onHeaderMuted:'#A2B5AA',tabActive:'#28402F',tints:[['#263A30','#9CC7B0'],['#22303D','#9CC3E6'],['#3B2A22','#E6A487']]}},
+{n:'Deniz',ds:'Derin petrol mavisi, mercan vurgu. Kıyı ve yelken hissi; harita kategorileriyle karışmaz.',
+ l:{bg:'#F1F4F4',raised:'#FFFFFF',text:'#1F2C33',text2:'#4F616A',border:'#D4DEE0',primary:'#1D5A70',onPrimary:'#FFFFFF',accent:'#C2553A',soft:'#D7E8EE',chip:'#DDEDF2',header:'#1D5A70',onHeader:'#F4F8F9',onHeaderMuted:'#CFE1E8',tabActive:'#34748B',tints:[['#D7E8EE','#1D5A70'],['#DDEBDD','#2E6B3E'],['#F6DCD3','#9A3F27']]},
+ d:{bg:'#11181B',raised:'#1B252A',text:'#E3E9EB',text2:'#A3B2B8',border:'#2E3D44',primary:'#8CC5DA',onPrimary:'#0F1E25',accent:'#EE9378',soft:'#1F3640',chip:'#1F3640',header:'#14232A',onHeader:'#E3E9EB',onHeaderMuted:'#9FB5BE',tabActive:'#21404C',tints:[['#1F3640','#8CC5DA'],['#22352A','#93CFA0'],['#3D2621','#EE9C85']]}},
+{n:'Gün batımı',ds:'Koyu erik başlık, kehribar vurgu. En "sıcak" ve en farklı seçenek.',
+ l:{bg:'#F6F1EC',raised:'#FFFFFF',text:'#2E2528',text2:'#62565A',border:'#E3D7CE',primary:'#6E3552',onPrimary:'#FFFFFF',accent:'#A65E0B',soft:'#EEDDE5',chip:'#F1E2E9',header:'#6E3552',onHeader:'#FBF6F2',onHeaderMuted:'#EAD3DE',tabActive:'#874B69',tints:[['#EEDDE5','#6E3552'],['#F6E6C8','#7E4C08'],['#DCE7F1','#2B6290']]},
+ d:{bg:'#18131A',raised:'#241C25',text:'#EDE5E8',text2:'#B6A8AE',border:'#3E3140',primary:'#E2A8C4',onPrimary:'#2A1420',accent:'#F0B35C',soft:'#3A2433',chip:'#3A2433',header:'#24161F',onHeader:'#EDE5E8',onHeaderMuted:'#C1A9B5',tabActive:'#40263A',tints:[['#3A2433','#E2A8C4'],['#3A2E1C','#F0B35C'],['#24323F','#9CC3E6']]}}];
+const lum=h=>{const c=[1,3,5].map(i=>{let v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const check=c=>{const p=[[c.text,c.bg],[c.text2,c.bg],[c.text2,c.raised],[c.onPrimary,c.primary],[c.onHeader,c.header],[c.onHeaderMuted,c.header],[c.primary,c.soft],[c.onHeader,c.tabActive],...c.tints.map(t=>[t[1],t[0]])];const m=Math.min(...p.map(q=>cr(q[0],q[1])));return `En düşük yazı zıtlığı ${m.toFixed(1)}:1 ${m>=4.5?'✓ AA':'✗'}`};
+const phone=(c,dark)=>{const v=Object.entries(c).filter(([k])=>k!=='tints').map(([k,x])=>`--${k}:${x}`).join(';');
+const ic=(t,s)=>`<div class="ic" style="background:${t[0]};color:${t[1]}">${s}</div>`;
+return `<div><div class="phone" style="${v}"><div class="hdr"><div class="bar"><span>Rotalarım</span><span>🔔 ⚙</span></div><svg viewBox="0 0 360 18" preserveAspectRatio="none"><path d="M0 18 L40 8 L70 14 L120 2 L170 12 L210 6 L260 14 L310 4 L360 12 L360 18 Z" fill="currentColor"/></svg></div>
+<div class="hero"><b>Rotalarım</b><span>3 rota · 1 yolculuk sürüyor</span></div>
+<div class="body"><div class="chips"><span class="chip on">Planlanan</span><span class="chip">Tamamlanan</span><span class="chip">Paylaşılan</span></div>
+<div class="card">${ic(c.tints[0],'⛰')}<div><b>Likya Yolu</b><small>Doğa yürüyüşü · 6 durak</small></div></div>
+<div class="card">${ic(c.tints[1],'🚐')}<div><b>Karadeniz turu</b><small>Karavan · 12 durak</small></div></div>
+<div class="card">${ic(c.tints[2],'⛺')}<div><b>Kaçkar kampı</b><small><span class="accent">Yarın başlıyor</span></small></div></div>
+<div class="btn">Yeni rota</div><div class="btn2">Rota içe aktar</div></div>
+<div class="tabs"><span>Harita</span><span class="on">Rotalar</span><span>Keşfet</span><span>Mesajlar</span><span>Profil</span></div></div>
+<div class="aa">${dark?'Koyu':'Açık'} · ${check(c)}</div></div>`};
+document.getElementById('t').innerHTML=T.map(t=>`<div class="theme"><h2>${t.n}</h2><p class="d">${t.ds}</p><div class="pair">${phone(t.l,0)}${phone(t.d,1)}</div></div>`).join('');
+</script></body></html>
