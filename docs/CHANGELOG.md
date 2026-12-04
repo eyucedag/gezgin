@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Düzeltildi — Rotalarım, Sosyal, Mesajlar şeridinin rengi (proje sahibi bildirimi)
+- Bu sayfaların üstündeki şerit yeşilden turkuaza geçişliydi ve başlık / sekme çubuğundan farklı görünüyordu; artık aynı düz yeşil.
+
 ### Düzeltildi — paylaşımdaki video fotoğraf gibi görünüyordu (proje sahibi bildirimi)
 - Oynatılmamış videonun üstünde ortada oynat düğmesi ve sol üstte "Video" etiketi var; dokununca oynar ve oynatıcı denetimleri o zaman görünür.
 
