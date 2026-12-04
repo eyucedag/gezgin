@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti — tutarlılık turu (proje sahibi isteği)
+- Kartlar her ekranda aynı zemin rengini kullanıyor (önceden bir kısmı açık yeşil, bir kısmı beyazdı); açık temada beyaz, koyu temada tek kart tonu.
+- Kodda temaya bağlı olmayan renk taraması yapıldı: kalanlar yalnızca kategori rengi üstündeki beyaz simgeler ve SOS ışığı (bilerek sabit).
+
 ### Eklendi — üç tema daha ve temaya göre başlık silüeti (proje sahibi isteği)
 - Renk temalarına Zeytin, Buzul, Lavanta eklendi (toplam altı; hepsi açık/koyu, okunabilirlik testli).
 - Üst banttaki dağ çizgisi temaya göre değişiyor: çam ormanı, dalga, gün batımı, zeytin ağaçları, buzul tepeleri, lavanta tarlası.

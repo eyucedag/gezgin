@@ -27,6 +27,7 @@ Modern, minimalist, organik, premium, harita odaklı. Haritada arayüz "geri çe
 - Değerler `packages/design-tokens/src/index.ts` → `themes`; önizleme `docs/design/theme-preview.html`. Her tema ve her mod için WCAG AA testi var (`index.test.ts`).
 - Ortak: kartlar beyaz (`surfaceRaised`), başlık ve sekme çubuğu düz tema rengi, ilk simge dairesi tema rengini izler; diğer simge renkleri ve durum renkleri (başarı, uyarı, tehlike, bilgi) tüm temalarda aynıdır.
 - Harita kategori renkleri temadan bağımsızdır, değişmez.
+- Kart zemini tektir: `surface` = `surfaceRaised` (tutarlılık turu, 2026-12-04).
 - Zeytin, Buzul, Lavanta da onaylandı (2026-12-04); toplam altı tema.
 - Başlık bandının altındaki silik manzara temaya göre değişir: Orman çam ağaçları, Deniz dalga, Gün batımı tepe ve güneş, Zeytin tepeler ve ağaçlar, Buzul sivri dağlar, Lavanta tarla sıraları (`components/ui/HeaderSilhouette.tsx`).
 

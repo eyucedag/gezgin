@@ -137,7 +137,8 @@ const sharedDark = {
 
 const build = (spec: ThemeSpec, shared: typeof sharedLight | typeof sharedDark): SemanticColors => {
   const { tint, ...rest } = spec;
-  return { ...shared, ...rest, tints: [tint, ...shared.tints] };
+  // Cards look the same everywhere (owner consistency pass 2026-12-04): `surface` and `surfaceRaised` are one colour.
+  return { ...shared, ...rest, surface: rest.surfaceRaised, tints: [tint, ...shared.tints] };
 };
 
 /**
