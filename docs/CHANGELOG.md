@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi — Güneş ve Ay
+- Gün doğumu/batımı, gün uzunluğu, akşam altın saati, ay evresi, aydınlık yüzdesi ve sonraki dolunay; bağımlılıksız hesaplama (`features/astro`).
+- Yerleşim: hava durumu ekranında kart, harita bilgi şeridinde sıradaki güneş olayı (dokununca hava durumu), rota ayrıntısında ilk günün gün doğumu/batımı satırı.
+
 ### Düzeltildi — listeden açılan yer filtre kapalıyken haritada görünmüyordu (proje sahibi bildirimi)
 - Ziyaret ettiklerim, Kaydettiklerim, arama, Yer önerilerim, bildirimler, sohbetteki yer mesajı ve yönetim ekranlarından "haritada göster" ile açılan yer, kategori filtresi kapalı olsa da işaretiyle gösteriliyor (kart açık kaldığı sürece). Hepsi aynı yoldan geçtiği için tek düzeltme.
 

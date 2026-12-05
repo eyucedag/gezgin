@@ -1,7 +1,7 @@
 import { useIsGuest } from '../auth/authStore';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
-import { Mountain, Navigation2, TriangleAlert } from 'lucide-react-native';
+import { Mountain, Navigation2, Sunrise, Sunset, TriangleAlert } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -10,6 +10,7 @@ import { useTheme } from '../../theme';
 import { useMapCenter } from '../map/focusStore';
 import { cardinalKey, currentEntry, forecastWarnings, useWeather } from './weather';
 import { WeatherIcon } from './WeatherIcon';
+import { nextSunEvent } from '../astro/SunMoon';
 import { useNumberFormat } from './WeatherSummary';
 
 export const INFO_STRIP_HEIGHT = 52;
@@ -65,7 +66,7 @@ function Segment({ label, onPress, children }: { label: string; onPress: () => v
 /** Weather · altitude · heading under the map; each part opens its detail screen. */
 export function MapInfoStrip({ active }: { active: boolean }) {
   const t = useTheme();
-  const { t: tr } = useTranslation();
+  const { t: tr, i18n } = useTranslation();
   const n0 = useNumberFormat(0);
   const { granted, pos, heading } = useLiveSensors(active);
   const center = useMapCenter((s) => s.center);
@@ -82,6 +83,10 @@ export function MapInfoStrip({ active }: { active: boolean }) {
   const alt = pos?.alt != null ? tr('tools.meters', { value: n0.format(pos.alt) }) : '—';
   const dir = heading !== null ? `${tr(`tools.cardinal.${cardinalKey(heading)}`)} ${n0.format(heading)}°` : '—';
   const color = t.colors.textPrimary;
+  // Next sunrise / sunset for the same point (computed on the phone, also for guests).
+  const sun = point ? nextSunEvent(now, point.lat, point.lng) : null;
+  const sunTime = sun ? new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { hour: '2-digit', minute: '2-digit' }).format(sun.at) : '—';
+  const SunIcon = sun?.kind === 'sunrise' ? Sunrise : Sunset;
 
   return (
     <View
@@ -117,6 +122,14 @@ export function MapInfoStrip({ active }: { active: boolean }) {
           <Navigation2 size={18} color={t.colors.danger} />
         </View>
         <Text variant="bodyStrong">{granted ? dir : tr('infoStrip.noLocation')}</Text>
+      </Segment>
+      <View style={{ width: 1, marginVertical: t.spacing.xs, backgroundColor: t.colors.border }} />
+      <Segment
+        label={tr('sunMoon.stripA11y', { event: tr(sun?.kind === 'sunrise' ? 'sunMoon.sunrise' : 'sunMoon.sunset'), time: sunTime })}
+        onPress={() => router.push({ pathname: '/weather', params: { source: pos ? 'me' : 'map' } })}
+      >
+        <SunIcon size={18} color={t.colors.warning} />
+        <Text variant="bodyStrong">{sunTime}</Text>
       </Segment>
     </View>
   );

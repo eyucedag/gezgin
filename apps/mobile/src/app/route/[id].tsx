@@ -1,4 +1,5 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
+import { SunLine } from '../../features/astro/SunMoon';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
@@ -100,6 +101,7 @@ export default function RouteDetail() {
           .filter(Boolean)
           .join(' · ')}
       </Text>
+      {r.starts_on && stops[0] ? <SunLine date={new Date(`${r.starts_on}T12:00:00`)} lat={stops[0].lat} lng={stops[0].lng} /> : null}
       {r.notes ? <Text>{r.notes}</Text> : null}
       <View style={{ gap: t.spacing.xs }}>
         <Text variant="heading">{tr('routes.stops')}</Text>

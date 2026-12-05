@@ -1739,5 +1739,28 @@
     "loadMore": "Daha fazla",
     "searchHint": "Etiketli paylaşımları bulmak için # ile başla.",
     "emptyBody": "Görebildiğin paylaşımlarda bu etiket henüz kullanılmamış."
+  },
+  "sunMoon": {
+    "title": "Güneş ve Ay",
+    "sunrise": "Gün doğumu",
+    "sunset": "Gün batımı",
+    "dayLength": "Gün uzunluğu",
+    "duration": "{{h}} sa {{m}} dk",
+    "goldenHour": "Akşam altın saati",
+    "lit": "Aydınlık kısım: {{value}}",
+    "nextFull": "Sonraki dolunay",
+    "note": "Konuma göre telefonda hesaplanır; dağ ve bina gölgesi hesaba katılmaz.",
+    "routeLine": "İlk gün: gün doğumu {{rise}} · gün batımı {{set}}",
+    "stripA11y": "{{event}} {{time}}, Güneş ve Ay bilgisini aç",
+    "phases": {
+      "new": "Yeni ay",
+      "waxingCrescent": "Büyüyen hilal",
+      "firstQuarter": "İlk dördün",
+      "waxingGibbous": "Büyüyen şişkin ay",
+      "full": "Dolunay",
+      "waningGibbous": "Küçülen şişkin ay",
+      "lastQuarter": "Son dördün",
+      "waningCrescent": "Küçülen hilal"
+    }
   }
 }
