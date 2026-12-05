@@ -6,7 +6,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ### Değişti — Gün batımı turuncu, yeni lavanta silüeti (proje sahibi geri bildirimi)
 - Gün batımı teması erikten turuncuya (kiremit turuncusu başlık, erik vurgu; açık ve koyu, AA testli).
-- Lavanta silüeti: yelpaze gibi açılan saplar ve tırtıklı çiçek başaklarıyla gerçek lavanta öbekleri; önde büyük, arkada küçük, düzensiz aralıklı.
+- Lavanta silüeti: aşağıdan yukarı dik uzanan, boyları farklı lavanta sapları ve uçlarında tırtıklı çiçek başakları; önde büyük, arkada küçük iki sıra.
 
 ### Değişti — başlık silüetleri yeniden çizildi, tüm başlıklarda (proje sahibi geri bildirimi)
 - Silüetler daha yüksek ve iki katmanlı: Orman uzak dağ + çam ağaçları, Deniz iki dalga + yelkenli, Gün batımı tepeler + güneş, Zeytin tepeler + zeytin ağaçları, Buzul uzak/yakın zirveler + kar, Lavanta tepeler + lavanta sıraları.
