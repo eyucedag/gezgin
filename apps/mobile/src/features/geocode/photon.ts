@@ -60,6 +60,12 @@ export function parsePhoton(json: unknown): GeoHit[] {
   return out;
 }
 
+export class GeoSearchError extends Error {
+  constructor(public status: number) {
+    super(`photon ${status}`);
+  }
+}
+
 export function useGeoSearch(query: string) {
   return useQuery({
     queryKey: ['geocode', query],
@@ -67,8 +73,9 @@ export function useGeoSearch(query: string) {
     staleTime: 10 * 60_000,
     queryFn: async ({ signal }) => {
       const url = `${PHOTON_URL}?q=${encodeURIComponent(query)}&limit=10&bbox=${TURKEY_BBOX}`;
-      const res = await fetch(url, { signal, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(`photon ${res.status}`);
+      // Photon rejects anonymous/default client user agents (Android's "okhttp/…"): identify the app.
+      const res = await fetch(url, { signal, headers: { Accept: 'application/json', 'User-Agent': 'Gezgin/1.0 (travel map app)' } });
+      if (!res.ok) throw new GeoSearchError(res.status);
       return parsePhoton(await res.json());
     },
   });

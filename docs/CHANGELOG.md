@@ -9,6 +9,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Arama kutusuna koordinat (ondalık ya da derece-dakika-saniye, K/G/D/B dahil) ya da Google Haritalar linki yapıştırılabilir; kısa link (maps.app.goo.gl) telefondan açılıp çözülür. Ayrıştırıcı `packages/shared/src/coordinates.ts` (testli).
 - Web yönetim sitesine "Yer ekle" sekmesi: haritaya tıklama/sürükleme, koordinat ya da uzun Google linki ile konum; kart bilgileri, kaynak, konum paylaşımı, 1–5 fotoğraf (tarayıcıda küçültülür, EXIF silinir), yakındaki benzer yer uyarısı. `admin_add_place` ile doğrudan yayınlanır. Kısa linkler tarayıcıda okunamaz (CORS), uyarı gösterilir.
 
+### Düzeltildi
+- Android konum araması: Photon isteğine uygulama kimliği (User-Agent) eklendi; hata mesajı artık durum kodunu gösteriyor.
+
 ### Değişti
 - "Fotoğrafın onaylandı" bildirimine dokununca yer haritada açılır ve fotoğraf tam ekran gösterilir.
 - Güneş ve Ay ayrı sayfaya taşındı (`/sun-moon`); bilgi şeridindeki güneş simgesi bu sayfayı açar, hava durumu ekranında artık yok.

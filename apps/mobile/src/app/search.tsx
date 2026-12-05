@@ -9,7 +9,7 @@ import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
 import { formatDistance } from '../features/places/geo';
-import { resolveShortMapsLink, useGeoSearch, useSearchPin, type GeoHit } from '../features/geocode/photon';
+import { GeoSearchError, resolveShortMapsLink, useGeoSearch, useSearchPin, type GeoHit } from '../features/geocode/photon';
 import { useNearbyPlaces, useSearchPlaces, type PlaceHit } from '../features/places/interactions';
 import { errorKey } from '../lib/errors';
 import { useDebouncedValue } from '../lib/useDebouncedValue';
@@ -138,7 +138,10 @@ export default function Search() {
               <Text variant="heading" accessibilityRole="header">
                 {tr('search.locations')}
               </Text>
-              {geo.isError ? <InlineMessage tone="danger" text={tr('search.locationsError')} /> : null}
+              {geo.isError ? <InlineMessage
+                  tone="danger"
+                  text={tr('search.locationsError', { code: geo.error instanceof GeoSearchError ? geo.error.status : tr('search.noConnection') })}
+                /> : null}
               {geo.isFetching && !geo.data ? <ActivityIndicator color={t.colors.primary} style={{ alignSelf: 'flex-start' }} /> : null}
               {geo.isSuccess && geo.data.length === 0 ? <Text tone="secondary">{tr('search.noResults')}</Text> : null}
               {(geo.data ?? []).map((hit) => (

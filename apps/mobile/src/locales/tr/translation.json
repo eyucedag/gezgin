@@ -1089,13 +1089,14 @@
     "nearbyEmpty": "100 km içinde yer yok.",
     "noLocation": "Konum bilinmiyor; yakındaki yerler gösterilemiyor.",
     "locations": "Konumlar",
-    "locationsError": "Konum araması şu an yapılamıyor.",
+    "locationsError": "Konum araması şu an yapılamıyor ({{code}}).",
     "locationsSource": "Konumlar: Photon, © OpenStreetMap katkıcıları",
     "pointHint": "Koordinat (36.2018, 29.6377) ya da Google Haritalar linki de yapıştırabilirsiniz.",
     "showPoint": "Haritada göster: {{lat}}, {{lng}}",
     "showLink": "Google Haritalar linkini haritada göster",
     "linkFailed": "Bu linkten konum okunamadı. Linki tarayıcıda açıp adres çubuğundaki tam adresi yapıştırın.",
-    "pointName": "İşaretlenen konum"
+    "pointName": "İşaretlenen konum",
+    "noConnection": "bağlantı yok"
   },
   "myPlaces": {
     "saved": "Kaydettiklerim",
