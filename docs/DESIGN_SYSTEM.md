@@ -29,7 +29,7 @@ Modern, minimalist, organik, premium, harita odaklı. Haritada arayüz "geri çe
 - Harita kategori renkleri temadan bağımsızdır, değişmez.
 - Kart zemini tektir: `surface` = `surfaceRaised` (tutarlılık turu, 2026-12-04).
 - Zeytin, Buzul, Lavanta da onaylandı (2026-12-04); toplam altı tema.
-- Başlık bandının altındaki silik manzara temaya göre değişir: Orman çam ağaçları, Deniz dalga, Gün batımı tepe ve güneş, Zeytin tepeler ve ağaçlar, Buzul sivri dağlar, Lavanta tarla sıraları (`components/ui/HeaderSilhouette.tsx`).
+- Başlık bandının altında tüm temalarda aynı silik dağ çizgisi var (temaya özel silüetler denenip 2026-12-05'te bırakıldı); tüm başlıklarda (sekme ve açılan sayfalar) görünür.
 
 ## 3. ⚠️ Kategori ve Arayüz Renk Çakışması
 

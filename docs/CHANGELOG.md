@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti — temaya özel silüetlerden vazgeçildi (proje sahibi kararı)
+- Bütün temalarda başlığın altında ilk baştaki tek, silik dağ çizgisi var; temalar yalnızca renkte ayrışıyor. Dağ çizgisi Ayarlar ve diğer açılan sayfaların başlığında da görünmeye devam ediyor. Gün batımının turuncu rengi kalıyor.
+
 ### Değişti — Gün batımı turuncu, yeni lavanta silüeti (proje sahibi geri bildirimi)
 - Gün batımı teması erikten turuncuya (kiremit turuncusu başlık, erik vurgu; açık ve koyu, AA testli).
 - Lavanta silüeti: aşağıdan yukarı dik uzanan, boyları farklı lavanta sapları ve uçlarında tırtıklı çiçek başakları; önde büyük, arkada küçük iki sıra.
