@@ -667,3 +667,7 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Karar (proje sahibi): konum araması telefondan doğrudan Photon (ücretsiz, anahtarsız; arama metni ve IP Photon'a gider). Aramada bulunan konum "Haritaya ekle" ile öneri olarak yönetici onayına gider.
 - Kod tamamlandı; `pnpm check` geçti. Bulut ortamından Photon'a erişilemediği için canlı arama burada denenemedi; ayrıştırma birim testli.
 - Cihaz testi bekliyor: Ankara/Kaş/"Kaş kamping" araması, kırmızı işaret + kart, Haritaya ekle → öneri formu, Google kısa linki, onaylı fotoğraf bildirimi, Güneş ve Ay sayfası. Web "Yer ekle" (fotoğraf yükleme dahil) gerçek oturumla denenmedi.
+
+### 2026-12-05 — Yol mesafesi
+- Karar (proje sahibi): yol mesafesi için OpenRouteService ücretsiz katmanı (günde 2.000 istek, anahtar gerekli). Yalnızca kart açılınca istenir; listelerde kuş uçuşu.
+- `road-distance` fonksiyonu yayında. Bekleyen: proje sahibinin ORS hesabı açıp anahtarı Supabase'de `ORS_API_KEY` sırrı olarak girmesi. Ardından cihaz testi.

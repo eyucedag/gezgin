@@ -19,7 +19,7 @@ import { PlacePhotos } from '../photos/PlacePhotos';
 import { PlaceActions } from './PlaceActions';
 import { PlaceInfo } from './PlaceInfo';
 import { RatingSummary, ReviewSection } from './PlaceCommunity';
-import { distanceMeters, formatDistance } from './geo';
+import { RoadDistance } from './RoadDistance';
 
 type Snap = 'half' | 'full';
 
@@ -188,7 +188,6 @@ function PlaceBody({
   const archive = useArchivePlace();
   const color = categoryColor(place.category);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
-  const distance = userLocation ? formatDistance(distanceMeters(userLocation, place), locale) : null;
   const attrDefs = attributesFor(place.subcategory);
   const attrs = attrDefs.filter((d) => !isAmenity(d.key) && place.attributes[d.key] !== undefined);
   const amenities = amenitiesOf(place.attributes);
@@ -241,7 +240,7 @@ function PlaceBody({
             {tr(`verification.${place.verification_level}`)}
           </Text>
         </View>
-        {distance ? <Text tone="secondary">{tr('place.distance', { distance })}</Text> : null}
+        {userLocation ? <RoadDistance from={userLocation} to={{ lat: place.lat, lng: place.lng }} /> : null}
       </View>
 
       <RatingSummary placeId={place.id} />

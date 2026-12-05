@@ -478,7 +478,7 @@ export default function MapTab() {
         </View>
       ) : null}
       {searchPin && !selectedPlace && !osmPoi && !picking ? (
-        <SearchPinCard pin={searchPin} canAdd={!guest} isAdmin={isAdmin} onClose={() => clearSearchPin(null)} />
+        <SearchPinCard pin={searchPin} canAdd={!guest} isAdmin={isAdmin} from={location} onClose={() => clearSearchPin(null)} />
       ) : null}
       {osmPoi && !selectedPlace && !picking ? <OsmPoiCard poi={osmPoi} onClose={() => setOsmPoi(null)} /> : null}
 

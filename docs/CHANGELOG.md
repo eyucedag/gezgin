@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi — Gerçek yol mesafesi (OpenRouteService)
+- Yer kartında ve arama işareti kartında "Yol: 47 km · ~52 dk araçla (kuş uçuşu 31 km)". Listelerde kuş uçuşu kalır (ücretsiz kota: günde 2.000 istek). Kart açılınca tek istek, 30 dk önbellek.
+- Edge Function `road-distance`: anahtar sunucuda (`ORS_API_KEY`), yalnızca oturum açmış kullanıcılar, kullanıcının konumu ~100 m yuvarlanır. Anahtar tanımlanana kadar kartta yalnızca kuş uçuşu görünür.
+
 ### Eklendi — Türkiye geneli konum arama, koordinat/Google linki, web "Yer ekle"
 - Arama ekranında "Konumlar" bölümü: il, ilçe, köy ve işletmeler Photon (OpenStreetMap) ile aranır, telefondan doğrudan (Supabase sunucuları engelli). Sonuç haritada geçici kırmızı işaretle ve kartla gösterilir; kartta "Yol tarifi" ve "Haritaya ekle" (öneri → yönetici onayı; yöneticide doğrudan ekleme). Ad alanı önceden dolar.
 - Arama kutusuna koordinat (ondalık ya da derece-dakika-saniye, K/G/D/B dahil) ya da Google Haritalar linki yapıştırılabilir; kısa link (maps.app.goo.gl) telefondan açılıp çözülür. Ayrıştırıcı `packages/shared/src/coordinates.ts` (testli).
