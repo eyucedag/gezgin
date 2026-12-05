@@ -195,23 +195,24 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
     ),
   },
   sunset: {
+    // Orange dusk (owner feedback 2026-12-05: "turuncumsu olmalı").
     light: build(
       {
-        background: '#F6F1EC', surface: '#F3EAEC', surfaceRaised: palette.white, surfaceMuted: '#EADFD8',
-        textPrimary: '#2E2528', textSecondary: '#62565A', border: '#E3D7CE',
-        primary: '#6E3552', textOnPrimary: palette.white, accent: '#A65E0B', primarySoft: '#EEDDE5', selectedChip: '#F1E2E9',
-        header: '#6E3552', onHeader: '#FBF6F2', onHeaderMuted: '#EAD3DE', tabActive: '#874B69',
-        tint: { bg: '#EEDDE5', fg: '#6E3552' },
+        background: '#F7F1EB', surface: palette.white, surfaceRaised: palette.white, surfaceMuted: '#EDE0D5',
+        textPrimary: '#2F2520', textSecondary: '#64554D', border: '#E6D7CB',
+        primary: '#9E4224', textOnPrimary: palette.white, accent: '#7A3E5D', primarySoft: '#F7E2D7', selectedChip: '#F9E7DD',
+        header: '#A4482A', onHeader: '#FFF8F2', onHeaderMuted: '#FBE3D6', tabActive: '#8A381D',
+        tint: { bg: '#F7E2D7', fg: '#8E3A1F' },
       },
       sharedLight,
     ),
     dark: build(
       {
-        background: '#18131A', surface: '#201921', surfaceRaised: '#241C25', surfaceMuted: '#2E2430',
-        textPrimary: '#EDE5E8', textSecondary: '#B6A8AE', border: '#3E3140',
-        primary: '#E2A8C4', textOnPrimary: '#2A1420', accent: '#F0B35C', primarySoft: '#3A2433', selectedChip: '#3A2433',
-        header: '#24161F', onHeader: '#EDE5E8', onHeaderMuted: '#C1A9B5', tabActive: '#40263A',
-        tint: { bg: '#3A2433', fg: '#E2A8C4' },
+        background: '#1A1411', surface: '#251C17', surfaceRaised: '#251C17', surfaceMuted: '#30241D',
+        textPrimary: '#F0E7E1', textSecondary: '#BBA99E', border: '#43342B',
+        primary: '#F2A97E', textOnPrimary: '#2A140A', accent: '#E2A8C4', primarySoft: '#3D261B', selectedChip: '#3D261B',
+        header: '#2C1A12', onHeader: '#F0E7E1', onHeaderMuted: '#CDB1A2', tabActive: '#4A2C1E',
+        tint: { bg: '#3D261B', fg: '#F2A97E' },
       },
       sharedDark,
     ),
