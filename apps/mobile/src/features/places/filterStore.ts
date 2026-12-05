@@ -82,3 +82,13 @@ export function applyAmenityFilter(
     return !!has && amenities.every((a) => has.includes(a));
   });
 }
+
+/**
+ * The place whose card is open stays on the map even when the filters hide its category (opened from a list,
+ * search, a notification or a chat message). Without this the marker was missing until the filter was switched on.
+ */
+export function withOpenPlace(visible: readonly MapPlacePoint[], all: readonly MapPlacePoint[], openId: string | null): MapPlacePoint[] {
+  if (!openId || visible.some((p) => p.id === openId)) return [...visible];
+  const open = all.find((p) => p.id === openId);
+  return open ? [...visible, open] : [...visible];
+}

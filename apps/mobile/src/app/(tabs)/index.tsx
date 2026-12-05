@@ -24,7 +24,7 @@ import { LocationPermissionSheet } from '../../features/map/LocationPermissionSh
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
 import { useIsAdmin, usePlaceAmenitiesInView, usePlacesInView } from '../../features/places/api';
 import { CategoryRail, SubcategoryChips } from '../../features/places/CategoryRail';
-import { applyAmenityFilter, applyFilters, usePlaceFilters } from '../../features/places/filterStore';
+import { applyAmenityFilter, applyFilters, usePlaceFilters, withOpenPlace } from '../../features/places/filterStore';
 import { quantizeBbox, type Bbox } from '../../features/places/geo';
 import { PlaceSheet } from '../../features/places/PlaceSheet';
 import { errorKey } from '../../lib/errors';
@@ -74,12 +74,12 @@ export default function MapTab() {
 
   const visiblePlaces = useMemo(
     () =>
-      applyAmenityFilter(
-        applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory),
-        amenities,
-        amenityData.data,
+      withOpenPlace(
+        applyAmenityFilter(applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory), amenities, amenityData.data),
+        places.data ?? [],
+        selectedPlace,
       ),
-    [places.data, categories, subcategories, amenities, amenityData.data],
+    [places.data, categories, subcategories, amenities, amenityData.data, selectedPlace],
   );
 
   useEffect(() => {

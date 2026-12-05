@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Düzeltildi — listeden açılan yer filtre kapalıyken haritada görünmüyordu (proje sahibi bildirimi)
+- Ziyaret ettiklerim, Kaydettiklerim, arama, Yer önerilerim, bildirimler, sohbetteki yer mesajı ve yönetim ekranlarından "haritada göster" ile açılan yer, kategori filtresi kapalı olsa da işaretiyle gösteriliyor (kart açık kaldığı sürece). Hepsi aynı yoldan geçtiği için tek düzeltme.
+
 ### Değişti — temaya özel silüetlerden vazgeçildi (proje sahibi kararı)
 - Bütün temalarda başlığın altında ilk baştaki tek, silik dağ çizgisi var; temalar yalnızca renkte ayrışıyor. Dağ çizgisi Ayarlar ve diğer açılan sayfaların başlığında da görünmeye devam ediyor. Gün batımının turuncu rengi kalıyor.
 

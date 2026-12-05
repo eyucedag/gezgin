@@ -1,4 +1,4 @@
-import { applyAmenityFilter, usePlaceFilters } from '../filterStore';
+import { applyAmenityFilter, applyFilters, usePlaceFilters, withOpenPlace } from '../filterStore';
 
 const pts = [
   { id: 'a', lng: 0, lat: 0, c: 'accommodation', s: 'campsite', t: false },
@@ -35,5 +35,19 @@ describe('amenity filter scope', () => {
     expect(usePlaceFilters.getState().amenities).toEqual(['amenity_water']);
     usePlaceFilters.getState().toggleCategory('accommodation');
     expect(usePlaceFilters.getState().amenities).toEqual([]);
+  });
+});
+
+describe('open place stays visible', () => {
+  const all = [...pts, { id: 'n', lng: 0, lat: 0, c: 'nature', s: 'waterfall', t: false }];
+  it('a place opened from a list shows even with every filter off', () => {
+    const visible = applyFilters(all, [], [], () => undefined);
+    expect(visible).toEqual([]);
+    expect(withOpenPlace(visible, all, 'n').map((p) => p.id)).toEqual(['n']);
+  });
+  it('is not added twice and does nothing without an open place', () => {
+    expect(withOpenPlace(all, all, 'n')).toHaveLength(4);
+    expect(withOpenPlace([], all, null)).toEqual([]);
+    expect(withOpenPlace([], all, 'missing')).toEqual([]);
   });
 });
