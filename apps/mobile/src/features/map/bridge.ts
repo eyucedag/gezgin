@@ -92,6 +92,7 @@ export type MapCommand =
   | { type: 'setLongPress'; enabled: boolean }
   | { type: 'zoomBy'; delta: number }
   | { type: 'resetNorth' }
+  | { type: 'setPin'; pin: { lng: number; lat: number } | null }
   | { type: 'setUserLocation'; location: UserLocation | null };
 
 /** JavaScript to inject into the page. JSON.stringify output is a valid JS literal; `<` is escaped defensively. */

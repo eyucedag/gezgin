@@ -8,6 +8,8 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Button, IconButton, InlineMessage, Text, cardShadow } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
+import { SearchPinCard } from '../../features/geocode/SearchPinCard';
+import { useSearchPin } from '../../features/geocode/photon';
 import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
 import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
@@ -64,6 +66,8 @@ export default function MapTab() {
   // First map load: go to my location (once per app start; a search / saved-place focus takes priority).
   const autoLocated = useRef(false);
   const isAdmin = useIsAdmin();
+  const searchPin = useSearchPin((s) => s.pin);
+  const clearSearchPin = useSearchPin((s) => s.setPin);
   const places = usePlacesInView(bbox);
   const { categories, subcategories, amenities } = usePlaceFilters();
   const amenityData = usePlaceAmenitiesInView(bbox, amenities.length > 0 && !guest);
@@ -164,6 +168,8 @@ export default function MapTab() {
         initialZoom={DEFAULT_CAMERA.zoom}
         background={t.colors.background}
         userDotColor={t.colors.info}
+        pinColor={t.colors.danger}
+        pin={searchPin}
         clusterColor={t.colors.primary}
         language={i18n.language}
         userLocation={location}
@@ -470,6 +476,9 @@ export default function MapTab() {
             <Button label={tr('common.close')} variant="ghost" fullWidth={false} onPress={() => setFriend(null)} />
           </View>
         </View>
+      ) : null}
+      {searchPin && !selectedPlace && !osmPoi && !picking ? (
+        <SearchPinCard pin={searchPin} canAdd={!guest} isAdmin={isAdmin} onClose={() => clearSearchPin(null)} />
       ) : null}
       {osmPoi && !selectedPlace && !picking ? <OsmPoiCard poi={osmPoi} onClose={() => setOsmPoi(null)} /> : null}
 

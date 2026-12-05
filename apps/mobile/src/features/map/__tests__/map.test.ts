@@ -10,6 +10,7 @@ const cfg = {
   userDotColor: '#2F6690',
   language: 'tr',
   clusterColor: '#28483F',
+  pinColor: '#B3261E',
   markers: [],
 };
 

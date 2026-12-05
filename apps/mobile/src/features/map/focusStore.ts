@@ -30,3 +30,9 @@ export const useMapCenter = create<{ center: [number, number] | null; setCenter:
   center: null,
   setCenter: (center) => set({ center }),
 }));
+
+/** A photo to open full-screen once its place card shows it (e.g. from a "photo approved" notification). */
+export const usePendingPhoto = create<{ photoId: string | null; setPhotoId: (id: string | null) => void }>()((set) => ({
+  photoId: null,
+  setPhotoId: (photoId) => set({ photoId }),
+}));

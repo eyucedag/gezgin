@@ -36,6 +36,10 @@ export interface MapViewProps {
   background: string;
   userDotColor: string;
   clusterColor: string;
+  /** colour of the temporary search pin (defaults to clusterColor) */
+  pinColor?: string;
+  /** temporary pin (a searched location) */
+  pin?: { lng: number; lat: number } | null;
   language: string;
   userLocation: UserLocation | null;
   places: MapPlacePoint[];
@@ -69,6 +73,8 @@ export function MapView({
   background,
   userDotColor,
   clusterColor,
+  pinColor,
+  pin = null,
   language,
   userLocation,
   places,
@@ -92,7 +98,7 @@ export function MapView({
   const [reloadKey, setReloadKey] = useState(0);
 
   // The page is built once per (re)load; later changes go through commands so the map is not reset.
-  const [initial] = useState(() => ({ styleUrl, initialCenter, initialZoom, background, userDotColor, clusterColor, language, offlineRouteId }));
+  const [initial] = useState(() => ({ styleUrl, initialCenter, initialZoom, background, userDotColor, clusterColor, pinColor: pinColor ?? clusterColor, language, offlineRouteId }));
   const html = useMemo(
     () =>
       buildMapHtml({
@@ -104,6 +110,7 @@ export function MapView({
         userDotColor: initial.userDotColor,
         language: initial.language,
         clusterColor: initial.clusterColor,
+        pinColor: initial.pinColor,
         markers: buildMarkerImages(),
       }),
     [initial],
@@ -139,6 +146,11 @@ export function MapView({
   useEffect(() => {
     if (ready) send({ type: 'setFriends', friends });
   }, [ready, friends, send]);
+  const pinLng = pin?.lng;
+  const pinLat = pin?.lat;
+  useEffect(() => {
+    if (ready) send({ type: 'setPin', pin: pinLng !== undefined && pinLat !== undefined ? { lng: pinLng, lat: pinLat } : null });
+  }, [ready, pinLng, pinLat, send]);
   useEffect(() => {
     if (ready) send({ type: 'setEmergency', points: emergency });
   }, [ready, emergency, send]);

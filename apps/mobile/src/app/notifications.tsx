@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Text, cardShadow, useRefreshControl, READABLE } from '../components/ui';
 import { notificationParams, useMarkAllRead, useNotifications, type NotificationRow } from '../features/notifications/api';
-import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
+import { PLACE_FOCUS_ZOOM, useMapFocus, usePendingPhoto } from '../features/map/focusStore';
 import { placeDetailSchema, placeKeys } from '../features/places/api';
 import { errorKey } from '../lib/errors';
 import { requireSupabase } from '../lib/supabase';
@@ -19,7 +19,7 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
       return p.submissionId ? { pathname: '/admin/submission/[id]', params: { id: p.submissionId } } : '/admin/submissions';
     case 'admin_new_photo':
       return p.photoId ? { pathname: '/admin/photo/[id]', params: { id: p.photoId } } : '/admin/photos';
-    case 'photo_approved':
+    case 'photo_approved': // opened on the map by `openPlace`, photo shown full-screen
     case 'photo_rejected':
       return null;
     case 'admin_new_place_report':
@@ -68,7 +68,8 @@ export default function Notifications() {
   const qc = useQueryClient();
   const focus = useMapFocus((s) => s.focus);
   /** "Kapanmış olabilir": show the place on the map (its card opens there). */
-  const openPlace = async (id: string) => {
+  const setPendingPhoto = usePendingPhoto((s) => s.setPhotoId);
+  const openPlace = async (id: string, photoId?: string) => {
     const place = await qc.fetchQuery({
       queryKey: placeKeys.detail(id),
       queryFn: async () => {
@@ -78,6 +79,7 @@ export default function Notifications() {
       },
     }).catch(() => null);
     if (!place) return;
+    setPendingPhoto(photoId || null);
     focus({ center: [place.lng, place.lat], zoom: PLACE_FOCUS_ZOOM, placeId: place.id });
     router.navigate('/');
   };
@@ -118,11 +120,12 @@ export default function Notifications() {
         const p = notificationParams(item);
         const unread = !item.read_at;
         const to = target(item);
-        const placeId = item.type === 'admin_place_maybe_closed' ? p.placeId : '';
+        const placeId = item.type === 'admin_place_maybe_closed' || item.type === 'photo_approved' ? p.placeId : '';
+        const photoId = item.type === 'photo_approved' ? p.photoId : '';
         return (
           <Pressable
             accessibilityRole="button"
-            onPress={() => (placeId ? void openPlace(placeId) : to && router.push(to))}
+            onPress={() => (placeId ? void openPlace(placeId, photoId) : to && router.push(to))}
             style={[
               {
                 padding: t.spacing.sm,

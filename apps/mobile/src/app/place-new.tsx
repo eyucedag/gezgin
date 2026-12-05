@@ -59,7 +59,7 @@ type Mode = 'admin' | 'suggest' | 'fix';
 export default function NewPlace() {
   const { t: tr } = useTranslation();
   const isAdmin = useIsAdmin();
-  const params = useLocalSearchParams<{ lng?: string; lat?: string; submissionId?: string }>();
+  const params = useLocalSearchParams<{ lng?: string; lat?: string; name?: string; submissionId?: string }>();
   const submissionId = typeof params.submissionId === 'string' && params.submissionId ? params.submissionId : null;
   const submission = useSubmission(submissionId ?? '');
 
@@ -94,7 +94,7 @@ export default function NewPlace() {
     <PlaceForm
       mode={isAdmin ? 'admin' : 'suggest'}
       initial={{
-        name: '',
+        name: typeof params.name === 'string' ? params.name.slice(0, 120) : '',
         subcategory: '',
         description: '',
         lng,

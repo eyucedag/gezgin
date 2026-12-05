@@ -16,6 +16,7 @@ import { SubmissionDetail, Submissions } from './pages/Submissions';
 import { Verifications } from './pages/Verifications';
 import { Reviews } from './pages/Reviews';
 import { Users } from './pages/Users';
+import { AddPlace } from './pages/AddPlace';
 import { Places } from './pages/Places';
 import { Settings } from './pages/Settings';
 
@@ -97,6 +98,7 @@ function Shell() {
     { to: '/feedback', label: t('web.nav.feedback'), count: feedback.data?.length, active: route.path.startsWith('/feedback') },
     { to: '/verifications', label: t('web.nav.verifications'), count: verifications.data?.length, active: route.path === '/verifications' },
     { to: '/reviews', label: t('web.nav.reviews'), active: route.path === '/reviews' },
+    { to: '/add-place', label: t('web.nav.addPlace'), active: route.path === '/add-place' },
     { to: '/places', label: t('web.nav.places'), active: route.path === '/places' },
     { to: '/users', label: t('web.nav.users'), active: route.path === '/users' },
     { to: '/settings', label: t('web.nav.settings'), active: route.path === '/settings' },
@@ -118,6 +120,7 @@ function Shell() {
   else if (route.path === '/logs') page = <Logs />;
   else if (route.path === '/verifications') page = <Verifications />;
   else if (route.path === '/reviews') page = <Reviews />;
+  else if (route.path === '/add-place') page = <AddPlace />;
   else if (route.path === '/places') page = <Places />;
   else if (route.path === '/users') page = <Users />;
   else if (route.path === '/settings') page = <Settings />;

@@ -1081,13 +1081,21 @@
     "title": "Ara",
     "open": "Yer ara",
     "label": "Yer adı",
-    "placeholder": "Örn. şelale, çeşme",
-    "places": "Sonuçlar",
+    "placeholder": "Örn. Ankara, Kaş, şelale",
+    "places": "Gezgin yerleri",
     "noResults": "Sonuç bulunamadı.",
     "nearMe": "Yakınındaki yerler",
     "nearMap": "Harita merkezine yakın yerler",
     "nearbyEmpty": "100 km içinde yer yok.",
-    "noLocation": "Konum bilinmiyor; yakındaki yerler gösterilemiyor."
+    "noLocation": "Konum bilinmiyor; yakındaki yerler gösterilemiyor.",
+    "locations": "Konumlar",
+    "locationsError": "Konum araması şu an yapılamıyor.",
+    "locationsSource": "Konumlar: Photon, © OpenStreetMap katkıcıları",
+    "pointHint": "Koordinat (36.2018, 29.6377) ya da Google Haritalar linki de yapıştırabilirsiniz.",
+    "showPoint": "Haritada göster: {{lat}}, {{lng}}",
+    "showLink": "Google Haritalar linkini haritada göster",
+    "linkFailed": "Bu linkten konum okunamadı. Linki tarayıcıda açıp adres çubuğundaki tam adresi yapıştırın.",
+    "pointName": "İşaretlenen konum"
   },
   "myPlaces": {
     "saved": "Kaydettiklerim",
@@ -1762,5 +1770,10 @@
       "lastQuarter": "Son dördün",
       "waningCrescent": "Küçülen hilal"
     }
+  },
+  "searchPin": {
+    "addToMap": "Haritaya ekle",
+    "note": "Bu konum henüz Gezgin'de kayıtlı değil. Eklerseniz yönetici onayından sonra haritada görünür.",
+    "noteAdmin": "Bu konum henüz Gezgin'de kayıtlı değil."
   }
 }

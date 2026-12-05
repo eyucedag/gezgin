@@ -126,7 +126,7 @@ export function MapInfoStrip({ active }: { active: boolean }) {
       <View style={{ width: 1, marginVertical: t.spacing.xs, backgroundColor: t.colors.border }} />
       <Segment
         label={tr('sunMoon.stripA11y', { event: tr(sun?.kind === 'sunrise' ? 'sunMoon.sunrise' : 'sunMoon.sunset'), time: sunTime })}
-        onPress={() => router.push({ pathname: '/weather', params: { source: pos ? 'me' : 'map' } })}
+        onPress={() => router.push({ pathname: '/sun-moon', params: { source: pos ? 'me' : 'map' } })}
       >
         <SunIcon size={18} color={t.colors.warning} />
         <Text variant="bodyStrong">{sunTime}</Text>

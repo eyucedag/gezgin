@@ -6,7 +6,6 @@ import { useWeatherPoints } from '../features/tools/useWeatherPoint';
 import { dailySummaries, nextHours, symbolBase, useWeather } from '../features/tools/weather';
 import { WeatherIcon } from '../features/tools/WeatherIcon';
 import { WeatherAttribution, WeatherNow, useNumberFormat } from '../features/tools/WeatherSummary';
-import { SunMoonCard } from '../features/astro/SunMoon';
 import { useTheme } from '../theme';
 
 /** Live weather: refreshed every 15 minutes while open. */
@@ -77,8 +76,6 @@ export default function Weather() {
           })}
         </View>
       ) : null}
-
-      {point ? <SunMoonCard lat={point.lat} lng={point.lng} /> : null}
 
       <WeatherAttribution data={weather.data} />
     </Screen>

@@ -4,6 +4,15 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi — Türkiye geneli konum arama, koordinat/Google linki, web "Yer ekle"
+- Arama ekranında "Konumlar" bölümü: il, ilçe, köy ve işletmeler Photon (OpenStreetMap) ile aranır, telefondan doğrudan (Supabase sunucuları engelli). Sonuç haritada geçici kırmızı işaretle ve kartla gösterilir; kartta "Yol tarifi" ve "Haritaya ekle" (öneri → yönetici onayı; yöneticide doğrudan ekleme). Ad alanı önceden dolar.
+- Arama kutusuna koordinat (ondalık ya da derece-dakika-saniye, K/G/D/B dahil) ya da Google Haritalar linki yapıştırılabilir; kısa link (maps.app.goo.gl) telefondan açılıp çözülür. Ayrıştırıcı `packages/shared/src/coordinates.ts` (testli).
+- Web yönetim sitesine "Yer ekle" sekmesi: haritaya tıklama/sürükleme, koordinat ya da uzun Google linki ile konum; kart bilgileri, kaynak, konum paylaşımı, 1–5 fotoğraf (tarayıcıda küçültülür, EXIF silinir), yakındaki benzer yer uyarısı. `admin_add_place` ile doğrudan yayınlanır. Kısa linkler tarayıcıda okunamaz (CORS), uyarı gösterilir.
+
+### Değişti
+- "Fotoğrafın onaylandı" bildirimine dokununca yer haritada açılır ve fotoğraf tam ekran gösterilir.
+- Güneş ve Ay ayrı sayfaya taşındı (`/sun-moon`); bilgi şeridindeki güneş simgesi bu sayfayı açar, hava durumu ekranında artık yok.
+
 ### Eklendi — Güneş ve Ay
 - Gün doğumu/batımı, gün uzunluğu, akşam altın saati, ay evresi, aydınlık yüzdesi ve sonraki dolunay; bağımlılıksız hesaplama (`features/astro`).
 - Yerleşim: hava durumu ekranında kart, harita bilgi şeridinde sıradaki güneş olayı (dokununca hava durumu), rota ayrıntısında ilk günün gün doğumu/batımı satırı.

@@ -71,3 +71,4 @@ textarea { min-height: 90px; resize: vertical; }
   .main { padding: 16px; }
   .kv { grid-template-columns: 1fr; }
 }
+.map-tall { height: 420px; cursor: crosshair; }

@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { Camera } from 'lucide-react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Modal, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,6 +8,7 @@ import { Button, Checkbox, InlineMessage, PhotoViewer, Text, TextField } from '.
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useAuthStore } from '../auth/authStore';
+import { usePendingPhoto } from '../map/focusStore';
 import { PhotoPermissionError, PhotoTooLargeError, pickImageAsset, type PickedAsset } from '../media/pickImage';
 import { usePlacePhotos, useUploadPlacePhoto, type PhotoWithUrls } from './api';
 
@@ -22,6 +23,14 @@ export function PlacePhotos({ placeId, placeName }: { placeId: string; placeName
   const [viewing, setViewing] = useState<PhotoWithUrls | null>(null);
   const [adding, setAdding] = useState(false);
   const list = photos.data ?? [];
+  const pendingPhoto = usePendingPhoto((s) => s.photoId);
+  const clearPending = usePendingPhoto((s) => s.setPhotoId);
+  useEffect(() => {
+    if (!pendingPhoto || !photos.data) return;
+    const hit = photos.data.find((p) => p.id === pendingPhoto && p.status === 'approved');
+    if (hit) setViewing(hit);
+    clearPending(null);
+  }, [pendingPhoto, photos.data, clearPending]);
 
   return (
     <View style={{ gap: t.spacing.xs }}>

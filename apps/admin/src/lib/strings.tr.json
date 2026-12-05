@@ -23,7 +23,8 @@
     "reviews": "Değerlendirmeler",
     "users": "Kullanıcılar",
     "places": "Yerler ve birleştirme",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "addPlace": "Yer ekle"
   },
   "dashboard": {
     "title": "Özet",
@@ -185,5 +186,21 @@
     "map": "Harita",
     "menu": "Menü",
     "name": "Ad"
+  },
+  "addPlace": {
+    "title": "Yer ekle",
+    "intro": "Yeni yeri doğrudan haritaya ekler (yönetici eklemesi; onay beklemez). Konumu haritaya tıklayarak, koordinat yazarak ya da Google Haritalar linki yapıştırarak seçebilirsiniz.",
+    "pointTitle": "Konum",
+    "pointPlaceholder": "36.2018, 29.6377 · 36°12'06\"N 29°38'15\"E · Google Haritalar linki",
+    "showOnMap": "Haritada göster",
+    "mapHint": "Haritaya tıklayarak da nokta seçebilir, işareti sürükleyerek düzeltebilirsiniz.",
+    "mapLabel": "Konum seçme haritası",
+    "badPoint": "Konum okunamadı. Örnek: 36.2018, 29.6377 ya da Google Haritalar'daki yerin tam linki.",
+    "shortLink": "Kısa linkler (maps.app.goo.gl) tarayıcıdan okunamıyor. Linki yeni sekmede açıp adres çubuğundaki uzun adresi yapıştırın.",
+    "needPoint": "Önce bir konum seçin.",
+    "needPhotos": "En az 1, en fazla {{max}} fotoğraf seçin.",
+    "photoCount": "{{n}} fotoğraf seçildi",
+    "saving": "Ekleniyor…",
+    "done": "Yer haritaya eklendi."
   }
 }

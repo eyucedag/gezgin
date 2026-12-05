@@ -662,3 +662,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Proje sahibi kararıyla harita işaretlerindeki Gezgin Keşifleri rozeti (mor nokta) ve ardından ✨ Gezgin Keşifleri filtresi de kaldırıldı (veride `origin = 'traveler'` korunuyor; yer kartı ve başvurular değişmedi). Yapılmayan test: cihazda haritada rozetin ve düğmenin kalktığının görülmesi.
 - **Yapılan testler:** `pnpm check` (yeni kontrast testi: dört renk eşi iki temada ≥ 4.5:1; mobil 152 test).
 - **Yapılmayan testler:** cihazda açık/koyu temada görsel kontrol (rozetler, 112 düğmesi, uyarı şeridi, fotoğraf görüntüleyiciler).
+
+### 2026-12-05 — Konum arama, koordinat/Google linki, web "Yer ekle", bildirim fotoğrafı, Güneş ve Ay sayfası
+- Karar (proje sahibi): konum araması telefondan doğrudan Photon (ücretsiz, anahtarsız; arama metni ve IP Photon'a gider). Aramada bulunan konum "Haritaya ekle" ile öneri olarak yönetici onayına gider.
+- Kod tamamlandı; `pnpm check` geçti. Bulut ortamından Photon'a erişilemediği için canlı arama burada denenemedi; ayrıştırma birim testli.
+- Cihaz testi bekliyor: Ankara/Kaş/"Kaş kamping" araması, kırmızı işaret + kart, Haritaya ekle → öneri formu, Google kısa linki, onaylı fotoğraf bildirimi, Güneş ve Ay sayfası. Web "Yer ekle" (fotoğraf yükleme dahil) gerçek oturumla denenmedi.

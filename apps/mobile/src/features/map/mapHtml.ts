@@ -7,6 +7,7 @@ export interface MapPageConfig {
   zoom: number;
   background: string;
   userDotColor: string;
+  pinColor: string;
   /** ISO 639-1 code used for map labels (falls back to the local name). */
   language: string;
   /** Cluster bubble color. */
@@ -79,6 +80,7 @@ export function buildMapHtml(config: MapPageConfig): string {
   }
   var empty = { type: 'FeatureCollection', features: [] };
   var userData = empty;
+  var pinData = empty;
   var placesData = empty;
   var friendsData = empty;
   var emergencyData = empty;
@@ -234,6 +236,11 @@ export function buildMapHtml(config: MapPageConfig): string {
         'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 1.6] },
         paint: { 'text-color': '#293330', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.5 } });
     }
+    if (!map.getSource('pin')) {
+      map.addSource('pin', { type: 'geojson', data: pinData });
+      map.addLayer({ id: 'pin-dot', type: 'circle', source: 'pin', paint: {
+        'circle-radius': 9, 'circle-color': cfg.pinColor, 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF' } });
+    }
     if (!map.getSource('user')) {
       map.addSource('user', { type: 'geojson', data: userData });
       map.addLayer({ id: 'user-dot', type: 'circle', source: 'user', paint: {
@@ -350,6 +357,11 @@ export function buildMapHtml(config: MapPageConfig): string {
       case 'setPlaces':
         placesData = { type: 'FeatureCollection', features: (cmd.places || []).map(toFeature) };
         if (map.getSource('places')) map.getSource('places').setData(placesData);
+        break;
+      case 'setPin':
+        pinData = cmd.pin ? { type: 'FeatureCollection', features: [{ type: 'Feature',
+          properties: {}, geometry: { type: 'Point', coordinates: [cmd.pin.lng, cmd.pin.lat] } }] } : empty;
+        if (map.getSource('pin')) map.getSource('pin').setData(pinData);
         break;
       case 'setUserLocation':
         userData = cmd.location ? { type: 'FeatureCollection', features: [{ type: 'Feature',

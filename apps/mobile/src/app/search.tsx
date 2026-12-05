@@ -1,13 +1,15 @@
-import { INTERACTION_LIMITS } from '@gezgin/shared';
+import { INTERACTION_LIMITS, googleMapsPlaceName, isShortMapsLink, parsePointInput } from '@gezgin/shared';
 import { router, useLocalSearchParams } from 'expo-router';
+import { MapPin } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, SectionList, View } from 'react-native';
-import { InlineMessage, Text, TextField, useRefreshControl, READABLE, cardShadow } from '../components/ui';
+import { Button, InlineMessage, Text, TextField, useRefreshControl, READABLE, cardShadow } from '../components/ui';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
 import { formatDistance } from '../features/places/geo';
+import { resolveShortMapsLink, useGeoSearch, useSearchPin, type GeoHit } from '../features/geocode/photon';
 import { useNearbyPlaces, useSearchPlaces, type PlaceHit } from '../features/places/interactions';
 import { errorKey } from '../lib/errors';
 import { useDebouncedValue } from '../lib/useDebouncedValue';
@@ -36,7 +38,38 @@ export default function Search() {
   const focus = useMapFocus((s) => s.focus);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
 
+  // Coordinates or a Google Maps link typed/pasted into the box: show that exact point.
+  const typed = text.trim();
+  const point = parsePointInput(typed);
+  const shortLink = !point && isShortMapsLink(typed);
+  const [linkState, setLinkState] = useState<'idle' | 'loading' | 'failed'>('idle');
+  const geo = useGeoSearch(searching && !point && !shortLink && !/^https?:/i.test(query) ? query : '');
+  const setPin = useSearchPin((s) => s.setPin);
+  const openGeo = (hit: GeoHit) => {
+    setPin({ name: hit.name, area: hit.area, lng: hit.lng, lat: hit.lat });
+    focus({ center: [hit.lng, hit.lat], zoom: hit.zoom });
+    router.back();
+  };
+
+  const showPoint = async () => {
+    let p = point;
+    let name = googleMapsPlaceName(typed);
+    if (!p && shortLink) {
+      setLinkState('loading');
+      const full = await resolveShortMapsLink(typed);
+      p = full ? parsePointInput(full) : null;
+      name = full ? googleMapsPlaceName(full) : null;
+      setLinkState(p ? 'idle' : 'failed');
+    }
+    if (!p) return;
+    const label = `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`;
+    setPin({ name: name ?? tr('search.pointName'), area: label, lng: p.lng, lat: p.lat });
+    focus({ center: [p.lng, p.lat], zoom: PLACE_FOCUS_ZOOM });
+    router.back();
+  };
+
   const open = (hit: PlaceHit) => {
+    setPin(null);
     focus({ center: [hit.lng, hit.lat], zoom: PLACE_FOCUS_ZOOM, placeId: hit.id });
     router.back();
   };
@@ -67,6 +100,21 @@ export default function Search() {
           maxLength={INTERACTION_LIMITS.searchQueryMax}
         />
         {!near && !searching ? <Text tone="secondary">{tr('search.noLocation')}</Text> : null}
+        {!point && !shortLink ? (
+          <Text variant="caption" tone="secondary">
+            {tr('search.pointHint')}
+          </Text>
+        ) : null}
+        {point || shortLink ? (
+          <View style={{ gap: t.spacing.xs, marginTop: t.spacing.xs }}>
+            <Button
+              label={point ? tr('search.showPoint', { lat: point.lat.toFixed(5), lng: point.lng.toFixed(5) }) : tr('search.showLink')}
+              loading={linkState === 'loading'}
+              onPress={() => void showPoint()}
+            />
+            {linkState === 'failed' ? <InlineMessage tone="danger" text={tr('search.linkFailed')} /> : null}
+          </View>
+        ) : null}
       </View>
       <SectionList
         refreshControl={refreshControl}
@@ -84,6 +132,55 @@ export default function Search() {
             {status(section.key)}
           </View>
         )}
+        ListFooterComponent={
+          searching ? (
+            <View style={{ paddingTop: t.spacing.md, gap: t.spacing.xs }}>
+              <Text variant="heading" accessibilityRole="header">
+                {tr('search.locations')}
+              </Text>
+              {geo.isError ? <InlineMessage tone="danger" text={tr('search.locationsError')} /> : null}
+              {geo.isFetching && !geo.data ? <ActivityIndicator color={t.colors.primary} style={{ alignSelf: 'flex-start' }} /> : null}
+              {geo.isSuccess && geo.data.length === 0 ? <Text tone="secondary">{tr('search.noResults')}</Text> : null}
+              {(geo.data ?? []).map((hit) => (
+                <Pressable
+                  key={hit.id}
+                  accessibilityRole="button"
+                  onPress={() => openGeo(hit)}
+                  style={({ pressed }) => ({
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: t.spacing.sm,
+                    padding: t.spacing.sm,
+                    minHeight: 56,
+                    borderRadius: t.radius.card,
+                    backgroundColor: t.colors.surface,
+                    opacity: pressed ? 0.85 : 1,
+                    ...cardShadow(t.scheme),
+                  })}
+                >
+                  <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: t.colors.surfaceMuted, alignItems: 'center', justifyContent: 'center' }}>
+                    <MapPin size={18} color={t.colors.textSecondary} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text variant="bodyStrong" numberOfLines={1}>
+                      {hit.name}
+                    </Text>
+                    {hit.area ? (
+                      <Text variant="caption" tone="secondary" numberOfLines={1}>
+                        {hit.area}
+                      </Text>
+                    ) : null}
+                  </View>
+                </Pressable>
+              ))}
+              {geo.data && geo.data.length > 0 ? (
+                <Text variant="caption" tone="secondary">
+                  {tr('search.locationsSource')}
+                </Text>
+              ) : null}
+            </View>
+          ) : undefined
+        }
         renderItem={({ item }) => (
           <Pressable
             accessibilityRole="button"

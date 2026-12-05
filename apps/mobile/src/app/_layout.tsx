@@ -164,6 +164,7 @@ function RootNavigator() {
           <Stack.Screen name="follow-requests" options={{ title: tr('profile.requests.title') }} />
           <Stack.Screen name="blocked" options={{ title: tr('profile.blockedTitle') }} />
           <Stack.Screen name="weather" options={{ title: tr('weather.title') }} />
+          <Stack.Screen name="sun-moon" options={{ title: tr('sunMoon.title') }} />
           <Stack.Screen name="chat/[id]" options={{ title: '' }} />
           <Stack.Screen name="message-requests" options={{ title: tr('chat.requestsTitle') }} />
           <Stack.Screen name="report" options={{ title: tr('report.title'), presentation: 'modal', ...headerBack }} />

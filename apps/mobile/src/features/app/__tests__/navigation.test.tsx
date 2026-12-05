@@ -147,6 +147,7 @@ const routes = {
   'follow-requests': stub('follow-requests'),
   blocked: stub('blocked'),
   weather: stub('weather'),
+  'sun-moon': stub('sun-moon'),
   emergency: stub('emergency'),
   'sos-light': stub('sos-light'),
   submissions: stub('submissions'),
