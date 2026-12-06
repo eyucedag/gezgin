@@ -54,7 +54,7 @@ export function SunLine({ date, lat, lng }: { date: Date; lat: number; lng: numb
   const s = sunTimes(date, lat, lng);
   if (!s.sunrise || !s.sunset) return null;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs }}>
       <Sunset size={16} color={t.colors.textSecondary} />
       <Text variant="caption" tone="secondary">
         {tr('sunMoon.routeLine', { rise: f.time.format(s.sunrise), set: f.time.format(s.sunset) })}
@@ -90,12 +90,12 @@ export function SunMoonCard({ lat, lng, now = new Date() }: { lat: number; lng: 
     <View style={[{ gap: t.spacing.sm, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface }, cardShadow(t.scheme)]}>
       <Text variant="heading">{tr('sunMoon.title')}</Text>
       <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
-        <View style={{ flex: 1, alignItems: 'center', gap: 4 }} accessible accessibilityLabel={`${tr('sunMoon.sunrise')} ${s.sunrise ? f.time.format(s.sunrise) : dash}`}>
+        <View style={{ flex: 1, alignItems: 'center', gap: t.spacing.xxs }} accessible accessibilityLabel={`${tr('sunMoon.sunrise')} ${s.sunrise ? f.time.format(s.sunrise) : dash}`}>
           <Sunrise size={26} color={t.colors.warning} />
           <Text variant="caption" tone="secondary">{tr('sunMoon.sunrise')}</Text>
           <Text variant="title">{s.sunrise ? f.time.format(s.sunrise) : dash}</Text>
         </View>
-        <View style={{ flex: 1, alignItems: 'center', gap: 4 }} accessible accessibilityLabel={`${tr('sunMoon.sunset')} ${s.sunset ? f.time.format(s.sunset) : dash}`}>
+        <View style={{ flex: 1, alignItems: 'center', gap: t.spacing.xxs }} accessible accessibilityLabel={`${tr('sunMoon.sunset')} ${s.sunset ? f.time.format(s.sunset) : dash}`}>
           <Sunset size={26} color={t.colors.accent} />
           <Text variant="caption" tone="secondary">{tr('sunMoon.sunset')}</Text>
           <Text variant="title">{s.sunset ? f.time.format(s.sunset) : dash}</Text>

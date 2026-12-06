@@ -44,7 +44,7 @@ export function PersonItem({ item, right }: { item: PersonRow; right?: ((p: Pers
               <Text variant="bodyStrong" numberOfLines={1}>
                 {item.display_name}
               </Text>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs }}>
                 <Text variant="caption" tone="secondary" numberOfLines={1}>
                   @{item.username}
                 </Text>

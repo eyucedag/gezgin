@@ -39,7 +39,7 @@ export function RoutePeople({ routeId, isOwner, me }: { routeId: string; isOwner
             </View>
           </Pressable>
           {isOwner && p.role !== 'owner' ? (
-            <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.people.remove', { name: p.display_name })} onPress={() => remove.mutate(p.user_id)} hitSlop={8} style={{ padding: 6 }}>
+            <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.people.remove', { name: p.display_name })} onPress={() => remove.mutate(p.user_id)} hitSlop={8} style={{ padding: t.spacing.xs }}>
               <X size={18} color={t.colors.textSecondary} />
             </Pressable>
           ) : null}

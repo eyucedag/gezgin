@@ -30,7 +30,7 @@ export function PostPhotos({ post }: { post: Post }) {
   if (photos.length === 0) return null;
   const single = photos.length === 1;
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xxs }}>
       {photos.map((m, i) => {
         const thumb = urls.data?.[single ? m.storage_path : (m.thumb_path ?? m.storage_path)];
         return (
@@ -90,7 +90,7 @@ export function PostVideo({ path, width, height }: { path: string; width: number
               left: t.spacing.xs,
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 4,
+              gap: t.spacing.xxs,
               paddingHorizontal: t.spacing.xs,
               paddingVertical: 2,
               borderRadius: t.radius.chip,

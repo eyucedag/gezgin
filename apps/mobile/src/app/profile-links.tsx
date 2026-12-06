@@ -56,7 +56,7 @@ function LinksForm({ initial }: { initial: ProfileLink[] }) {
               </Text>
               <Text numberOfLines={1}>{l.url}</Text>
             </View>
-            <Pressable accessibilityRole="button" accessibilityLabel={tr('profileLinks.remove')} hitSlop={6} style={{ padding: 6 }} onPress={() => setLinks((x) => x.filter((_, j) => j !== i))}>
+            <Pressable accessibilityRole="button" accessibilityLabel={tr('profileLinks.remove')} hitSlop={6} style={{ padding: t.spacing.xs }} onPress={() => setLinks((x) => x.filter((_, j) => j !== i))}>
               <Trash2 size={20} color={t.colors.danger} />
             </Pressable>
           </View>

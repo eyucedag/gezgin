@@ -85,13 +85,13 @@ export default function RouteEdit() {
               <Text variant="label" tone="secondary" style={{ flex: 1 }}>
                 {i === 0 ? tr('routes.start') : i === draft.stops.length - 1 ? tr('routes.end') : tr('routes.stopN', { n: i + 1 })}
               </Text>
-              <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveUp')} disabled={i === 0} onPress={() => moveStop(s.key, -1)} hitSlop={6} style={{ padding: 6, opacity: i === 0 ? 0.3 : 1 }}>
+              <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveUp')} disabled={i === 0} onPress={() => moveStop(s.key, -1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: i === 0 ? 0.3 : 1 }}>
                 <ArrowUp size={20} color={t.colors.textPrimary} />
               </Pressable>
-              <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveDown')} disabled={i === draft.stops.length - 1} onPress={() => moveStop(s.key, 1)} hitSlop={6} style={{ padding: 6, opacity: i === draft.stops.length - 1 ? 0.3 : 1 }}>
+              <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveDown')} disabled={i === draft.stops.length - 1} onPress={() => moveStop(s.key, 1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: i === draft.stops.length - 1 ? 0.3 : 1 }}>
                 <ArrowDown size={20} color={t.colors.textPrimary} />
               </Pressable>
-              <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.removeStop')} onPress={() => removeStop(s.key)} hitSlop={6} style={{ padding: 6 }}>
+              <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.removeStop')} onPress={() => removeStop(s.key)} hitSlop={6} style={{ padding: t.spacing.xs }}>
                 <Trash2 size={20} color={t.colors.danger} />
               </Pressable>
             </View>

@@ -59,7 +59,7 @@ function QuickAction({ icon: Icon, label, tint, onPress }: { icon: LucideIcon; l
   const t = useTheme();
   const c = t.colors.tints[tint % t.colors.tints.length] ?? { bg: t.colors.primarySoft, fg: t.colors.primary };
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => ({ alignItems: 'center', gap: 4, minWidth: 60, opacity: pressed ? 0.6 : 1 })}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => ({ alignItems: 'center', gap: t.spacing.xxs, minWidth: 60, opacity: pressed ? 0.6 : 1 })}>
       <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: c.bg }}>
         <Icon size={20} color={c.fg} />
       </View>

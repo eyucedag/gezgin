@@ -40,7 +40,7 @@ function RoutesTabSigned() {
       <FlatList
         refreshControl={refreshControl}
         style={{ flex: 1 }}
-        contentContainerStyle={[{ padding: t.spacing.sm, gap: t.spacing.sm }, READABLE]}
+        contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
         data={routes.data}
         keyExtractor={(r) => r.id}
         ListHeaderComponent={

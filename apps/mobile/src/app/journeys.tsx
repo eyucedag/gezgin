@@ -28,7 +28,7 @@ export default function Journeys() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={[{ padding: t.spacing.sm, gap: t.spacing.sm }, READABLE]}
+      contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
       data={finished}
       keyExtractor={(j) => j.id}
       ListHeaderComponent={

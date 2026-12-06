@@ -54,7 +54,7 @@ export function Checklist({ routeId }: { routeId: string }) {
               {i.text}
             </Text>
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.checklist.remove', { item: i.text })} onPress={() => remove.mutate(i.id)} hitSlop={8} style={{ padding: 6 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.checklist.remove', { item: i.text })} onPress={() => remove.mutate(i.id)} hitSlop={8} style={{ padding: t.spacing.xs }}>
             <X size={18} color={t.colors.textSecondary} />
           </Pressable>
         </View>

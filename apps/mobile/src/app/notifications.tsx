@@ -105,7 +105,7 @@ export default function Notifications() {
     <FlatList
       refreshControl={refreshControl}
       style={{ backgroundColor: t.colors.background }}
-      contentContainerStyle={[{ padding: t.spacing.sm, gap: t.spacing.sm }, READABLE]}
+      contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
       data={list.data}
       keyExtractor={(n) => n.id}
       ListHeaderComponent={

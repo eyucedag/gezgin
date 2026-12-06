@@ -311,7 +311,7 @@ function ChatView({
           title: otherName,
           headerRight: d
             ? () => (
-                <Pressable accessibilityRole="button" accessibilityLabel={tr('chat.menu')} onPress={openMenu} hitSlop={8} style={{ padding: 6 }}>
+                <Pressable accessibilityRole="button" accessibilityLabel={tr('chat.menu')} onPress={openMenu} hitSlop={8} style={{ padding: t.spacing.xs }}>
                   <MoreHorizontal size={22} color={t.colors.onHeader} />
                 </Pressable>
               )

@@ -65,10 +65,10 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm }}>
         <Text style={{ flex: 1 }}>{tr('routes.budget.people', { count })}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.budget.peopleLess')} disabled={count <= 1} onPress={() => setPeople.mutate(count - 1 <= 1 ? null : count - 1)} hitSlop={6} style={{ padding: 8, opacity: count <= 1 ? 0.3 : 1 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.budget.peopleLess')} disabled={count <= 1} onPress={() => setPeople.mutate(count - 1 <= 1 ? null : count - 1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: count <= 1 ? 0.3 : 1 }}>
           <Minus size={20} color={t.colors.textPrimary} />
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.budget.peopleMore')} disabled={count >= 50} onPress={() => setPeople.mutate(count + 1)} hitSlop={6} style={{ padding: 8 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.budget.peopleMore')} disabled={count >= 50} onPress={() => setPeople.mutate(count + 1)} hitSlop={6} style={{ padding: t.spacing.xs }}>
           <Plus size={20} color={t.colors.textPrimary} />
         </Pressable>
       </View>
@@ -89,7 +89,7 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
             </View>
             <Text variant="bodyStrong">{money.format(i.amount)}</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.budget.remove', { item: i.title })} onPress={() => remove.mutate(i.id)} hitSlop={8} style={{ padding: 6 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.budget.remove', { item: i.title })} onPress={() => remove.mutate(i.id)} hitSlop={8} style={{ padding: t.spacing.xs }}>
             <X size={18} color={t.colors.textSecondary} />
           </Pressable>
         </View>

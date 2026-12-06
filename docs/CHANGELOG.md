@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Düzeltildi — Genel tutarlılık taraması
+- Metin: yeni eklenen arama ve "Yer ekle" metinleri uygulamanın "sen" diline çevrildi ("yapıştırın" → "yapıştır"); "link" yerine her yerde "bağlantı".
+- Boşluk: küçük simge düğmelerinde 6/8 px karışık iç boşluk `spacing.xs` (8) olarak, 4/6 px aralıklar `spacing.xxs` (4) olarak birleştirildi. Bildirimler, Rotalar ve Yolculuklar listelerinin kenar boşluğu diğer ekranlar gibi `spacing.md` (16) oldu.
+
 ### Kaldırıldı
 - Yol mesafesi (OpenRouteService) denemesi proje sahibi kararıyla geri alındı; `road-distance` fonksiyonu sunucudan silindi.
 - Yer kartında, arama işareti kartında ve arama listesinde kuş uçuşu mesafe artık yazmıyor (proje sahibi kararı). Rotalardaki kuş uçuşu toplam ve duraklar arası mesafe de kaldırıldı. Yalnızca gerçek (GPS ile kaydedilen) yolculuk mesafesi ve "benzer yer" uyarısındaki mesafe duruyor.

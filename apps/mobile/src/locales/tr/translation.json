@@ -1090,10 +1090,10 @@
     "locations": "Konumlar",
     "locationsError": "Konum araması şu an yapılamıyor ({{code}}).",
     "locationsSource": "Konumlar: Photon, © OpenStreetMap katkıcıları",
-    "pointHint": "Koordinat (36.2018, 29.6377) ya da Google Haritalar linki de yapıştırabilirsiniz.",
+    "pointHint": "Koordinat (36.2018, 29.6377) ya da Google Haritalar bağlantısı da yapıştırabilirsin.",
     "showPoint": "Haritada göster: {{lat}}, {{lng}}",
-    "showLink": "Google Haritalar linkini haritada göster",
-    "linkFailed": "Bu linkten konum okunamadı. Linki tarayıcıda açıp adres çubuğundaki tam adresi yapıştırın.",
+    "showLink": "Google Haritalar bağlantısını haritada göster",
+    "linkFailed": "Bu bağlantıdan konum okunamadı. Bağlantıyı tarayıcıda açıp adres çubuğundaki tam adresi yapıştır.",
     "pointName": "İşaretlenen konum",
     "noConnection": "bağlantı yok"
   },
@@ -1771,7 +1771,7 @@
   },
   "searchPin": {
     "addToMap": "Haritaya ekle",
-    "note": "Bu konum henüz Gezgin'de kayıtlı değil. Eklerseniz yönetici onayından sonra haritada görünür.",
+    "note": "Bu konum henüz Gezgin'de kayıtlı değil. Eklersen yönetici onayından sonra haritada görünür.",
     "noteAdmin": "Bu konum henüz Gezgin'de kayıtlı değil."
   }
 }
