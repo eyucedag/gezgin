@@ -702,3 +702,6 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Karar (proje sahibi): Acil kategorisi "gezgine özel güvenlik yerleri" olarak açıldı (5 alt kategori, öneri + yönetici onayı, kategoriye özel bilgi alanı yok). Migration 0049 uzakta uygulandı; pgTAP 03 güncellendi.
 - Karar (proje sahibi): kişisel acil kişiler yalnızca telefonda saklanır (sunucuya gitmez).
 - Acil kişilerim kodlandı (`features/emergency/contacts.ts`, `app/emergency-contacts.tsx`): cihaza bağlı, hesaba değil (misafir de kullanabilir; çıkış yapınca silinmez). Testler: doğrulama, SMS bağlantısı (iOS `&`, Android `?`), 5 kişi sınırı, ekran testi. Cihaz testi bekliyor (gerçek arama ve SMS).
+
+### 2026-12-06 — Harita sayfası bölündü
+- `mapHtml.ts` 350 satırdan iskelet + 6 betik parçasına indi (`features/map/page/*`). Eski ve yeni çıktı karşılaştırıldı: aynı. Cihaz testi gerekmez ama acil durum ve kişiler için bekliyor.
