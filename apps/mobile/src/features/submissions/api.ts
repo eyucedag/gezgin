@@ -18,6 +18,7 @@ export const submissionSchema = z.object({
   status: z.enum(['pending_review', 'in_review', 'changes_requested', 'approved', 'rejected', 'archived']),
   name: z.string(),
   subcategory: z.string(),
+  extra_subcategories: z.array(z.string()).default([]),
   description: z.string(),
   attributes: z.record(z.string(), z.union([z.string(), z.boolean()])),
   sensitivity: z.enum(['public', 'approximate', 'restricted']),
@@ -119,6 +120,7 @@ export function useDuplicateCandidates(input: { lng: number; lat: number; subcat
 const rpcArgs = (v: PlaceCreateOutput) => ({
   p_name: v.name,
   p_subcategory: v.subcategory,
+  p_extra_subcategories: v.extraSubcategories,
   p_lng: v.lng,
   p_lat: v.lat,
   p_source_kind: v.sourceKind,

@@ -1,4 +1,4 @@
-import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared';
+import { ATTRIBUTE_DEFS, attributesForAll, subcategoryBySlug } from '@gezgin/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -75,7 +75,7 @@ export default function ReviewSubmission() {
     else run();
   };
 
-  const attrs = attributesFor(s.subcategory).filter((d) => s.attributes[d.key] !== undefined);
+  const attrs = attributesForAll([s.subcategory, ...s.extra_subcategories]).filter((d) => s.attributes[d.key] !== undefined);
   const attrValue = (key: string, v: string | boolean) =>
     ATTRIBUTE_DEFS.find((d) => d.key === key)?.type === 'text' ? String(v) : tr(`attributes.${key}.options.${String(v)}`);
 
@@ -105,6 +105,11 @@ export default function ReviewSubmission() {
       <Text tone="secondary">
         {tr(`subcategories.${s.subcategory}`)} · {tr(`categories.${category}`)}
       </Text>
+      {s.extra_subcategories.length > 0 ? (
+        <Text variant="caption" tone="secondary">
+          {tr('place.alsoIn', { list: s.extra_subcategories.map((x) => tr(`subcategories.${x}`)).join(', ') })}
+        </Text>
+      ) : null}
       <StatusBadge status={s.status} />
       <Text tone="secondary">
         {tr('admin.submittedBy', {

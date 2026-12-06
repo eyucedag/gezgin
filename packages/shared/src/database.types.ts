@@ -1144,6 +1144,7 @@ export type Database = {
           attributes: NonNullable<Json>
           created_at: string
           description: string
+          extra_subcategories: string[]
           id: string
           location: unknown
           locked_by: string | null
@@ -1167,6 +1168,7 @@ export type Database = {
           attributes?: NonNullable<Json>
           created_at?: string
           description?: string
+          extra_subcategories?: string[]
           id?: string
           location: unknown
           locked_by?: string | null
@@ -1189,6 +1191,7 @@ export type Database = {
           attributes?: NonNullable<Json>
           created_at?: string
           description?: string
+          extra_subcategories?: string[]
           id?: string
           location?: unknown
           locked_by?: string | null
@@ -1233,6 +1236,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           description: string
+          extra_subcategories: string[]
           id: string
           info_updated_at: string | null
           last_verified_at: string | null
@@ -1259,6 +1263,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string
+          extra_subcategories?: string[]
           id?: string
           info_updated_at?: string | null
           last_verified_at?: string | null
@@ -1284,6 +1289,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string
+          extra_subcategories?: string[]
           id?: string
           info_updated_at?: string | null
           last_verified_at?: string | null
@@ -2202,6 +2208,7 @@ export type Database = {
         Args: {
           p_attributes?: Json
           p_description?: string
+          p_extra_subcategories?: string[]
           p_lat: number
           p_lng: number
           p_name: string
@@ -2767,6 +2774,7 @@ export type Database = {
         }
         Returns: {
           category: string
+          extra_subcategories: string[]
           id: string
           lat: number
           lng: number
@@ -2961,6 +2969,7 @@ export type Database = {
         Args: {
           p_attributes?: Json
           p_description?: string
+          p_extra_subcategories?: string[]
           p_lat: number
           p_lng: number
           p_name: string
@@ -3165,6 +3174,7 @@ export type Database = {
         Args: {
           p_attributes?: Json
           p_description?: string
+          p_extra_subcategories?: string[]
           p_lat: number
           p_lng: number
           p_name: string

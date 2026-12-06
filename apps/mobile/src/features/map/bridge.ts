@@ -69,6 +69,8 @@ export interface MapPlacePoint {
   c: string;
   s: string;
   t?: boolean;
+  /** extra subcategories (filters only; the icon comes from `s`) */
+  x?: string[];
 }
 
 export type MapCommand =

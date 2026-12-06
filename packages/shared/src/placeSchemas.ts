@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { OFFICIAL_SOURCE_KINDS, PLACE_SENSITIVITIES, SOURCE_KINDS, attributesFor, subcategoryBySlug, type SourceKind } from './catalog';
+import { EXTRA_SUBCATEGORIES_MAX, OFFICIAL_SOURCE_KINDS, PLACE_SENSITIVITIES, SOURCE_KINDS, attributesForAll, subcategoryBySlug, type SourceKind } from './catalog';
 
 export const PLACE_LIMITS = { nameMax: 120, descriptionMax: 2000, urlMax: 500, photosMin: 1, photosMax: 5 } as const;
 
@@ -14,6 +14,11 @@ export const placeCreateSchema = z
   .object({
     name: z.string().trim().min(2, 'validation.place.nameTooShort').max(PLACE_LIMITS.nameMax, 'validation.place.nameTooLong'),
     subcategory: z.string().refine((s) => subcategoryBySlug(s)?.active === true, 'validation.place.subcategoryRequired'),
+    /** Further subcategories besides the primary one (which sets the map icon). */
+    extraSubcategories: z
+      .array(z.string().refine((s) => subcategoryBySlug(s)?.active === true, 'validation.place.subcategoryRequired'))
+      .max(EXTRA_SUBCATEGORIES_MAX, 'validation.place.tooManySubcategories')
+      .default([]),
     description: z.string().trim().max(PLACE_LIMITS.descriptionMax, 'validation.place.descriptionTooLong').default(''),
     lng: z.number().min(-180).max(180),
     lat: z.number().min(-90).max(90),
@@ -22,8 +27,9 @@ export const placeCreateSchema = z
     sourceKind: z.enum(SOURCE_KINDS),
     sourceUrl: z.union([z.literal(''), httpsUrl]).default(''),
   })
+  .transform((v) => ({ ...v, extraSubcategories: [...new Set(v.extraSubcategories)].filter((s) => s !== v.subcategory) }))
   .superRefine((v, ctx) => {
-    const defs = attributesFor(v.subcategory);
+    const defs = attributesForAll([v.subcategory, ...v.extraSubcategories]);
     for (const [key, value] of Object.entries(v.attributes)) {
       const def = defs.find((d) => d.key === key);
       if (!def) {

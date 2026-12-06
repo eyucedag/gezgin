@@ -1,7 +1,7 @@
 import { GuestPrompt } from '../auth/GuestPrompt';
 import { useIsGuest } from '../auth/authStore';
 import { AmenityList, amenitiesOf, isAmenity } from './amenities';
-import { ATTRIBUTE_DEFS, OFFICIAL_SOURCE_KINDS, attributesFor, type SourceKind } from '@gezgin/shared';
+import { ATTRIBUTE_DEFS, OFFICIAL_SOURCE_KINDS, attributesForAll, type SourceKind } from '@gezgin/shared';
 import { BadgeCheck, ExternalLink, X } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -187,7 +187,7 @@ function PlaceBody({
   const archive = useArchivePlace();
   const color = categoryColor(place.category);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
-  const attrDefs = attributesFor(place.subcategory);
+  const attrDefs = attributesForAll([place.subcategory, ...place.extra_subcategories]);
   const attrs = attrDefs.filter((d) => !isAmenity(d.key) && place.attributes[d.key] !== undefined);
   const amenities = amenitiesOf(place.attributes);
   const verified = place.verification_level === 'official';
@@ -218,6 +218,11 @@ function PlaceBody({
           <Text tone="secondary">
             {tr(`subcategories.${place.subcategory}`)} · {tr(`categories.${place.category}`)}
           </Text>
+          {place.extra_subcategories.length > 0 ? (
+            <Text variant="caption" tone="secondary">
+              {tr('place.alsoIn', { list: place.extra_subcategories.map((x) => tr(`subcategories.${x}`)).join(', ') })}
+            </Text>
+          ) : null}
         </View>
       </View>
 

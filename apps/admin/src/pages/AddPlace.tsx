@@ -2,7 +2,8 @@ import {
   PLACE_LIMITS,
   SOURCE_KINDS,
   activeCategories,
-  attributesFor,
+  EXTRA_SUBCATEGORIES_MAX,
+  attributesForAll,
   googleMapsPlaceName,
   isShortMapsLink,
   parsePointInput,
@@ -26,6 +27,7 @@ export function AddPlace() {
   const [name, setName] = useState('');
   const [category, setCategory] = useState('');
   const [subcategory, setSubcategory] = useState('');
+  const [extras, setExtras] = useState<string[]>([]);
   const [description, setDescription] = useState('');
   const [attributes, setAttributes] = useState<Record<string, AttrValue>>({});
   const [sourceKind, setSourceKind] = useState<string>('site_visit');
@@ -60,6 +62,7 @@ export function AddPlace() {
     setPoint(null);
     setPointText('');
     setName('');
+    setExtras([]);
     setDescription('');
     setAttributes({});
     setSourceUrl('');
@@ -73,7 +76,7 @@ export function AddPlace() {
     if (!point) return setFormError(t('web.addPlace.needPoint'));
     if (files.length < PLACE_LIMITS.photosMin || files.length > PLACE_LIMITS.photosMax)
       return setFormError(t('web.addPlace.needPhotos', { max: PLACE_LIMITS.photosMax }));
-    const parsed = placeCreateSchema.safeParse({ name, subcategory, description, lng: point.lng, lat: point.lat, sensitivity, attributes, sourceKind, sourceUrl });
+    const parsed = placeCreateSchema.safeParse({ name, subcategory, extraSubcategories: extras, description, lng: point.lng, lat: point.lat, sensitivity, attributes, sourceKind, sourceUrl });
     if (!parsed.success) return setFormError(parsed.error.issues.map((i) => t(i.message)).join(' · '));
     add.mutate(
       { values: parsed.data, files },
@@ -86,7 +89,10 @@ export function AddPlace() {
     );
   };
 
-  const attrDefs = subcategory ? attributesFor(subcategory) : [];
+  const attrDefs = subcategory ? attributesForAll([subcategory, ...extras]) : [];
+  const toggleExtra = (slug: string) => {
+    setExtras((cur) => (cur.includes(slug) ? cur.filter((x) => x !== slug) : cur.length >= EXTRA_SUBCATEGORIES_MAX ? cur : [...cur, slug]));
+  };
   const subs = category ? subcategoriesOf(category).filter((s) => s.active) : [];
 
   return (
@@ -168,6 +174,7 @@ export function AddPlace() {
               value={subcategory}
               onChange={(e) => {
                 setSubcategory(e.target.value);
+                setExtras((cur) => cur.filter((x) => x !== e.target.value));
                 setAttributes({});
               }}
               required
@@ -182,6 +189,26 @@ export function AddPlace() {
             </select>
           </label>
         </div>
+        {subcategory ? (
+          <details>
+            <summary>
+              {t('place.new.multiHint', { max: EXTRA_SUBCATEGORIES_MAX + 1 })} ({extras.length}/{EXTRA_SUBCATEGORIES_MAX})
+            </summary>
+            {activeCategories().map((c) => (
+              <fieldset key={c.slug}>
+                <legend>{t(`categories.${c.slug}`)}</legend>
+                {subcategoriesOf(c.slug)
+                  .filter((x) => x.active && x.slug !== subcategory)
+                  .map((x) => (
+                    <label key={x.slug} className="inline">
+                      <input type="checkbox" checked={extras.includes(x.slug)} onChange={() => toggleExtra(x.slug)} />
+                      {t(`subcategories.${x.slug}`)}
+                    </label>
+                  ))}
+              </fieldset>
+            ))}
+          </details>
+        ) : null}
         <label>
           {t('place.new.description')}
           <textarea rows={4} value={description} maxLength={PLACE_LIMITS.descriptionMax} onChange={(e) => setDescription(e.target.value)} />

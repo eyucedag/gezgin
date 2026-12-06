@@ -51,3 +51,17 @@ describe('open place stays visible', () => {
     expect(withOpenPlace([], all, 'missing')).toEqual([]);
   });
 });
+
+describe('places in several subcategories', () => {
+  const catOf = (sub: string) => ({ viewpoint: 'nature', campsite: 'accommodation', waterfall: 'nature' })[sub];
+  const multi = { id: 'm', lng: 0, lat: 0, c: 'nature', s: 'viewpoint', x: ['campsite'] };
+  it('shows a place when an extra subcategory matches the filter', () => {
+    expect(applyFilters([multi], ['accommodation'], [], catOf).map((p) => p.id)).toEqual(['m']);
+    expect(applyFilters([multi], ['accommodation'], ['campsite'], catOf).map((p) => p.id)).toEqual(['m']);
+    expect(applyFilters([multi], ['nature'], ['waterfall'], catOf)).toEqual([]);
+  });
+  it('applies amenity filters to places with an accommodation extra', () => {
+    expect(applyAmenityFilter([multi], ['amenity_shower'], new Map())).toEqual([]);
+    expect(applyAmenityFilter([multi], ['amenity_shower'], new Map([['m', ['amenity_shower']]])).map((p) => p.id)).toEqual(['m']);
+  });
+});

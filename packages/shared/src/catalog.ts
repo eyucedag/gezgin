@@ -166,10 +166,16 @@ export const subcategoriesOf = (category: string) =>
   SUBCATEGORY_DEFS.filter((s) => s.category === category && s.active).sort((a, b) => a.sort - b.sort);
 export const subcategoryBySlug = (slug: string) => SUBCATEGORY_DEFS.find((s) => s.slug === slug);
 
-export const attributesFor = (subcategory: string): AttributeDef[] => {
-  const s = subcategoryBySlug(subcategory);
-  if (!s) return [];
-  return ATTRIBUTE_DEFS.filter((a) => a.subcategories.includes(subcategory) || a.categories.includes(s.category)).sort(
+export const attributesFor = (subcategory: string): AttributeDef[] => attributesForAll([subcategory]);
+
+/** Attributes allowed for a place in several subcategories (primary + extras): the union, in display order. */
+export const attributesForAll = (subcategories: readonly string[]): AttributeDef[] => {
+  const defs = subcategories.map(subcategoryBySlug).filter((s): s is SubcategoryDef => s !== undefined);
+  if (defs.length === 0) return [];
+  return ATTRIBUTE_DEFS.filter((a) => defs.some((s) => a.subcategories.includes(s.slug) || a.categories.includes(s.category))).sort(
     (a, b) => a.sort - b.sort,
   );
 };
+
+/** Extra subcategories a place may have besides its primary one (the DB enforces the same limit). */
+export const EXTRA_SUBCATEGORIES_MAX = 4;

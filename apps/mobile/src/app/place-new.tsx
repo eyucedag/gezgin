@@ -4,7 +4,8 @@ import {
   PLACE_LIMITS,
   SOURCE_KINDS,
   activeCategories,
-  attributesFor,
+  attributesForAll,
+  EXTRA_SUBCATEGORIES_MAX,
   placeCreateSchema,
   subcategoriesOf,
   subcategoryBySlug,
@@ -75,6 +76,7 @@ export default function NewPlace() {
         initial={{
           name: s.name,
           subcategory: s.subcategory,
+          extraSubcategories: s.extra_subcategories,
           description: s.description,
           lng: s.lng,
           lat: s.lat,
@@ -96,6 +98,7 @@ export default function NewPlace() {
       initial={{
         name: typeof params.name === 'string' ? params.name.slice(0, 120) : '',
         subcategory: '',
+        extraSubcategories: [],
         description: '',
         lng,
         lat,
@@ -117,7 +120,14 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
   const suggest = useSubmitPlace();
   const resubmit = useResubmitPlace();
   const active = mode === 'admin' ? create : mode === 'suggest' ? suggest : resubmit;
-  const [category, setCategory] = useState<string | null>(() => subcategoryBySlug(initial.subcategory)?.category ?? null);
+  // Categories whose subcategories are listed (several may be open; a place may sit in several).
+  const [openCats, setOpenCats] = useState<string[]>(() => [
+    ...new Set(
+      [initial.subcategory, ...(initial.extraSubcategories ?? [])]
+        .map((x) => subcategoryBySlug(x)?.category)
+        .filter((c): c is NonNullable<typeof c> => !!c),
+    ),
+  ]);
   // Mandatory photos for new places (a fix keeps the photos already sent with the suggestion).
   const [photos, setPhotos] = useState<PickedAsset[]>([]);
   const [photoError, setPhotoError] = useState<string | null>(null);
@@ -137,8 +147,30 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
     defaultValues: initial,
   });
   const subcategory = useWatch({ control, name: 'subcategory' });
+  const extraSubcategories = useWatch({ control, name: 'extraSubcategories' });
   const sourceKind = useWatch({ control, name: 'sourceKind' });
-  const attrDefs = useMemo(() => (subcategory ? attributesFor(subcategory) : []), [subcategory]);
+  // First chosen = primary (map icon); the rest are extras.
+  const chosen = useMemo(() => (subcategory ? [subcategory, ...(extraSubcategories ?? [])] : []), [subcategory, extraSubcategories]);
+  const attrDefs = useMemo(() => attributesForAll(chosen), [chosen]);
+  const attributes = useWatch({ control, name: 'attributes' });
+  const setChosen = (next: string[]) => {
+    setValue('subcategory', next[0] ?? '', { shouldDirty: true, shouldValidate: formState.isSubmitted });
+    setValue('extraSubcategories', next.slice(1), { shouldDirty: true });
+    // Keep only the attributes the remaining subcategories still allow.
+    const allowed = new Set(attributesForAll(next).map((d) => d.key));
+    const kept = Object.fromEntries(Object.entries(attributes ?? {}).filter(([k]) => allowed.has(k)));
+    setValue('attributes', kept, { shouldDirty: true });
+  };
+  const toggleSub = (slug: string) => {
+    if (chosen.includes(slug)) setChosen(chosen.filter((x) => x !== slug));
+    else if (chosen.length < 1 + EXTRA_SUBCATEGORIES_MAX) setChosen([...chosen, slug]);
+  };
+  const toggleCat = (slug: string) => {
+    if (openCats.includes(slug)) {
+      setOpenCats(openCats.filter((c) => c !== slug));
+      setChosen(chosen.filter((x) => subcategoryBySlug(x)?.category !== slug));
+    } else setOpenCats([...openCats, slug]);
+  };
   const fmt = useMemo(() => new Intl.NumberFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { maximumFractionDigits: 5 }), [i18n.language]);
 
   const name = useWatch({ control, name: 'name' });
@@ -188,41 +220,52 @@ function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Mode; init
       />
 
       <Section title={tr('place.new.category')}>
+        <Text variant="caption" tone="secondary">
+          {tr('place.new.multiHint', { max: 1 + EXTRA_SUBCATEGORIES_MAX })}
+        </Text>
         <ChipRow>
           {activeCategories().map((c) => (
-            <Chip
-              key={c.slug}
-              label={tr(`categories.${c.slug}`)}
-              selected={category === c.slug}
-              onToggle={() => {
-                setCategory(c.slug);
-                setValue('subcategory', '');
-                setValue('attributes', {});
-              }}
-            />
+            <Chip key={c.slug} label={tr(`categories.${c.slug}`)} selected={openCats.includes(c.slug)} onToggle={() => toggleCat(c.slug)} />
           ))}
         </ChipRow>
       </Section>
 
-      {category ? (
+      {openCats.length > 0 ? (
         <Controller
           control={control}
           name="subcategory"
-          render={({ field, fieldState }) => (
+          render={({ fieldState }) => (
             <Section title={tr('place.new.subcategory')}>
-              <ChipRow>
-                {subcategoriesOf(category).map((s) => (
-                  <Chip
-                    key={s.slug}
-                    label={tr(`subcategories.${s.slug}`)}
-                    selected={field.value === s.slug}
-                    onToggle={() => {
-                      field.onChange(s.slug);
-                      setValue('attributes', {});
-                    }}
-                  />
+              {activeCategories()
+                .filter((c) => openCats.includes(c.slug))
+                .map((c) => (
+                  <View key={c.slug} style={{ gap: t.spacing.xxs }}>
+                    {openCats.length > 1 ? (
+                      <Text variant="label" tone="secondary">
+                        {tr(`categories.${c.slug}`)}
+                      </Text>
+                    ) : null}
+                    <ChipRow>
+                      {subcategoriesOf(c.slug).map((sc) => (
+                        <Chip
+                          key={sc.slug}
+                          label={
+                            chosen[0] === sc.slug && chosen.length > 1
+                              ? tr('place.new.primaryChip', { name: tr(`subcategories.${sc.slug}`) })
+                              : tr(`subcategories.${sc.slug}`)
+                          }
+                          selected={chosen.includes(sc.slug)}
+                          onToggle={() => toggleSub(sc.slug)}
+                        />
+                      ))}
+                    </ChipRow>
+                  </View>
                 ))}
-              </ChipRow>
+              {chosen.length > 1 ? (
+                <Text variant="caption" tone="secondary">
+                  {tr('place.new.primaryHint')}
+                </Text>
+              ) : null}
               {fieldState.error?.message ? (
                 <Text variant="caption" tone="danger">
                   {tr(fieldState.error.message)}

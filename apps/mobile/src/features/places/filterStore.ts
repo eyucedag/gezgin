@@ -1,8 +1,9 @@
+import { subcategoryBySlug } from '@gezgin/shared';
 import { create } from 'zustand';
+import type { MapPlacePoint } from '../map/bridge';
 
 /** The only category whose places carry amenities. */
 export const AMENITY_CATEGORY = 'accommodation';
-import type { MapPlacePoint } from '../map/bridge';
 
 interface FilterState {
   categories: string[];
@@ -59,11 +60,14 @@ function filterByCategory(
 ): MapPlacePoint[] {
   if (categories.length === 0) return [...points];
   const narrowed = new Set(subcategories.map(subcategoryCategory).filter((c): c is string => !!c));
-  return points.filter((p) => {
-    if (!categories.includes(p.c)) return false;
-    if (!narrowed.has(p.c)) return true;
-    return subcategories.includes(p.s);
-  });
+  // A place matches when its primary or any extra subcategory passes (several categories per place).
+  return points.filter((p) =>
+    [p.s, ...(p.x ?? [])].some((sub) => {
+      const cat = sub === p.s ? p.c : subcategoryCategory(sub);
+      if (!cat || !categories.includes(cat)) return false;
+      return !narrowed.has(cat) || subcategories.includes(sub);
+    }),
+  );
 }
 
 /**
@@ -77,7 +81,8 @@ export function applyAmenityFilter(
 ): MapPlacePoint[] {
   if (amenities.length === 0 || !byPlace) return [...points];
   return points.filter((p) => {
-    if (p.c !== AMENITY_CATEGORY) return true;
+    // Only places in the accommodation category (as primary or extra) are narrowed by amenities.
+    if (p.c !== AMENITY_CATEGORY && !(p.x ?? []).some((sub) => subcategoryBySlug(sub)?.category === AMENITY_CATEGORY)) return true;
     const has = byPlace.get(p.id);
     return !!has && amenities.every((a) => has.includes(a));
   });

@@ -713,6 +713,7 @@ export function useAddPlace() {
           p_attributes: v.attributes,
           p_sensitivity: v.sensitivity,
           p_source_url: v.sourceUrl === '' ? undefined : v.sourceUrl,
+          p_extra_subcategories: v.extraSubcategories,
         });
         if (error) throw error;
         return data;

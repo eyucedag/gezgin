@@ -25,7 +25,7 @@ export function usePlacesInView(bbox: Bbox | null) {
       const [w, s, e, n] = bbox;
       const { data, error } = await requireSupabase().rpc('places_in_view', { min_lng: w, min_lat: s, max_lng: e, max_lat: n });
       if (error) throw error;
-      return (data ?? []).map((p) => ({ id: p.id, lng: p.lng, lat: p.lat, c: p.category, s: p.subcategory, t: p.origin === 'traveler' }));
+      return (data ?? []).map((p) => ({ id: p.id, lng: p.lng, lat: p.lat, c: p.category, s: p.subcategory, t: p.origin === 'traveler', ...(p.extra_subcategories?.length ? { x: p.extra_subcategories } : {}) }));
     },
   });
 }
@@ -54,6 +54,7 @@ export const placeDetailSchema = z.object({
   description: z.string(),
   category: z.string(),
   subcategory: z.string(),
+  extra_subcategories: z.array(z.string()).default([]),
   lng: z.number(),
   lat: z.number(),
   approximate: z.boolean(),
@@ -122,6 +123,7 @@ export function useCreatePlace() {
         p_photos: uploaded.photos,
         p_name: v.name,
         p_subcategory: v.subcategory,
+        p_extra_subcategories: v.extraSubcategories,
         p_lng: v.lng,
         p_lat: v.lat,
         p_source_kind: v.sourceKind,

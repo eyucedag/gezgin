@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Yerler artık birden fazla alt kategoride olabilir: ilk seçilen ana kategori (harita simgesi ve rengi), en fazla 4 ek alt kategori. Ekleme, öneri, düzeltme, yönetici incelemesi ve web yönetimde çoklu seçim; filtreler ek kategorileri de eşler; kartta "Ayrıca: …" satırı. Migration 0046 (`extra_subcategories`, RPC'ler yeni imzayla yeniden oluşturuldu, veri kaybı yok).
+
 ### Eklendi — Uygulama içi "Hızlı yer ekle" (Yönetim)
 - Yönetim ekranının başına "Hızlı yer ekle": koordinat (ondalık / derece-dakika-saniye) ya da Google Haritalar bağlantısı (kısa bağlantı dahil) yapıştırılır, önizleme haritasında kırmızı işaretle gösterilir; uzun basarak düzeltilir. "Kart bilgilerini doldur" tam yer formunu (kategori, özellikler, kaynak, fotoğraflar) açar; yönetici eklemesi doğrudan yayınlanır. Web yönetim sitesindeki "Yer ekle" sekmesinin telefondaki karşılığı. Kutuya yer adı yazılınca harita aramasındaki gibi Türkiye geneli sonuçlar (Photon) listelenir; seçilen sonuç işaretlenir ve adı forma taşınır.
 

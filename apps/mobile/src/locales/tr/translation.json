@@ -84,7 +84,8 @@
       "descriptionTooLong": "Açıklama en fazla 2000 karakter olabilir.",
       "attributeUnknown": "Bu bilgi bu kategori için geçerli değil.",
       "attributeInvalid": "Geçersiz değer.",
-      "officialSourceRequired": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir."
+      "officialSourceRequired": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir.",
+      "tooManySubcategories": "En fazla 5 alt kategori seçebilirsin."
     },
     "feedback": {
       "tooShort": "Lütfen en az 10 karakterle anlat."
@@ -842,7 +843,10 @@
       "photos": "Fotoğraflar",
       "photosHint": "En az 1 fotoğraf zorunlu (en fazla {{max}}). Konum bilgisi fotoğraftan silinir.",
       "photoAdd": "Fotoğraf ekle",
-      "photoRemove": "{{n}}. fotoğrafı kaldır"
+      "photoRemove": "{{n}}. fotoğrafı kaldır",
+      "multiHint": "Birden fazla kategori ve alt kategori seçebilirsin (en fazla {{max}} alt kategori).",
+      "primaryChip": "{{name}} · ana",
+      "primaryHint": "İlk seçtiğin alt kategori ana kategori olur; haritadaki simge ve renk ondan gelir. Değiştirmek için seçimi kaldırıp yeniden sırayla seç."
     },
     "pick": {
       "start": "Yer ekle",
@@ -882,7 +886,8 @@
       "lastOpenToday": "Son \"açık\" onayı: bugün · son 90 günde {{people}} onay",
       "lastOpenAgo": "Son \"açık\" onayı: {{count}} gün önce · son 90 günde {{people}} onay",
       "closedReports": "Son 30 günde {{count}} kişi kapanmış dedi"
-    }
+    },
+    "alsoIn": "Ayrıca: {{list}}"
   },
   "submissions": {
     "title": "Önerilerim",

@@ -16,6 +16,7 @@ const place = (over: Partial<PlaceDetail> = {}): PlaceDetail => ({
   description: '',
   category: 'nature',
   subcategory: 'waterfall',
+  extra_subcategories: [],
   lng: 30,
   lat: 37,
   approximate: false,
