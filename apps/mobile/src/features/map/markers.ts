@@ -38,3 +38,6 @@ export function buildMarkerImages(): MarkerImage[] {
     svg: buildMarkerSvg(categoryColor(s.category), MARKER_ICON_SVG[s.icon] ?? MARKER_ICON_SVG['map-pin'] ?? ''),
   }));
 }
+
+/** Density (heat) layer ramp on the zoomed-out map, low → high: pale teal, brand green, amber, deep orange. Same in light and dark. */
+export const DENSITY_HEAT_COLORS = ['rgba(120,190,170,0.55)', 'rgba(47,122,79,0.75)', 'rgba(230,160,40,0.85)', 'rgba(200,70,30,0.95)'] as const;

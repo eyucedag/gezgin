@@ -2767,6 +2767,21 @@ export type Database = {
           subcategory: string
         }[]
       }
+      places_density: {
+        Args: {
+          cell_deg: number
+          max_lat: number
+          max_lng: number
+          min_lat: number
+          min_lng: number
+        }
+        Returns: {
+          lat: number
+          lng: number
+          n: number
+          subcategory: string
+        }[]
+      }
       places_in_view: {
         Args: {
           max_lat: number

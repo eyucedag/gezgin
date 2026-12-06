@@ -73,6 +73,13 @@ export interface MapPlacePoint {
   x?: string[];
 }
 
+/** One heat-map cell: centre and number of places (zoomed-out map). */
+export interface MapDensityPoint {
+  lng: number;
+  lat: number;
+  n: number;
+}
+
 export type MapCommand =
   | { type: 'setRoute'; route: MapRoute | null }
   | { type: 'offlineResponse'; id: number; data: string | null }
@@ -81,6 +88,7 @@ export type MapCommand =
   | { type: 'fitBounds'; bounds: [number, number, number, number]; padding: number }
   | { type: 'flyTo'; center: [number, number]; zoom: number }
   | { type: 'setPlaces'; places: MapPlacePoint[] }
+  | { type: 'setDensity'; points: MapDensityPoint[] }
   | { type: 'setLongPress'; enabled: boolean }
   | { type: 'zoomBy'; delta: number }
   | { type: 'resetNorth' }

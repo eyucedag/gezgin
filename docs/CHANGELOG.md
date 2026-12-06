@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Harita: uzaktan bakınca (yakınlaştırma < 8) yerler ısı katmanıyla gösterilir, yaklaşınca işaretler. Özet sunucuda hücre başına sayı olarak üretilir (`places_density`, migration 0048); kategori/alt kategori filtreleri uygulanır. Uzak görünümde tek tek yer verisi indirilmez.
+
 - Arama ve yakındaki yerler: küçük fotoğraf, puan (★ ort. + değerlendirme sayısı) ve sıralama (En uygun / En yakın / En yüksek puan / En çok yorum). Yer kartında fotoğraflar tam ekran galeride kaydırılarak gezilir ("3 / 7"). Migration 0047: `search_places` ve `nearby_places` yeni sütunlarla yeniden oluşturuldu (veri değişmedi).
 
 - Hava durumu: görüş mesafesi (Open-Meteo, ücretsiz, anahtarsız, CC BY 4.0) şu anki durumda ve saatlik kartlarda. `weather` fonksiyonu Open-Meteo'yu sunucuda çağırır; başarısız olursa tahmin yine gelir. Fonksiyon yayınlandı (v4).

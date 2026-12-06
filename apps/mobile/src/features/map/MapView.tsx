@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ComponentType, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
-import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type MapEmergencyPoint, type MapFriend, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
+import { commandToScript, parseMapEvent, type MapCommand, type MapDensityPoint, type MapEvent, type MapEmergencyPoint, type MapFriend, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
 import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
 import { buildMarkerImages } from './markers';
@@ -16,6 +16,7 @@ interface WebViewImperative {
   injectJavaScript: (script: string) => void;
 }
 const NO_FRIENDS: MapFriend[] = [];
+const NO_DENSITY: MapDensityPoint[] = [];
 const NO_EMERGENCY: MapEmergencyPoint[] = [];
 const RefWebView = WebView as unknown as ComponentType<WebViewProps & { ref?: Ref<WebViewImperative> }>;
 
@@ -42,6 +43,8 @@ export interface MapViewProps {
   language: string;
   userLocation: UserLocation | null;
   places: MapPlacePoint[];
+  /** zoomed-out heat layer cells (empty when single places are shown) */
+  density?: MapDensityPoint[];
   /** offline package (route id) to read the whole map from; fixed for the life of the view */
   offlineRouteId?: string | null;
   /** people sharing their location with me */
@@ -74,6 +77,7 @@ export function MapView({
   language,
   userLocation,
   places,
+  density = NO_DENSITY,
   route = null,
   friends = NO_FRIENDS,
   emergency = NO_EMERGENCY,
@@ -136,6 +140,9 @@ export function MapView({
   useEffect(() => {
     if (ready) send({ type: 'setPlaces', places });
   }, [ready, places, send]);
+  useEffect(() => {
+    if (ready) send({ type: 'setDensity', points: density });
+  }, [ready, density, send]);
 
   useEffect(() => {
     if (ready) send({ type: 'setFriends', friends });

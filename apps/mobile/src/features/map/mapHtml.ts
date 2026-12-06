@@ -1,5 +1,5 @@
 import { MAPLIBRE_ASSETS, MAX_ZOOM, MIN_ZOOM } from './config';
-import { MARKER_IMAGE_PREFIX, TRAVELER_BADGE_COLOR, type MarkerImage } from './markers';
+import { DENSITY_HEAT_COLORS, MARKER_IMAGE_PREFIX, TRAVELER_BADGE_COLOR, type MarkerImage } from './markers';
 
 export interface MapPageConfig {
   styleUrl: string;
@@ -19,7 +19,7 @@ export interface MapPageConfig {
 
 /** Serializes config for embedding in an HTML <script type="application/json"> block. */
 export function serializeConfig(config: MapPageConfig): string {
-  return JSON.stringify({ ...config, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM, markerPrefix: MARKER_IMAGE_PREFIX, travelerBadgeColor: TRAVELER_BADGE_COLOR })
+  return JSON.stringify({ ...config, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM, markerPrefix: MARKER_IMAGE_PREFIX, travelerBadgeColor: TRAVELER_BADGE_COLOR, heatColors: DENSITY_HEAT_COLORS })
     .replace(/</g, '\\u003c')
     .replace(/>/g, '\\u003e')
     .replace(/&/g, '\\u0026');
@@ -84,6 +84,7 @@ export function buildMapHtml(config: MapPageConfig): string {
   var placesData = empty;
   var friendsData = empty;
   var emergencyData = empty;
+  var densityData = empty;
   // Friends' profile photos as round map images ("fa-<username>"); the coloured dot shows until one loads.
   var avatarLoaded = {};
   function loadFriendAvatar(username, url) {
@@ -173,6 +174,17 @@ export function buildMapHtml(config: MapPageConfig): string {
 
   function addLayers() {
     addRouteLayers();
+    if (!map.getSource('density')) {
+      // Zoomed-out summary: a soft heat layer from per-cell counts (the app sends it only below its density zoom).
+      map.addSource('density', { type: 'geojson', data: densityData });
+      map.addLayer({ id: 'density-heat', type: 'heatmap', source: 'density', paint: {
+        'heatmap-weight': ['interpolate', ['linear'], ['ln', ['+', 1, ['get', 'n']]], 0, 0, 0.69, 0.45, 4, 1],
+        'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 3, 1.2, 8, 2],
+        'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 3, 22, 8, 42],
+        'heatmap-opacity': 0.85,
+        'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'],
+          0, 'rgba(0,0,0,0)', 0.1, cfg.heatColors[0], 0.4, cfg.heatColors[1], 0.7, cfg.heatColors[2], 1, cfg.heatColors[3]] } });
+    }
     if (!map.getSource('places')) {
       map.addSource('places', { type: 'geojson', data: placesData, cluster: true, clusterRadius: 48, clusterMaxZoom: 14 });
       map.addLayer({ id: 'clusters', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: {
@@ -314,6 +326,12 @@ export function buildMapHtml(config: MapPageConfig): string {
       case 'setPlaces':
         placesData = { type: 'FeatureCollection', features: (cmd.places || []).map(toFeature) };
         if (map.getSource('places')) map.getSource('places').setData(placesData);
+        break;
+      case 'setDensity':
+        densityData = { type: 'FeatureCollection', features: (cmd.points || []).map(function (p) {
+          return { type: 'Feature', properties: { n: Number(p.n) || 0 }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
+        }) };
+        if (map.getSource('density')) map.getSource('density').setData(densityData);
         break;
       case 'setPin':
         pinData = cmd.pin ? { type: 'FeatureCollection', features: [{ type: 'Feature',
