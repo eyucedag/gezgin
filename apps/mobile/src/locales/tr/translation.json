@@ -42,6 +42,10 @@
     "usernameCooldown": "Kullanıcı adını 10 günde bir değiştirebilirsin."
   },
   "validation": {
+    "emergencyContact": {
+      "nameRequired": "Ad gerekli.",
+      "phoneInvalid": "Geçerli bir telefon numarası yaz."
+    },
     "required": "Bu alan zorunlu.",
     "email": {
       "invalid": "Geçerli bir e-posta adresi gir."
@@ -1240,6 +1244,28 @@
     "noLocation": "Konum izni yok ya da konum alınamadı.",
     "sosLight": "Fener ve SOS ışığı",
     "disclaimer": "Gezgin resmî bir acil yardım hizmeti değildir. Acil durumda doğrudan 112'yi ara."
+  },
+  "emergencyContacts": {
+    "title": "Acil kişilerim",
+    "intro": "En fazla {{max}} kişi ekleyebilirsin. Bu bilgiler yalnızca bu telefonda, şifreli olarak saklanır; sunucuya gönderilmez. Telefon değişirse yeniden girmen gerekir.",
+    "empty": "Henüz acil kişi eklemedin.",
+    "add": "Acil kişi ekle",
+    "manage": "Acil kişileri düzenle",
+    "call": "Ara",
+    "sendLocation": "Konumumu SMS ile gönder",
+    "smsWithLocation": "Acil durum! Gezgin'den gönderiyorum. Konumum: {{lat}}, {{lng}} {{link}}",
+    "smsNoLocation": "Acil durum! Gezgin'den gönderiyorum. Konumum şu an alınamadı, beni ara.",
+    "addTitle": "Yeni kişi",
+    "editTitle": "Kişiyi düzenle",
+    "name": "Ad",
+    "phone": "Telefon",
+    "relation": "Yakınlık (isteğe bağlı)",
+    "relationPlaceholder": "Örn. annem, kardeşim",
+    "full": "En fazla {{max}} kişi ekleyebilirsin. Yeni kişi için birini sil.",
+    "edit": "{{name}} kişisini düzenle",
+    "delete": "Sil",
+    "deleteA11y": "{{name}} kişisini sil",
+    "deleteConfirm": "{{name}} acil kişilerinden silinsin mi?"
   },
   "people": {
     "searchLabel": "Kullanıcı adı veya ad",

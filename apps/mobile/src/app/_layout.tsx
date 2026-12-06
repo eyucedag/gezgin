@@ -122,6 +122,7 @@ function RootNavigator() {
           <Stack.Screen name="altitude" options={{ title: tr('tools.altitudeTitle') }} />
           <Stack.Screen name="compass" options={{ title: tr('tools.compassTitle') }} />
           <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal', ...headerBack }} />
+          <Stack.Screen name="emergency-contacts" options={{ title: tr('emergencyContacts.title'), ...headerBack }} />
           <Stack.Screen name="sos-light" options={{ title: tr('tools.sosTitle') }} />
         </Stack.Protected>
         <Stack.Protected guard={ready} redirectTo={home}>

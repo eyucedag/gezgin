@@ -3,8 +3,9 @@ import { router } from 'expo-router';
 import { Phone } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, View } from 'react-native';
+import { Linking, Platform, Pressable, View } from 'react-native';
 import { Button, InlineMessage, Screen, Text, cardShadow } from '../components/ui';
+import { dialable, mapsLink, smsUrl, useEmergencyContacts } from '../features/emergency/contacts';
 import { useTheme } from '../theme';
 
 // Verified 2026-12-01: 112 is the single emergency number in all 81 provinces (https://www.112.gov.tr/hakkimizda).
@@ -30,6 +31,13 @@ export default function Emergency() {
       cancelled = true;
     };
   }, []);
+  const contacts = useEmergencyContacts((s) => s.contacts);
+  const sms = (phone: string) => {
+    const body = coords
+      ? tr('emergencyContacts.smsWithLocation', { lat: coords.lat.toFixed(5), lng: coords.lng.toFixed(5), link: mapsLink(coords.lat, coords.lng) })
+      : tr('emergencyContacts.smsNoLocation');
+    void Linking.openURL(smsUrl(phone, body, Platform.OS));
+  };
   const fmt = new Intl.NumberFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { minimumFractionDigits: 5, maximumFractionDigits: 5 });
 
   return (
@@ -72,6 +80,30 @@ export default function Emergency() {
         ) : (
           <Text tone="secondary">{tr('emergency.noLocation')}</Text>
         )}
+      </View>
+
+      <View style={{ gap: t.spacing.xs }}>
+        <Text variant="heading">{tr('emergencyContacts.title')}</Text>
+        {contacts.length === 0 ? <Text tone="secondary">{tr('emergencyContacts.empty')}</Text> : null}
+        {contacts.map((c) => (
+          <View
+            key={c.id}
+            style={{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}
+          >
+            <Text variant="bodyStrong" numberOfLines={1}>
+              {c.relation ? `${c.name} (${c.relation})` : c.name}
+            </Text>
+            <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
+              <View style={{ flex: 1 }}>
+                <Button label={tr('emergencyContacts.call')} onPress={() => void Linking.openURL(`tel:${dialable(c.phone)}`)} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Button label={tr('emergencyContacts.sendLocation')} variant="secondary" onPress={() => sms(c.phone)} />
+              </View>
+            </View>
+          </View>
+        ))}
+        <Button label={tr(contacts.length ? 'emergencyContacts.manage' : 'emergencyContacts.add')} variant="ghost" onPress={() => router.push('/emergency-contacts')} />
       </View>
 
       <Button label={tr('emergency.sosLight')} variant="secondary" onPress={() => router.push('/sos-light')} />

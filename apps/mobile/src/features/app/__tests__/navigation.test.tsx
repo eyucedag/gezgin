@@ -149,6 +149,7 @@ const routes = {
   weather: stub('weather'),
   'sun-moon': stub('sun-moon'),
   emergency: stub('emergency'),
+  'emergency-contacts': stub('emergency-contacts'),
   'sos-light': stub('sos-light'),
   submissions: stub('submissions'),
   feedback: stub('feedback'),
