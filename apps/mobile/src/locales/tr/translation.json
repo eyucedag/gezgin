@@ -82,7 +82,6 @@
       "nameTooLong": "Yer adı en fazla 120 karakter olabilir.",
       "subcategoryRequired": "Bir alt kategori seç.",
       "descriptionTooLong": "Açıklama en fazla 2000 karakter olabilir.",
-      "sourceNameRequired": "Kaynak adını yaz.",
       "attributeUnknown": "Bu bilgi bu kategori için geçerli değil.",
       "attributeInvalid": "Geçersiz değer.",
       "officialSourceRequired": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir."
@@ -1223,7 +1222,6 @@
     "disclaimer": "Gezgin resmî bir acil yardım hizmeti değildir. Acil durumda doğrudan 112'yi ara."
   },
   "people": {
-    "title": "Gezginleri ara",
     "searchLabel": "Kullanıcı adı veya ad",
     "searchPlaceholder": "Örn. ece veya dag_gezgini",
     "noResults": "Kimse bulunamadı."

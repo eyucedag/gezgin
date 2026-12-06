@@ -66,7 +66,6 @@ export type LanguageCode = (typeof LANGUAGE_CODES)[number];
 
 /** App roles. Must match DB enum `app_role`. Guest = no session. */
 export const APP_ROLES = ['traveler', 'verified_traveler', 'moderator', 'admin', 'business_owner'] as const;
-export type AppRole = (typeof APP_ROLES)[number];
 
 /** Consent types (KVKK). Must match DB enum `consent_type`. */
 export const CONSENT_TYPES = ['terms', 'privacy_notice', 'location', 'cross_border_transfer', 'marketing'] as const;

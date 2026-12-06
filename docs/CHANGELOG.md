@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Kaldırıldı — Kullanılmayan kod temizliği
+- Tarama: kullanılmayan dosya, dışa aktarım, arayüz metni, paket, CSS sınıfı ve görsel (kendi betiğimizle; harici analiz aracı çalıştırılamadı).
+- Silinenler: `validation.place.sourceNameRequired` ve `people.title` metinleri; kullanılmayan `PlaceSensitivity` ve `AppRole` tipleri; yönetim sitesinde kullanılmayan `zod` paketi; silüet denemelerinden kalan `docs/design/theme-preview*.png`.
+- Bilerek bırakılanlar: `expo-system-ui`, `expo-updates`, `react-native-screens` (kodda içe aktarılmasa da Expo/yönlendirme için gerekli), `assets/source/*.svg` (uygulama simgesinin kaynak dosyaları), yalnızca kendi dosyasında kullanılan dışa aktarımlar (zararsız).
+
 ### Kaldırıldı — Haritanın kendi (OpenStreetMap) yer simgeleri
 - Kategori seçilince gösterilen OpenStreetMap kamp alanı, konaklama, su, tuvalet, müze, zirve vb. simgeleri ve kartları kaldırıldı (proje sahibi kararı: yanlış kayıt bulundu — Tüylü Çağır Sk. 18'de olmayan karavan alanı). Haritada yalnızca Gezgin'in kendi yerleri görünür. Sokak, yer ve su adları duruyor.
 - Kod: `osmPois.ts`, `OsmPoiCard.tsx`, harita sayfasındaki `osm-poi`/`osm-peak` katmanları, `osmPress`/`setOsmFilter` köprü mesajları ve `osm.*` metinleri silindi.

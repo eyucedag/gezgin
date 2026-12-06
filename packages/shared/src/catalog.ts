@@ -160,7 +160,6 @@ export const OFFICIAL_SOURCE_KINDS: readonly SourceKind[] = [
 ];
 
 export const PLACE_SENSITIVITIES = ['public', 'approximate', 'restricted'] as const;
-export type PlaceSensitivity = (typeof PLACE_SENSITIVITIES)[number];
 
 export const activeCategories = () => CATEGORY_DEFS.filter((c) => c.active);
 export const subcategoriesOf = (category: string) =>
