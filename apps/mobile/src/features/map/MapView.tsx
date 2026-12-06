@@ -5,7 +5,6 @@ import { commandToScript, parseMapEvent, type MapCommand, type MapEvent, type Ma
 import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
 import { buildMarkerImages } from './markers';
-import { EMPTY_OSM_FILTER, type OsmPoiFilter } from './osmPois';
 import { readPackageFile } from '../offline/packages';
 import { OFFLINE_PATH } from '../offline/tiles';
 
@@ -43,8 +42,6 @@ export interface MapViewProps {
   language: string;
   userLocation: UserLocation | null;
   places: MapPlacePoint[];
-  /** Base-map (OpenStreetMap) POIs to show */
-  osmFilter?: OsmPoiFilter;
   /** offline package (route id) to read the whole map from; fixed for the life of the view */
   offlineRouteId?: string | null;
   /** people sharing their location with me */
@@ -60,7 +57,6 @@ export interface MapViewProps {
   onCameraChange?: (camera: { center: [number, number]; zoom: number; bearing: number; bounds: [number, number, number, number] }) => void;
   onPlacePress?: (id: string) => void;
   onFriendPress?: (username: string) => void;
-  onOsmPress?: (poi: Omit<Extract<MapEvent, { type: 'osmPress' }>, 'type'>) => void;
   onLongPress?: (lngLat: [number, number]) => void;
 }
 
@@ -78,7 +74,6 @@ export function MapView({
   language,
   userLocation,
   places,
-  osmFilter = EMPTY_OSM_FILTER,
   route = null,
   friends = NO_FRIENDS,
   emergency = NO_EMERGENCY,
@@ -89,7 +84,6 @@ export function MapView({
   onError,
   onCameraChange,
   onPlacePress,
-  onOsmPress,
   onFriendPress,
   onLongPress,
 }: MapViewProps) {
@@ -159,9 +153,6 @@ export function MapView({
     if (ready) send({ type: 'setRoute', route });
   }, [ready, route, send]);
 
-  useEffect(() => {
-    if (ready) send({ type: 'setOsmFilter', filter: osmFilter });
-  }, [ready, osmFilter, send]);
 
   useEffect(() => {
     if (ready) send({ type: 'setLongPress', enabled: longPressEnabled });
@@ -178,7 +169,6 @@ export function MapView({
       else if (event.type === 'placePress') onPlacePress?.(event.id);
       else if (event.type === 'emergencyPress') onEmergencyPress?.(event.id);
       else if (event.type === 'friendPress') onFriendPress?.(event.username);
-      else if (event.type === 'osmPress') onOsmPress?.({ name: event.name, cls: event.cls, sub: event.sub, lngLat: event.lngLat });
       else if (event.type === 'longPress') onLongPress?.(event.lngLat);
       else if (event.type === 'offlineRequest') {
         const routeId = initial.offlineRouteId;
@@ -189,7 +179,7 @@ export function MapView({
       }
       else onError?.(event);
     },
-    [onReady, onError, onCameraChange, onPlacePress, onOsmPress, onFriendPress, onEmergencyPress, onLongPress, initial.offlineRouteId, send],
+    [onReady, onError, onCameraChange, onPlacePress, onFriendPress, onEmergencyPress, onLongPress, initial.offlineRouteId, send],
   );
 
   return (

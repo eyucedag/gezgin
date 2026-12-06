@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import type { OsmPoiFilter } from './osmPois';
 
 /**
  * Message protocol between the app and the map page in the WebView.
@@ -15,14 +14,6 @@ export const mapEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('placePress'), id: z.uuid() }),
   z.object({ type: z.literal('emergencyPress'), id: z.uuid() }),
   z.object({ type: z.literal('friendPress'), username: z.string().regex(/^[a-z0-9_.]{1,40}$/) }),
-  // Base-map (OpenStreetMap) point of interest: plain data, never rendered as HTML.
-  z.object({
-    type: z.literal('osmPress'),
-    name: z.string().max(200).nullable(),
-    cls: z.string().regex(/^[a-z0-9_]{1,60}$/),
-    sub: z.string().regex(/^[a-z0-9_]{1,60}$/).nullable(),
-    lngLat,
-  }),
   z.object({ type: z.literal('longPress'), lngLat }),
   // The map page asks the app for an offline package file; the app checks the path against OFFLINE_PATH.
   z.object({ type: z.literal('offlineRequest'), id: z.number().int().positive(), path: z.string().max(200) }),
@@ -81,7 +72,6 @@ export interface MapPlacePoint {
 }
 
 export type MapCommand =
-  | { type: 'setOsmFilter'; filter: OsmPoiFilter }
   | { type: 'setRoute'; route: MapRoute | null }
   | { type: 'offlineResponse'; id: number; data: string | null }
   | { type: 'setFriends'; friends: MapFriend[] }

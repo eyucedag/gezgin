@@ -137,36 +137,6 @@ export function buildMapHtml(config: MapPageConfig): string {
     });
   }
 
-  // OpenStreetMap POIs of the base map for the selected categories (map's own icons). Added below Gezgin's places.
-  var osmFilter = { classes: [], subclasses: [], excludeSubclasses: [], peaks: false };
-  var osmLabel = ['step', ['zoom'], '', 14, ['coalesce', ['get', 'name:' + cfg.language], ['get', 'name'], ['get', 'name:latin']]];
-  function addOsmLayers() {
-    if (map.getLayer('osm-poi') || !map.getSource('openmaptiles')) return;
-    var before = map.getLayer('clusters') ? 'clusters' : undefined;
-    map.addLayer({ id: 'osm-poi', type: 'symbol', source: 'openmaptiles', 'source-layer': 'poi', minzoom: 12,
-      layout: { visibility: 'none', 'icon-image': ['get', 'class'], 'icon-size': 1.1, 'text-field': osmLabel,
-        'text-font': ['Noto Sans Italic'], 'text-size': 11, 'text-anchor': 'top', 'text-offset': [0, 0.8],
-        'text-optional': true, 'text-max-width': 9 },
-      paint: { 'text-color': '#555', 'text-halo-color': '#ffffff', 'text-halo-width': 1 } }, before);
-    map.addLayer({ id: 'osm-peak', type: 'symbol', source: 'openmaptiles', 'source-layer': 'mountain_peak', minzoom: 10,
-      filter: ['match', ['get', 'class'], ['peak', 'volcano'], true, false],
-      layout: { visibility: 'none', 'icon-image': 'mountain', 'text-field': osmLabel, 'text-font': ['Noto Sans Italic'],
-        'text-size': 11, 'text-anchor': 'top', 'text-offset': [0, 0.8], 'text-optional': true },
-      paint: { 'text-color': '#555', 'text-halo-color': '#ffffff', 'text-halo-width': 1 } }, before);
-    applyOsmFilter();
-  }
-  function applyOsmFilter() {
-    if (!map.getLayer('osm-poi')) return;
-    var f = osmFilter;
-    var any = f.classes.length > 0 || f.subclasses.length > 0;
-    map.setFilter('osm-poi', ['all', ['match', ['geometry-type'], ['Point', 'MultiPoint'], true, false],
-      ['any',
-        ['all', ['in', ['get', 'class'], ['literal', f.classes]], ['!', ['in', ['coalesce', ['get', 'subclass'], ''], ['literal', f.excludeSubclasses]]]],
-        ['in', ['coalesce', ['get', 'subclass'], ''], ['literal', f.subclasses]]]]);
-    map.setLayoutProperty('osm-poi', 'visibility', any ? 'visible' : 'none');
-    map.setLayoutProperty('osm-peak', 'visibility', f.peaks ? 'visible' : 'none');
-  }
-
   // Route (straight line through the stops) + recorded track. Drawn below Gezgin places.
   var routeData = empty, trackData = empty, stopData = empty;
   function addRouteLayers() {
@@ -257,7 +227,7 @@ export function buildMapHtml(config: MapPageConfig): string {
     }
   }
 
-  map.on('style.load', function () { styleReady = true; localizeLabels(); hideBasePois(); registerMarkers(); addLayers(); addOsmLayers(); });
+  map.on('style.load', function () { styleReady = true; localizeLabels(); hideBasePois(); registerMarkers(); addLayers(); });
   map.once('load', function () { post({ type: 'ready' }); sendCamera(); });
 
   function sendCamera() {
@@ -288,19 +258,7 @@ export function buildMapHtml(config: MapPageConfig): string {
       if (f && f.properties && f.properties.username) post({ type: 'friendPress', username: String(f.properties.username) });
     });
   });
-  ['osm-poi', 'osm-peak'].forEach(function (id) {
-    map.on('click', id, function (e) {
-      // Gezgin's own places win when both are under the finger.
-      if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters', 'friends-dot', 'friends-avatar', 'friends-label', 'emergency-dot', 'emergency-letter'] }).length > 0) return;
-      var f = e.features && e.features[0]; if (!f || !f.properties) return;
-      var p = f.properties;
-      var name = p['name:' + cfg.language] || p.name || null;
-      post({ type: 'osmPress', name: name ? String(name).slice(0, 200) : null,
-        cls: id === 'osm-peak' ? 'peak' : String(p['class'] || 'poi'), sub: p.subclass ? String(p.subclass) : null,
-        lngLat: f.geometry.coordinates.slice(0, 2) });
-    });
-  });
-  ['clusters', 'places', 'osm-poi', 'osm-peak'].forEach(function (id) {
+  ['clusters', 'places'].forEach(function (id) {
     map.on('mouseenter', id, function () { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; });
   });
@@ -332,7 +290,6 @@ export function buildMapHtml(config: MapPageConfig): string {
   window.__gezgin = { handle: function (cmd) {
     switch (cmd.type) {
       case 'flyTo': map.flyTo({ center: cmd.center, zoom: cmd.zoom, essential: true }); break;
-      case 'setOsmFilter': osmFilter = cmd.filter; applyOsmFilter(); break;
       case 'setRoute': setRoute(cmd.route); break;
       case 'offlineResponse': offlineResponse(cmd.id, cmd.data); break;
       case 'setEmergency':

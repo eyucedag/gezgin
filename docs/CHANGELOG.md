@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Kaldırıldı — Haritanın kendi (OpenStreetMap) yer simgeleri
+- Kategori seçilince gösterilen OpenStreetMap kamp alanı, konaklama, su, tuvalet, müze, zirve vb. simgeleri ve kartları kaldırıldı (proje sahibi kararı: yanlış kayıt bulundu — Tüylü Çağır Sk. 18'de olmayan karavan alanı). Haritada yalnızca Gezgin'in kendi yerleri görünür. Sokak, yer ve su adları duruyor.
+- Kod: `osmPois.ts`, `OsmPoiCard.tsx`, harita sayfasındaki `osm-poi`/`osm-peak` katmanları, `osmPress`/`setOsmFilter` köprü mesajları ve `osm.*` metinleri silindi.
+
 ### Değişti — Gölgeler
 - Kart gölgesi daha yumuşak ve derin (açık temada opaklık 0.08→0.10, yarıçap 8→14, kayma 3→6; Android elevation 2→4). Harita üstü düğmelerin gölgesi biraz güçlendi.
 - Harita üstünde yüzen kartlar (aranan konum, harita yeri, acil noktası, konum paylaşan arkadaş) için ayrı `floatCardShadow`; önceden yukarı vuran alt sayfa gölgesini kullanıyorlardı.

@@ -11,7 +11,6 @@ import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { SearchPinCard } from '../../features/geocode/SearchPinCard';
 import { useSearchPin } from '../../features/geocode/photon';
 import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
-import { OsmPoiCard, type OsmPoi } from '../../features/map/OsmPoiCard';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
 import type { MapFriend } from '../../features/map/bridge';
 import { topSeverity, useAreaAlerts } from '../../features/alerts/api';
@@ -20,7 +19,6 @@ import { EmergencyPointCard } from '../../features/emergencyPoints/EmergencyPoin
 import { EMERGENCY_MIN_ZOOM, useEmergencyPoints, useIsModerator } from '../../features/emergencyPoints/api';
 import { useRouteDraft } from '../../features/routes/draftStore';
 import { useSharedWithMe } from '../../features/sharing/api';
-import { osmFilterFor } from '../../features/map/osmPois';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
@@ -49,7 +47,6 @@ export default function MapTab() {
   const [mapState, setMapState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [bbox, setBbox] = useState<Bbox | null>(null);
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
-  const [osmPoi, setOsmPoi] = useState<OsmPoi | null>(null);
   const [picking, setPicking] = useState(false);
   const [areaHeight, setAreaHeight] = useState(0);
   const [bearing, setBearing] = useState(0);
@@ -74,7 +71,6 @@ export default function MapTab() {
   const message = STATUS_MESSAGE[status];
 
   // Base-map (OpenStreetMap) places for the chosen categories, drawn with the map's own icons.
-  const osmFilter = useMemo(() => osmFilterFor(categories), [categories]);
 
   const visiblePlaces = useMemo(
     () =>
@@ -189,33 +185,23 @@ export default function MapTab() {
         }}
         onCameraChange={onCameraChange}
         onPlacePress={(id) => {
-          setOsmPoi(null);
           setFriend(null);
           setEmergencyId(null);
           // Guests see the icons only; tapping one asks to sign in.
           if (guest) setGuestHint(true);
           else setSelectedPlace(id);
         }}
-        osmFilter={osmFilter}
         friends={friends}
         emergency={emergencyPoints}
         onEmergencyPress={(id) => {
           setSelectedPlace(null);
-          setOsmPoi(null);
           setFriend(null);
           setEmergencyId(id);
         }}
         onFriendPress={(username) => {
           setSelectedPlace(null);
-          setOsmPoi(null);
           setEmergencyId(null);
           setFriend(friends.find((f) => f.username === username) ?? null);
-        }}
-        onOsmPress={(poi) => {
-          setSelectedPlace(null);
-          setFriend(null);
-          setEmergencyId(null);
-          setOsmPoi(poi);
         }}
         onLongPress={onLongPress}
       />
@@ -444,8 +430,8 @@ export default function MapTab() {
 
       {mapState === 'ready' ? <MapInfoStrip active={isFocused} /> : null}
 
-      {emergencyPoint && !selectedPlace && !osmPoi && !friend && !picking ? <EmergencyPointCard point={emergencyPoint} onClose={() => setEmergencyId(null)} /> : null}
-      {friend && !selectedPlace && !osmPoi && !emergencyPoint && !picking ? (
+      {emergencyPoint && !selectedPlace && !friend && !picking ? <EmergencyPointCard point={emergencyPoint} onClose={() => setEmergencyId(null)} /> : null}
+      {friend && !selectedPlace && !emergencyPoint && !picking ? (
         <View
           style={{
             position: 'absolute',
@@ -478,10 +464,9 @@ export default function MapTab() {
           </View>
         </View>
       ) : null}
-      {searchPin && !selectedPlace && !osmPoi && !picking ? (
+      {searchPin && !selectedPlace && !picking ? (
         <SearchPinCard pin={searchPin} canAdd={!guest} isAdmin={isAdmin} onClose={() => clearSearchPin(null)} />
       ) : null}
-      {osmPoi && !selectedPlace && !picking ? <OsmPoiCard poi={osmPoi} onClose={() => setOsmPoi(null)} /> : null}
 
       {guest && guestHint ? (
         <View style={{ position: 'absolute', left: t.spacing.md, right: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg }}>

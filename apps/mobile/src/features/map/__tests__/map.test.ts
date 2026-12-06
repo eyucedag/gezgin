@@ -61,3 +61,13 @@ describe('map page', () => {
     expect(buildMapHtml(cfg)).not.toContain('tile.openstreetmap.org');
   });
 });
+
+describe('map page script', () => {
+  it('parses (no syntax errors) and has no base-map POI layers', () => {
+    const html = buildMapHtml(cfg);
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
+    expect(scripts.length).toBeGreaterThan(0);
+    for (const s of scripts) expect(() => new Function(s)).not.toThrow();
+    expect(html).not.toContain('osm-poi');
+  });
+});
