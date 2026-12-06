@@ -10,7 +10,6 @@ import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { SearchPinCard } from '../../features/geocode/SearchPinCard';
 import { useSearchPin } from '../../features/geocode/photon';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
-import type { MapFriend } from '../../features/map/bridge';
 import { EmergencyPointCard } from '../../features/emergencyPoints/EmergencyPointCard';
 import { useIsModerator } from '../../features/emergencyPoints/api';
 import { useRouteDraft } from '../../features/routes/draftStore';
@@ -20,6 +19,7 @@ import { useCurrentLocation, type LocationStatus } from '../../features/map/useC
 import { useIsAdmin } from '../../features/places/api';
 import { useMapCamera } from '../../features/mapScreen/useMapCamera';
 import { useMapData } from '../../features/mapScreen/useMapData';
+import { useMapSelection } from '../../features/mapScreen/useMapSelection';
 
 import { CategoryRail, SubcategoryChips } from '../../features/places/CategoryRail';
 import { PlaceSheet } from '../../features/places/PlaceSheet';
@@ -39,8 +39,8 @@ export default function MapTab() {
   const { t: tr, i18n } = useTranslation();
   const mapRef = useRef<MapViewHandle>(null);
   const [mapState, setMapState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
-  const [picking, setPicking] = useState(false);
+  const sel = useMapSelection();
+  const { picking, guestHint, placeId: selectedPlace, friend, emergencyId } = sel;
   const [areaHeight, setAreaHeight] = useState(0);
   // Picking a stop for the route being edited (set by the route editor).
   const routePicking = useRouteDraft((s) => s.picking);
@@ -49,7 +49,6 @@ export default function MapTab() {
   const chatPick = useChatLocationPick((s) => s.target);
   const isFocused = useIsFocused();
   const guest = useIsGuest();
-  const [guestHint, setGuestHint] = useState(false);
   const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
   const isAdmin = useIsAdmin();
   const searchPin = useSearchPin((s) => s.pin);
@@ -58,10 +57,7 @@ export default function MapTab() {
     mapRef,
     active: isFocused && mapState === 'ready',
     autoLocate,
-    onFocus: (f) => {
-      setPicking(false);
-      setSelectedPlace(f.placeId ?? null);
-    },
+    onFocus: (f) => sel.dispatch({ type: 'focus', placeId: f.placeId ?? null }),
   });
   const message = STATUS_MESSAGE[status];
   // Emergency layer (hospital, police, fire …): toggled from the left button column.
@@ -76,13 +72,15 @@ export default function MapTab() {
     return () => clearTimeout(timer);
   }, [message, dismiss]);
 
-  const [friend, setFriend] = useState<MapFriend | null>(null);
-  const [emergencyId, setEmergencyId] = useState<string | null>(null);
   const emergencyPoint = emergencyPoints.find((e) => e.id === emergencyId) ?? null;
-  const openNewPlace = useCallback(([lng, lat]: [number, number]) => {
-    setPicking(false);
-    router.push({ pathname: '/place-new', params: { lng: String(lng), lat: String(lat) } });
-  }, []);
+  const { dispatch } = sel;
+  const openNewPlace = useCallback(
+    ([lng, lat]: [number, number]) => {
+      dispatch({ type: 'stopPicking' });
+      router.push({ pathname: '/place-new', params: { lng: String(lng), lat: String(lat) } });
+    },
+    [dispatch],
+  );
 
   // Everyone signed in can add: admins publish directly, others send a suggestion for review.
   // Adding a place needs an account.
@@ -123,23 +121,15 @@ export default function MapTab() {
         }}
         onCameraChange={onCameraChange}
         onPlacePress={(id) => {
-          setFriend(null);
-          setEmergencyId(null);
-          // Guests see the icons only; tapping one asks to sign in.
-          if (guest) setGuestHint(true);
-          else setSelectedPlace(id);
+          sel.dispatch({ type: 'placePress', id, guest });
         }}
         friends={friends}
         emergency={emergencyPoints}
         onEmergencyPress={(id) => {
-          setSelectedPlace(null);
-          setFriend(null);
-          setEmergencyId(id);
+          sel.dispatch({ type: 'emergencyPress', id });
         }}
         onFriendPress={(username) => {
-          setSelectedPlace(null);
-          setEmergencyId(null);
-          setFriend(friends.find((f) => f.username === username) ?? null);
+          sel.dispatch({ type: 'friendPress', friend: friends.find((f) => f.username === username) ?? null });
         }}
         onLongPress={onLongPress}
       />
@@ -174,7 +164,7 @@ export default function MapTab() {
               accessibilityLabel={tr('emergencyLayer.toggle')}
               onPress={() => {
                 setEmergencyOn((v) => !v);
-                setEmergencyId(null);
+                sel.dispatch({ type: 'closeEmergency' });
               }}
               style={{
                 width: 48,
@@ -207,8 +197,7 @@ export default function MapTab() {
               icon={MapPinPlus}
               label={tr('place.pick.start')}
               onPress={() => {
-                setSelectedPlace(null);
-                setPicking(true);
+                sel.dispatch({ type: 'startPicking' });
               }}
             />
             <IconButton
@@ -350,7 +339,7 @@ export default function MapTab() {
               >
                 <Text tone="secondary">{tr('place.pick.hint')}</Text>
                 <Button label={tr('place.pick.confirm')} onPress={() => openNewPlace(center.current)} />
-                <Button label={tr('common.cancel')} variant="ghost" onPress={() => setPicking(false)} />
+                <Button label={tr('common.cancel')} variant="ghost" onPress={() => sel.dispatch({ type: 'stopPicking' })} />
               </View>
             </>
           ) : null}
@@ -368,8 +357,8 @@ export default function MapTab() {
 
       {mapState === 'ready' ? <MapInfoStrip active={isFocused} /> : null}
 
-      {emergencyPoint && !selectedPlace && !friend && !picking ? <EmergencyPointCard point={emergencyPoint} onClose={() => setEmergencyId(null)} /> : null}
-      {friend && !selectedPlace && !emergencyPoint && !picking ? (
+      {emergencyPoint && !picking ? <EmergencyPointCard point={emergencyPoint} onClose={() => sel.dispatch({ type: 'close' })} /> : null}
+      {friend && !picking ? (
         <View
           style={{
             position: 'absolute',
@@ -394,11 +383,11 @@ export default function MapTab() {
               fullWidth={false}
               onPress={() => {
                 const username = friend.username;
-                setFriend(null);
+                sel.dispatch({ type: 'close' });
                 router.push({ pathname: '/u/[username]', params: { username } });
               }}
             />
-            <Button label={tr('common.close')} variant="ghost" fullWidth={false} onPress={() => setFriend(null)} />
+            <Button label={tr('common.close')} variant="ghost" fullWidth={false} onPress={() => sel.dispatch({ type: 'close' })} />
           </View>
         </View>
       ) : null}
@@ -408,10 +397,10 @@ export default function MapTab() {
 
       {guest && guestHint ? (
         <View style={{ position: 'absolute', left: t.spacing.md, right: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg }}>
-          <GuestPrompt compact onClose={() => setGuestHint(false)} />
+          <GuestPrompt compact onClose={() => sel.dispatch({ type: 'closeGuestHint' })} />
         </View>
       ) : null}
-      <PlaceSheet placeId={guest ? null : selectedPlace} userLocation={location} isAdmin={isAdmin} availableHeight={areaHeight} onClose={() => setSelectedPlace(null)} />
+      <PlaceSheet placeId={guest ? null : selectedPlace} userLocation={location} isAdmin={isAdmin} availableHeight={areaHeight} onClose={() => sel.dispatch({ type: 'close' })} />
       <LocationPermissionSheet visible={status === 'needsExplanation'} onAllow={() => void requestPermission().then(flyToLocation)} onClose={dismiss} />
     </View>
   );
