@@ -115,3 +115,9 @@ Rayın sağda mı solda mı olacağı açık karardır (sağ el kullanımı içi
 - **Kart:** iç boşluk 12, kart içi öğeler arası 8; kartlar arası 8–12. Çerçeve yerine yumuşak gölge (`cardShadow`).
 - **Liste satırı:** en az 56 yükseklik; satır başı simge dairesi 36 (simge 18).
 - **Dokunma:** düğmeler en az 44; satır içi yazı bağlantıları (Yanıtla, Düzenle, Sil, Şikâyet et) 32 yükseklik + 6 dokunma payı (`hitSlop`).
+
+## Gölgeler (2026-12-06)
+- `cardShadow(scheme)`: içerik kartları (açık 0.10 / koyu 0.45, yarıçap 14, kayma 6, elevation 4).
+- `floatShadow`: harita üstü düğmeler (0.18, 10, 4, elevation 5).
+- `floatCardShadow`: harita üstünde yüzen kartlar (0.20, 18, 8, elevation 10).
+- `sheetShadow`: alttan açılan sayfalar (yukarı doğru).

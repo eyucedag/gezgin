@@ -6,7 +6,7 @@ import { Cross, Crosshair, TriangleAlert, LocateFixed, MapPinPlus, Minus, Naviga
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
-import { Button, IconButton, InlineMessage, Text, cardShadow } from '../../components/ui';
+import { Button, IconButton, InlineMessage, Text, cardShadow, floatCardShadow } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { SearchPinCard } from '../../features/geocode/SearchPinCard';
 import { useSearchPin } from '../../features/geocode/photon';
@@ -458,6 +458,7 @@ export default function MapTab() {
             backgroundColor: t.colors.surfaceRaised,
             borderWidth: 1,
             borderColor: t.colors.border,
+            ...floatCardShadow,
           }}
         >
           <Text variant="bodyStrong" numberOfLines={1}>

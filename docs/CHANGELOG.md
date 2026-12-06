@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti — Gölgeler
+- Kart gölgesi daha yumuşak ve derin (açık temada opaklık 0.08→0.10, yarıçap 8→14, kayma 3→6; Android elevation 2→4). Harita üstü düğmelerin gölgesi biraz güçlendi.
+- Harita üstünde yüzen kartlar (aranan konum, harita yeri, acil noktası, konum paylaşan arkadaş) için ayrı `floatCardShadow`; önceden yukarı vuran alt sayfa gölgesini kullanıyorlardı.
+
 ### Düzeltildi — Genel tutarlılık taraması
 - Metin: yeni eklenen arama ve "Yer ekle" metinleri uygulamanın "sen" diline çevrildi ("yapıştırın" → "yapıştır"); "link" yerine her yerde "bağlantı".
 - Boşluk: küçük simge düğmelerinde 6/8 px karışık iç boşluk `spacing.xs` (8) olarak, 4/6 px aralıklar `spacing.xxs` (4) olarak birleştirildi. Bildirimler, Rotalar ve Yolculuklar listelerinin kenar boşluğu diğer ekranlar gibi `spacing.md` (16) oldu.

@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Platform, Pressable, View } from 'react-native';
-import { Button, InlineMessage, Text } from '../../components/ui';
+import { Button, InlineMessage, Text, floatCardShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { directionsUrl } from '../places/directions';
@@ -33,7 +33,7 @@ export function EmergencyPointCard({ point, onClose }: { point: EmergencyPoint; 
         backgroundColor: t.colors.surfaceRaised,
         borderWidth: 1,
         borderColor: t.colors.border,
-        elevation: 8,
+        ...floatCardShadow,
       }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.sm }}>

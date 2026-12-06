@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform, Pressable, View } from 'react-native';
-import { Button, Text, sheetShadow } from '../../components/ui';
+import { Button, Text, floatCardShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { directionsUrl } from '../places/directions';
 import { INFO_STRIP_HEIGHT } from '../tools/MapInfoStrip';
@@ -39,7 +39,7 @@ export function SearchPinCard({
         backgroundColor: t.colors.surfaceRaised,
         borderWidth: 1,
         borderColor: t.colors.border,
-        ...sheetShadow,
+        ...floatCardShadow,
       }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.sm }}>

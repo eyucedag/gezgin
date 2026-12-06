@@ -3,19 +3,19 @@ import type { ViewStyle } from 'react-native';
 /** Soft elevation for cards (stronger in dark mode, where light shadows are invisible). */
 export const cardShadow = (scheme: 'light' | 'dark'): ViewStyle => ({
   shadowColor: '#000000',
-  shadowOpacity: scheme === 'dark' ? 0.35 : 0.08,
-  shadowRadius: 8,
-  shadowOffset: { width: 0, height: 3 },
-  elevation: 2,
+  shadowOpacity: scheme === 'dark' ? 0.45 : 0.1,
+  shadowRadius: 14,
+  shadowOffset: { width: 0, height: 6 },
+  elevation: 4,
 });
 
 /** Buttons floating over the map (rail buttons, round map buttons). */
 export const floatShadow: ViewStyle = {
   shadowColor: '#000000',
-  shadowOpacity: 0.15,
-  shadowRadius: 6,
-  shadowOffset: { width: 0, height: 2 },
-  elevation: 3,
+  shadowOpacity: 0.18,
+  shadowRadius: 10,
+  shadowOffset: { width: 0, height: 4 },
+  elevation: 5,
 };
 
 /** Cards and sheets lying over the map (place card, map POI card). */
@@ -25,6 +25,15 @@ export const sheetShadow: ViewStyle = {
   shadowRadius: 12,
   shadowOffset: { width: 0, height: -2 },
   elevation: 12,
+};
+
+/** Cards floating over the map (place-less cards: search pin, base-map POI, emergency point). */
+export const floatCardShadow: ViewStyle = {
+  shadowColor: '#000000',
+  shadowOpacity: 0.2,
+  shadowRadius: 18,
+  shadowOffset: { width: 0, height: 8 },
+  elevation: 10,
 };
 
 /** Stable colour pick for a string (each empty screen / kind gets its own tint). */
