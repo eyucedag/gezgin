@@ -31,8 +31,8 @@ export const CATEGORY_DEFS = [
   { slug: 'nature', icon: 'mountain-snow', sort: 3, active: true, releasePhase: 'v1' },
   { slug: 'culture', icon: 'landmark', sort: 4, active: true, releasePhase: 'v1' },
   { slug: 'work', icon: 'tractor', sort: 5, active: false, releasePhase: 'v2' },
-  // Emergency & safety points: deferred by the project owner (2026-12-01); subcategories added later.
-  { slug: 'emergency', icon: 'hand-heart', sort: 6, active: false, releasePhase: 'v1' },
+  // Traveller-specific safety places (owner decision 2026-12-06); hospitals, police etc. stay in the separate emergency layer.
+  { slug: 'emergency', icon: 'hand-heart', sort: 6, active: true, releasePhase: 'v1' },
 ] as const satisfies readonly CategoryDef[];
 
 export type CategorySlug = (typeof CATEGORY_DEFS)[number]['slug'];
@@ -82,6 +82,12 @@ export const SUBCATEGORY_DEFS: readonly SubcategoryDef[] = [
   sub('workshop_visit', 'culture', 'hammer', 7, 60),
   sub('cultural_site', 'culture', 'theater', 8, 80),
   sub('other_culture', 'culture', 'map-pin', 9, 60),
+
+  sub('shelter', 'emergency', 'warehouse', 1, 80),
+  sub('phone_signal', 'emergency', 'signal', 2, 100),
+  sub('safe_stop', 'emergency', 'shield-check', 3, 80),
+  sub('help_point', 'emergency', 'life-buoy', 4, 60),
+  sub('fuel', 'emergency', 'fuel', 5, 60),
 
   sub('agriculture', 'work', 'wheat', 1, 100, false),
   sub('livestock', 'work', 'beef', 2, 100, false),

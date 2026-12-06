@@ -668,7 +668,12 @@
     "crafts_work": "El işi / zanaat",
     "tourism_work": "Turizm / konaklama işleri",
     "gastronomy": "Gastronomi / mutfak",
-    "other_work": "Diğer üretim / çalışma"
+    "other_work": "Diğer üretim / çalışma",
+    "shelter": "Sığınak / dağ evi",
+    "phone_signal": "Telefonun çektiği nokta",
+    "safe_stop": "Güvenli mola yeri",
+    "help_point": "Yardım istenebilecek yer",
+    "fuel": "Yakıt ikmali"
   },
   "attributes": {
     "fee": {

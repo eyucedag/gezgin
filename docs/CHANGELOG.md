@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- "Acil Durum ve Güvenlik" kategorisi açıldı (proje sahibi kararı: gezgine özel güvenlik yerleri): Sığınak / dağ evi, Telefonun çektiği nokta, Güvenli mola yeri, Yardım istenebilecek yer, Yakıt ikmali. Hastane, polis vb. ayrı acil noktalar katmanında kalır. Migration 0049 (katalog yeniden yüklendi; silinen kayıt yok).
+
 - Harita görünümü katmanları (Uydu / Topoğrafik) proje sahibi kararıyla kaldırıldı; `maplibre-contour` bağımlılığı da çıktı. Harita yalnızca standart görünümde.
 
 - Uydu görünümü gelmiyordu: MapLibre 404 döşemeyi hatasız boş gösteriyor. Harita artık önce tek döşemeyle iki 2016 EOX adresini deniyor, çalışanı kullanıyor; ikisi de olmazsa ekranda "Uydu görüntüsü alınamadı (kod)" yazıyor.

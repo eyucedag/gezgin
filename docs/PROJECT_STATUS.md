@@ -697,3 +697,7 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Testler: kurallar bölmeden önce sabitlendi (`useMapData`, `useMapCamera`, `useMapSelection` testleri) + `overlays.test.tsx`; tüm adımlarda pnpm check geçti. Cihaz testi bekliyor.
 - 2026-12-06: Uydu görüntüsü telefonda gelmedi (proje sahibi). Sunucudan teşhis denemesi izin sistemince engellendi; yerine iki 2016 adresi sırayla deneniyor ve hata kodu ekranda gösteriliyor (Chromium'da 404 → yedek adres ve 404 → hata mesajı senaryoları denendi). Kod telefonda görülünce kesin çözüm belirlenecek.
 - 2026-12-06: Proje sahibi kararı: uydu ve topoğrafik katmanlar kaldırıldı (9. iş iptal). Kod geri alındı; `maplibre-contour` artık yüklenmiyor.
+
+### 2026-12-06 — Acil durum bölümünün tamamlanması
+- Karar (proje sahibi): Acil kategorisi "gezgine özel güvenlik yerleri" olarak açıldı (5 alt kategori, öneri + yönetici onayı, kategoriye özel bilgi alanı yok). Migration 0049 uzakta uygulandı; pgTAP 03 güncellendi.
+- Karar (proje sahibi): kişisel acil kişiler yalnızca telefonda saklanır (sunucuya gitmez).
