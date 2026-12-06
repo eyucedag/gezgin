@@ -1743,5 +1743,16 @@
     "empty": "seçilmedi",
     "clear": "Temizle",
     "done": "Tamam"
+  },
+  "adminAddPlace": {
+    "title": "Hızlı yer ekle",
+    "intro": "Konumu koordinatla, Google Haritalar bağlantısıyla ya da aşağıdaki haritada uzun basarak seç; sonra kart bilgilerini doldur. Yönetici eklemesi onay beklemeden haritada görünür.",
+    "pointLabel": "Koordinat ya da Google Haritalar bağlantısı",
+    "pointPlaceholder": "36.2018, 29.6377 ya da maps.app.goo.gl/…",
+    "show": "Haritada göster",
+    "mapHint": "Noktayı düzeltmek için haritada istediğin yere uzun bas.",
+    "noPoint": "Henüz konum seçilmedi.",
+    "badPoint": "Konum okunamadı. Örnek: 36.2018, 29.6377 ya da Google Haritalar'daki yerin bağlantısı.",
+    "next": "Kart bilgilerini doldur"
   }
 }

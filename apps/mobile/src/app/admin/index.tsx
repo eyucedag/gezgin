@@ -55,6 +55,7 @@ export default function AdminHome() {
   const storage = useStorageUsage();
   return (
     <Screen>
+      <Row label={tr('adminAddPlace.title')} count={null} to="/admin/add-place" />
       <Row label={tr('admin.pending')} count={pending.data?.length ?? null} to={{ pathname: '/admin/submissions', params: { status: 'pending' } }} />
       <Row label={tr('admin.changes')} count={changes.data?.length ?? null} to={{ pathname: '/admin/submissions', params: { status: 'changes' } }} />
       <Row label={tr('admin.photosPending')} count={photos.data?.length ?? null} to="/admin/photos" />

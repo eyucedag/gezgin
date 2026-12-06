@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi — Uygulama içi "Hızlı yer ekle" (Yönetim)
+- Yönetim ekranının başına "Hızlı yer ekle": koordinat (ondalık / derece-dakika-saniye) ya da Google Haritalar bağlantısı (kısa bağlantı dahil) yapıştırılır, önizleme haritasında kırmızı işaretle gösterilir; uzun basarak düzeltilir. "Kart bilgilerini doldur" tam yer formunu (kategori, özellikler, kaynak, fotoğraflar) açar; yönetici eklemesi doğrudan yayınlanır. Web yönetim sitesindeki "Yer ekle" sekmesinin telefondaki karşılığı.
+
 ### Değişti — Tarih seçimi telefonun kendi seçicisiyle
 - Tarih girilen her yerde (rota başlangıç/bitiş, doğum tarihi) telefonun kendi tarih seçicisi açılır: Android'de sistem takvim penceresi (Tamam / İptal / Temizle; doğum tarihinde yıl listesiyle açılır), iPhone'da sistemin gün·ay·yıl çarkı ortada bir pencerede (Temizle / İptal / Tamam). Proje sahibi onayıyla yeni bağımlılık: `@react-native-community/datetimepicker` 9.2.1 (ücretsiz, Expo Go'da hazır; `app.json`'a config plugin eklendi). Kendi sütunlu penceremiz kaldırıldı.
 - Yıl aralıkları: rota bu yıldan 1 önce – 5 sonra; doğum tarihi 1920 – (bu yıl − 18). Bitiş tarihi boşken başlangıç yılıyla açılır.
