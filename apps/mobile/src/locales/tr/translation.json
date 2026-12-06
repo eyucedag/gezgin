@@ -1775,13 +1775,5 @@
     "addToMap": "Haritaya ekle",
     "note": "Bu konum henüz Gezgin'de kayıtlı değil. Eklerseniz yönetici onayından sonra haritada görünür.",
     "noteAdmin": "Bu konum henüz Gezgin'de kayıtlı değil."
-  },
-  "roadDistance": {
-    "road": "Yol: {{distance}} · ~{{duration}} araçla (kuş uçuşu {{straight}})",
-    "straight": "Kuş uçuşu {{distance}}",
-    "loading": "yol mesafesi hesaplanıyor…",
-    "noRoad": "araç yolu bulunamadı",
-    "minutes": "{{m}} dk",
-    "hours": "{{h}} sa {{m}} dk"
   }
 }

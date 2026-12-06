@@ -8,7 +8,6 @@ import { Button, InlineMessage, Text, TextField, useRefreshControl, READABLE, ca
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
-import { formatDistance } from '../features/places/geo';
 import { GeoSearchError, resolveShortMapsLink, useGeoSearch, useSearchPin, type GeoHit } from '../features/geocode/photon';
 import { useNearbyPlaces, useSearchPlaces, type PlaceHit } from '../features/places/interactions';
 import { errorKey } from '../lib/errors';
@@ -24,7 +23,7 @@ const parseCoord = (v: string | undefined, max: number) => {
 export default function Search() {
   const t = useTheme();
   const refreshControl = useRefreshControl();
-  const { t: tr, i18n } = useTranslation();
+  const { t: tr } = useTranslation();
   const params = useLocalSearchParams<{ lng?: string; lat?: string; from?: string }>();
   const lng = parseCoord(params.lng, 180);
   const lat = parseCoord(params.lat, 90);
@@ -36,7 +35,6 @@ export default function Search() {
   const places = useSearchPlaces(query, near);
   const nearby = useNearbyPlaces(searching ? null : near);
   const focus = useMapFocus((s) => s.focus);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
 
   // Coordinates or a Google Maps link typed/pasted into the box: show that exact point.
   const typed = text.trim();
@@ -206,7 +204,7 @@ export default function Search() {
                 {item.name}
               </Text>
               <Text variant="caption" tone="secondary" numberOfLines={1}>
-                {[tr(`subcategories.${item.subcategory}`), item.distance_m !== null ? formatDistance(item.distance_m, locale) : null]
+                {[tr(`subcategories.${item.subcategory}`)]
                   .filter(Boolean)
                   .join(' · ')}
               </Text>

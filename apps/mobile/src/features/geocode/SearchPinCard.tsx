@@ -5,7 +5,6 @@ import { Linking, Platform, Pressable, View } from 'react-native';
 import { Button, Text, sheetShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { directionsUrl } from '../places/directions';
-import { RoadDistance } from '../places/RoadDistance';
 import { INFO_STRIP_HEIGHT } from '../tools/MapInfoStrip';
 import type { SearchPin } from './photon';
 
@@ -14,13 +13,11 @@ export function SearchPinCard({
   pin,
   canAdd,
   isAdmin,
-  from,
   onClose,
 }: {
   pin: SearchPin;
   canAdd: boolean;
   isAdmin: boolean;
-  from: { lat: number; lng: number } | null;
   onClose: () => void;
 }) {
   const t = useTheme();
@@ -51,7 +48,6 @@ export function SearchPinCard({
             {pin.name}
           </Text>
           {pin.area ? <Text tone="secondary">{pin.area}</Text> : null}
-          <RoadDistance from={from} to={{ lat: pin.lat, lng: pin.lng }} />
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={tr('common.close')} onPress={onClose} hitSlop={8} style={{ padding: t.spacing.xxs }}>
           <X size={22} color={t.colors.textSecondary} />

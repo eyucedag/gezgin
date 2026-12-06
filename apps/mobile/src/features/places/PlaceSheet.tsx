@@ -19,7 +19,6 @@ import { PlacePhotos } from '../photos/PlacePhotos';
 import { PlaceActions } from './PlaceActions';
 import { PlaceInfo } from './PlaceInfo';
 import { RatingSummary, ReviewSection } from './PlaceCommunity';
-import { RoadDistance } from './RoadDistance';
 
 type Snap = 'half' | 'full';
 
@@ -240,7 +239,6 @@ function PlaceBody({
             {tr(`verification.${place.verification_level}`)}
           </Text>
         </View>
-        {userLocation ? <RoadDistance from={userLocation} to={{ lat: place.lat, lng: place.lng }} /> : null}
       </View>
 
       <RatingSummary placeId={place.id} />
