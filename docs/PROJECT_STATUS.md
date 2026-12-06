@@ -690,3 +690,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 ### 2026-12-06 — Hava durumu rüzgâr
 - Rüzgâr yönü/hızı saatlik ve günlük görünümde. Görüş mesafesi MET Norway'de yok; kaynak kararı proje sahibinde (Open-Meteo önerildi). Cihaz testi bekliyor.
 - Karar (proje sahibi): görüş mesafesi Open-Meteo ile. Ticari olmayan kullanım ücretsiz; uygulama ticarileşirse Open-Meteo ücretli plan gerekebilir (yayına hazırlıkta gözden geçirilecek). Önbellekteki eski kayıtlarda görüş mesafesi süreleri dolana kadar (~30 dk) görünmez.
+
+### 2026-12-06 — Harita ekranının bölünmesi (proje sahibi onayı: hemen, 4 adım)
+- Adımlar ayrı ayrı yayınlandı: 1 veri, 2 kamera, 3 seçim, 4 ekran parçaları. Kod: `apps/mobile/src/features/mapScreen/`.
+- Bilinçli küçük farklar (seçim tek duruma indiği için): yer ekleme modu başlayınca açık arkadaş/acil kartı kapanır (önceden mod bitince geri geliyordu); aramadan gelen ve yer içermeyen odaklanma açık kartı kapatır.
+- Testler: kurallar bölmeden önce sabitlendi (`useMapData`, `useMapCamera`, `useMapSelection` testleri) + `overlays.test.tsx`; tüm adımlarda pnpm check geçti. Cihaz testi bekliyor.

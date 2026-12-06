@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Harita ekranı 4 adımda bölündü (davranış ve görünüm aynı): `features/mapScreen/` altında `useMapData` (veri), `useMapCamera` (kamera + odaklanma), `useMapSelection` (tek kart kuralı, tek durum), `MapControls`, `MapBanners`, `MapPickOverlays`, `MapSelectionCard`. `(tabs)/index.tsx` 500 → 222 satır.
+
 - Harita: uzaktan bakınca (yakınlaştırma < 8) yerler ısı katmanıyla gösterilir, yaklaşınca işaretler. Özet sunucuda hücre başına sayı olarak üretilir (`places_density`, migration 0048); kategori/alt kategori filtreleri uygulanır. Uzak görünümde tek tek yer verisi indirilmez.
 
 - Arama ve yakındaki yerler: küçük fotoğraf, puan (★ ort. + değerlendirme sayısı) ve sıralama (En uygun / En yakın / En yüksek puan / En çok yorum). Yer kartında fotoğraflar tam ekran galeride kaydırılarak gezilir ("3 / 7"). Migration 0047: `search_places` ve `nearby_places` yeni sütunlarla yeniden oluşturuldu (veri değişmedi).

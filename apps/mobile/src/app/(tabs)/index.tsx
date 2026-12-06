@@ -1,32 +1,29 @@
-import { GuestPrompt } from '../../features/auth/GuestPrompt';
-import { useIsGuest } from '../../features/auth/authStore';
 import { router, useIsFocused } from 'expo-router';
-import { Cross, Crosshair, TriangleAlert, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
-import { Button, IconButton, InlineMessage, Text, cardShadow, floatCardShadow } from '../../components/ui';
-import { MapView, type MapViewHandle } from '../../features/map/MapView';
-import { SearchPinCard } from '../../features/geocode/SearchPinCard';
-import { useSearchPin } from '../../features/geocode/photon';
-import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
-import { EmergencyPointCard } from '../../features/emergencyPoints/EmergencyPointCard';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { Button, Text } from '../../components/ui';
+import { useIsGuest } from '../../features/auth/authStore';
 import { useIsModerator } from '../../features/emergencyPoints/api';
-import { useRouteDraft } from '../../features/routes/draftStore';
+import { useSearchPin } from '../../features/geocode/photon';
 import { DEFAULT_CAMERA, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
+import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
-import { useIsAdmin } from '../../features/places/api';
+import { LocationMessage, MapBanners } from '../../features/mapScreen/MapBanners';
+import { MapControls } from '../../features/mapScreen/MapControls';
+import { MapPickOverlays } from '../../features/mapScreen/MapPickOverlays';
+import { MapSelectionCard } from '../../features/mapScreen/MapSelectionCard';
 import { useMapCamera } from '../../features/mapScreen/useMapCamera';
 import { useMapData } from '../../features/mapScreen/useMapData';
 import { useMapSelection } from '../../features/mapScreen/useMapSelection';
-
+import { useChatLocationPick } from '../../features/messages/pickStore';
+import { useIsAdmin } from '../../features/places/api';
 import { CategoryRail, SubcategoryChips } from '../../features/places/CategoryRail';
 import { PlaceSheet } from '../../features/places/PlaceSheet';
-import { errorKey } from '../../lib/errors';
+import { useRouteDraft } from '../../features/routes/draftStore';
+import { MapInfoStrip } from '../../features/tools/MapInfoStrip';
 import { useTheme } from '../../theme';
-import { ChatPickBar } from '../../features/messages/ChatPickBar';
-import { useChatLocationPick } from '../../features/messages/pickStore';
 
 const STATUS_MESSAGE: Partial<Record<LocationStatus, string>> = {
   denied: 'map.location.denied',
@@ -34,46 +31,47 @@ const STATUS_MESSAGE: Partial<Record<LocationStatus, string>> = {
   unavailable: 'map.location.unavailable',
 };
 
+/**
+ * Map tab: composes the map, its data (useMapData), camera (useMapCamera), the one-card-at-a-time selection
+ * (useMapSelection) and the overlay parts in features/mapScreen.
+ */
 export default function MapTab() {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
   const mapRef = useRef<MapViewHandle>(null);
   const [mapState, setMapState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const sel = useMapSelection();
-  const { picking, guestHint, placeId: selectedPlace, friend, emergencyId } = sel;
   const [areaHeight, setAreaHeight] = useState(0);
-  // Picking a stop for the route being edited (set by the route editor).
-  const routePicking = useRouteDraft((s) => s.picking);
-  const stopCount = useRouteDraft((s) => s.draft.stops.length);
-  // A chat waiting for a location picked on the map.
-  const chatPick = useChatLocationPick((s) => s.target);
+  const [emergencyOn, setEmergencyOn] = useState(false);
   const isFocused = useIsFocused();
   const guest = useIsGuest();
-  const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
   const isAdmin = useIsAdmin();
+  const isMod = useIsModerator();
   const searchPin = useSearchPin((s) => s.pin);
-  const clearSearchPin = useSearchPin((s) => s.setPin);
+  // Picking a stop for the route being edited (route editor) or a location for a chat.
+  const routePicking = useRouteDraft((s) => s.picking);
+  const chatPick = useChatLocationPick((s) => s.target);
+
+  const sel = useMapSelection();
+  const { dispatch, picking, placeId: selectedPlace } = sel;
+  const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
   const { bbox, zoom, bearing, center, onCameraChange, flyToLocation, onMapReady } = useMapCamera({
     mapRef,
     active: isFocused && mapState === 'ready',
     autoLocate,
-    onFocus: (f) => sel.dispatch({ type: 'focus', placeId: f.placeId ?? null }),
+    onFocus: (f) => dispatch({ type: 'focus', placeId: f.placeId ?? null }),
   });
-  const message = STATUS_MESSAGE[status];
-  // Emergency layer (hospital, police, fire …): toggled from the left button column.
-  const [emergencyOn, setEmergencyOn] = useState(false);
-  const isMod = useIsModerator();
   const data = useMapData({ bbox, zoom, ready: mapState === 'ready', guest, selectedPlace, location, emergencyOn });
-  const { visiblePlaces, densityPoints, friends, emergencyPoints, alertList, alertLevel } = data;
+  const emergencyPoint = data.emergencyPoints.find((e) => e.id === sel.emergencyId) ?? null;
+  const pickingAny = picking || routePicking || chatPick !== null;
 
+  const message = STATUS_MESSAGE[status];
   useEffect(() => {
     if (!message) return;
     const timer = setTimeout(dismiss, 6000);
     return () => clearTimeout(timer);
   }, [message, dismiss]);
 
-  const emergencyPoint = emergencyPoints.find((e) => e.id === emergencyId) ?? null;
-  const { dispatch } = sel;
+  // Everyone signed in can add: admins publish directly, others send a suggestion for review.
   const openNewPlace = useCallback(
     ([lng, lat]: [number, number]) => {
       dispatch({ type: 'stopPicking' });
@@ -82,17 +80,10 @@ export default function MapTab() {
     [dispatch],
   );
 
-  // Everyone signed in can add: admins publish directly, others send a suggestion for review.
-  // Adding a place needs an account.
-  const onLongPress = guest ? undefined : openNewPlace;
-
   const retry = () => {
     setMapState('loading');
     mapRef.current?.reload();
   };
-
-  const nothingSelected = data.categories.length === 0;
-  const filterEmpty = data.filterEmpty;
 
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.background }} onLayout={(e) => setAreaHeight(e.nativeEvent.layout.height)}>
@@ -108,8 +99,10 @@ export default function MapTab() {
         clusterColor={t.colors.primary}
         language={i18n.language}
         userLocation={location}
-        places={visiblePlaces}
-        density={densityPoints}
+        places={data.visiblePlaces}
+        density={data.densityPoints}
+        friends={data.friends}
+        emergency={data.emergencyPoints}
         longPressEnabled={!guest}
         onReady={() => {
           setMapState('ready');
@@ -120,18 +113,11 @@ export default function MapTab() {
           setMapState('error');
         }}
         onCameraChange={onCameraChange}
-        onPlacePress={(id) => {
-          sel.dispatch({ type: 'placePress', id, guest });
-        }}
-        friends={friends}
-        emergency={emergencyPoints}
-        onEmergencyPress={(id) => {
-          sel.dispatch({ type: 'emergencyPress', id });
-        }}
-        onFriendPress={(username) => {
-          sel.dispatch({ type: 'friendPress', friend: friends.find((f) => f.username === username) ?? null });
-        }}
-        onLongPress={onLongPress}
+        onPlacePress={(id) => dispatch({ type: 'placePress', id, guest })}
+        onEmergencyPress={(id) => dispatch({ type: 'emergencyPress', id })}
+        onFriendPress={(username) => dispatch({ type: 'friendPress', friend: data.friends.find((f) => f.username === username) ?? null })}
+        // Adding a place needs an account.
+        onLongPress={guest ? undefined : openNewPlace}
       />
 
       {mapState === 'loading' ? (
@@ -156,251 +142,76 @@ export default function MapTab() {
         <>
           <SubcategoryChips top={t.spacing.sm} />
           <CategoryRail top={t.spacing.sm} />
-
-          <View style={[styles.controls, { left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: picking || routePicking || chatPick ? 'none' : 'flex' }]}>
-            <Pressable
-              accessibilityRole="switch"
-              accessibilityState={{ checked: emergencyOn }}
-              accessibilityLabel={tr('emergencyLayer.toggle')}
-              onPress={() => {
-                setEmergencyOn((v) => !v);
-                sel.dispatch({ type: 'closeEmergency' });
-              }}
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: 24,
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderWidth: 1,
-                borderColor: emergencyOn ? t.colors.danger : t.colors.border,
-                backgroundColor: emergencyOn ? t.colors.danger : t.colors.surfaceRaised,
-              }}
-            >
-              <Cross size={22} color={emergencyOn ? t.colors.textOnPrimary : t.colors.danger} />
-            </Pressable>
-            <IconButton icon={Siren} tone="danger" label={tr('emergency.open')} onPress={() => router.push('/emergency')} />
-            {guest ? null : (
-            <IconButton
-              icon={Search}
-              label={tr('search.open')}
-              onPress={() => {
-                const from = location ? 'me' : 'map';
-                const [lng, lat] = location ? [location.lng, location.lat] : center.current;
-                router.push({ pathname: '/search', params: { lng: String(lng), lat: String(lat), from } });
-              }}
-            />
-            )}
-            <IconButton icon={Plus} label={tr('map.zoomIn')} onPress={() => mapRef.current?.zoomBy(1)} />
-            <IconButton icon={Minus} label={tr('map.zoomOut')} onPress={() => mapRef.current?.zoomBy(-1)} />
-            <IconButton
-              icon={MapPinPlus}
-              label={tr('place.pick.start')}
-              onPress={() => {
-                sel.dispatch({ type: 'startPicking' });
-              }}
-            />
-            <IconButton
-              icon={LocateFixed}
-              label={tr('map.locate')}
-              busy={status === 'locating'}
-              onPress={() => void locate().then(flyToLocation)}
-            />
-          </View>
-
-          {bearing !== 0 && !(picking || routePicking || chatPick) ? (
-            /* Sits right above the compass segment of the info strip (its right third). */
-            <View pointerEvents="box-none" style={{ position: 'absolute', right: 0, width: '33.34%', alignItems: 'center', bottom: INFO_STRIP_HEIGHT + t.spacing.sm }}>
-
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={tr('map.resetNorth')}
-                onPress={() => mapRef.current?.resetNorth()}
-                style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: t.colors.surfaceRaised, borderWidth: 1, borderColor: t.colors.border, alignItems: 'center', justifyContent: 'center' }}
-              >
-                {/* The arrow keeps pointing to north while the map is rotated. */}
-                <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
-                  <Navigation2 size={22} color={t.colors.danger} fill={t.colors.danger} />
-                </View>
-              </Pressable>
-            </View>
-          ) : null}
-
-          <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.xs }}>
-            {data.placesError ? <InlineMessage tone="danger" text={tr(errorKey(data.placesError))} /> : null}
-            {alertLevel && !picking && !routePicking && !chatPick ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={tr('alerts.bannerA11y', { count: alertList.length })}
-                onPress={() =>
-                  router.push({
-                    pathname: '/alerts',
-                    params: {
-                      lng: location ? String(location.lng) : '',
-                      lat: location ? String(location.lat) : '',
-                      bbox: bbox ? bbox.join(',') : '',
-                      clng: String(center.current[0]),
-                      clat: String(center.current[1]),
-                    },
-                  })
-                }
-                style={({ pressed }) => ({
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: t.spacing.xs,
-                  paddingHorizontal: t.spacing.sm,
-                  minHeight: 40,
-                  borderRadius: t.radius.chip,
-                  backgroundColor: alertLevel === 'danger' ? t.colors.danger : alertLevel === 'warning' ? t.colors.warning : t.colors.primary,
-                  opacity: pressed ? 0.85 : 1,
-                })}
-              >
-                {/* Text colour paired with each fill (light and dark theme). */}
-                <TriangleAlert size={16} color={alertLevel === 'danger' ? t.colors.onDanger : alertLevel === 'warning' ? t.colors.onWarning : t.colors.textOnPrimary} />
-                <Text variant="label" numberOfLines={1} style={{ color: alertLevel === 'danger' ? t.colors.onDanger : alertLevel === 'warning' ? t.colors.onWarning : t.colors.textOnPrimary, flex: 1 }}>
-                  {alertList.length === 1 ? (alertList[0]?.title ?? '') : tr('alerts.banner', { count: alertList.length })}
-                </Text>
-              </Pressable>
-            ) : null}
-            {data.emergencyTooFar ? <InlineMessage tone="secondary" text={tr('emergencyLayer.zoomIn')} /> : null}
-            {data.emergencyError ? <InlineMessage tone="danger" text={tr(errorKey(data.emergencyError))} /> : null}
-            {data.emergencyVisible && isMod && !emergencyPoint ? (
-              <Button
-                label={tr('emergencyLayer.addHere')}
-                variant="secondary"
-                fullWidth={false}
-                onPress={() =>
-                  router.push({ pathname: '/emergency-point', params: { lng: String(center.current[0]), lat: String(center.current[1]) } })
-                }
-              />
-            ) : null}
-            {filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
-            {nothingSelected && !picking && !selectedPlace ? <InlineMessage tone="secondary" text={tr('filters.chooseHint')} /> : null}
-          </View>
-
-          {chatPick && !picking && !routePicking ? (
-            <ChatPickBar target={chatPick} getCenter={() => center.current} bottom={INFO_STRIP_HEIGHT + t.spacing.lg} />
-          ) : null}
-
-          {routePicking && !picking ? (
-            <>
-              <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.center]}>
-                <Crosshair size={40} color={t.colors.primary} strokeWidth={2.5} />
-              </View>
-              <View
-                style={{
-                  position: 'absolute',
-                  left: t.spacing.md,
-                  right: t.spacing.md,
-                  bottom: INFO_STRIP_HEIGHT + t.spacing.lg,
-                  padding: t.spacing.md,
-                  gap: t.spacing.sm,
-                  borderRadius: t.radius.card,
-                  backgroundColor: t.colors.surfaceRaised, ...cardShadow(t.scheme) }}
-              >
-                <Text tone="secondary">{tr('routes.pickHint')}</Text>
-                <Button
-                  label={tr('routes.pickConfirm')}
-                  onPress={() => {
-                    const [lng, lat] = center.current;
-                    const st = useRouteDraft.getState();
-                    st.addStop({ name: tr('routes.stopN', { n: stopCount + 1 }), stopType: 'waypoint', placeId: null, lng, lat, note: '' });
-                    st.setPicking(false);
-                    router.push('/route-edit');
-                  }}
-                />
-                <Button
-                  label={tr('common.cancel')}
-                  variant="ghost"
-                  onPress={() => {
-                    useRouteDraft.getState().setPicking(false);
-                    router.push('/route-edit');
-                  }}
-                />
-              </View>
-            </>
-          ) : null}
-
-          {picking ? (
-            <>
-              <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.center]}>
-                <Crosshair size={40} color={t.colors.primary} strokeWidth={2.5} />
-              </View>
-              <View
-                style={{
-                  position: 'absolute',
-                  left: t.spacing.md,
-                  right: t.spacing.md,
-                  bottom: INFO_STRIP_HEIGHT + t.spacing.lg,
-                  padding: t.spacing.md,
-                  gap: t.spacing.sm,
-                  borderRadius: t.radius.card,
-                  backgroundColor: t.colors.surfaceRaised, ...cardShadow(t.scheme) }}
-              >
-                <Text tone="secondary">{tr('place.pick.hint')}</Text>
-                <Button label={tr('place.pick.confirm')} onPress={() => openNewPlace(center.current)} />
-                <Button label={tr('common.cancel')} variant="ghost" onPress={() => sel.dispatch({ type: 'stopPicking' })} />
-              </View>
-            </>
-          ) : null}
-
-          {message ? (
-            <View style={{ position: 'absolute', top: 64, left: t.spacing.md, right: 80, gap: t.spacing.xs }}>
-              <InlineMessage tone="danger" text={tr(message)} />
-              {status === 'blocked' ? (
-                <Button label={tr('map.location.openSettings')} variant="secondary" fullWidth={false} onPress={() => void Linking.openSettings()} />
-              ) : null}
-            </View>
-          ) : null}
+          <MapControls
+            hidden={pickingAny}
+            guest={guest}
+            emergencyOn={emergencyOn}
+            onToggleEmergency={() => {
+              setEmergencyOn((v) => !v);
+              dispatch({ type: 'closeEmergency' });
+            }}
+            onSearch={() => {
+              const from = location ? 'me' : 'map';
+              const [lng, lat] = location ? [location.lng, location.lat] : center.current;
+              router.push({ pathname: '/search', params: { lng: String(lng), lat: String(lat), from } });
+            }}
+            onZoom={(d) => mapRef.current?.zoomBy(d)}
+            onStartPicking={() => dispatch({ type: 'startPicking' })}
+            locating={status === 'locating'}
+            onLocate={() => void locate().then(flyToLocation)}
+            bearing={bearing}
+            onResetNorth={() => mapRef.current?.resetNorth()}
+          />
+          <MapBanners
+            pickingAny={pickingAny}
+            placesError={data.placesError}
+            alertLevel={data.alertLevel}
+            alertTitles={data.alertList.map((a) => a.title)}
+            onOpenAlerts={() =>
+              router.push({
+                pathname: '/alerts',
+                params: {
+                  lng: location ? String(location.lng) : '',
+                  lat: location ? String(location.lat) : '',
+                  bbox: bbox ? bbox.join(',') : '',
+                  clng: String(center.current[0]),
+                  clat: String(center.current[1]),
+                },
+              })
+            }
+            emergencyTooFar={data.emergencyTooFar}
+            emergencyError={data.emergencyError}
+            canAddEmergencyHere={data.emergencyVisible && isMod && !emergencyPoint}
+            onAddEmergencyHere={() => router.push({ pathname: '/emergency-point', params: { lng: String(center.current[0]), lat: String(center.current[1]) } })}
+            filterEmpty={data.filterEmpty}
+            showChooseHint={data.categories.length === 0 && !picking && !selectedPlace}
+          />
+          <MapPickOverlays
+            picking={picking}
+            routePicking={routePicking}
+            chatPick={chatPick}
+            getCenter={() => center.current}
+            onConfirmPlace={() => openNewPlace(center.current)}
+            onCancelPlace={() => dispatch({ type: 'stopPicking' })}
+          />
+          <LocationMessage messageKey={message} blocked={status === 'blocked'} />
         </>
       ) : null}
 
       {mapState === 'ready' ? <MapInfoStrip active={isFocused} /> : null}
 
-      {emergencyPoint && !picking ? <EmergencyPointCard point={emergencyPoint} onClose={() => sel.dispatch({ type: 'close' })} /> : null}
-      {friend && !picking ? (
-        <View
-          style={{
-            position: 'absolute',
-            left: t.spacing.md,
-            right: t.spacing.md,
-            bottom: INFO_STRIP_HEIGHT + t.spacing.lg,
-            padding: t.spacing.md,
-            gap: t.spacing.sm,
-            borderRadius: t.radius.card,
-            backgroundColor: t.colors.surfaceRaised,
-            borderWidth: 1,
-            borderColor: t.colors.border,
-            ...floatCardShadow,
-          }}
-        >
-          <Text variant="bodyStrong" numberOfLines={1}>
-            {tr('map.friendSharing', { name: friend.label })}
-          </Text>
-          <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
-            <Button
-              label={tr('map.friendProfile')}
-              fullWidth={false}
-              onPress={() => {
-                const username = friend.username;
-                sel.dispatch({ type: 'close' });
-                router.push({ pathname: '/u/[username]', params: { username } });
-              }}
-            />
-            <Button label={tr('common.close')} variant="ghost" fullWidth={false} onPress={() => sel.dispatch({ type: 'close' })} />
-          </View>
-        </View>
-      ) : null}
-      {searchPin && !selectedPlace && !picking ? (
-        <SearchPinCard pin={searchPin} canAdd={!guest} isAdmin={isAdmin} onClose={() => clearSearchPin(null)} />
-      ) : null}
-
-      {guest && guestHint ? (
-        <View style={{ position: 'absolute', left: t.spacing.md, right: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg }}>
-          <GuestPrompt compact onClose={() => sel.dispatch({ type: 'closeGuestHint' })} />
-        </View>
-      ) : null}
-      <PlaceSheet placeId={guest ? null : selectedPlace} userLocation={location} isAdmin={isAdmin} availableHeight={areaHeight} onClose={() => sel.dispatch({ type: 'close' })} />
+      <MapSelectionCard
+        hidden={picking}
+        placeOpen={selectedPlace !== null}
+        emergencyPoint={emergencyPoint}
+        friend={sel.friend}
+        guest={guest}
+        guestHint={sel.guestHint}
+        isAdmin={isAdmin}
+        onClose={() => dispatch({ type: 'close' })}
+        onCloseGuestHint={() => dispatch({ type: 'closeGuestHint' })}
+      />
+      <PlaceSheet placeId={guest ? null : selectedPlace} userLocation={location} isAdmin={isAdmin} availableHeight={areaHeight} onClose={() => dispatch({ type: 'close' })} />
       <LocationPermissionSheet visible={status === 'needsExplanation'} onAllow={() => void requestPermission().then(flyToLocation)} onClose={dismiss} />
     </View>
   );
@@ -408,5 +219,4 @@ export default function MapTab() {
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
-  controls: { position: 'absolute' },
 });
