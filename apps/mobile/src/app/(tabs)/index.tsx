@@ -9,20 +9,19 @@ import { Button, IconButton, InlineMessage, Text, cardShadow, floatCardShadow } 
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { SearchPinCard } from '../../features/geocode/SearchPinCard';
 import { useSearchPin } from '../../features/geocode/photon';
-import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
 import type { MapFriend } from '../../features/map/bridge';
 import { EmergencyPointCard } from '../../features/emergencyPoints/EmergencyPointCard';
 import { useIsModerator } from '../../features/emergencyPoints/api';
 import { useRouteDraft } from '../../features/routes/draftStore';
-import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
+import { DEFAULT_CAMERA, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
 import { useIsAdmin } from '../../features/places/api';
+import { useMapCamera } from '../../features/mapScreen/useMapCamera';
 import { useMapData } from '../../features/mapScreen/useMapData';
 
 import { CategoryRail, SubcategoryChips } from '../../features/places/CategoryRail';
-import { quantizeBbox, type Bbox } from '../../features/places/geo';
 import { PlaceSheet } from '../../features/places/PlaceSheet';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
@@ -40,27 +39,30 @@ export default function MapTab() {
   const { t: tr, i18n } = useTranslation();
   const mapRef = useRef<MapViewHandle>(null);
   const [mapState, setMapState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [bbox, setBbox] = useState<Bbox | null>(null);
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const [areaHeight, setAreaHeight] = useState(0);
-  const [bearing, setBearing] = useState(0);
   // Picking a stop for the route being edited (set by the route editor).
   const routePicking = useRouteDraft((s) => s.picking);
   const stopCount = useRouteDraft((s) => s.draft.stops.length);
   // A chat waiting for a location picked on the map.
   const chatPick = useChatLocationPick((s) => s.target);
-  const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
   const isFocused = useIsFocused();
   const guest = useIsGuest();
   const [guestHint, setGuestHint] = useState(false);
   const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
-  // First map load: go to my location (once per app start; a search / saved-place focus takes priority).
-  const autoLocated = useRef(false);
   const isAdmin = useIsAdmin();
   const searchPin = useSearchPin((s) => s.pin);
   const clearSearchPin = useSearchPin((s) => s.setPin);
-  const [zoom, setZoom] = useState(0);
+  const { bbox, zoom, bearing, center, onCameraChange, flyToLocation, onMapReady } = useMapCamera({
+    mapRef,
+    active: isFocused && mapState === 'ready',
+    autoLocate,
+    onFocus: (f) => {
+      setPicking(false);
+      setSelectedPlace(f.placeId ?? null);
+    },
+  });
   const message = STATUS_MESSAGE[status];
   // Emergency layer (hospital, police, fire …): toggled from the left button column.
   const [emergencyOn, setEmergencyOn] = useState(false);
@@ -77,35 +79,6 @@ export default function MapTab() {
   const [friend, setFriend] = useState<MapFriend | null>(null);
   const [emergencyId, setEmergencyId] = useState<string | null>(null);
   const emergencyPoint = emergencyPoints.find((e) => e.id === emergencyId) ?? null;
-  // Focus requests from search, saved lists and admin screens. Applied only while this tab is on screen and the
-  // map is ready: a WebView in a background tab may drop injected commands (seen on device).
-  const pendingFocus = useMapFocus((s) => s.pending);
-  const applyFocus = useCallback((f: MapFocus | null) => {
-    if (!f) return;
-    setPicking(false);
-    mapRef.current?.flyTo(f.center, f.zoom);
-    setSelectedPlace(f.placeId ?? null);
-  }, []);
-  useEffect(() => {
-    if (!isFocused || mapState !== 'ready' || !pendingFocus) return;
-    // Short delay so the tab / modal transition has finished and the WebView is attached again.
-    const timer = setTimeout(() => applyFocus(useMapFocus.getState().take()), 300);
-    return () => clearTimeout(timer);
-  }, [isFocused, mapState, pendingFocus, applyFocus]);
-
-  const flyToLocation = useCallback((loc: { lng: number; lat: number } | null) => {
-    if (loc) mapRef.current?.flyTo([loc.lng, loc.lat], LOCATE_ZOOM);
-  }, []);
-
-  const onCameraChange = useCallback((c: { center: [number, number]; zoom: number; bearing: number; bounds: Bbox }) => {
-    center.current = c.center;
-    setZoom(Math.round(c.zoom * 2) / 2);
-    setBearing(Math.abs(c.bearing) < 0.5 ? 0 : c.bearing);
-    useMapCenter.getState().setCenter(c.center);
-    const next = quantizeBbox(c.bounds, c.zoom);
-    setBbox((prev) => (prev && prev.every((v, i) => v === next[i]) ? prev : next));
-  }, []);
-
   const openNewPlace = useCallback(([lng, lat]: [number, number]) => {
     setPicking(false);
     router.push({ pathname: '/place-new', params: { lng: String(lng), lat: String(lat) } });
@@ -142,11 +115,7 @@ export default function MapTab() {
         longPressEnabled={!guest}
         onReady={() => {
           setMapState('ready');
-          if (autoLocated.current) return;
-          autoLocated.current = true;
-          void autoLocate().then((loc) => {
-            if (!useMapFocus.getState().pending) flyToLocation(loc);
-          });
+          onMapReady();
         }}
         onError={(e) => {
           if (e.code === 'runtime') return;
