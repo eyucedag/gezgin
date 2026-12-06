@@ -8,6 +8,7 @@ import { useMemo } from 'react';
 import { Alert, FlatList, Pressable, View } from 'react-native';
 import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, cardShadow, READABLE, Hero } from '../../components/ui';
 import { useDeleteRoute, useMyRoutes } from '../../features/routes/api';
+import { useLeaveRoute } from '../../features/routes/members';
 import { sortRoutesByDate } from '../../features/routes/sortByDate';
 import { RouteInvites } from '../../features/routes/RouteInvites';
 import { useAuthStore } from '../../features/auth/authStore';
@@ -28,6 +29,7 @@ function RoutesTabSigned() {
   const { t: tr } = useTranslation();
   const routes = useMyRoutes();
   const del = useDeleteRoute();
+  const leave = useLeaveRoute();
   const sorted = useMemo(() => {
     const now = new Date();
     const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -38,6 +40,11 @@ function RoutesTabSigned() {
     Alert.alert(tr('routes.deleteConfirm'), title, [
       { text: tr('common.cancel'), style: 'cancel' },
       { text: tr('routes.delete'), style: 'destructive', onPress: () => del.mutate(id) },
+    ]);
+  const confirmLeave = (id: string, title: string) =>
+    Alert.alert(tr('routes.removeForMeTitle'), `${title}\n\n${tr('routes.people.leaveBody')}`, [
+      { text: tr('common.cancel'), style: 'cancel' },
+      { text: tr('routes.removeForMe'), style: 'destructive', onPress: () => leave.mutate(id) },
     ]);
   const me = useAuthStore((s) => s.session?.user.id);
   const start = useRouteDraft((s) => s.start);
@@ -81,8 +88,8 @@ function RoutesTabSigned() {
           <Pressable
             accessibilityRole="button"
             onPress={() => router.push({ pathname: '/route/[id]', params: { id: item.id } })}
-            onLongPress={item.owner_id === me ? () => confirmDelete(item.id, item.title) : undefined}
-            accessibilityHint={item.owner_id === me ? tr('routes.longPressDelete') : undefined}
+            onLongPress={() => (item.owner_id === me ? confirmDelete(item.id, item.title) : confirmLeave(item.id, item.title))}
+            accessibilityHint={tr(item.owner_id === me ? 'routes.longPressDelete' : 'routes.longPressRemove')}
             style={({ pressed }) => [
               { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, opacity: pressed ? 0.85 : 1 },
               cardShadow(t.scheme),

@@ -683,3 +683,4 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-06 — Rota listesi
 - Uzun basınca silme (yalnızca rota sahibi, onay penceresi) ve tarihe göre sıralama (`features/routes/sortByDate.ts`, test var). Cihaz testi bekliyor.
+- Paylaşılan rotalarda uzun basınca "Benden kaldır" (`useLeaveRoute`, `remove_route_member`). Cihaz testi bekliyor.

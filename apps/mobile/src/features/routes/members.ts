@@ -90,3 +90,17 @@ export function useRouteRealtime(routeId: string) {
     };
   }, [routeId, qc]);
 }
+
+/** Leave a route someone shared with me (from the routes list). The route stays for its owner and other members. */
+export function useLeaveRoute() {
+  const qc = useQueryClient();
+  const me = useAuthStore((st) => st.session?.user.id);
+  return useMutation({
+    mutationFn: async (routeId: string) => {
+      if (!me) throw new Error('not signed in');
+      const { error } = await requireSupabase().rpc('remove_route_member', { p_route: routeId, p_user: me });
+      if (error) throw error;
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: routeKeys.all }),
+  });
+}
