@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Rotalar sekmesi: kendi rotana uzun basınca onay penceresiyle silme; liste başlangıç/bitiş tarihine göre bugüne en yakın rota en üstte (tarihsiz rotalar en sonda, son düzenlenen önce); kartlarda tarih aralığı.
+
 - Yerler artık birden fazla alt kategoride olabilir: ilk seçilen ana kategori (harita simgesi ve rengi), en fazla 4 ek alt kategori. Ekleme, öneri, düzeltme, yönetici incelemesi ve web yönetimde çoklu seçim; filtreler ek kategorileri de eşler; kartta "Ayrıca: …" satırı. Migration 0046 (`extra_subcategories`, RPC'ler yeni imzayla yeniden oluşturuldu, veri kaybı yok).
 
 ### Eklendi — Uygulama içi "Hızlı yer ekle" (Yönetim)

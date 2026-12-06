@@ -1327,6 +1327,7 @@
     "edit": "Rotayı düzenle",
     "delete": "Rotayı sil",
     "deleteConfirm": "Rota silinsin mi?",
+    "longPressDelete": "Silmek için uzun bas",
     "notFound": "Bu rota bulunamadı.",
     "addToRoute": "Rotaya ekle",
     "newWithPlace": "Bu yerle yeni rota oluştur",

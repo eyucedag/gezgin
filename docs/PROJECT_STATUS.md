@@ -680,3 +680,6 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 ### 2026-12-06 — Çoklu alt kategori
 - Karar (proje sahibi): ana + en fazla 4 ek alt kategori; her yerde (uygulama ekleme/öneri/düzeltme, yönetici inceleme, web yönetim).
 - Migration 0046 uzak veritabanına uygulandı; pgTAP 36 (12 test) geçti. Cihaz testi bekliyor.
+
+### 2026-12-06 — Rota listesi
+- Uzun basınca silme (yalnızca rota sahibi, onay penceresi) ve tarihe göre sıralama (`features/routes/sortByDate.ts`, test var). Cihaz testi bekliyor.

@@ -4,9 +4,11 @@ import { ModeIcon } from '../../features/routes/ModeIcon';
 import { router } from 'expo-router';
 import { Route } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, View } from 'react-native';
+import { useMemo } from 'react';
+import { Alert, FlatList, Pressable, View } from 'react-native';
 import { Button, EmptyState, ErrorState, LoadingState, Text, useRefreshControl, cardShadow, READABLE, Hero } from '../../components/ui';
-import { useMyRoutes } from '../../features/routes/api';
+import { useDeleteRoute, useMyRoutes } from '../../features/routes/api';
+import { sortRoutesByDate } from '../../features/routes/sortByDate';
 import { RouteInvites } from '../../features/routes/RouteInvites';
 import { useAuthStore } from '../../features/auth/authStore';
 import { useJourneys } from '../../features/journeys/store';
@@ -25,6 +27,18 @@ function RoutesTabSigned() {
   const refreshControl = useRefreshControl();
   const { t: tr } = useTranslation();
   const routes = useMyRoutes();
+  const del = useDeleteRoute();
+  const sorted = useMemo(() => {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    return sortRoutesByDate(routes.data ?? [], today);
+  }, [routes.data]);
+  const fmtDate = useMemo(() => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }), []);
+  const confirmDelete = (id: string, title: string) =>
+    Alert.alert(tr('routes.deleteConfirm'), title, [
+      { text: tr('common.cancel'), style: 'cancel' },
+      { text: tr('routes.delete'), style: 'destructive', onPress: () => del.mutate(id) },
+    ]);
   const me = useAuthStore((s) => s.session?.user.id);
   const start = useRouteDraft((s) => s.start);
   const active = useJourneys((s) => s.active);
@@ -41,7 +55,7 @@ function RoutesTabSigned() {
         refreshControl={refreshControl}
         style={{ flex: 1 }}
         contentContainerStyle={[{ padding: t.spacing.md, gap: t.spacing.sm }, READABLE]}
-        data={routes.data}
+        data={sorted}
         keyExtractor={(r) => r.id}
         ListHeaderComponent={
           <View style={{ gap: t.spacing.sm }}>
@@ -67,6 +81,8 @@ function RoutesTabSigned() {
           <Pressable
             accessibilityRole="button"
             onPress={() => router.push({ pathname: '/route/[id]', params: { id: item.id } })}
+            onLongPress={item.owner_id === me ? () => confirmDelete(item.id, item.title) : undefined}
+            accessibilityHint={item.owner_id === me ? tr('routes.longPressDelete') : undefined}
             style={({ pressed }) => [
               { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, opacity: pressed ? 0.85 : 1 },
               cardShadow(t.scheme),
@@ -77,7 +93,10 @@ function RoutesTabSigned() {
             <Text variant="bodyStrong">{item.title}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
               <Text variant="caption" tone="secondary">
-                {[item.owner_id !== me ? tr('routes.people.shared') : null, tr(`routes.modes.${item.mode}`), tr('routes.stopCount', { count: item.route_stops.length })]
+                {[
+                  [item.starts_on, item.ends_on].filter((d): d is string => !!d).map((d) => fmtDate.format(new Date(`${d}T12:00:00`))).join(' – ') || null,
+                  item.owner_id !== me ? tr('routes.people.shared') : null,
+                  tr(`routes.modes.${item.mode}`), tr('routes.stopCount', { count: item.route_stops.length })]
                   .filter(Boolean)
                   .join(' · ')}
               </Text>
