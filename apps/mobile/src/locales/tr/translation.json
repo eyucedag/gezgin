@@ -600,6 +600,14 @@
     "zoomIn": "Yakınlaştır",
     "zoomOut": "Uzaklaştır",
     "locate": "Konumuma git",
+    "baseMode": {
+      "open": "Harita görünümü",
+      "title": "Harita görünümü",
+      "standard": "Standart",
+      "satellite": "Uydu",
+      "topo": "Topoğrafik",
+      "note": "Uydu görüntüsü düşük çözünürlüklüdür (2016). Topoğrafikte eşyükselti eğrileri yaklaşınca görünür."
+    },
     "error": {
       "title": "Harita yüklenemedi",
       "body": "İnternet bağlantını kontrol edip tekrar dene."

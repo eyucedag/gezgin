@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Harita görünümü: Standart / Uydu (EOX Sentinel-2 cloudless 2016, CC BY 4.0, düşük çözünürlük) / Topoğrafik (AWS Terrain Tiles ile gölgelendirme + `maplibre-contour` 0.1.1 ile eşyükselti eğrileri; WebView'de CDN'den, SRI ile sabit). Anahtar ve ücret yok. Çevrimdışı haritada kapalı.
+
 - Harita ekranı 4 adımda bölündü (davranış ve görünüm aynı): `features/mapScreen/` altında `useMapData` (veri), `useMapCamera` (kamera + odaklanma), `useMapSelection` (tek kart kuralı, tek durum), `MapControls`, `MapBanners`, `MapPickOverlays`, `MapSelectionCard`. `(tabs)/index.tsx` 500 → 222 satır.
 
 - Harita: uzaktan bakınca (yakınlaştırma < 8) yerler ısı katmanıyla gösterilir, yaklaşınca işaretler. Özet sunucuda hücre başına sayı olarak üretilir (`places_density`, migration 0048); kategori/alt kategori filtreleri uygulanır. Uzak görünümde tek tek yer verisi indirilmez.

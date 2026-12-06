@@ -43,6 +43,8 @@ export interface MapViewProps {
   language: string;
   userLocation: UserLocation | null;
   places: MapPlacePoint[];
+  /** base look: standard map, satellite imagery or topographic (hillshade + contours) */
+  baseMode?: 'standard' | 'satellite' | 'topo';
   /** zoomed-out heat layer cells (empty when single places are shown) */
   density?: MapDensityPoint[];
   /** offline package (route id) to read the whole map from; fixed for the life of the view */
@@ -78,6 +80,7 @@ export function MapView({
   userLocation,
   places,
   density = NO_DENSITY,
+  baseMode = 'standard',
   route = null,
   friends = NO_FRIENDS,
   emergency = NO_EMERGENCY,
@@ -140,6 +143,9 @@ export function MapView({
   useEffect(() => {
     if (ready) send({ type: 'setPlaces', places });
   }, [ready, places, send]);
+  useEffect(() => {
+    if (ready) send({ type: 'setBaseMode', mode: baseMode });
+  }, [ready, baseMode, send]);
   useEffect(() => {
     if (ready) send({ type: 'setDensity', points: density });
   }, [ready, density, send]);

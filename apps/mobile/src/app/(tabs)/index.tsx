@@ -6,6 +6,7 @@ import { Button, Text } from '../../components/ui';
 import { useIsGuest } from '../../features/auth/authStore';
 import { useIsModerator } from '../../features/emergencyPoints/api';
 import { useSearchPin } from '../../features/geocode/photon';
+import { useBaseMode } from '../../features/map/baseModeStore';
 import { DEFAULT_CAMERA, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
@@ -47,6 +48,8 @@ export default function MapTab() {
   const isAdmin = useIsAdmin();
   const isMod = useIsModerator();
   const searchPin = useSearchPin((s) => s.pin);
+  const baseMode = useBaseMode((s) => s.mode);
+  const setBaseMode = useBaseMode((s) => s.setMode);
   // Picking a stop for the route being edited (route editor) or a location for a chat.
   const routePicking = useRouteDraft((s) => s.picking);
   const chatPick = useChatLocationPick((s) => s.target);
@@ -101,6 +104,7 @@ export default function MapTab() {
         userLocation={location}
         places={data.visiblePlaces}
         density={data.densityPoints}
+        baseMode={baseMode}
         friends={data.friends}
         emergency={data.emergencyPoints}
         longPressEnabled={!guest}
@@ -161,6 +165,8 @@ export default function MapTab() {
             onLocate={() => void locate().then(flyToLocation)}
             bearing={bearing}
             onResetNorth={() => mapRef.current?.resetNorth()}
+            baseMode={baseMode}
+            onBaseMode={setBaseMode}
           />
           <MapBanners
             pickingAny={pickingAny}

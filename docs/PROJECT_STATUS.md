@@ -40,7 +40,7 @@ Kararlar (proje sahibi): 6) saat/sezon/ücret yalnızca yönetici girer, kullan�
 - **6: kod tamamlandı, cihaz testi bekleniyor.** Migration 0045 uzakta uygulandı, `push` yeniden yayınlandı. Testler: pgTAP 35 (14 kontrol), bileşen testi `placeInfo.test.tsx`, push metin testi.
 - **7: kod tamamlandı (2026-12-06), cihaz testi bekleniyor.** Migration 0047 uzakta uygulandı; pgTAP 37 (6 kontrol), sıralama testi `sortPlaceHits.test.ts`. Mesafe sayısı gösterilmiyor (proje sahibi kararı), "En yakın" yalnızca sıralamada kullanılıyor.
 - **8: kod tamamlandı (2026-12-06), cihaz testi bekleniyor.** Migration 0048 uzakta uygulandı; pgTAP 38 (5 kontrol), `density.test.ts`; ısı katmanı gerçek Chromium'da çizdirildi. Sınırlar: uzak görünümde yalnızca ana alt kategori sayılır (ek alt kategoriler değil) ve imkan süzgeci uygulanmaz; yaklaşınca ikisi de geçerli.
-- 9: sırada (harita görünümüne katman ekler; başlamadan onay alınacak).
+- **9: kod tamamlandı (2026-12-06), cihaz testi bekleniyor.** Yeni bağımlılık: `maplibre-contour` 0.1.1 (BSD-3, harita sayfasına CDN'den, SRI). Topoğrafik görünüm gerçek Chromium'da çizdirildi (gölgelendirme + eğriler). **Uydu döşemeleri bu ortamdan erişilemedi** (tiles.maps.eox.at); adres biçimi ve EOX kullanım koşulları telefonda / mağaza öncesi doğrulanmalı. 2018 sonrası EOX katmanları ticari olmayan lisanslı olduğu için 2016 katmanı seçildi.
 
 ## Aşama 5 — Mesajlaşma + bildirimler (başladı 2026-12-02)
 **Kararlar (proje sahibi, 2026-12-02):** karşılıklı takip doğrudan, diğerleri mesaj isteği (Ayarlar'dan kapatılabilir); mesajlarda yazı + fotoğraf + konum; telefon bildirimi şimdilik yalnızca iPhone (Android Expo Go'da uzak bildirim yok; APK kararı Aşama 6'da); "Görüldü" var, ayardan kapatılabilir. Yalnızca birebir sohbet (grup yok).

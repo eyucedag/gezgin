@@ -89,6 +89,7 @@ export type MapCommand =
   | { type: 'flyTo'; center: [number, number]; zoom: number }
   | { type: 'setPlaces'; places: MapPlacePoint[] }
   | { type: 'setDensity'; points: MapDensityPoint[] }
+  | { type: 'setBaseMode'; mode: 'standard' | 'satellite' | 'topo' }
   | { type: 'setLongPress'; enabled: boolean }
   | { type: 'zoomBy'; delta: number }
   | { type: 'resetNorth' }
