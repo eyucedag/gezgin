@@ -77,3 +77,10 @@ describe('weather icons', () => {
     expect(weatherIconName(null)).toBe('cloud');
   });
 });
+
+describe('windCompass', () => {
+  it('maps degrees to eight points', () => {
+    const { windCompass } = jest.requireActual<typeof import('../weather')>('../weather');
+    expect([0, 44, 90, 180, 225, 315, 359, -45].map(windCompass)).toEqual(['n', 'ne', 'e', 's', 'sw', 'nw', 'n', 'nw']);
+  });
+});

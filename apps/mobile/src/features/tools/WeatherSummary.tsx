@@ -4,7 +4,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { InlineMessage, Text, cardShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
-import { currentEntry, forecastWarnings, symbolBase, type Forecast } from './weather';
+import { currentEntry, forecastWarnings, symbolBase, windCompass, type Forecast } from './weather';
 import { WeatherIcon } from './WeatherIcon';
 
 export const useNumberFormat = (digits = 0) => {
@@ -37,6 +37,7 @@ export function WeatherNow({ data, isPending, error }: { data: Forecast | undefi
       <Text tone="secondary">
         {tr('weather.details', {
           wind: cur.wind !== null ? n0.format(cur.wind * 3.6) : '—',
+          dir: cur.windDir !== null ? tr(`weather.dirs.${windCompass(cur.windDir)}`) : '',
           humidity: cur.humidity !== null ? n0.format(cur.humidity) : '—',
           pressure: cur.pressure !== null ? n0.format(cur.pressure) : '—',
         })}

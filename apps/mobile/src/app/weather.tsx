@@ -1,5 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { ArrowUp } from 'lucide-react-native';
 import { ScrollView, View } from 'react-native';
 import { Screen, Text, cardShadow } from '../components/ui';
 import { useWeatherPoints } from '../features/tools/useWeatherPoint';
@@ -39,13 +40,23 @@ export default function Weather() {
                 key={h.time}
                 accessible
                 accessibilityLabel={`${hour.format(new Date(h.time))}, ${h.temp !== null ? n0.format(h.temp) : '—'}°, ${tr(`weather.symbols.${symbolBase(h.symbol1h) ?? 'unknown'}`, { defaultValue: '' })}`}
-                style={{ width: 64, alignItems: 'center', gap: t.spacing.xxs, paddingVertical: t.spacing.xs, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}
+                style={{ width: 72, alignItems: 'center', gap: t.spacing.xxs, paddingVertical: t.spacing.xs, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}
               >
                 <Text variant="caption" tone="secondary">
                   {hour.format(new Date(h.time))}
                 </Text>
                 <WeatherIcon code={h.symbol1h} size={22} color={t.colors.primary} />
                 <Text variant="bodyStrong">{h.temp !== null ? `${n0.format(h.temp)}°` : '—'}</Text>
+                {h.wind !== null ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
+                    {h.windDir !== null ? (
+                      <ArrowUp size={12} color={t.colors.textSecondary} style={{ transform: [{ rotate: `${(h.windDir + 180) % 360}deg` }] }} />
+                    ) : null}
+                    <Text variant="caption" tone="secondary">
+                      {tr('weather.windShort', { value: n0.format(h.wind * 3.6) })}
+                    </Text>
+                  </View>
+                ) : null}
                 {h.precip1h ? (
                   <Text variant="caption" tone="secondary">
                     {n1.format(h.precip1h)} mm
@@ -67,7 +78,9 @@ export default function Weather() {
               <View key={d.day} style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, paddingVertical: t.spacing.xxs }}>
                 <WeatherIcon code={d.symbol} size={22} color={t.colors.primary} />
                 <Text style={{ flex: 1 }}>{weekday.format(date)}</Text>
-                <Text tone="secondary">{d.precip > 0 ? `${n1.format(d.precip)} mm  ` : ''}</Text>
+                <Text tone="secondary">
+                  {[d.precip > 0 ? `${n1.format(d.precip)} mm` : null, d.maxWind > 0 ? tr('weather.windShort', { value: n0.format(d.maxWind * 3.6) }) : null].filter(Boolean).join(' · ')}
+                </Text>
                 <Text variant="bodyStrong">
                   {n0.format(d.min)}° / {n0.format(d.max)}°
                 </Text>

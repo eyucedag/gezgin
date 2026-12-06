@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Hava durumu: rüzgâr yönü ("kuzeyden" vb.), saatlik kartlarda rüzgâr hızı + yön oku, günlük satırda en yüksek rüzgâr.
+
 - Rotalar sekmesi: paylaşılan rotaya uzun basınca "Benden kaldır" (onay penceresi; rota sahibinde ve diğer üyelerde kalır).
 
 - Rotalar sekmesi: kendi rotana uzun basınca onay penceresiyle silme; liste başlangıç/bitiş tarihine göre bugüne en yakın rota en üstte (tarihsiz rotalar en sonda, son düzenlenen önce); kartlarda tarih aralığı.

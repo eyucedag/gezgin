@@ -167,3 +167,9 @@ export function cardinalKey(deg: number): 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' |
   const keys = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
   return keys[Math.round((((deg % 360) + 360) % 360) / 45) % 8] ?? 'N';
 }
+
+const COMPASS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'] as const;
+/** Eight-point compass key for the direction the wind blows from (degrees). */
+export function windCompass(deg: number): (typeof COMPASS)[number] {
+  return COMPASS[Math.round((((deg % 360) + 360) % 360) / 45) % 8] ?? 'n';
+}
