@@ -306,6 +306,7 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
             minYear={1920}
             maxYear={new Date().getFullYear() - LIMITS.minAge}
             defaultYear={1990}
+            startOnYear
             error={fieldState.error?.message}
           />
         )}

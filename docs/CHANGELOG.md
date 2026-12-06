@@ -4,9 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
-### Değişti — Tarih penceresi
-- Tarih girilen her yerde (rota başlangıç/bitiş, doğum tarihi) yazmak yerine "Gün / Ay / Yıl" sütunlu pencere açılır (`components/ui/DateField`). Bağımlılık eklenmedi; tema renkleriyle uyumlu. Pencerede Temizle / İptal / Tamam; ay değişince gün o ayın son gününe sığdırılır.
-- Yıl aralıkları: rota bu yıldan 1 önce – 5 sonra; doğum tarihi 1920 – (bu yıl − 18). Bitiş tarihi boşken pencere başlangıç yılıyla açılır.
+### Değişti — Tarih seçimi telefonun kendi seçicisiyle
+- Tarih girilen her yerde (rota başlangıç/bitiş, doğum tarihi) telefonun kendi tarih seçicisi açılır: Android'de sistem takvim penceresi (Tamam / İptal / Temizle; doğum tarihinde yıl listesiyle açılır), iPhone'da sistemin gün·ay·yıl çarkı ortada bir pencerede (Temizle / İptal / Tamam). Proje sahibi onayıyla yeni bağımlılık: `@react-native-community/datetimepicker` 9.2.1 (ücretsiz, Expo Go'da hazır; `app.json`'a config plugin eklendi). Kendi sütunlu penceremiz kaldırıldı.
+- Yıl aralıkları: rota bu yıldan 1 önce – 5 sonra; doğum tarihi 1920 – (bu yıl − 18). Bitiş tarihi boşken başlangıç yılıyla açılır.
 
 ### Kaldırıldı — Kullanılmayan kod temizliği
 - Tarama: kullanılmayan dosya, dışa aktarım, arayüz metni, paket, CSS sınıfı ve görsel (kendi betiğimizle; harici analiz aracı çalıştırılamadı).

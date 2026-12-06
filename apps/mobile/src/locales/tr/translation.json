@@ -1741,9 +1741,6 @@
   "dateField": {
     "choose": "Tarih seç",
     "empty": "seçilmedi",
-    "day": "Gün",
-    "month": "Ay",
-    "year": "Yıl",
     "clear": "Temizle",
     "done": "Tamam"
   }

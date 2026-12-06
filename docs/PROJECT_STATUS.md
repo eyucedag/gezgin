@@ -675,3 +675,4 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - 2026-12-06: Rotalardaki kuş uçuşu mesafe de kaldırıldı; yolculuk (GPS) mesafesi ve benzer yer uyarısı kalıyor (proje sahibi kararı).
 - 2026-12-06: Kod üzerinden tutarlılık taraması (metin dili, terimler, boşluk/renk token kullanımı). Ekran görüntüsüyle görsel test yapılamadı (bulutta uygulama çalıştırılamıyor); cihazda bakılacak.
 - 2026-12-06: Proje sahibi kararı: haritada bizim eklemediğimiz (OpenStreetMap) yer simgeleri gösterilmez; özellik tamamen kaldırıldı.
+- 2026-12-06: Tarih seçimi telefonun kendi seçicisine geçti (proje sahibi onayı; yeni bağımlılık @react-native-community/datetimepicker). Cihaz testi bekliyor (Android pencere, iPhone çark).

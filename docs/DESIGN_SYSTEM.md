@@ -123,4 +123,4 @@ Rayın sağda mı solda mı olacağı açık karardır (sağ el kullanımı içi
 - `sheetShadow`: alttan açılan sayfalar (yukarı doğru).
 
 ## Tarih alanı (2026-12-06)
-- Tarihler yazılmaz; `DateField` dokununca ortada pencere açar: Gün · Ay (adıyla) · Yıl sütunları, seçili satır `primary` zeminli. Değer `GG.AA.YYYY` olarak saklanır, alanda "14 Mart 2027" biçiminde görünür.
+- Tarihler yazılmaz; `DateField` alanı (takvim simgesi + "14 Mart 2027") dokununca telefonun kendi seçicisini açar (Android sistem penceresi, iOS çark + bizim pencere çerçevesi). Değer `GG.AA.YYYY` olarak saklanır.
