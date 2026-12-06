@@ -1,9 +1,8 @@
 import { GuestPrompt } from '../../features/auth/GuestPrompt';
 import { useIsGuest } from '../../features/auth/authStore';
-import { subcategoryBySlug } from '@gezgin/shared';
 import { router, useIsFocused } from 'expo-router';
 import { Cross, Crosshair, TriangleAlert, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Button, IconButton, InlineMessage, Text, cardShadow, floatCardShadow } from '../../components/ui';
@@ -12,21 +11,17 @@ import { SearchPinCard } from '../../features/geocode/SearchPinCard';
 import { useSearchPin } from '../../features/geocode/photon';
 import { useMapCenter, useMapFocus, type MapFocus } from '../../features/map/focusStore';
 import { INFO_STRIP_HEIGHT, MapInfoStrip } from '../../features/tools/MapInfoStrip';
-import type { MapDensityPoint, MapFriend } from '../../features/map/bridge';
-import { topSeverity, useAreaAlerts } from '../../features/alerts/api';
-import { avatarPublicUrl } from '../../features/profile/api';
+import type { MapFriend } from '../../features/map/bridge';
 import { EmergencyPointCard } from '../../features/emergencyPoints/EmergencyPointCard';
-import { EMERGENCY_MIN_ZOOM, useEmergencyPoints, useIsModerator } from '../../features/emergencyPoints/api';
+import { useIsModerator } from '../../features/emergencyPoints/api';
 import { useRouteDraft } from '../../features/routes/draftStore';
-import { useSharedWithMe } from '../../features/sharing/api';
 import { DEFAULT_CAMERA, LOCATE_ZOOM, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
-import { useIsAdmin, usePlaceAmenitiesInView, usePlacesInView } from '../../features/places/api';
-import { DENSITY_MAX_ZOOM, filterDensity, usePlacesDensity } from '../../features/places/density';
+import { useIsAdmin } from '../../features/places/api';
+import { useMapData } from '../../features/mapScreen/useMapData';
 
 import { CategoryRail, SubcategoryChips } from '../../features/places/CategoryRail';
-import { applyAmenityFilter, applyFilters, usePlaceFilters, withOpenPlace } from '../../features/places/filterStore';
 import { quantizeBbox, type Bbox } from '../../features/places/geo';
 import { PlaceSheet } from '../../features/places/PlaceSheet';
 import { errorKey } from '../../lib/errors';
@@ -34,15 +29,11 @@ import { useTheme } from '../../theme';
 import { ChatPickBar } from '../../features/messages/ChatPickBar';
 import { useChatLocationPick } from '../../features/messages/pickStore';
 
-const NO_DENSITY: MapDensityPoint[] = [];
-
 const STATUS_MESSAGE: Partial<Record<LocationStatus, string>> = {
   denied: 'map.location.denied',
   blocked: 'map.location.blocked',
   unavailable: 'map.location.unavailable',
 };
-
-const subcategoryCategory = (slug: string) => subcategoryBySlug(slug)?.category;
 
 export default function MapTab() {
   const t = useTheme();
@@ -70,31 +61,12 @@ export default function MapTab() {
   const searchPin = useSearchPin((s) => s.pin);
   const clearSearchPin = useSearchPin((s) => s.setPin);
   const [zoom, setZoom] = useState(0);
-  // Zoomed out: a server-side density summary (heat layer); zoomed in: single places.
-  const dense = zoom < DENSITY_MAX_ZOOM;
-  const places = usePlacesInView(dense ? null : bbox);
-  const { categories, subcategories, amenities } = usePlaceFilters();
-  const densityQuery = usePlacesDensity(bbox, zoom, dense && categories.length > 0);
-  const densityPoints = useMemo(
-    () => (dense ? filterDensity(densityQuery.data ?? [], categories, subcategories, subcategoryCategory) : NO_DENSITY),
-    [dense, densityQuery.data, categories, subcategories],
-  );
-  const amenityData = usePlaceAmenitiesInView(dense ? null : bbox, amenities.length > 0 && !guest);
   const message = STATUS_MESSAGE[status];
-
-  // Base-map (OpenStreetMap) places for the chosen categories, drawn with the map's own icons.
-
-  const visiblePlaces = useMemo(
-    () =>
-      dense
-        ? []
-        : withOpenPlace(
-            applyAmenityFilter(applyFilters(places.data ?? [], categories, subcategories, subcategoryCategory), amenities, amenityData.data),
-            places.data ?? [],
-            selectedPlace,
-          ),
-    [dense, places.data, categories, subcategories, amenities, amenityData.data, selectedPlace],
-  );
+  // Emergency layer (hospital, police, fire …): toggled from the left button column.
+  const [emergencyOn, setEmergencyOn] = useState(false);
+  const isMod = useIsModerator();
+  const data = useMapData({ bbox, zoom, ready: mapState === 'ready', guest, selectedPlace, location, emergencyOn });
+  const { visiblePlaces, densityPoints, friends, emergencyPoints, alertList, alertLevel } = data;
 
   useEffect(() => {
     if (!message) return;
@@ -102,28 +74,11 @@ export default function MapTab() {
     return () => clearTimeout(timer);
   }, [message, dismiss]);
 
-  // Focus requests from search, saved lists and admin screens. Applied only while this tab is on screen and the
-  // map is ready: a WebView in a background tab may drop injected commands (seen on device).
-  const shared = useSharedWithMe();
-  const friends = useMemo(
-    () => (shared.data ?? []).flatMap((s) => (s.lng !== null && s.lat !== null ? [{ lng: s.lng, lat: s.lat, label: s.display_name, username: s.username, avatarUrl: avatarPublicUrl(s.avatar_path) }] : [])),
-    [shared.data],
-  );
   const [friend, setFriend] = useState<MapFriend | null>(null);
-  // Emergency layer (hospital, police, fire …): toggled from the left button column.
-  const [emergencyOn, setEmergencyOn] = useState(false);
-  const isMod = useIsModerator();
-  const emergencyQuery = useEmergencyPoints(bbox, emergencyOn && zoom >= EMERGENCY_MIN_ZOOM);
-  const emergencyPoints = useMemo(
-    () => (emergencyOn && zoom >= EMERGENCY_MIN_ZOOM ? (emergencyQuery.data ?? []).map((p) => ({ ...p, letter: tr(`emergencyLayer.letter.${p.kind}`) })) : []),
-    [emergencyOn, zoom, emergencyQuery.data, tr],
-  );
-  // Alerts for my position and the visible map area (banner opens the list).
-  const areaAlerts = useAreaAlerts(location, bbox);
-  const alertList = areaAlerts.data ?? [];
-  const alertLevel = topSeverity(alertList);
   const [emergencyId, setEmergencyId] = useState<string | null>(null);
   const emergencyPoint = emergencyPoints.find((e) => e.id === emergencyId) ?? null;
+  // Focus requests from search, saved lists and admin screens. Applied only while this tab is on screen and the
+  // map is ready: a WebView in a background tab may drop injected commands (seen on device).
   const pendingFocus = useMapFocus((s) => s.pending);
   const applyFocus = useCallback((f: MapFocus | null) => {
     if (!f) return;
@@ -165,9 +120,8 @@ export default function MapTab() {
     mapRef.current?.reload();
   };
 
-  const nothingSelected = categories.length === 0;
-  const filterEmpty =
-    mapState === 'ready' && categories.length > 0 && (dense ? densityQuery.isSuccess && densityPoints.length === 0 : places.isSuccess && visiblePlaces.length === 0);
+  const nothingSelected = data.categories.length === 0;
+  const filterEmpty = data.filterEmpty;
 
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.background }} onLayout={(e) => setAreaHeight(e.nativeEvent.layout.height)}>
@@ -315,7 +269,7 @@ export default function MapTab() {
           ) : null}
 
           <View pointerEvents="box-none" style={{ position: 'absolute', left: 80, right: 80, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.xs }}>
-            {places.isError ? <InlineMessage tone="danger" text={tr(errorKey(places.error))} /> : null}
+            {data.placesError ? <InlineMessage tone="danger" text={tr(errorKey(data.placesError))} /> : null}
             {alertLevel && !picking && !routePicking && !chatPick ? (
               <Pressable
                 accessibilityRole="button"
@@ -350,9 +304,9 @@ export default function MapTab() {
                 </Text>
               </Pressable>
             ) : null}
-            {emergencyOn && zoom < EMERGENCY_MIN_ZOOM ? <InlineMessage tone="secondary" text={tr('emergencyLayer.zoomIn')} /> : null}
-            {emergencyOn && emergencyQuery.isError ? <InlineMessage tone="danger" text={tr(errorKey(emergencyQuery.error))} /> : null}
-            {emergencyOn && isMod && zoom >= EMERGENCY_MIN_ZOOM && !emergencyPoint ? (
+            {data.emergencyTooFar ? <InlineMessage tone="secondary" text={tr('emergencyLayer.zoomIn')} /> : null}
+            {data.emergencyError ? <InlineMessage tone="danger" text={tr(errorKey(data.emergencyError))} /> : null}
+            {data.emergencyVisible && isMod && !emergencyPoint ? (
               <Button
                 label={tr('emergencyLayer.addHere')}
                 variant="secondary"
