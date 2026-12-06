@@ -6,7 +6,6 @@ import { Alert, View } from 'react-native';
 import { Button, ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
-import { formatDistance } from '../../features/places/geo';
 import { useDeleteRoute, useRoute } from '../../features/routes/api';
 import { Budget } from '../../features/routes/Budget';
 import { Checklist } from '../../features/routes/Checklist';
@@ -14,7 +13,7 @@ import { RoutePeople } from '../../features/routes/RoutePeople';
 import { useRouteRealtime } from '../../features/routes/members';
 import { useAuthStore } from '../../features/auth/authStore';
 import { draftFromRoute, useRouteDraft } from '../../features/routes/draftStore';
-import { boundsOf, legDistances, toMapRoute, totalDistance } from '../../features/routes/routeGeo';
+import { boundsOf, toMapRoute } from '../../features/routes/routeGeo';
 import { errorKey } from '../../lib/errors';
 import { OfflineSection, useOfflineMeta } from '../../features/offline/OfflineSection';
 import { useTheme } from '../../theme';
@@ -44,7 +43,6 @@ export default function RouteDetail() {
         <InlineMessage tone="secondary" text={tr('routes.notFound')} />
       </Screen>
     );
-  const legs = legDistances(stops);
   const bounds = boundsOf(stops);
   const dates = [r.starts_on, r.ends_on].filter((d): d is string => !!d).map((d) => fmtDate.format(new Date(`${d}T12:00:00`)));
   const confirmDelete = () =>
@@ -97,7 +95,7 @@ export default function RouteDetail() {
         />
       </View>
       <Text tone="secondary">
-        {[tr(`routes.modes.${r.mode}`), dates.join(' – '), stops.length > 1 ? tr('routes.total', { distance: formatDistance(totalDistance(stops), locale) }) : null]
+        {[tr(`routes.modes.${r.mode}`), dates.join(' – ')]
           .filter(Boolean)
           .join(' · ')}
       </Text>
@@ -115,7 +113,6 @@ export default function RouteDetail() {
               <Text variant="bodyStrong">{s.name}</Text>
               <Text variant="caption" tone="secondary">
                 {tr(`routes.stopTypes.${s.stop_type}`)}
-                {i > 0 ? ` · ${tr('routes.fromPrevious', { distance: formatDistance(legs[i - 1] ?? 0, locale) })}` : ''}
               </Text>
               {s.note ? <Text tone="secondary">{s.note}</Text> : null}
             </View>

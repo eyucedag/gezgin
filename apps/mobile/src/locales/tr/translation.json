@@ -1352,8 +1352,6 @@
     "linkedPlace": "Gezgin haritasındaki bir yere bağlı.",
     "addFromMap": "Haritadan durak ekle",
     "addFromPlaceHint": "Haritadaki bir yerin kartında \"Rotaya ekle\" ile de durak ekleyebilirsin.",
-    "total": "Toplam {{distance}} (kuş uçuşu)",
-    "fromPrevious": "öncekinden {{distance}}",
     "straightLineNote": "Mesafeler duraklar arası kuş uçuşudur; yol mesafesi daha uzun olabilir.",
     "pickHint": "Haritayı kaydırıp artıyı durağın yerine getir.",
     "pickConfirm": "Bu noktayı durak olarak ekle",

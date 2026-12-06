@@ -6,7 +6,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ### Kaldırıldı
 - Yol mesafesi (OpenRouteService) denemesi proje sahibi kararıyla geri alındı; `road-distance` fonksiyonu sunucudan silindi.
-- Yer kartında, arama işareti kartında ve arama listesinde kuş uçuşu mesafe artık yazmıyor (proje sahibi kararı). Rota/yolculuk mesafeleri ve yöneticinin "benzer yer" uyarısındaki mesafe duruyor.
+- Yer kartında, arama işareti kartında ve arama listesinde kuş uçuşu mesafe artık yazmıyor (proje sahibi kararı). Rotalardaki kuş uçuşu toplam ve duraklar arası mesafe de kaldırıldı. Yalnızca gerçek (GPS ile kaydedilen) yolculuk mesafesi ve "benzer yer" uyarısındaki mesafe duruyor.
 
 ### Eklendi — Türkiye geneli konum arama, koordinat/Google linki, web "Yer ekle"
 - Arama ekranında "Konumlar" bölümü: il, ilçe, köy ve işletmeler Photon (OpenStreetMap) ile aranır, telefondan doğrudan (Supabase sunucuları engelli). Sonuç haritada geçici kırmızı işaretle ve kartla gösterilir; kartta "Yol tarifi" ve "Haritaya ekle" (öneri → yönetici onayı; yöneticide doğrudan ekleme). Ad alanı önceden dolar.

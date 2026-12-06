@@ -5,25 +5,21 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
 import { Button, Chip, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow } from '../components/ui';
-import { formatDistance } from '../features/places/geo';
 import { useSaveRoute } from '../features/routes/api';
 import { draftSignature, useRouteDraft } from '../features/routes/draftStore';
-import { legDistances, totalDistance } from '../features/routes/routeGeo';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 
 /** Create / edit a route. The draft lives in a store so "pick on map" can add a stop and come back here. */
 export default function RouteEdit() {
   const t = useTheme();
-  const { t: tr, i18n } = useTranslation();
+  const { t: tr } = useTranslation();
   const { draft, baseline, patch, updateStop, removeStop, moveStop, setPicking } = useRouteDraft();
   const save = useSaveRoute();
   const [startText, setStartText] = useState(formatBirthDate(draft.startsOn));
   const [endText, setEndText] = useState(formatBirthDate(draft.endsOn));
   const [initialDates] = useState(() => [startText, endText].join('|'));
   const [error, setError] = useState<string | null>(null);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
-  const legs = legDistances(draft.stops);
 
   const submit = () => {
     const s = parseDateInput(startText);
@@ -88,7 +84,6 @@ export default function RouteEdit() {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
               <Text variant="label" tone="secondary" style={{ flex: 1 }}>
                 {i === 0 ? tr('routes.start') : i === draft.stops.length - 1 ? tr('routes.end') : tr('routes.stopN', { n: i + 1 })}
-                {i > 0 ? ` · ${formatDistance(legs[i - 1] ?? 0, locale)}` : ''}
               </Text>
               <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveUp')} disabled={i === 0} onPress={() => moveStop(s.key, -1)} hitSlop={6} style={{ padding: 6, opacity: i === 0 ? 0.3 : 1 }}>
                 <ArrowUp size={20} color={t.colors.textPrimary} />
@@ -125,9 +120,6 @@ export default function RouteEdit() {
         <Text variant="caption" tone="secondary">
           {tr('routes.addFromPlaceHint')}
         </Text>
-        {draft.stops.length > 1 ? (
-          <Text tone="secondary">{tr('routes.total', { distance: formatDistance(totalDistance(draft.stops), locale) })}</Text>
-        ) : null}
       </View>
 
       <TextField label={`${tr('routes.notes')} (${tr('common.optional')})`} value={draft.notes} onChangeText={(v) => patch({ notes: v })} multiline maxLength={2000} />

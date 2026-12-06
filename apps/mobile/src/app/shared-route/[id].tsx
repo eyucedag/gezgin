@@ -8,9 +8,8 @@ import { useAuthStore } from '../../features/auth/authStore';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { useConversationDetail, useMessage } from '../../features/messages/api';
-import { formatDistance } from '../../features/places/geo';
 import { useRoute } from '../../features/routes/api';
-import { boundsOf, legDistances, toMapRoute, totalDistance } from '../../features/routes/routeGeo';
+import { boundsOf, toMapRoute } from '../../features/routes/routeGeo';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 
@@ -42,7 +41,6 @@ export default function SharedRoute() {
       </Screen>
     );
   const fmtDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
-  const legs = legDistances(stops);
   const bounds = boundsOf(stops);
   const dates = [snap.starts_on, snap.ends_on].filter((d): d is string => !!d).map((d) => fmtDate.format(new Date(`${d}T12:00:00`)));
   const sentOn = fmtDate.format(new Date(m.created_at));
@@ -79,7 +77,6 @@ export default function SharedRoute() {
         {[
           known(ROUTE_MODES, snap.mode) ? tr(`routes.modes.${snap.mode}`) : null,
           dates.join(' – '),
-          stops.length > 1 ? tr('routes.total', { distance: formatDistance(totalDistance(stops), locale) }) : null,
         ]
           .filter(Boolean)
           .join(' · ')}
@@ -97,7 +94,6 @@ export default function SharedRoute() {
               <Text variant="caption" tone="secondary">
                 {[
                   known(ROUTE_STOP_TYPES, s.stop_type) ? tr(`routes.stopTypes.${s.stop_type}`) : null,
-                  i > 0 ? tr('routes.fromPrevious', { distance: formatDistance(legs[i - 1] ?? 0, locale) }) : null,
                 ]
                   .filter(Boolean)
                   .join(' · ')}

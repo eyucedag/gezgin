@@ -672,3 +672,4 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Karar (proje sahibi): yol mesafesi için OpenRouteService ücretsiz katmanı (günde 2.000 istek, anahtar gerekli). Yalnızca kart açılınca istenir; listelerde kuş uçuşu.
 - `road-distance` fonksiyonu yayında. Bekleyen: proje sahibinin ORS hesabı açıp anahtarı Supabase'de `ORS_API_KEY` sırrı olarak girmesi. Ardından cihaz testi.
 - 2026-12-06: Proje sahibi yol mesafesinden vazgeçti; `road-distance` silindi. Kartlarda ve aramada kuş uçuşu mesafe de kaldırıldı.
+- 2026-12-06: Rotalardaki kuş uçuşu mesafe de kaldırıldı; yolculuk (GPS) mesafesi ve benzer yer uyarısı kalıyor (proje sahibi kararı).
