@@ -38,7 +38,11 @@ export const MAX_ZOOM = 18;
  * - Terrain: AWS Open Data "Terrain Tiles" (Terrarium PNG, attribution required), used for hillshade and contours.
  */
 export const SATELLITE_LAYER = {
-  tiles: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',
+  /** Tried in order: the 2016 layer has been published under both ids (EOX's own code uses `<id>/default/g/{z}/{y}/{x}.jpg`). */
+  candidates: [
+    'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',
+    'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2016_3857/default/g/{z}/{y}/{x}.jpg',
+  ],
   maxzoom: 14,
   attribution: 'Sentinel-2 cloudless 2016 – s2maps.eu, EOX IT Services GmbH (Copernicus Sentinel verisi değiştirilerek)',
 } as const;

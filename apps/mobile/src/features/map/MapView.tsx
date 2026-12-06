@@ -54,6 +54,8 @@ export interface MapViewProps {
   /** emergency layer points (empty when the layer is off) */
   emergency?: MapEmergencyPoint[];
   onEmergencyPress?: (id: string) => void;
+  /** satellite tiles could not be loaded (HTTP status, 0 = no response / blocked) */
+  onBaseLayerError?: (status: number) => void;
   /** planned route (and recorded track) to draw */
   route?: MapRoute | null;
   longPressEnabled: boolean;
@@ -85,6 +87,7 @@ export function MapView({
   friends = NO_FRIENDS,
   emergency = NO_EMERGENCY,
   onEmergencyPress,
+  onBaseLayerError,
   offlineRouteId = null,
   longPressEnabled,
   onReady,
@@ -181,6 +184,7 @@ export function MapView({
       } else if (event.type === 'camera') onCameraChange?.({ center: event.center, zoom: event.zoom, bearing: event.bearing ?? 0, bounds: event.bounds });
       else if (event.type === 'placePress') onPlacePress?.(event.id);
       else if (event.type === 'emergencyPress') onEmergencyPress?.(event.id);
+      else if (event.type === 'baseLayerError') onBaseLayerError?.(event.status);
       else if (event.type === 'friendPress') onFriendPress?.(event.username);
       else if (event.type === 'longPress') onLongPress?.(event.lngLat);
       else if (event.type === 'offlineRequest') {
@@ -192,7 +196,7 @@ export function MapView({
       }
       else onError?.(event);
     },
-    [onReady, onError, onCameraChange, onPlacePress, onFriendPress, onEmergencyPress, onLongPress, initial.offlineRouteId, send],
+    [onReady, onError, onCameraChange, onPlacePress, onFriendPress, onEmergencyPress, onBaseLayerError, onLongPress, initial.offlineRouteId, send],
   );
 
   return (

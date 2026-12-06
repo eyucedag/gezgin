@@ -606,6 +606,7 @@
       "standard": "Standart",
       "satellite": "Uydu",
       "topo": "Topoğrafik",
+      "satelliteFailed": "Uydu görüntüsü alınamadı ({{code}}).",
       "note": "Uydu görüntüsü düşük çözünürlüklüdür (2016). Topoğrafikte eşyükselti eğrileri yaklaşınca görünür."
     },
     "error": {

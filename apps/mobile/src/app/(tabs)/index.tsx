@@ -50,6 +50,7 @@ export default function MapTab() {
   const searchPin = useSearchPin((s) => s.pin);
   const baseMode = useBaseMode((s) => s.mode);
   const setBaseMode = useBaseMode((s) => s.setMode);
+  const [satError, setSatError] = useState<{ status: number } | null>(null);
   // Picking a stop for the route being edited (route editor) or a location for a chat.
   const routePicking = useRouteDraft((s) => s.picking);
   const chatPick = useChatLocationPick((s) => s.target);
@@ -122,6 +123,7 @@ export default function MapTab() {
         onFriendPress={(username) => dispatch({ type: 'friendPress', friend: data.friends.find((f) => f.username === username) ?? null })}
         // Adding a place needs an account.
         onLongPress={guest ? undefined : openNewPlace}
+        onBaseLayerError={(status) => setSatError({ status })}
       />
 
       {mapState === 'loading' ? (
@@ -166,7 +168,10 @@ export default function MapTab() {
             bearing={bearing}
             onResetNorth={() => mapRef.current?.resetNorth()}
             baseMode={baseMode}
-            onBaseMode={setBaseMode}
+            onBaseMode={(m) => {
+              setSatError(null);
+              setBaseMode(m);
+            }}
           />
           <MapBanners
             pickingAny={pickingAny}
@@ -190,6 +195,7 @@ export default function MapTab() {
             canAddEmergencyHere={data.emergencyVisible && isMod && !emergencyPoint}
             onAddEmergencyHere={() => router.push({ pathname: '/emergency-point', params: { lng: String(center.current[0]), lat: String(center.current[1]) } })}
             filterEmpty={data.filterEmpty}
+            satelliteError={satError && baseMode === 'satellite' ? satError.status : null}
             showChooseHint={data.categories.length === 0 && !picking && !selectedPlace}
           />
           <MapPickOverlays
