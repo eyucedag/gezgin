@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
-import { Button, Chip, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow } from '../components/ui';
+import { Button, Chip, DateField, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow, splitDate } from '../components/ui';
 import { useSaveRoute } from '../features/routes/api';
 import { draftSignature, useRouteDraft } from '../features/routes/draftStore';
 import { errorKey } from '../lib/errors';
@@ -69,10 +69,23 @@ export default function RouteEdit() {
       </View>
       <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
         <View style={{ flex: 1 }}>
-          <TextField label={`${tr('routes.startsOn')} (${tr('common.optional')})`} placeholder="GG.AA.YYYY" value={startText} onChangeText={setStartText} keyboardType="numbers-and-punctuation" maxLength={10} />
+          <DateField
+            label={`${tr('routes.startsOn')} (${tr('common.optional')})`}
+            value={startText}
+            onChange={setStartText}
+            minYear={new Date().getFullYear() - 1}
+            maxYear={new Date().getFullYear() + 5}
+          />
         </View>
         <View style={{ flex: 1 }}>
-          <TextField label={`${tr('routes.endsOn')} (${tr('common.optional')})`} placeholder="GG.AA.YYYY" value={endText} onChangeText={setEndText} keyboardType="numbers-and-punctuation" maxLength={10} />
+          <DateField
+            label={`${tr('routes.endsOn')} (${tr('common.optional')})`}
+            value={endText}
+            onChange={setEndText}
+            minYear={new Date().getFullYear() - 1}
+            maxYear={new Date().getFullYear() + 5}
+            defaultYear={splitDate(startText)?.y}
+          />
         </View>
       </View>
 

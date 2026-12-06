@@ -19,7 +19,7 @@ import { Controller, useForm, useWatch, type Resolver } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'expo-image';
 import { Pressable, View } from 'react-native';
-import { Avatar, Button, ChipGroup, InlineMessage, Text, TextField, useUnsavedChanges } from '../../components/ui';
+import { Avatar, Button, ChipGroup, DateField, InlineMessage, Text, TextField, useUnsavedChanges } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useTheme } from '../../theme';
@@ -295,15 +295,17 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
         control={control}
         name="birthDate"
         render={({ field, fieldState }) => (
-          <TextField
+          <DateField
             label={`${tr('profile.fields.birthDate')} (${tr('common.optional')})`}
             hint={tr('profile.fields.birthDateHint')}
-            placeholder="GG.AA.YYYY"
             value={field.value ?? ''}
-            onChangeText={field.onChange}
-            onBlur={field.onBlur}
-            keyboardType="numbers-and-punctuation"
-            maxLength={10}
+            onChange={(v) => {
+              field.onChange(v);
+              field.onBlur();
+            }}
+            minYear={1920}
+            maxYear={new Date().getFullYear() - LIMITS.minAge}
+            defaultYear={1990}
             error={fieldState.error?.message}
           />
         )}

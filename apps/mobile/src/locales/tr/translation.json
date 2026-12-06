@@ -1737,5 +1737,14 @@
     "addToMap": "Haritaya ekle",
     "note": "Bu konum henüz Gezgin'de kayıtlı değil. Eklersen yönetici onayından sonra haritada görünür.",
     "noteAdmin": "Bu konum henüz Gezgin'de kayıtlı değil."
+  },
+  "dateField": {
+    "choose": "Tarih seç",
+    "empty": "seçilmedi",
+    "day": "Gün",
+    "month": "Ay",
+    "year": "Yıl",
+    "clear": "Temizle",
+    "done": "Tamam"
   }
 }

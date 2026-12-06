@@ -121,3 +121,6 @@ Rayın sağda mı solda mı olacağı açık karardır (sağ el kullanımı içi
 - `floatShadow`: harita üstü düğmeler (0.18, 10, 4, elevation 5).
 - `floatCardShadow`: harita üstünde yüzen kartlar (0.20, 18, 8, elevation 10).
 - `sheetShadow`: alttan açılan sayfalar (yukarı doğru).
+
+## Tarih alanı (2026-12-06)
+- Tarihler yazılmaz; `DateField` dokununca ortada pencere açar: Gün · Ay (adıyla) · Yıl sütunları, seçili satır `primary` zeminli. Değer `GG.AA.YYYY` olarak saklanır, alanda "14 Mart 2027" biçiminde görünür.

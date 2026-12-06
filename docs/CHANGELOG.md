@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti — Tarih penceresi
+- Tarih girilen her yerde (rota başlangıç/bitiş, doğum tarihi) yazmak yerine "Gün / Ay / Yıl" sütunlu pencere açılır (`components/ui/DateField`). Bağımlılık eklenmedi; tema renkleriyle uyumlu. Pencerede Temizle / İptal / Tamam; ay değişince gün o ayın son gününe sığdırılır.
+- Yıl aralıkları: rota bu yıldan 1 önce – 5 sonra; doğum tarihi 1920 – (bu yıl − 18). Bitiş tarihi boşken pencere başlangıç yılıyla açılır.
+
 ### Kaldırıldı — Kullanılmayan kod temizliği
 - Tarama: kullanılmayan dosya, dışa aktarım, arayüz metni, paket, CSS sınıfı ve görsel (kendi betiğimizle; harici analiz aracı çalıştırılamadı).
 - Silinenler: `validation.place.sourceNameRequired` ve `people.title` metinleri; kullanılmayan `PlaceSensitivity` ve `AppRole` tipleri; yönetim sitesinde kullanılmayan `zod` paketi; silüet denemelerinden kalan `docs/design/theme-preview*.png`.
