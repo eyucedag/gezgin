@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Hava durumu: görüş mesafesi (Open-Meteo, ücretsiz, anahtarsız, CC BY 4.0) şu anki durumda ve saatlik kartlarda. `weather` fonksiyonu Open-Meteo'yu sunucuda çağırır; başarısız olursa tahmin yine gelir. Fonksiyon yayınlandı (v4).
+
 - Hava durumu: rüzgâr yönü ("kuzeyden" vb.), saatlik kartlarda rüzgâr hızı + yön oku, günlük satırda en yüksek rüzgâr.
 
 - Rotalar sekmesi: paylaşılan rotaya uzun basınca "Benden kaldır" (onay penceresi; rota sahibinde ve diğer üyelerde kalır).

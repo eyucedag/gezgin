@@ -84,3 +84,12 @@ describe('windCompass', () => {
     expect([0, 44, 90, 180, 225, 315, 359, -45].map(windCompass)).toEqual(['n', 'ne', 'e', 's', 'sw', 'nw', 'n', 'nw']);
   });
 });
+
+describe('visibilityParts', () => {
+  it('uses metres under 1 km and km above', () => {
+    const { visibilityParts } = jest.requireActual<typeof import('../weather')>('../weather');
+    expect(visibilityParts(780)).toEqual({ unit: 'm', value: 800, digits: 0 });
+    expect(visibilityParts(4520)).toEqual({ unit: 'km', value: 4.52, digits: 1 });
+    expect(visibilityParts(24140).digits).toBe(0);
+  });
+});

@@ -28,3 +28,20 @@ export function slim(met: { properties?: { meta?: { updated_at?: string }; times
   return { updatedAt: met.properties?.meta?.updated_at ?? null, series };
 }
 
+
+/** Open-Meteo hourly visibility (metres) keyed by UTC hour, e.g. "2026-12-06T13". */
+export function visibilityByHour(om: unknown): Map<string, number> {
+  const out = new Map<string, number>();
+  const h = (om as { hourly?: { time?: unknown; visibility?: unknown } } | null)?.hourly;
+  if (!h || !Array.isArray(h.time) || !Array.isArray(h.visibility)) return out;
+  h.time.forEach((t, i) => {
+    const v = num((h.visibility as unknown[])[i]);
+    if (typeof t === 'string' && v !== null && v >= 0) out.set(t.slice(0, 13), v);
+  });
+  return out;
+}
+
+/** Adds `visibility` (metres or null) to each MET entry. */
+export function withVisibility<T extends { time: string }>(series: T[], vis: Map<string, number>): (T & { visibility: Num })[] {
+  return series.map((e) => ({ ...e, visibility: vis.get(e.time.slice(0, 13)) ?? null }));
+}

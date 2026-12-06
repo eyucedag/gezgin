@@ -1,8 +1,10 @@
 // Gezgin — weather proxy (MET Norway Locationforecast 2.0, CC BY 4.0).
 // Why a proxy: MET recommends it so users' IP addresses and positions are not logged by a third party (KVKK),
 // and a shared cache keeps total traffic within MET's limits. Only signed-in users may call it.
+// Visibility comes from Open-Meteo (CC BY 4.0, no key; MET has none); if it fails the forecast is still served.
 // Deploy: bash supabase/scripts/deploy-function.sh weather
 
+const OM_URL = 'https://api.open-meteo.com/v1/forecast';
 const MET_URL = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
 // MET requires an identifying User-Agent with a contact link.
 const USER_AGENT = 'GezginApp/0.1 (+https://eyucedag.github.io/gezgin/)';
@@ -10,7 +12,19 @@ const USER_AGENT = 'GezginApp/0.1 (+https://eyucedag.github.io/gezgin/)';
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
 
-import { num, slim } from './slim.ts';
+import { num, slim, visibilityByHour, withVisibility } from './slim.ts';
+
+async function fetchVisibility(lat: string, lng: string): Promise<Map<string, number>> {
+  try {
+    const r = await fetch(`${OM_URL}?latitude=${lat}&longitude=${lng}&hourly=visibility&timezone=GMT&forecast_days=10`, {
+      headers: { 'user-agent': USER_AGENT },
+      signal: AbortSignal.timeout(5000),
+    });
+    return r.ok ? visibilityByHour(await r.json()) : new Map();
+  } catch {
+    return new Map();
+  }
+}
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 
@@ -78,7 +92,8 @@ Deno.serve(async (req) => {
   if (!res.ok) {
     return row ? json(200, { ...(row.payload as object), fetchedAt: row.fetched_at, stale: true, source: 'MET Norway' }) : json(502, { error: 'upstream_error' });
   }
-  const payload = slim(await res.json());
+  const met = slim(await res.json());
+  const payload = { ...met, series: withVisibility(met.series, await fetchVisibility(cLat ?? '', cLng ?? '')) };
   await db('weather_cache', {
     method: 'POST',
     headers: { prefer: 'resolution=merge-duplicates' },

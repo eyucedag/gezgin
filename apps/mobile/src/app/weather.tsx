@@ -1,12 +1,12 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowUp } from 'lucide-react-native';
+import { ArrowUp, Eye } from 'lucide-react-native';
 import { ScrollView, View } from 'react-native';
 import { Screen, Text, cardShadow } from '../components/ui';
 import { useWeatherPoints } from '../features/tools/useWeatherPoint';
 import { dailySummaries, nextHours, symbolBase, useWeather } from '../features/tools/weather';
 import { WeatherIcon } from '../features/tools/WeatherIcon';
-import { WeatherAttribution, WeatherNow, useNumberFormat } from '../features/tools/WeatherSummary';
+import { WeatherAttribution, WeatherNow, useNumberFormat, useVisibilityFormat } from '../features/tools/WeatherSummary';
 import { useTheme } from '../theme';
 
 /** Live weather: refreshed every 15 minutes while open. */
@@ -19,6 +19,7 @@ export default function Weather() {
   const weather = useWeather(point);
   const n0 = useNumberFormat(0);
   const n1 = useNumberFormat(1);
+  const formatVisibility = useVisibilityFormat();
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const hour = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' });
   const weekday = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'short' });
@@ -54,6 +55,14 @@ export default function Weather() {
                     ) : null}
                     <Text variant="caption" tone="secondary">
                       {tr('weather.windShort', { value: n0.format(h.wind * 3.6) })}
+                    </Text>
+                  </View>
+                ) : null}
+                {h.visibility != null ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
+                    <Eye size={12} color={t.colors.textSecondary} />
+                    <Text variant="caption" tone="secondary">
+                      {formatVisibility(h.visibility)}
                     </Text>
                   </View>
                 ) : null}

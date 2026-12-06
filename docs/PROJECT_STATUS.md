@@ -687,3 +687,4 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-06 — Hava durumu rüzgâr
 - Rüzgâr yönü/hızı saatlik ve günlük görünümde. Görüş mesafesi MET Norway'de yok; kaynak kararı proje sahibinde (Open-Meteo önerildi). Cihaz testi bekliyor.
+- Karar (proje sahibi): görüş mesafesi Open-Meteo ile. Ticari olmayan kullanım ücretsiz; uygulama ticarileşirse Open-Meteo ücretli plan gerekebilir (yayına hazırlıkta gözden geçirilecek). Önbellekteki eski kayıtlarda görüş mesafesi süreleri dolana kadar (~30 dk) görünmez.
