@@ -3,9 +3,10 @@ import { googleMapsPlaceName, isShortMapsLink, parsePointInput } from '@gezgin/s
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
-import { Button, InlineMessage, Screen, Text, TextField } from '../../components/ui';
-import { resolveShortMapsLink } from '../../features/geocode/photon';
+import { ActivityIndicator, Pressable, View } from 'react-native';
+import { Button, InlineMessage, Screen, Text, TextField, cardShadow } from '../../components/ui';
+import { resolveShortMapsLink, useGeoSearch } from '../../features/geocode/photon';
+import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { useTheme } from '../../theme';
@@ -22,6 +23,12 @@ export default function AdminAddPlace() {
   const [name, setName] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Plain words (not coordinates / a link): search places in Türkiye like the map search.
+  const typed = text.trim();
+  const isPointInput = parsePointInput(typed) !== null || /^https?:/i.test(typed);
+  const query = useDebouncedValue(isPointInput ? '' : typed, 350);
+  const geo = useGeoSearch(query);
+  const [picked, setPicked] = useState<string | null>(null);
 
   const place = (p: Point, n: string | null) => {
     setPoint(p);
@@ -60,7 +67,45 @@ export default function AdminAddPlace() {
         onSubmitEditing={() => void read()}
         error={error ?? undefined}
       />
-      <Button label={tr('adminAddPlace.show')} variant="secondary" loading={busy} onPress={() => void read()} />
+      {query.length >= 2 && picked !== query ? (
+        <View style={{ gap: t.spacing.xs }}>
+          {geo.isFetching && !geo.data ? <ActivityIndicator color={t.colors.primary} style={{ alignSelf: 'flex-start' }} /> : null}
+          {geo.isError ? <InlineMessage tone="danger" text={tr('search.locationsError', { code: tr('search.noConnection') })} /> : null}
+          {geo.isSuccess && geo.data.length === 0 ? <Text tone="secondary">{tr('search.noResults')}</Text> : null}
+          {(geo.data ?? []).slice(0, 6).map((hit) => (
+            <Pressable
+              key={hit.id}
+              accessibilityRole="button"
+              onPress={() => {
+                setPicked(query);
+                place({ lng: hit.lng, lat: hit.lat }, hit.name);
+              }}
+              style={({ pressed }) => ({
+                padding: t.spacing.sm,
+                borderRadius: t.radius.card,
+                backgroundColor: t.colors.surface,
+                opacity: pressed ? 0.85 : 1,
+                ...cardShadow(t.scheme),
+              })}
+            >
+              <Text variant="bodyStrong" numberOfLines={1}>
+                {hit.name}
+              </Text>
+              {hit.area ? (
+                <Text variant="caption" tone="secondary" numberOfLines={1}>
+                  {hit.area}
+                </Text>
+              ) : null}
+            </Pressable>
+          ))}
+          {geo.data && geo.data.length > 0 ? (
+            <Text variant="caption" tone="secondary">
+              {tr('search.locationsSource')}
+            </Text>
+          ) : null}
+        </View>
+      ) : null}
+      {isPointInput ? <Button label={tr('adminAddPlace.show')} variant="secondary" loading={busy} onPress={() => void read()} /> : null}
       <Text variant="caption" tone="secondary">
         {tr('adminAddPlace.mapHint')}
       </Text>

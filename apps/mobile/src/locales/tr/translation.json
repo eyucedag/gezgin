@@ -1746,9 +1746,9 @@
   },
   "adminAddPlace": {
     "title": "Hızlı yer ekle",
-    "intro": "Konumu koordinatla, Google Haritalar bağlantısıyla ya da aşağıdaki haritada uzun basarak seç; sonra kart bilgilerini doldur. Yönetici eklemesi onay beklemeden haritada görünür.",
-    "pointLabel": "Koordinat ya da Google Haritalar bağlantısı",
-    "pointPlaceholder": "36.2018, 29.6377 ya da maps.app.goo.gl/…",
+    "intro": "Yeri adıyla ara, koordinat ya da Google Haritalar bağlantısı yapıştır veya aşağıdaki haritada uzun basarak seç; sonra kart bilgilerini doldur. Yönetici eklemesi onay beklemeden haritada görünür.",
+    "pointLabel": "Yer adı, koordinat ya da Google Haritalar bağlantısı",
+    "pointPlaceholder": "Kaş kamping · 36.2018, 29.6377 · maps.app.goo.gl/…",
     "show": "Haritada göster",
     "mapHint": "Noktayı düzeltmek için haritada istediğin yere uzun bas.",
     "noPoint": "Henüz konum seçilmedi.",
