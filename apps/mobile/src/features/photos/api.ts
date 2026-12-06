@@ -23,6 +23,14 @@ async function withSignedUrls(rows: PhotoRow[]): Promise<PhotoWithUrls[]> {
   return rows.map((r) => ({ ...r, thumbUrl: url.get(r.thumb_path) ?? null, fullUrl: url.get(r.storage_path) ?? null }));
 }
 
+/** Signed thumbnail URLs for list rows (approved photos are readable by everyone). Failures leave rows without a picture. */
+export async function signThumbs(paths: readonly string[]): Promise<Map<string, string>> {
+  if (paths.length === 0) return new Map();
+  const { data, error } = await requireSupabase().storage.from(BUCKET).createSignedUrls([...paths], 3600);
+  if (error) return new Map();
+  return new Map((data ?? []).flatMap((d) => (d.path && d.signedUrl ? [[d.path, d.signedUrl] as const] : [])));
+}
+
 export const photoKeys = {
   place: (placeId: string) => ['photos', 'place', placeId] as const,
   pending: ['photos', 'pending'] as const,

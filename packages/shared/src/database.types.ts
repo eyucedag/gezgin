@@ -2713,7 +2713,10 @@ export type Database = {
           lat: number
           lng: number
           name: string
+          rating_avg: number
+          rating_count: number
           subcategory: string
+          thumb_path: string
         }[]
       }
       orphan_message_photos: { Args: { p_limit?: number }; Returns: string[] }
@@ -3062,7 +3065,10 @@ export type Database = {
           lat: number
           lng: number
           name: string
+          rating_avg: number
+          rating_count: number
           subcategory: string
+          thumb_path: string
         }[]
       }
       send_location_message: {

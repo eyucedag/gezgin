@@ -19,5 +19,6 @@ export * from './Hero';
 export * from './SectionCard';
 export * from './CountBadge';
 export * from './PhotoViewer';
+export * from './PhotoGallery';
 export * from './HeaderSilhouette';
 export * from './DateField';

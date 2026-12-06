@@ -1025,6 +1025,7 @@
     "storage": "Depolama: {{used}} MB kullanılıyor (videolar {{videos}} MB). Ücretsiz katman sınırı 1 GB."
   },
   "photos": {
+    "counter": "{{current}} / {{total}}",
     "title": "Fotoğraflar",
     "none": "Henüz fotoğraf yok.",
     "open": "Fotoğrafı aç",
@@ -1099,7 +1100,11 @@
     "showLink": "Google Haritalar bağlantısını haritada göster",
     "linkFailed": "Bu bağlantıdan konum okunamadı. Bağlantıyı tarayıcıda açıp adres çubuğundaki tam adresi yapıştır.",
     "pointName": "İşaretlenen konum",
-    "noConnection": "bağlantı yok"
+    "noConnection": "bağlantı yok",
+    "sortLabel": "Sıralama",
+    "sort": { "relevance": "En uygun", "distance": "En yakın", "rating": "En yüksek puan", "reviews": "En çok yorum" },
+    "rating": "{{avg}} ({{count}})",
+    "ratingA11y": "Puan {{avg}}, {{count}} değerlendirme"
   },
   "myPlaces": {
     "saved": "Kaydettiklerim",

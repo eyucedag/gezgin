@@ -1,15 +1,16 @@
 import { INTERACTION_LIMITS, googleMapsPlaceName, isShortMapsLink, parsePointInput } from '@gezgin/shared';
 import { router, useLocalSearchParams } from 'expo-router';
-import { MapPin } from 'lucide-react-native';
+import { Image } from 'expo-image';
+import { MapPin, Star } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, SectionList, View } from 'react-native';
-import { Button, InlineMessage, Text, TextField, useRefreshControl, READABLE, cardShadow } from '../components/ui';
+import { Button, Chip, InlineMessage, Text, TextField, useRefreshControl, READABLE, cardShadow } from '../components/ui';
 import { PLACE_FOCUS_ZOOM, useMapFocus } from '../features/map/focusStore';
 import { categoryColor } from '../features/map/markers';
 import { CatalogIcon } from '../features/places/CatalogIcon';
 import { GeoSearchError, resolveShortMapsLink, useGeoSearch, useSearchPin, type GeoHit } from '../features/geocode/photon';
-import { useNearbyPlaces, useSearchPlaces, type PlaceHit } from '../features/places/interactions';
+import { sortPlaceHits, useNearbyPlaces, useSearchPlaces, type PlaceHit, type PlaceSort } from '../features/places/interactions';
 import { errorKey } from '../lib/errors';
 import { useDebouncedValue } from '../lib/useDebouncedValue';
 import { useTheme } from '../theme';
@@ -35,6 +36,9 @@ export default function Search() {
   const places = useSearchPlaces(query, near);
   const nearby = useNearbyPlaces(searching ? null : near);
   const focus = useMapFocus((s) => s.focus);
+  const [sortChoice, setSortChoice] = useState<PlaceSort | null>(null);
+  const sortOptions: PlaceSort[] = [...(searching ? (['relevance'] as const) : []), ...(near ? (['distance'] as const) : []), 'rating', 'reviews'];
+  const sort: PlaceSort = sortChoice && sortOptions.includes(sortChoice) ? sortChoice : (sortOptions[0] ?? 'rating');
 
   // Coordinates or a Google Maps link typed/pasted into the box: show that exact point.
   const typed = text.trim();
@@ -73,8 +77,8 @@ export default function Search() {
   };
 
   const sections = searching
-    ? [{ key: 'places', title: tr('search.places'), data: places.data ?? [] }]
-    : [{ key: 'nearby', title: fromMe ? tr('search.nearMe') : tr('search.nearMap'), data: nearby.data ?? [] }];
+    ? [{ key: 'places', title: tr('search.places'), data: sortPlaceHits(places.data ?? [], sort) }]
+    : [{ key: 'nearby', title: fromMe ? tr('search.nearMe') : tr('search.nearMap'), data: sortPlaceHits(nearby.data ?? [], sort) }];
 
   const status = (key: string) => {
     const q = key === 'places' ? places : nearby;
@@ -128,6 +132,13 @@ export default function Search() {
               {section.title}
             </Text>
             {status(section.key)}
+            {section.data.length > 1 ? (
+              <View accessibilityLabel={tr('search.sortLabel')} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
+                {sortOptions.map((o) => (
+                  <Chip key={o} label={tr(`search.sort.${o}`)} selected={sort === o} onToggle={() => setSortChoice(o)} />
+                ))}
+              </View>
+            ) : null}
           </View>
         )}
         ListFooterComponent={
@@ -196,18 +207,32 @@ export default function Search() {
               backgroundColor: t.colors.surface,
               opacity: pressed ? 0.85 : 1, ...cardShadow(t.scheme) })}
           >
-            <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: categoryColor(item.category), alignItems: 'center', justifyContent: 'center' }}>
-              <CatalogIcon subcategory={item.subcategory} size={18} color="#FFFFFF" />
+            <View style={{ width: 56, height: 56, borderRadius: t.radius.button, overflow: 'hidden', backgroundColor: categoryColor(item.category), alignItems: 'center', justifyContent: 'center' }}>
+              {item.thumbUrl ? (
+                <Image source={{ uri: item.thumbUrl }} style={{ width: 56, height: 56 }} contentFit="cover" transition={120} accessibilityIgnoresInvertColors />
+              ) : (
+                <CatalogIcon subcategory={item.subcategory} size={22} color="#FFFFFF" />
+              )}
             </View>
             <View style={{ flex: 1 }}>
               <Text variant="bodyStrong" numberOfLines={1}>
                 {item.name}
               </Text>
               <Text variant="caption" tone="secondary" numberOfLines={1}>
-                {[tr(`subcategories.${item.subcategory}`)]
-                  .filter(Boolean)
-                  .join(' · ')}
+                {tr(`subcategories.${item.subcategory}`)}
               </Text>
+              {item.rating_count > 0 && item.rating_avg !== null ? (
+                <View
+                  accessible
+                  accessibilityLabel={tr('search.ratingA11y', { avg: item.rating_avg.toLocaleString('tr-TR'), count: item.rating_count })}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}
+                >
+                  <Star size={12} color={t.colors.warning} fill={t.colors.warning} />
+                  <Text variant="caption" tone="secondary">
+                    {tr('search.rating', { avg: item.rating_avg.toLocaleString('tr-TR', { minimumFractionDigits: 1 }), count: item.rating_count })}
+                  </Text>
+                </View>
+              ) : null}
             </View>
           </Pressable>
         )}

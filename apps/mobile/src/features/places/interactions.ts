@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { Database } from '../../lib/database.types';
 import { requireSupabase } from '../../lib/supabase';
 import { useAuthStore } from '../auth/authStore';
+import { signThumbs } from '../photos/api';
 
 export const interactionKeys = {
   mine: (placeId: string) => ['place-mine', placeId] as const,
@@ -257,6 +258,28 @@ export interface PlaceHit {
   lng: number;
   lat: number;
   distance_m: number | null;
+  rating_avg: number | null;
+  rating_count: number;
+  thumbUrl: string | null;
+}
+
+type HitRow = Omit<PlaceHit, 'thumbUrl' | 'rating_count'> & { thumb_path: string | null; rating_count: number | null };
+async function withThumbs(rows: HitRow[]): Promise<PlaceHit[]> {
+  const urls = await signThumbs(rows.flatMap((r) => (r.thumb_path ? [r.thumb_path] : [])));
+  return rows.map(({ thumb_path, ...r }) => ({ ...r, rating_count: r.rating_count ?? 0, thumbUrl: thumb_path ? (urls.get(thumb_path) ?? null) : null }));
+}
+
+export type PlaceSort = 'relevance' | 'distance' | 'rating' | 'reviews';
+/** Client-side ordering of search/nearby hits; ties keep the server order (relevance / distance). */
+export function sortPlaceHits(hits: readonly PlaceHit[], sort: PlaceSort): PlaceHit[] {
+  const indexed = hits.map((h, i) => ({ h, i }));
+  const key = (h: PlaceHit): number => {
+    if (sort === 'distance') return h.distance_m ?? Number.POSITIVE_INFINITY;
+    if (sort === 'rating') return h.rating_count > 0 && h.rating_avg !== null ? -h.rating_avg : Number.POSITIVE_INFINITY;
+    if (sort === 'reviews') return -h.rating_count;
+    return 0;
+  };
+  return indexed.sort((a, b) => key(a.h) - key(b.h) || (sort === 'rating' ? b.h.rating_count - a.h.rating_count : 0) || a.i - b.i).map((x) => x.h);
 }
 
 export function useSearchPlaces(query: string, near: { lng: number; lat: number } | null) {
@@ -274,7 +297,7 @@ export function useSearchPlaces(query: string, near: { lng: number; lat: number 
         p_limit: 20,
       });
       if (error) throw error;
-      return data ?? [];
+      return withThumbs(data ?? []);
     },
   });
 }
@@ -288,7 +311,7 @@ export function useNearbyPlaces(near: { lng: number; lat: number } | null) {
       if (!near) return [];
       const { data, error } = await requireSupabase().rpc('nearby_places', { p_lng: near.lng, p_lat: near.lat, p_limit: 30 });
       if (error) throw error;
-      return data ?? [];
+      return withThumbs(data ?? []);
     },
   });
 }

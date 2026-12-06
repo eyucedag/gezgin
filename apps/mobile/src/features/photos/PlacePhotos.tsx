@@ -4,13 +4,13 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Modal, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Checkbox, InlineMessage, PhotoViewer, Text, TextField } from '../../components/ui';
+import { Button, Checkbox, InlineMessage, PhotoGallery, Text, TextField } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useAuthStore } from '../auth/authStore';
 import { usePendingPhoto } from '../map/focusStore';
 import { PhotoPermissionError, PhotoTooLargeError, pickImageAsset, type PickedAsset } from '../media/pickImage';
-import { usePlacePhotos, useUploadPlacePhoto, type PhotoWithUrls } from './api';
+import { usePlacePhotos, useUploadPlacePhoto } from './api';
 
 const THUMB = 96;
 
@@ -20,17 +20,19 @@ export function PlacePhotos({ placeId, placeName }: { placeId: string; placeName
   const { t: tr } = useTranslation();
   const me = useAuthStore((s) => s.session?.user.id);
   const photos = usePlacePhotos(placeId);
-  const [viewing, setViewing] = useState<PhotoWithUrls | null>(null);
+  const [viewing, setViewing] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const list = photos.data ?? [];
+  const gallery = list.flatMap((p) => (p.status === 'approved' && p.fullUrl ? [{ key: p.id, uri: p.fullUrl, caption: p.caption }] : []));
+  
   const pendingPhoto = usePendingPhoto((s) => s.photoId);
   const clearPending = usePendingPhoto((s) => s.setPhotoId);
+  // A photo opened from a notification: show it once the list has it; drop the request if it is not (or no longer) approved.
+  const pendingHit = pendingPhoto && gallery.some((g) => g.key === pendingPhoto) ? pendingPhoto : null;
   useEffect(() => {
-    if (!pendingPhoto || !photos.data) return;
-    const hit = photos.data.find((p) => p.id === pendingPhoto && p.status === 'approved');
-    if (hit) setViewing(hit);
-    clearPending(null);
-  }, [pendingPhoto, photos.data, clearPending]);
+    if (pendingPhoto && photos.data && !pendingHit) clearPending(null);
+  }, [pendingPhoto, pendingHit, photos.data, clearPending]);
+  const openId = viewing ?? pendingHit;
 
   return (
     <View style={{ gap: t.spacing.xs }}>
@@ -44,7 +46,7 @@ export function PlacePhotos({ placeId, placeName }: { placeId: string; placeName
               key={p.id}
               accessibilityRole="imagebutton"
               accessibilityLabel={p.caption ?? tr('photos.open')}
-              onPress={() => p.status === 'approved' && setViewing(p)}
+              onPress={() => p.status === 'approved' && setViewing(p.id)}
               style={{ width: THUMB, height: THUMB, borderRadius: t.radius.button, overflow: 'hidden', backgroundColor: t.colors.surfaceMuted }}
             >
               {p.thumbUrl ? <Image source={{ uri: p.thumbUrl }} style={{ width: THUMB, height: THUMB }} contentFit="cover" transition={120} /> : null}
@@ -63,7 +65,14 @@ export function PlacePhotos({ placeId, placeName }: { placeId: string; placeName
       ) : null}
       <Button label={tr('photos.add')} variant="secondary" onPress={() => setAdding(true)} />
 
-      <PhotoViewer uri={viewing?.fullUrl ?? null} caption={viewing?.caption} onClose={() => setViewing(null)} />
+      <PhotoGallery
+        items={gallery}
+        index={openId && gallery.some((g) => g.key === openId) ? gallery.findIndex((g) => g.key === openId) : null}
+        onClose={() => {
+          setViewing(null);
+          clearPending(null);
+        }}
+      />
       <AddPhotoModal visible={adding} placeId={placeId} placeName={placeName} onClose={() => setAdding(false)} />
     </View>
   );
