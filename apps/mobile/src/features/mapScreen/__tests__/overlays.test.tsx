@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import '../../../lib/i18n';
 import i18n from '../../../lib/i18n';
 import { MapControls } from '../MapControls';
 import { MapPickOverlays } from '../MapPickOverlays';
@@ -23,7 +24,7 @@ describe('map overlays', () => {
   });
   it('controls: guests have no search button; zoom buttons call back', async () => {
     const onZoom = jest.fn();
-    const props = { baseMode: 'standard' as const, onBaseMode: jest.fn(), hidden: false, emergencyOn: false, onToggleEmergency: jest.fn(), onSearch: jest.fn(), onZoom, onStartPicking: jest.fn(), locating: false, onLocate: jest.fn(), bearing: 0, onResetNorth: jest.fn() };
+    const props = { hidden: false, emergencyOn: false, onToggleEmergency: jest.fn(), onSearch: jest.fn(), onZoom, onStartPicking: jest.fn(), locating: false, onLocate: jest.fn(), bearing: 0, onResetNorth: jest.fn() };
     const { rerender } = await render(<MapControls {...props} guest />);
     expect(screen.queryByLabelText(tr('search.open'))).toBeNull();
     await fireEvent.press(screen.getByLabelText(tr('map.zoomIn')));
@@ -31,15 +32,5 @@ describe('map overlays', () => {
     await rerender(<MapControls {...props} guest={false} bearing={30} />);
     expect(screen.getByLabelText(tr('search.open'))).toBeTruthy();
     expect(screen.getByLabelText(tr('map.resetNorth'))).toBeTruthy();
-  });
-  it('layers button opens the base-map choices', async () => {
-    const onBaseMode = jest.fn();
-    const props = { baseMode: 'standard' as const, onBaseMode, hidden: false, guest: false, emergencyOn: false, onToggleEmergency: jest.fn(), onSearch: jest.fn(), onZoom: jest.fn(), onStartPicking: jest.fn(), locating: false, onLocate: jest.fn(), bearing: 0, onResetNorth: jest.fn() };
-    await render(<MapControls {...props} />);
-    expect(screen.queryByText(tr('map.baseMode.satellite'))).toBeNull();
-    await fireEvent.press(screen.getByLabelText(tr('map.baseMode.open')));
-    await fireEvent.press(screen.getByText(tr('map.baseMode.satellite')));
-    expect(onBaseMode).toHaveBeenCalledWith('satellite');
-    expect(screen.queryByText(tr('map.baseMode.satellite'))).toBeNull();
   });
 });

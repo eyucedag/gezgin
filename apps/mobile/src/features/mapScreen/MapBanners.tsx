@@ -20,7 +20,6 @@ export function MapBanners(props: {
   onAddEmergencyHere: () => void;
   filterEmpty: boolean;
   showChooseHint: boolean;
-  satelliteError: number | null;
 }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
@@ -56,7 +55,6 @@ export function MapBanners(props: {
       {props.emergencyTooFar ? <InlineMessage tone="secondary" text={tr('emergencyLayer.zoomIn')} /> : null}
       {props.emergencyError ? <InlineMessage tone="danger" text={tr(errorKey(props.emergencyError))} /> : null}
       {props.canAddEmergencyHere ? <Button label={tr('emergencyLayer.addHere')} variant="secondary" fullWidth={false} onPress={props.onAddEmergencyHere} /> : null}
-      {props.satelliteError !== null ? <InlineMessage tone="danger" text={tr('map.baseMode.satelliteFailed', { code: props.satelliteError || tr('search.noConnection') })} /> : null}
       {props.filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
       {props.showChooseHint ? <InlineMessage tone="secondary" text={tr('filters.chooseHint')} /> : null}
     </View>

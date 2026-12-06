@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Harita görünümü katmanları (Uydu / Topoğrafik) proje sahibi kararıyla kaldırıldı; `maplibre-contour` bağımlılığı da çıktı. Harita yalnızca standart görünümde.
+
 - Uydu görünümü gelmiyordu: MapLibre 404 döşemeyi hatasız boş gösteriyor. Harita artık önce tek döşemeyle iki 2016 EOX adresini deniyor, çalışanı kullanıyor; ikisi de olmazsa ekranda "Uydu görüntüsü alınamadı (kod)" yazıyor.
 
 - Harita görünümü: Standart / Uydu (EOX Sentinel-2 cloudless 2016, CC BY 4.0, düşük çözünürlük) / Topoğrafik (AWS Terrain Tiles ile gölgelendirme + `maplibre-contour` 0.1.1 ile eşyükselti eğrileri; WebView'de CDN'den, SRI ile sabit). Anahtar ve ücret yok. Çevrimdışı haritada kapalı.

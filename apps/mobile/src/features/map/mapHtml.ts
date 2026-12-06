@@ -1,4 +1,4 @@
-import { CONTOUR_ASSET, MAPLIBRE_ASSETS, MAX_ZOOM, MIN_ZOOM, SATELLITE_LAYER, TERRAIN_LAYER } from './config';
+import { MAPLIBRE_ASSETS, MAX_ZOOM, MIN_ZOOM } from './config';
 import { DENSITY_HEAT_COLORS, MARKER_IMAGE_PREFIX, TRAVELER_BADGE_COLOR, type MarkerImage } from './markers';
 
 export interface MapPageConfig {
@@ -19,7 +19,7 @@ export interface MapPageConfig {
 
 /** Serializes config for embedding in an HTML <script type="application/json"> block. */
 export function serializeConfig(config: MapPageConfig): string {
-  return JSON.stringify({ ...config, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM, markerPrefix: MARKER_IMAGE_PREFIX, travelerBadgeColor: TRAVELER_BADGE_COLOR, heatColors: DENSITY_HEAT_COLORS, satellite: SATELLITE_LAYER, terrain: TERRAIN_LAYER, contour: CONTOUR_ASSET })
+  return JSON.stringify({ ...config, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM, markerPrefix: MARKER_IMAGE_PREFIX, travelerBadgeColor: TRAVELER_BADGE_COLOR, heatColors: DENSITY_HEAT_COLORS })
     .replace(/</g, '\\u003c')
     .replace(/>/g, '\\u003e')
     .replace(/&/g, '\\u0026');
@@ -239,83 +239,7 @@ export function buildMapHtml(config: MapPageConfig): string {
     }
   }
 
-  // Base look: standard / satellite / topo (hillshade + contour lines). Inserted below the base map's labels,
-  // so place names and all Gezgin layers stay on top. Needs the network, so it is off for offline packages.
-  var baseMode = 'standard', demSource = null, contourLoading = false;
-  // Satellite: MapLibre shows a 404 tile as empty without an error, so one tile per candidate URL is probed first;
-  // the first that answers is used, otherwise the last HTTP status (0 = no response / blocked) goes to the app.
-  var satUrl = null, satProbing = false;
-  function probeSatellite(done) {
-    if (satUrl) return done();
-    if (satProbing) return;
-    satProbing = true;
-    var i = 0, last = 0;
-    (function next() {
-      if (i >= cfg.satellite.candidates.length) {
-        satProbing = false;
-        post({ type: 'baseLayerError', layer: 'satellite', status: last });
-        return;
-      }
-      var url = cfg.satellite.candidates[i++];
-      fetch(url.replace('{z}', '2').replace('{y}', '1').replace('{x}', '2')).then(function (r) {
-        last = r.status;
-        if (r.ok) { satUrl = url; satProbing = false; done(); } else next();
-      }, function () { last = 0; next(); });
-    })();
-  }
-  var BASE_LAYERS = ['gz-satellite', 'gz-hillshade', 'gz-contour-lines', 'gz-contour-labels'];
-  function firstSymbolId() {
-    var layers = map.getStyle().layers || [];
-    for (var i = 0; i < layers.length; i++) if (layers[i].type === 'symbol') return layers[i].id;
-    return undefined;
-  }
-  function addContours(before) {
-    if (!demSource || map.getSource('gz-contours')) return;
-    map.addSource('gz-contours', { type: 'vector', maxzoom: 15, tiles: [demSource.contourProtocolUrl({
-      thresholds: { 9: [200, 1000], 11: [100, 500], 12: [50, 250], 14: [20, 100], 15: [10, 50] },
-      contourLayer: 'contours', elevationKey: 'ele', levelKey: 'level' })] });
-    map.addLayer({ id: 'gz-contour-lines', type: 'line', source: 'gz-contours', 'source-layer': 'contours', minzoom: 9, paint: {
-      'line-color': 'rgba(110,80,40,0.55)', 'line-width': ['match', ['get', 'level'], 1, 1.1, 0.5] } }, before);
-    map.addLayer({ id: 'gz-contour-labels', type: 'symbol', source: 'gz-contours', 'source-layer': 'contours', minzoom: 12,
-      filter: ['>', ['get', 'level'], 0], layout: { 'symbol-placement': 'line', 'text-size': 10, 'text-field': ['concat', ['to-string', ['get', 'ele']], ' m'],
-      'text-font': ['Noto Sans Regular'] }, paint: { 'text-color': 'rgba(110,80,40,0.9)', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1 } }, before);
-  }
-  function loadContourLib(done) {
-    if (window.mlcontour) return done();
-    if (contourLoading) return;
-    contourLoading = true;
-    var sc = document.createElement('script');
-    sc.src = cfg.contour.url; sc.integrity = cfg.contour.integrity; sc.crossOrigin = 'anonymous';
-    sc.onload = function () { contourLoading = false; done(); };
-    sc.onerror = function () { contourLoading = false; post({ type: 'error', code: 'runtime', message: 'contour library failed to load' }); };
-    document.head.appendChild(sc);
-  }
-  function applyBaseMode() {
-    if (!styleReady || cfg.offline) return;
-    BASE_LAYERS.forEach(function (id) { if (map.getLayer(id)) map.removeLayer(id); });
-    ['gz-satellite', 'gz-dem', 'gz-contours'].forEach(function (id) { if (map.getSource(id)) map.removeSource(id); });
-    var before = firstSymbolId();
-    if (baseMode === 'satellite') {
-      probeSatellite(function () {
-        if (baseMode !== 'satellite' || map.getSource('gz-satellite')) return;
-        map.addSource('gz-satellite', { type: 'raster', tiles: [satUrl], tileSize: 256, maxzoom: cfg.satellite.maxzoom, attribution: cfg.satellite.attribution });
-        map.addLayer({ id: 'gz-satellite', type: 'raster', source: 'gz-satellite' }, firstSymbolId());
-      });
-    } else if (baseMode === 'topo') {
-      map.addSource('gz-dem', { type: 'raster-dem', tiles: [cfg.terrain.tiles], tileSize: 256, maxzoom: cfg.terrain.maxzoom, encoding: 'terrarium', attribution: cfg.terrain.attribution });
-      map.addLayer({ id: 'gz-hillshade', type: 'hillshade', source: 'gz-dem', paint: { 'hillshade-exaggeration': 0.45, 'hillshade-shadow-color': '#4A3B2A' } }, before);
-      loadContourLib(function () {
-        if (baseMode !== 'topo') return;
-        if (!demSource) {
-          demSource = new window.mlcontour.DemSource({ url: cfg.terrain.tiles, encoding: 'terrarium', maxzoom: 13, worker: true, cacheSize: 100, timeoutMs: 10000 });
-          demSource.setupMaplibre(maplibregl);
-        }
-        addContours(firstSymbolId());
-      });
-    }
-  }
-
-  map.on('style.load', function () { styleReady = true; localizeLabels(); hideBasePois(); registerMarkers(); addLayers(); applyBaseMode(); });
+  map.on('style.load', function () { styleReady = true; localizeLabels(); hideBasePois(); registerMarkers(); addLayers(); });
   map.once('load', function () { post({ type: 'ready' }); sendCamera(); });
 
   function sendCamera() {
@@ -367,7 +291,6 @@ export function buildMapHtml(config: MapPageConfig): string {
   map.on('contextmenu', function (e) { if (longPressEnabled) post({ type: 'longPress', lngLat: [e.lngLat.lng, e.lngLat.lat] }); });
 
   map.on('error', function (e) {
-    if (e && e.sourceId === 'gz-satellite') return; // reported by probeSatellite()
     var m = e && e.error && e.error.message ? String(e.error.message) : 'map error';
     post({ type: 'error', code: styleReady ? 'runtime' : 'style', message: m.slice(0, 200) });
   });
@@ -409,10 +332,6 @@ export function buildMapHtml(config: MapPageConfig): string {
           return { type: 'Feature', properties: { n: Number(p.n) || 0 }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
         }) };
         if (map.getSource('density')) map.getSource('density').setData(densityData);
-        break;
-      case 'setBaseMode':
-        baseMode = cmd.mode === 'satellite' || cmd.mode === 'topo' ? cmd.mode : 'standard';
-        applyBaseMode();
         break;
       case 'setPin':
         pinData = cmd.pin ? { type: 'FeatureCollection', features: [{ type: 'Feature',

@@ -13,7 +13,6 @@ export const mapEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('camera'), center: lngLat, zoom: z.number().min(0).max(24), bearing: z.number().min(-360).max(360).optional(), bounds }),
   z.object({ type: z.literal('placePress'), id: z.uuid() }),
   z.object({ type: z.literal('emergencyPress'), id: z.uuid() }),
-  z.object({ type: z.literal('baseLayerError'), layer: z.literal('satellite'), status: z.number().int().min(0).max(999) }),
   z.object({ type: z.literal('friendPress'), username: z.string().regex(/^[a-z0-9_.]{1,40}$/) }),
   z.object({ type: z.literal('longPress'), lngLat }),
   // The map page asks the app for an offline package file; the app checks the path against OFFLINE_PATH.
@@ -90,7 +89,6 @@ export type MapCommand =
   | { type: 'flyTo'; center: [number, number]; zoom: number }
   | { type: 'setPlaces'; places: MapPlacePoint[] }
   | { type: 'setDensity'; points: MapDensityPoint[] }
-  | { type: 'setBaseMode'; mode: 'standard' | 'satellite' | 'topo' }
   | { type: 'setLongPress'; enabled: boolean }
   | { type: 'zoomBy'; delta: number }
   | { type: 'resetNorth' }

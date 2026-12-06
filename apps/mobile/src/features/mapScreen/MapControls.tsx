@@ -1,10 +1,8 @@
 import { router } from 'expo-router';
-import { Check, Cross, Layers, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
-import { useState } from 'react';
+import { Cross, LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { IconButton, Text, floatCardShadow } from '../../components/ui';
-import { BASE_MODES, type BaseMode } from '../map/baseModeStore';
+import { IconButton } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { INFO_STRIP_HEIGHT } from '../tools/MapInfoStrip';
 
@@ -21,13 +19,10 @@ export function MapControls(props: {
   onLocate: () => void;
   bearing: number;
   onResetNorth: () => void;
-  baseMode: BaseMode;
-  onBaseMode: (m: BaseMode) => void;
 }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const { hidden, emergencyOn, bearing } = props;
-  const [layersOpen, setLayersOpen] = useState(false);
   return (
     <>
       <View style={{ position: 'absolute', left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: hidden ? 'none' : 'flex' }}>
@@ -55,57 +50,7 @@ export function MapControls(props: {
         <IconButton icon={Minus} label={tr('map.zoomOut')} onPress={() => props.onZoom(-1)} />
         <IconButton icon={MapPinPlus} label={tr('place.pick.start')} onPress={props.onStartPicking} />
         <IconButton icon={LocateFixed} label={tr('map.locate')} busy={props.locating} onPress={props.onLocate} />
-        <IconButton icon={Layers} label={tr('map.baseMode.open')} onPress={() => setLayersOpen((v) => !v)} />
       </View>
-
-      {layersOpen && !hidden ? (
-        <View
-          accessibilityRole="radiogroup"
-          accessibilityLabel={tr('map.baseMode.title')}
-          style={{
-            position: 'absolute',
-            left: t.spacing.md + 48 + t.spacing.sm,
-            bottom: INFO_STRIP_HEIGHT + t.spacing.lg,
-            minWidth: 200,
-            padding: t.spacing.xs,
-            borderRadius: t.radius.card,
-            backgroundColor: t.colors.surfaceRaised,
-            borderWidth: 1,
-            borderColor: t.colors.border,
-            ...floatCardShadow,
-          }}
-        >
-          {BASE_MODES.map((m) => {
-            const on = props.baseMode === m;
-            return (
-              <Pressable
-                key={m}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: on }}
-                onPress={() => {
-                  props.onBaseMode(m);
-                  setLayersOpen(false);
-                }}
-                style={({ pressed }) => ({
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: t.spacing.sm,
-                  minHeight: 44,
-                  paddingHorizontal: t.spacing.sm,
-                  borderRadius: t.radius.button,
-                  backgroundColor: pressed ? t.colors.surfaceMuted : 'transparent',
-                })}
-              >
-                <View style={{ width: 18 }}>{on ? <Check size={18} color={t.colors.primary} /> : null}</View>
-                <Text variant={on ? 'bodyStrong' : 'body'}>{tr(`map.baseMode.${m}`)}</Text>
-              </Pressable>
-            );
-          })}
-          <Text variant="caption" tone="secondary" style={{ paddingHorizontal: t.spacing.sm, paddingBottom: t.spacing.xs }}>
-            {tr('map.baseMode.note')}
-          </Text>
-        </View>
-      ) : null}
 
       {bearing !== 0 && !hidden ? (
         /* Sits right above the compass segment of the info strip (its right third). */

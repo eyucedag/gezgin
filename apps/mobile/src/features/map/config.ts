@@ -30,29 +30,3 @@ export const DEFAULT_CAMERA = { center: [35.24, 38.96] as [number, number], zoom
 export const LOCATE_ZOOM = 13;
 export const MIN_ZOOM = 2;
 export const MAX_ZOOM = 18;
-
-/**
- * Optional base layers (owner decision, part 9: free, no key, low resolution is fine).
- * - Satellite: EOX "Sentinel-2 cloudless 2016" (CC BY 4.0; the 2018+ layers are non-commercial, so not used).
- *   Terms page could not be opened from the build environment; re-check before store release.
- * - Terrain: AWS Open Data "Terrain Tiles" (Terrarium PNG, attribution required), used for hillshade and contours.
- */
-export const SATELLITE_LAYER = {
-  /** Tried in order: the 2016 layer has been published under both ids (EOX's own code uses `<id>/default/g/{z}/{y}/{x}.jpg`). */
-  candidates: [
-    'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',
-    'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2016_3857/default/g/{z}/{y}/{x}.jpg',
-  ],
-  maxzoom: 14,
-  attribution: 'Sentinel-2 cloudless 2016 – s2maps.eu, EOX IT Services GmbH (Copernicus Sentinel verisi değiştirilerek)',
-} as const;
-export const TERRAIN_LAYER = {
-  tiles: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png',
-  maxzoom: 15,
-  attribution: 'Yükselti: Terrain Tiles (AWS Open Data, Mapzen ve diğer kaynaklar)',
-} as const;
-/** Contour lines generated in the WebView from the terrain tiles (maplibre-contour, BSD-3-Clause). Pinned + SRI. */
-export const CONTOUR_ASSET = {
-  url: 'https://cdn.jsdelivr.net/npm/maplibre-contour@0.1.1/dist/index.min.js',
-  integrity: 'sha384-f2gK0HoDkM64k6ZBnbv6ZuvMzDqPOwrfTaIU9iv2BN7CWHyyTQJkPC9AoRNuuV39',
-} as const;

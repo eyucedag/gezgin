@@ -130,6 +130,3 @@ Rayın sağda mı solda mı olacağı açık karardır (sağ el kullanımı içi
 - Renk sırası (az → çok): açık turkuaz → marka yeşili → amber → koyu turuncu (`DENSITY_HEAT_COLORS`, `features/map/markers.ts`). Kategori ve arayüz renk ailelerinden ayrı bir harita rampasıdır; açık ve koyu temada aynıdır.
 - Arama sonuçlarında 56 pt küçük fotoğraf (yoksa kategori renginde simge kutusu), yıldız rengi `warning`. Tam ekran galeri: siyah zemin, solda "3 / 7" sayacı, sağda kapat düğmesi (PhotoViewer ile aynı ölçüler).
 
-## Harita görünümü (2026-12-06)
-- Sol sütunun en altında "Harita görünümü" düğmesi (Layers simgesi); yanında küçük seçim kartı: Standart / Uydu / Topoğrafik (seçili olanda ✓). Seçim cihazda saklanır.
-- Uydu ve gölgelendirme, altlığın yazılarının altına eklenir; yer adları ve Gezgin katmanları üstte kalır. Eşyükselti eğrileri kahverengi `rgba(110,80,40,…)` (harita rengi; arayüz paletinden ayrı), yakınlaştırma 9'dan itibaren; metre etiketleri 12'den itibaren.
