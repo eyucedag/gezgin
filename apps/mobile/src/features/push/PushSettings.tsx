@@ -40,7 +40,7 @@ export function PushSettings({ profile }: { profile: ProfileRow }) {
   };
 
   return (
-    <SectionCard icon={BellRing} tint={2} title={tr('settings.push')}>
+    <SectionCard dense icon={BellRing} tint={2} title={tr('settings.push')}>
       {permission.data === 'unsupported' ? <InlineMessage tone="secondary" text={tr('settings.pushUnsupported')} /> : null}
       {permission.data === 'granted' ? <Text tone="secondary">{tr('settings.pushOn')}</Text> : null}
       {permission.data === 'undetermined' ? <Button label={tr('settings.pushEnable')} loading={busy} onPress={() => void enable()} /> : null}

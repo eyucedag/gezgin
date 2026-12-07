@@ -50,16 +50,15 @@ export default function Settings() {
 
   return (
     <Screen>
-      <SectionCard icon={Palette} tint={3} title={t('settings.appearance')}>
+      <SectionCard dense icon={Palette} tint={3} title={t('settings.appearance')}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
         {THEMES.map((o) => (
           <Chip key={o.value} label={t(o.key)} selected={preference === o.value} onToggle={() => setPreference(o.value)} />
         ))}
       </View>
       <Text variant="label">{t('settings.colorTheme')}</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }} accessibilityRole="radiogroup">
         {THEME_NAMES.map((n) => {
-          const c = themes[n][th.scheme];
           const on = palette === n;
           return (
             <Pressable
@@ -68,24 +67,20 @@ export default function Settings() {
               accessibilityState={{ selected: on }}
               accessibilityLabel={t(`settings.themes.${n}`)}
               onPress={() => setPalette(n)}
-              style={{ width: '31%', flexGrow: 1, alignItems: 'center', gap: th.spacing.xxs, padding: th.spacing.xs, borderRadius: th.radius.button, borderWidth: 2, borderColor: on ? th.colors.primary : th.colors.border }}
+              hitSlop={6}
+              style={{ padding: 3, borderRadius: 999, borderWidth: 2, borderColor: on ? th.colors.primary : 'transparent' }}
             >
-              {/* Swatch: header colour with the accent as a small dot. */}
-              <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.header, alignItems: 'flex-end', justifyContent: 'flex-end' }}>
-                <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: c.accent, borderWidth: 2, borderColor: th.colors.surfaceRaised }} />
-              </View>
-              <Text variant="caption" style={{ fontFamily: on ? th.fontFamily.semibold : th.fontFamily.regular }}>
-                {t(`settings.themes.${n}`)}
-              </Text>
+              {/* Swatch: the theme's header colour. */}
+              <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: themes[n][th.scheme].header }} />
             </Pressable>
           );
         })}
       </View>
       </SectionCard>
 
-      <SectionCard icon={Lock} tint={1} title={t('settings.privacy')}>
+      <SectionCard dense icon={Lock} tint={1} title={t('settings.privacy')}>
       {p ? (
-        <View style={{ gap: th.spacing.sm }}>
+        <View style={{ gap: th.spacing.xxs }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
             <Chip label={t('settings.profilePublic')} selected={p.visibility !== 'private'} onToggle={() => privacy.mutate({ visibility: 'public' })} />
             <Chip label={t('settings.profilePrivate')} selected={p.visibility === 'private'} onToggle={() => privacy.mutate({ visibility: 'private' })} />
@@ -121,17 +116,17 @@ export default function Settings() {
       {p ? <PushSettings profile={p} /> : null}
 
 
-      <SectionCard icon={Languages} tint={0} title={t('settings.language')}>
+      <SectionCard dense icon={Languages} tint={0} title={t('settings.language')}>
       <Text tone="secondary">{t('settings.languageOnlyTurkish')}</Text>
 
       </SectionCard>
 
-      <SectionCard icon={LifeBuoy} tint={2} title={t('settings.help')}>
+      <SectionCard dense icon={LifeBuoy} tint={2} title={t('settings.help')}>
       <Button label={t('settings.feedback')} variant="secondary" fullWidth={false} onPress={() => router.push('/feedback')} />
 
       </SectionCard>
 
-      <SectionCard icon={Scale} tint={4} title={t('settings.legal')}>
+      <SectionCard dense icon={Scale} tint={4} title={t('settings.legal')}>
       {(['terms', 'privacy_notice', 'cross_border_transfer'] as const).map((doc) => (
         <Button
           key={doc}
@@ -144,7 +139,7 @@ export default function Settings() {
 
       </SectionCard>
 
-      <SectionCard icon={UserRound} tint={0} title={t('settings.account')}>
+      <SectionCard dense icon={UserRound} tint={0} title={t('settings.account')}>
       <Text tone="secondary">{t('settings.signedInAs', { email })}</Text>
       {error ? <InlineMessage tone="danger" text={t(error)} /> : null}
       <Button
@@ -160,7 +155,7 @@ export default function Settings() {
       />
       </SectionCard>
 
-      <SectionCard icon={Download} tint={2} title={t('account.dataTitle')}>
+      <SectionCard dense icon={Download} tint={2} title={t('account.dataTitle')}>
         <Text tone="secondary">{t('account.exportHint')}</Text>
         {exportData.error ? <InlineMessage tone="danger" text={t(errorKey(exportData.error))} /> : null}
         <Button label={t('account.export')} variant="secondary" fullWidth={false} loading={exportData.isPending} onPress={() => exportData.mutate()} />

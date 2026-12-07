@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Ayarlar: satır aralıkları daraltıldı (`SectionCard dense`). Renk teması seçenekleri tek sırada, isimsiz, küçük yuvarlak renk örnekleri (vurgu noktası kaldırıldı); ad ekran okuyucu etiketi olarak kaldı.
+
 - "Acil Durum ve Güvenlik" kategorisi yeniden kapatıldı (pasif; migration 0051). "Yakıt ikmali" Yolculuk ihtiyaçlarına taşındı. "Üretici / atölye ziyareti" etiketi "Üretici ve atölye" oldu. Acil noktalar katmanı ve Acil kişilerim değişmedi.
 
 - Yolculuk ihtiyaçlarından "Temizlik / hijyen" ve "Yardım kurumu" kaldırıldı (pasif; migration 0050). Filtrede ve yer eklemede görünmez.

@@ -715,3 +715,6 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-07 — Acil durum kategorisi kapatıldı, yakıt taşındı
 - Proje sahibi kararı: el-kalp simgeli kategori kaldırıldı (pasif, kayıtlı yer yoktu; sığınak, telefon çeken nokta, güvenli mola, yardım noktası da gizli). Yakıt ikmali Yolculuk ihtiyaçlarında. Migration 0051 uzak veritabanına uygulandı. Cihaz testi bekliyor.
+
+### 2026-12-07 — Ayarlar sıkılaştırıldı
+- Proje sahibi isteği: tema renk örnekleri tek sıra, 28 px, isimsiz; küçük vurgu noktaları kaldırıldı; ayarlarda satır aralıkları daraltıldı. Cihaz testi bekliyor.
