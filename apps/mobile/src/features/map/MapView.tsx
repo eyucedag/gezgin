@@ -4,7 +4,7 @@ import { WebView, type WebViewMessageEvent, type WebViewProps } from 'react-nati
 import { commandToScript, parseMapEvent, type MapCommand, type MapDensityPoint, type MapEvent, type MapEmergencyPoint, type MapFriend, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
 import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
-import { buildMarkerImages } from './markers';
+import { buildEmergencyImages, buildMarkerImages } from './markers';
 import { readPackageFile } from '../offline/packages';
 import { OFFLINE_PATH } from '../offline/tiles';
 
@@ -109,7 +109,7 @@ export function MapView({
         language: initial.language,
         clusterColor: initial.clusterColor,
         pinColor: initial.pinColor,
-        markers: buildMarkerImages(),
+        markers: [...buildMarkerImages(), ...buildEmergencyImages()],
       }),
     [initial],
   );

@@ -12,13 +12,14 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const { CATEGORY_DEFS, SUBCATEGORY_DEFS } = await import('../packages/shared/src/catalog.ts');
+const { EMERGENCY_KIND_ICONS } = await import('../packages/shared/src/constants.ts');
 const require = createRequire(join(root, 'apps/mobile/package.json'));
 // The package does not export package.json; locate it from the CJS entry (dist/cjs/...).
 const entry = require.resolve('lucide-react-native');
 const iconsDir = join(entry.slice(0, entry.lastIndexOf('/dist/') + '/dist/'.length), 'esm/icons');
 
 const escapeAttr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const names = [...new Set([...CATEGORY_DEFS.map((c) => c.icon), ...SUBCATEGORY_DEFS.map((s) => s.icon)])].sort();
+const names = [...new Set([...CATEGORY_DEFS.map((c) => c.icon), ...SUBCATEGORY_DEFS.map((s) => s.icon), ...Object.values(EMERGENCY_KIND_ICONS)])].sort();
 
 const out = {};
 for (const name of names) {

@@ -78,16 +78,10 @@ export const layersScript = `
         'icon-image': ['concat', cfg.markerPrefix, ['get', 's']], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     }
     if (!map.getSource('emergency')) {
-      // Emergency layer: a coloured disc with a letter per kind (hospital H, police P …).
+      // Emergency layer: a coloured disc with a universal-style icon per kind (hospital H, pill, flame …).
       map.addSource('emergency', { type: 'geojson', data: emergencyData });
-      map.addLayer({ id: 'emergency-dot', type: 'circle', source: 'emergency', paint: {
-        'circle-radius': 11, 'circle-stroke-width': 2, 'circle-stroke-color': '#FFFFFF',
-        'circle-color': ['match', ['get', 'kind'], 'hospital', '#C62828', 'health_center', '#AD1457', 'pharmacy', '#2E7D32',
-          'police', '#1565C0', 'gendarmerie', '#33691E', 'fire_station', '#E65100', 'afad', '#6A1B9A', '#455A64'] } });
-      map.addLayer({ id: 'emergency-letter', type: 'symbol', source: 'emergency', layout: {
-        'text-field': ['get', 'letter'],
-        'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true, 'text-ignore-placement': true },
-        paint: { 'text-color': '#FFFFFF' } });
+      map.addLayer({ id: 'emergency-dot', type: 'symbol', source: 'emergency', layout: {
+        'icon-image': ['concat', cfg.markerPrefix, 'em-', ['get', 'kind']], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     }
     if (!map.getSource('friends')) {
       map.addSource('friends', { type: 'geojson', data: friendsData });

@@ -147,6 +147,16 @@ export const INTERACTION_LIMITS = {
 /** Emergency map layer point kinds (labels in i18n `emergency.kinds.<kind>`). */
 export const EMERGENCY_KINDS = ['hospital', 'health_center', 'pharmacy', 'police', 'gendarmerie', 'fire_station', 'afad'] as const;
 export type EmergencyKind = (typeof EMERGENCY_KINDS)[number];
+/** Lucide icon per emergency kind, close to the universal signs (H for hospital, medical cross, pill, shield, flame, civil-defence triangle). */
+export const EMERGENCY_KIND_ICONS: Record<EmergencyKind, string> = {
+  hospital: 'hospital',
+  health_center: 'cross',
+  pharmacy: 'pill',
+  police: 'shield',
+  gendarmerie: 'shield-half',
+  fire_station: 'flame',
+  afad: 'triangle',
+};
 
 /** Area alert severities (labels in i18n `alerts.severity.<s>`). */
 export const ALERT_SEVERITIES = ['info', 'warning', 'danger'] as const;

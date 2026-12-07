@@ -1,5 +1,5 @@
 import { categoryColors } from '@gezgin/design-tokens';
-import { SUBCATEGORY_DEFS } from '@gezgin/shared';
+import { EMERGENCY_KINDS, EMERGENCY_KIND_ICONS, SUBCATEGORY_DEFS, type EmergencyKind } from '@gezgin/shared';
 import { MARKER_ICON_SVG } from './markerIcons.generated';
 
 /** Prefix keeps our marker images apart from the base style's sprite (it also has e.g. "museum", "water"). */
@@ -39,4 +39,24 @@ export function buildMarkerImages(): MarkerImage[] {
 }
 
 /** Density (heat) layer ramp on the zoomed-out map, low → high: pale teal, brand green, amber, deep orange. Same in light and dark. */
+/** Emergency point colours (same as the earlier letter discs). */
+export const EMERGENCY_COLORS: Record<EmergencyKind, string> = {
+  hospital: '#C62828',
+  health_center: '#AD1457',
+  pharmacy: '#2E7D32',
+  police: '#1565C0',
+  gendarmerie: '#33691E',
+  fire_station: '#E65100',
+  afad: '#6A1B9A',
+};
+export const EMERGENCY_IMAGE_PREFIX = 'em-';
+
+/** One marker per emergency kind: kind colour disc with its universal-style icon. */
+export function buildEmergencyImages(): MarkerImage[] {
+  return EMERGENCY_KINDS.map((k) => ({
+    id: `${MARKER_IMAGE_PREFIX}${EMERGENCY_IMAGE_PREFIX}${k}`,
+    svg: buildMarkerSvg(EMERGENCY_COLORS[k], MARKER_ICON_SVG[EMERGENCY_KIND_ICONS[k]] ?? ''),
+  }));
+}
+
 export const DENSITY_HEAT_COLORS = ['rgba(120,190,170,0.55)', 'rgba(47,122,79,0.75)', 'rgba(230,160,40,0.85)', 'rgba(200,70,30,0.95)'] as const;
