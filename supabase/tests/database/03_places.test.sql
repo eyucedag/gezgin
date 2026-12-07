@@ -9,9 +9,9 @@ insert into public.user_roles (user_id, role) values ('00000000-0000-4000-8000-0
 
 -- Catalog
 select tests.as_anon();
-select ok((select count(*) from public.categories where active) = 5, 'guests can read the 5 active categories');
+select ok((select count(*) from public.categories where active) = 4, 'guests can read the 4 active categories');
 select ok((select count(*) from public.subcategories where category = 'work' and active) = 0, 'v2 work subcategories are inactive');
-select ok((select count(*) from public.subcategories where category = 'emergency' and active) = 5, 'emergency category is open with 5 safety subcategories');
+select ok((select count(*) from public.subcategories where category = 'emergency' and active) = 0, 'emergency category is closed');
 
 -- Only admins can add places
 select tests.as_user('00000000-0000-4000-8000-00000000000a');

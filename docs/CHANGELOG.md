@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- "Acil Durum ve Güvenlik" kategorisi yeniden kapatıldı (pasif; migration 0051). "Yakıt ikmali" Yolculuk ihtiyaçlarına taşındı. "Üretici / atölye ziyareti" etiketi "Üretici ve atölye" oldu. Acil noktalar katmanı ve Acil kişilerim değişmedi.
+
 - Yolculuk ihtiyaçlarından "Temizlik / hijyen" ve "Yardım kurumu" kaldırıldı (pasif; migration 0050). Filtrede ve yer eklemede görünmez.
 
 - Harita sayfası betiği (`features/map/mapHtml.ts`) `features/map/page/` altında altı parçaya bölündü (başlatma, çevrimdışı, durum, katmanlar, olaylar, komutlar). Üretilen sayfa birebir aynı; davranış değişmedi.
