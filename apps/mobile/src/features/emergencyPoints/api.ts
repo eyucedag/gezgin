@@ -55,18 +55,3 @@ export function useDeleteEmergencyPoint() {
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.all }),
   });
 }
-
-export const IMPORT_GROUPS = ['hospital', 'health_center', 'pharmacy', 'police', 'fire_station', 'afad'] as const;
-
-/** Admin: import one group of points for Turkey from OpenStreetMap (Edge Function `emergency-import`). */
-export function useImportEmergency() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (group: (typeof IMPORT_GROUPS)[number]) => {
-      const { data, error } = await requireSupabase().functions.invoke('emergency-import', { body: { group } });
-      if (error) throw error;
-      return data as { found: number; saved: number };
-    },
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.all }),
-  });
-}

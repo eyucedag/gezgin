@@ -53,7 +53,7 @@ export function MapBanners(props: {
       {props.emergencyTooFar ? <InlineMessage tone="secondary" text={tr('emergencyLayer.zoomIn')} /> : null}
       {props.emergencyError ? <InlineMessage tone="danger" text={tr(errorKey(props.emergencyError))} /> : null}
       {props.filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
-      {props.showChooseHint ? <InlineMessage tone="secondary" text={tr('filters.chooseHint')} /> : null}
+      {props.showChooseHint ? <InlineMessage tone="secondary" singleLine text={tr('filters.chooseHint')} /> : null}
     </View>
   );
 }

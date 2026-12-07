@@ -30,7 +30,6 @@ export default function AdminLayout() {
       <Stack.Screen name="feedback/[id]" options={{ title: tr('admin.feedbackDetail.title') }} />
       <Stack.Screen name="videos" options={{ title: tr('admin.videos.title') }} />
       <Stack.Screen name="add-place" options={{ title: tr('adminAddPlace.title') }} />
-      <Stack.Screen name="emergency-import" options={{ title: tr('emergencyLayer.importTitle') }} />
       <Stack.Screen name="content-reports" options={{ title: tr('admin.contentReports.title') }} />
       <Stack.Screen name="place-reports/index" options={{ title: tr('admin.placeReports.title') }} />
       <Stack.Screen name="place-reports/[id]" options={{ title: tr('admin.placeReports.detailTitle') }} />

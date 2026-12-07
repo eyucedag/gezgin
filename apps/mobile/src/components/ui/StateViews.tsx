@@ -71,7 +71,7 @@ export function ErrorState({ messageKey, onRetry }: { messageKey: string; onRetr
   );
 }
 
-export function InlineMessage({ text, tone }: { text: string; tone: 'danger' | 'success' | 'secondary' }) {
+export function InlineMessage({ text, tone, singleLine = false }: { text: string; tone: 'danger' | 'success' | 'secondary'; singleLine?: boolean }) {
   const t = useTheme();
   const border = tone === 'danger' ? t.colors.danger : tone === 'success' ? t.colors.success : t.colors.border;
   return (
@@ -80,7 +80,7 @@ export function InlineMessage({ text, tone }: { text: string; tone: 'danger' | '
       accessibilityLiveRegion="polite"
       style={{ borderLeftWidth: 4, borderLeftColor: border, backgroundColor: t.colors.surface, padding: t.spacing.sm, borderRadius: t.radius.button }}
     >
-      <Text variant="caption" tone={tone === 'secondary' ? 'secondary' : tone}>
+      <Text variant="caption" tone={tone === 'secondary' ? 'secondary' : tone} numberOfLines={singleLine ? 1 : undefined} adjustsFontSizeToFit={singleLine}>
         {text}
       </Text>
     </View>

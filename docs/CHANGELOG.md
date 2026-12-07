@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Yönetim → "Acil noktaları içe aktar" ekranı kaldırıldı (kullanılmıyordu); `emergency-import` Edge Function yayında kaldı. Harita ipucu tek satır: "Yerler için sağdan kategori seç."
+
 - Acil durum (SOS) düğmesi soldaki sütundan alttaki bilgi şeridinin ortasına (yükseklik ile yön arası), kırmızı yuvarlak olarak taşındı. Filtre şeridindeki acil düğmesi üçgen içinde ünlem oldu. Ayarlarda satırlar daha da sıkı (`Checkbox compact`, dokunma alanı hitSlop ile korunur).
 
 - Filtre şeridindeki acil düğmesi ambulans simgesi oldu. Ayarlarda "i" yanındaki seçenek yazıları görünmüyordu (genişlik 0); düzeltildi.
