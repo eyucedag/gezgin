@@ -705,3 +705,7 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-06 — Harita sayfası bölündü
 - `mapHtml.ts` 350 satırdan iskelet + 6 betik parçasına indi (`features/map/page/*`). Eski ve yeni çıktı karşılaştırıldı: aynı. Cihaz testi gerekmez ama acil durum ve kişiler için bekliyor.
+
+### 2026-12-07 — Şifre sıfırlama kodu: beklemede (proje sahibi kararı)
+- 6 haneli kodla sıfırlama için Supabase kurtarma e-postası şablonuna `{{ .Token }}` eklenmeli. Ücretsiz planda Supabase'in kendi e-posta servisiyle şablon değiştirilemiyor (Management API: `entitlement_required`, `auth.email_templates`). Hiçbir ayar değişmedi (kod uzunluğu hâlâ 8).
+- Seçenekler: ücretsiz kotalı SMTP servisi (Resend/Brevo) bağlamak veya Supabase Pro. Karar: şimdilik bekle; bağlantılı yöntem sürüyor (bağlantı Expo Go'nun kurulu olduğu telefonda açılmalı).
