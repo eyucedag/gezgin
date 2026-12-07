@@ -7,9 +7,11 @@ export interface CheckboxProps {
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  /** Shorter row for dense lists (settings); the tap area keeps its size via hitSlop. */
+  compact?: boolean;
 }
 
-export function Checkbox({ label, checked, onChange }: CheckboxProps) {
+export function Checkbox({ label, checked, onChange, compact = false }: CheckboxProps) {
   const t = useTheme();
   return (
     <Pressable
@@ -17,7 +19,8 @@ export function Checkbox({ label, checked, onChange }: CheckboxProps) {
       accessibilityLabel={label}
       accessibilityState={{ checked }}
       onPress={() => onChange(!checked)}
-      style={[styles.row, { gap: t.spacing.sm, minHeight: t.minTouchTarget }]}
+      hitSlop={compact ? 6 : undefined}
+      style={[styles.row, { gap: t.spacing.sm, minHeight: compact ? 32 : t.minTouchTarget }]}
     >
       <View
         style={[

@@ -87,21 +87,22 @@ export default function Settings() {
               <Chip label={t('settings.profilePrivate')} selected={p.visibility === 'private'} onToggle={() => privacy.mutate({ visibility: 'private' })} />
             </View>
           </InfoRow>
-          <Checkbox label={t('settings.showOnline')} checked={p.show_online} onChange={(v) => privacy.mutate({ show_online: v })} />
-          <Checkbox label={t('settings.showAge')} checked={p.show_age} onChange={(v) => privacy.mutate({ show_age: v })} />
-          <Checkbox label={t('settings.showTravelStats')} checked={p.show_travel_stats} onChange={(v) => privacy.mutate({ show_travel_stats: v })} />
+          <Checkbox compact label={t('settings.showOnline')} checked={p.show_online} onChange={(v) => privacy.mutate({ show_online: v })} />
+          <Checkbox compact label={t('settings.showAge')} checked={p.show_age} onChange={(v) => privacy.mutate({ show_age: v })} />
+          <Checkbox compact label={t('settings.showTravelStats')} checked={p.show_travel_stats} onChange={(v) => privacy.mutate({ show_travel_stats: v })} />
           <Text variant="label" tone="secondary">
             {t('settings.messages')}
           </Text>
           <InfoRow info={t(p.messaging_policy === 'everyone' ? 'settings.messageRequestsOn' : 'settings.messageRequestsOff')}>
             <Checkbox
+              compact
               label={t('settings.messageRequestsAllowed')}
               checked={p.messaging_policy === 'everyone'}
               onChange={(v) => privacy.mutate({ messaging_policy: v ? 'everyone' : 'nobody' })}
             />
           </InfoRow>
           <InfoRow info={t('settings.readReceiptsHint')}>
-            <Checkbox label={t('settings.readReceipts')} checked={p.show_read_receipts} onChange={(v) => privacy.mutate({ show_read_receipts: v })} />
+            <Checkbox compact label={t('settings.readReceipts')} checked={p.show_read_receipts} onChange={(v) => privacy.mutate({ show_read_receipts: v })} />
           </InfoRow>
           {privacy.error ? <InlineMessage tone="danger" text={t(errorKey(privacy.error))} /> : null}
           <Button label={t('settings.blocked')} variant="secondary" fullWidth={false} onPress={() => router.push('/blocked')} />

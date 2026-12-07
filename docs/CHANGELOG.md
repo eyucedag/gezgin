@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Acil durum (SOS) düğmesi soldaki sütundan alttaki bilgi şeridinin ortasına (yükseklik ile yön arası), kırmızı yuvarlak olarak taşındı. Filtre şeridindeki acil düğmesi üçgen içinde ünlem oldu. Ayarlarda satırlar daha da sıkı (`Checkbox compact`, dokunma alanı hitSlop ile korunur).
+
 - Filtre şeridindeki acil düğmesi ambulans simgesi oldu. Ayarlarda "i" yanındaki seçenek yazıları görünmüyordu (genişlik 0); düzeltildi.
 
 - Acil noktalar yalnızca sağdaki filtre şeridinden açılıyor (soldaki artı düğmesi kaldırıldı). "Harita ortasına acil nokta ekle" kaldırıldı; moderatör/yönetici "Yer ekle" ile konum seçince "Yer ekle" veya "Acil nokta ekle" seçebiliyor.

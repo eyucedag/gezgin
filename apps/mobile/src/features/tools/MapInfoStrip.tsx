@@ -1,7 +1,7 @@
 import { useIsGuest } from '../auth/authStore';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
-import { Mountain, Navigation2, Sunrise, Sunset, TriangleAlert } from 'lucide-react-native';
+import { Mountain, Navigation2, Siren, Sunrise, Sunset, TriangleAlert } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -116,7 +116,25 @@ export function MapInfoStrip({ active }: { active: boolean }) {
         <Mountain size={18} color={color} />
         <Text variant="bodyStrong">{granted ? alt : tr('infoStrip.noLocation')}</Text>
       </Segment>
-      <View style={{ width: 1, marginVertical: t.spacing.xs, backgroundColor: t.colors.border }} />
+      {/* Emergency shortcut in the middle of the strip (owner request 2026-12-07). */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={tr('emergency.open')}
+        onPress={() => router.push('/emergency')}
+        hitSlop={4}
+        style={({ pressed }) => ({
+          alignSelf: 'center',
+          width: 40,
+          height: 40,
+          borderRadius: 20,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: t.colors.danger,
+          opacity: pressed ? 0.8 : 1,
+        })}
+      >
+        <Siren size={22} color={t.colors.onDanger} />
+      </Pressable>
       <Segment label={tr('infoStrip.headingA11y', { value: dir })} onPress={() => router.push('/compass')}>
         <View style={{ transform: [{ rotate: `${heading ?? 0}deg` }] }}>
           <Navigation2 size={18} color={t.colors.danger} />

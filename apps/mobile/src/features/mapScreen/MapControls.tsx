@@ -1,12 +1,11 @@
-import { router } from 'expo-router';
-import { LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search, Siren } from 'lucide-react-native';
+import { LocateFixed, MapPinPlus, Minus, Navigation2, Plus, Search } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { IconButton } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { INFO_STRIP_HEIGHT } from '../tools/MapInfoStrip';
 
-/** Left button column (SOS, search, zoom, add place, locate) and the "north up" button. */
+/** Left button column (search, zoom, add place, locate) and the "north up" button. */
 export function MapControls(props: {
   hidden: boolean;
   guest: boolean;
@@ -24,7 +23,6 @@ export function MapControls(props: {
   return (
     <>
       <View style={{ position: 'absolute', left: t.spacing.md, bottom: INFO_STRIP_HEIGHT + t.spacing.lg, gap: t.spacing.sm, display: hidden ? 'none' : 'flex' }}>
-        <IconButton icon={Siren} tone="danger" label={tr('emergency.open')} onPress={() => router.push('/emergency')} />
         {props.guest ? null : <IconButton icon={Search} label={tr('search.open')} onPress={props.onSearch} />}
         <IconButton icon={Plus} label={tr('map.zoomIn')} onPress={() => props.onZoom(1)} />
         <IconButton icon={Minus} label={tr('map.zoomOut')} onPress={() => props.onZoom(-1)} />

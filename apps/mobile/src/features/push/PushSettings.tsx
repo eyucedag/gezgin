@@ -58,6 +58,7 @@ export function PushSettings({ profile }: { profile: ProfileRow }) {
           </Text>
           {CATEGORIES.filter((c) => c !== 'admin' || isAdmin).map((c) => (
             <Checkbox
+              compact
               key={c}
               label={tr(`settings.pushCat.${c}`)}
               checked={prefs[c] !== false}
@@ -65,7 +66,7 @@ export function PushSettings({ profile }: { profile: ProfileRow }) {
             />
           ))}
           <InfoRow info={tr('settings.pushPreviewHint')}>
-            <Checkbox label={tr('settings.pushPreview')} checked={profile.push_show_preview} onChange={(v) => update.mutate({ push_show_preview: v })} />
+            <Checkbox compact label={tr('settings.pushPreview')} checked={profile.push_show_preview} onChange={(v) => update.mutate({ push_show_preview: v })} />
           </InfoRow>
           {update.error ? <InlineMessage tone="danger" text={tr(errorKey(update.error))} /> : null}
         </>
