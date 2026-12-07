@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Filtre şeridindeki acil düğmesi ambulans simgesi oldu. Ayarlarda "i" yanındaki seçenek yazıları görünmüyordu (genişlik 0); düzeltildi.
+
 - Acil noktalar yalnızca sağdaki filtre şeridinden açılıyor (soldaki artı düğmesi kaldırıldı). "Harita ortasına acil nokta ekle" kaldırıldı; moderatör/yönetici "Yer ekle" ile konum seçince "Yer ekle" veya "Acil nokta ekle" seçebiliyor.
 
 - Haritada açılan yer (arama, mesaj, bildirim, profil …) filtresi kapalı olsa da görünür: kategorisi (daraltılmışsa alt kategorisi) otomatik açılır, konaklama imkân filtresi temizlenir (`filterStore.reveal`).

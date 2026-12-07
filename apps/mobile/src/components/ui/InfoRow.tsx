@@ -13,7 +13,7 @@ export function InfoRow({ info, children }: { info: string; children: ReactNode 
   return (
     <View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs }}>
-        <View style={{ flexShrink: 1 }}>{children}</View>
+        <View style={{ flex: 1 }}>{children}</View>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={tr(open ? 'common.infoHide' : 'common.infoShow')}

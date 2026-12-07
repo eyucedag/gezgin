@@ -1,5 +1,5 @@
 import { AMENITY_KEYS, EMERGENCY_KINDS, activeCategories, subcategoriesOf } from '@gezgin/shared';
-import { ChevronLeft, ChevronRight, HandHeart, SlidersHorizontal, X } from 'lucide-react-native';
+import { ChevronLeft, Ambulance, ChevronRight, SlidersHorizontal, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, View } from 'react-native';
@@ -102,7 +102,7 @@ export function CategoryRail({ top }: { top: number }) {
               opacity: pressed ? 0.8 : 1,
             })}
           >
-            <HandHeart size={24} color={emergency ? t.colors.onDanger : t.colors.danger} />
+            <Ambulance size={24} color={emergency ? t.colors.onDanger : t.colors.danger} />
           </Pressable>
           {showAmenities ? (
             <Pressable
