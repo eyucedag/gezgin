@@ -721,3 +721,6 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-07 — Filtre açma, acil kategoriler, bilgi düğmesi, sekme çubuğu
 - Proje sahibi istekleri (CHANGELOG). Ambulans ayrı bir nokta türü değil (112 çağrısıyla gelir); veri hastane/sağlık merkezi olarak var. Cihaz testi bekliyor: iPhone ana ekran çizgisi ile sekme yazılarının çakışmaması özellikle kontrol edilmeli.
+
+### 2026-12-07 — Acil noktalar filtre şeridinde, ekleme konum seçerek
+- Proje sahibi isteği. Cihaz testi bekliyor (moderatör hesabıyla konum seçip acil nokta ekleme).

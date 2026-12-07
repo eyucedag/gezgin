@@ -1582,7 +1582,9 @@
   "emergencyLayer": {
     "toggle": "Acil noktaları göster",
     "zoomIn": "Acil noktaları görmek için haritayı yakınlaştır.",
-    "addHere": "Harita ortasına acil nokta ekle",
+    "addChoiceTitle": "Bu noktaya ne eklensin?",
+    "addChoicePlace": "Yer ekle",
+    "addChoiceEmergency": "Acil nokta ekle (hastane, itfaiye …)",
     "editTitle": "Acil nokta",
     "kind": "Tür",
     "name": "Ad",

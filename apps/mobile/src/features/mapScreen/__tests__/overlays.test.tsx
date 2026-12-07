@@ -24,7 +24,7 @@ describe('map overlays', () => {
   });
   it('controls: guests have no search button; zoom buttons call back', async () => {
     const onZoom = jest.fn();
-    const props = { hidden: false, emergencyOn: false, onToggleEmergency: jest.fn(), onSearch: jest.fn(), onZoom, onStartPicking: jest.fn(), locating: false, onLocate: jest.fn(), bearing: 0, onResetNorth: jest.fn() };
+    const props = { hidden: false, onSearch: jest.fn(), onZoom, onStartPicking: jest.fn(), locating: false, onLocate: jest.fn(), bearing: 0, onResetNorth: jest.fn() };
     const { rerender } = await render(<MapControls {...props} guest />);
     expect(screen.queryByLabelText(tr('search.open'))).toBeNull();
     await fireEvent.press(screen.getByLabelText(tr('map.zoomIn')));

@@ -1,7 +1,7 @@
 import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, StyleSheet, View } from 'react-native';
 import { Button, Text } from '../../components/ui';
 import { useIsGuest } from '../../features/auth/authStore';
 import { useIsModerator } from '../../features/emergencyPoints/api';
@@ -44,7 +44,6 @@ export default function MapTab() {
   const [areaHeight, setAreaHeight] = useState(0);
   const emergencyOn = usePlaceFilters((s) => s.emergency);
   const emergencyKinds = usePlaceFilters((s) => s.emergencyKinds);
-  const toggleEmergency = usePlaceFilters((s) => s.toggleEmergency);
   const isFocused = useIsFocused();
   const guest = useIsGuest();
   const isAdmin = useIsAdmin();
@@ -85,9 +84,19 @@ export default function MapTab() {
   const openNewPlace = useCallback(
     ([lng, lat]: [number, number]) => {
       dispatch({ type: 'stopPicking' });
-      router.push({ pathname: '/place-new', params: { lng: String(lng), lat: String(lat) } });
+      const params = { lng: String(lng), lat: String(lat) };
+      if (!isMod) {
+        router.push({ pathname: '/place-new', params });
+        return;
+      }
+      // Moderators and admins: the same picked spot can become a place or a 112 emergency point.
+      Alert.alert(tr('emergencyLayer.addChoiceTitle'), undefined, [
+        { text: tr('emergencyLayer.addChoicePlace'), onPress: () => router.push({ pathname: '/place-new', params }) },
+        { text: tr('emergencyLayer.addChoiceEmergency'), onPress: () => router.push({ pathname: '/emergency-point', params }) },
+        { text: tr('common.cancel'), style: 'cancel' },
+      ]);
     },
-    [dispatch],
+    [dispatch, isMod, tr],
   );
 
   const retry = () => {
@@ -155,11 +164,6 @@ export default function MapTab() {
           <MapControls
             hidden={pickingAny}
             guest={guest}
-            emergencyOn={emergencyOn}
-            onToggleEmergency={() => {
-              toggleEmergency();
-              dispatch({ type: 'closeEmergency' });
-            }}
             onSearch={() => {
               const from = location ? 'me' : 'map';
               const [lng, lat] = location ? [location.lng, location.lat] : center.current;
@@ -191,8 +195,6 @@ export default function MapTab() {
             }
             emergencyTooFar={data.emergencyTooFar}
             emergencyError={data.emergencyError}
-            canAddEmergencyHere={data.emergencyVisible && isMod && !emergencyPoint}
-            onAddEmergencyHere={() => router.push({ pathname: '/emergency-point', params: { lng: String(center.current[0]), lat: String(center.current[1]) } })}
             filterEmpty={data.filterEmpty}
             showChooseHint={data.categories.length === 0 && !picking && !selectedPlace}
           />

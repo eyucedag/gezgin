@@ -16,8 +16,6 @@ export function MapBanners(props: {
   onOpenAlerts: () => void;
   emergencyTooFar: boolean;
   emergencyError: unknown;
-  canAddEmergencyHere: boolean;
-  onAddEmergencyHere: () => void;
   filterEmpty: boolean;
   showChooseHint: boolean;
 }) {
@@ -54,7 +52,6 @@ export function MapBanners(props: {
       ) : null}
       {props.emergencyTooFar ? <InlineMessage tone="secondary" text={tr('emergencyLayer.zoomIn')} /> : null}
       {props.emergencyError ? <InlineMessage tone="danger" text={tr(errorKey(props.emergencyError))} /> : null}
-      {props.canAddEmergencyHere ? <Button label={tr('emergencyLayer.addHere')} variant="secondary" fullWidth={false} onPress={props.onAddEmergencyHere} /> : null}
       {props.filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
       {props.showChooseHint ? <InlineMessage tone="secondary" text={tr('filters.chooseHint')} /> : null}
     </View>

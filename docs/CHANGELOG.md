@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Acil noktalar yalnızca sağdaki filtre şeridinden açılıyor (soldaki artı düğmesi kaldırıldı). "Harita ortasına acil nokta ekle" kaldırıldı; moderatör/yönetici "Yer ekle" ile konum seçince "Yer ekle" veya "Acil nokta ekle" seçebiliyor.
+
 - Haritada açılan yer (arama, mesaj, bildirim, profil …) filtresi kapalı olsa da görünür: kategorisi (daraltılmışsa alt kategorisi) otomatik açılır, konaklama imkân filtresi temizlenir (`filterStore.reveal`).
 - Kategori şeridine "Acil Durum ve Güvenlik" (112 kapsamı) eklendi: seçilince hastane, sağlık merkezi, eczane, polis, jandarma, itfaiye, AFAD seçilebilir; hiçbiri seçilmezse hepsi gösterilir. Haritadaki artı düğmesiyle aynı durumu paylaşır.
 - Ayarlardaki açıklama yazıları yuvarlak "i" düğmesine taşındı; basınca görünür (`InfoRow`).
