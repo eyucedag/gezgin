@@ -55,10 +55,10 @@ describe('catalog presentation', () => {
     expect(icons.filter((i) => !MARKER_ICON_SVG[i])).toEqual([]);
     expect(icons.filter((i) => !CATALOG_ICONS[i])).toEqual([]);
   });
-  it('builds one marker per active subcategory of an active category', () => {
+  it('builds one marker per subcategory, each with its own icon', () => {
     const markers = buildMarkerImages();
-    const activeCats = new Set<string>(CATEGORY_DEFS.filter((c) => c.active).map((c) => c.slug));
-    expect(markers.map((m) => m.id).sort()).toEqual(activeSubs.filter((s) => activeCats.has(s.category)).map((s) => `gz-${s.slug}`).sort());
+    expect(markers.map((m) => m.id).sort()).toEqual(SUBCATEGORY_DEFS.map((s) => `gz-${s.slug}`).sort());
+    expect(SUBCATEGORY_DEFS.filter((s) => !MARKER_ICON_SVG[s.icon]).map((s) => s.slug)).toEqual([]);
     expect(markers.every((m) => m.svg.startsWith('<svg') && !m.svg.includes('<script'))).toBe(true);
   });
   it('has Turkish labels for categories, subcategories, attributes and source kinds', () => {

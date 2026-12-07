@@ -195,7 +195,12 @@ export function SubcategoryChips({ top }: { top: number }) {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: t.spacing.sm, gap: t.spacing.xs }}>
         {options.map((s) => (
           <View key={s.slug} style={{ borderRadius: t.radius.chip, backgroundColor: t.colors.surfaceRaised }}>
-            <Chip label={tr(`subcategories.${s.slug}`)} selected={subcategories.includes(s.slug)} onToggle={() => toggleSubcategory(s.slug)} />
+            <Chip
+              label={tr(`subcategories.${s.slug}`)}
+              icon={<CatalogIcon subcategory={s.slug} size={16} color={categoryColor(s.category)} />}
+              selected={subcategories.includes(s.slug)}
+              onToggle={() => toggleSubcategory(s.slug)}
+            />
           </View>
         ))}
         {/* 112-related kinds; none chosen = all shown. */}

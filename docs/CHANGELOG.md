@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Haritadaki alt kategori seçimlerinde her seçeneğin kendi simgesi var (işaretlerle aynı, kategori renginde). Harita işaretleri gizli alt kategoriler dahil tüm alt kategoriler için üretiliyor (eski bir yer simgesiz kalmaz).
+
 - `emergency-import` Edge Function sunucudan silindi ve kodu kaldırıldı. Veritabanındaki `import_emergency_points` RPC'si duruyor (migration değiştirilmez; kaldırmak istenirse yeni migration gerekir).
 
 - Yönetim → "Acil noktaları içe aktar" ekranı kaldırıldı (kullanılmıyordu); `emergency-import` Edge Function yayında kaldı. Harita ipucu tek satır: "Yerler için sağdan kategori seç."

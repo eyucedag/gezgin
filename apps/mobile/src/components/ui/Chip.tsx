@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react-native';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { useTheme } from '../../theme';
 import { Text } from './Text';
@@ -8,9 +9,11 @@ export interface ChipProps {
   selected: boolean;
   onToggle: () => void;
   disabled?: boolean;
+  /** Leading icon; replaces the check mark (selection still shows in the colours). */
+  icon?: ReactNode;
 }
 
-export function Chip({ label, selected, onToggle, disabled = false }: ChipProps) {
+export function Chip({ label, selected, onToggle, disabled = false, icon }: ChipProps) {
   const t = useTheme();
   return (
     <Pressable
@@ -32,7 +35,7 @@ export function Chip({ label, selected, onToggle, disabled = false }: ChipProps)
         },
       ]}
     >
-      {selected ? <Check size={16} color={t.colors.textPrimary} /> : null}
+      {icon ?? (selected ? <Check size={16} color={t.colors.textPrimary} /> : null)}
       <Text variant="label">{label}</Text>
     </Pressable>
   );

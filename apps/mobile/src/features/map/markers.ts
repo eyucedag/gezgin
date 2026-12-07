@@ -1,5 +1,5 @@
 import { categoryColors } from '@gezgin/design-tokens';
-import { CATEGORY_DEFS, SUBCATEGORY_DEFS } from '@gezgin/shared';
+import { SUBCATEGORY_DEFS } from '@gezgin/shared';
 import { MARKER_ICON_SVG } from './markerIcons.generated';
 
 /** Prefix keeps our marker images apart from the base style's sprite (it also has e.g. "museum", "water"). */
@@ -30,10 +30,9 @@ export function buildMarkerSvg(color: string, iconSvg: string): string {
   );
 }
 
-/** One marker per active subcategory. Color = category (accessibility: the icon carries the meaning too). */
+/** One marker per subcategory (also hidden ones, so an older place never loses its icon). Color = category (accessibility: the icon carries the meaning too). */
 export function buildMarkerImages(): MarkerImage[] {
-  const active = new Set<string>(CATEGORY_DEFS.filter((c) => c.active).map((c) => c.slug));
-  return SUBCATEGORY_DEFS.filter((s) => s.active && active.has(s.category)).map((s) => ({
+  return SUBCATEGORY_DEFS.map((s) => ({
     id: `${MARKER_IMAGE_PREFIX}${s.slug}`,
     svg: buildMarkerSvg(categoryColor(s.category), MARKER_ICON_SVG[s.icon] ?? MARKER_ICON_SVG['map-pin'] ?? ''),
   }));
