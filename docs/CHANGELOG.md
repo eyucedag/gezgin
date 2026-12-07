@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- `emergency-import` Edge Function sunucudan silindi ve kodu kaldırıldı. Veritabanındaki `import_emergency_points` RPC'si duruyor (migration değiştirilmez; kaldırmak istenirse yeni migration gerekir).
+
 - Yönetim → "Acil noktaları içe aktar" ekranı kaldırıldı (kullanılmıyordu); `emergency-import` Edge Function yayında kaldı. Harita ipucu tek satır: "Yerler için sağdan kategori seç."
 
 - Acil durum (SOS) düğmesi soldaki sütundan alttaki bilgi şeridinin ortasına (yükseklik ile yön arası), kırmızı yuvarlak olarak taşındı. Filtre şeridindeki acil düğmesi üçgen içinde ünlem oldu. Ayarlarda satırlar daha da sıkı (`Checkbox compact`, dokunma alanı hitSlop ile korunur).
