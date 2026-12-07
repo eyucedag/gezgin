@@ -116,6 +116,7 @@ export function MapInfoStrip({ active }: { active: boolean }) {
         <Mountain size={18} color={color} />
         <Text variant="bodyStrong">{granted ? alt : tr('infoStrip.noLocation')}</Text>
       </Segment>
+      <View style={{ width: 1, marginVertical: t.spacing.xs, backgroundColor: t.colors.border }} />
       {/* Emergency shortcut in the middle of the strip (owner request 2026-12-07). */}
       <Pressable
         accessibilityRole="button"
@@ -124,6 +125,7 @@ export function MapInfoStrip({ active }: { active: boolean }) {
         hitSlop={4}
         style={({ pressed }) => ({
           alignSelf: 'center',
+          marginHorizontal: t.spacing.xs,
           width: 40,
           height: 40,
           borderRadius: 20,
@@ -135,6 +137,7 @@ export function MapInfoStrip({ active }: { active: boolean }) {
       >
         <Siren size={22} color={t.colors.onDanger} />
       </Pressable>
+      <View style={{ width: 1, marginVertical: t.spacing.xs, backgroundColor: t.colors.border }} />
       <Segment label={tr('infoStrip.headingA11y', { value: dir })} onPress={() => router.push('/compass')}>
         <View style={{ transform: [{ rotate: `${heading ?? 0}deg` }] }}>
           <Navigation2 size={18} color={t.colors.danger} />
