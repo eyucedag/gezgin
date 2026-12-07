@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Yolculuk ihtiyaçlarından "Temizlik / hijyen" ve "Yardım kurumu" kaldırıldı (pasif; migration 0050). Filtrede ve yer eklemede görünmez.
+
 - Harita sayfası betiği (`features/map/mapHtml.ts`) `features/map/page/` altında altı parçaya bölündü (başlatma, çevrimdışı, durum, katmanlar, olaylar, komutlar). Üretilen sayfa birebir aynı; davranış değişmedi.
 
 - Acil kişilerim: Acil durum sayfasında en fazla 5 kişi; tek dokunuşla arama ve konumu SMS ile gönderme (telefonun kendi mesaj uygulaması açılır, metin hazır gelir). Kişiler yalnızca telefonda, şifreli anahtarlıkta (expo-secure-store) saklanır; sunucuya gitmez. Yeni bağımlılık yok.

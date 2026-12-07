@@ -59,9 +59,9 @@ export const SUBCATEGORY_DEFS: readonly SubcategoryDef[] = [
   sub('shower', 'travel_needs', 'shower-head', 3, 30),
   sub('power', 'travel_needs', 'plug-zap', 4, 30),
   sub('waste', 'travel_needs', 'recycle', 5, 30),
-  sub('hygiene', 'travel_needs', 'soap-dispenser-droplet', 6, 30),
+  sub('hygiene', 'travel_needs', 'soap-dispenser-droplet', 6, 30, false),
   sub('internet', 'travel_needs', 'wifi', 7, 50),
-  sub('aid_organization', 'travel_needs', 'hand-heart', 8, 80),
+  sub('aid_organization', 'travel_needs', 'hand-heart', 8, 80, false),
 
   sub('hiking_trail', 'nature', 'footprints', 1, 100),
   sub('trekking', 'nature', 'backpack', 2, 100),
