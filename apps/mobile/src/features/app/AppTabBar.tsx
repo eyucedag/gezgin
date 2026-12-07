@@ -35,6 +35,16 @@ export function tabBarState(segments: readonly string[], lastTab: TabName): { vi
   return { visible: !HIDDEN.has(first), active: lastTab };
 }
 
+/** Whether the bar is on screen for these segments (the screens above it then need no bottom safe-area inset). */
+export function useTabBarVisible(enabled: boolean): boolean {
+  const segments = useSegments();
+  const lastTab = useLastTab((s) => s.tab);
+  return enabled && tabBarState(segments, lastTab).visible;
+}
+
+/** The bar sits lower into the home-indicator area (owner request 2026-12-07); labels stay clear of it. */
+const TAB_BAR_INSET_TRIM = 14;
+
 const useLastTab = create<{ tab: TabName; set: (t: TabName) => void }>((set) => ({ tab: 'index', set: (tab) => set({ tab }) }));
 
 /** The bottom tab bar, drawn once under the root stack so it stays on screen on pushed pages too. */
@@ -73,7 +83,7 @@ export function AppTabBar({ enabled }: { enabled: boolean }) {
   return (
     <View
       accessibilityRole="tablist"
-      style={{ flexDirection: 'row', backgroundColor: t.colors.header, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }}
+      style={{ flexDirection: 'row', backgroundColor: t.colors.header, paddingBottom: Math.max(insets.bottom - TAB_BAR_INSET_TRIM, 0), paddingLeft: insets.left, paddingRight: insets.right }}
     >
       {TAB_NAMES.map((name) => {
         const Icon = ICON[name];

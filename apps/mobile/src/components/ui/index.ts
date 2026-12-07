@@ -22,3 +22,4 @@ export * from './PhotoViewer';
 export * from './PhotoGallery';
 export * from './HeaderSilhouette';
 export * from './DateField';
+export { InfoRow } from './InfoRow';

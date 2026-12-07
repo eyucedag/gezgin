@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Alert, Pressable } from 'react-native';
-import { Button, Checkbox, Chip, InlineMessage, Screen, Text, SectionCard } from '../components/ui';
+import { Button, Checkbox, Chip, InfoRow, InlineMessage, Screen, Text, SectionCard } from '../components/ui';
 import { useMyProfile, useUpdatePrivacy } from '../features/profile/api';
 import { signOut } from '../features/auth/api';
 import { useAuthStore } from '../features/auth/authStore';
@@ -81,31 +81,28 @@ export default function Settings() {
       <SectionCard dense icon={Lock} tint={1} title={t('settings.privacy')}>
       {p ? (
         <View style={{ gap: th.spacing.xxs }}>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
-            <Chip label={t('settings.profilePublic')} selected={p.visibility !== 'private'} onToggle={() => privacy.mutate({ visibility: 'public' })} />
-            <Chip label={t('settings.profilePrivate')} selected={p.visibility === 'private'} onToggle={() => privacy.mutate({ visibility: 'private' })} />
-          </View>
-          <Text variant="caption" tone="secondary">
-            {t(p.visibility === 'private' ? 'settings.profilePrivateHint' : 'settings.profilePublicHint')}
-          </Text>
+          <InfoRow info={t(p.visibility === 'private' ? 'settings.profilePrivateHint' : 'settings.profilePublicHint')}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+              <Chip label={t('settings.profilePublic')} selected={p.visibility !== 'private'} onToggle={() => privacy.mutate({ visibility: 'public' })} />
+              <Chip label={t('settings.profilePrivate')} selected={p.visibility === 'private'} onToggle={() => privacy.mutate({ visibility: 'private' })} />
+            </View>
+          </InfoRow>
           <Checkbox label={t('settings.showOnline')} checked={p.show_online} onChange={(v) => privacy.mutate({ show_online: v })} />
           <Checkbox label={t('settings.showAge')} checked={p.show_age} onChange={(v) => privacy.mutate({ show_age: v })} />
           <Checkbox label={t('settings.showTravelStats')} checked={p.show_travel_stats} onChange={(v) => privacy.mutate({ show_travel_stats: v })} />
           <Text variant="label" tone="secondary">
             {t('settings.messages')}
           </Text>
-          <Checkbox
-            label={t('settings.messageRequestsAllowed')}
-            checked={p.messaging_policy === 'everyone'}
-            onChange={(v) => privacy.mutate({ messaging_policy: v ? 'everyone' : 'nobody' })}
-          />
-          <Text variant="caption" tone="secondary">
-            {t(p.messaging_policy === 'everyone' ? 'settings.messageRequestsOn' : 'settings.messageRequestsOff')}
-          </Text>
-          <Checkbox label={t('settings.readReceipts')} checked={p.show_read_receipts} onChange={(v) => privacy.mutate({ show_read_receipts: v })} />
-          <Text variant="caption" tone="secondary">
-            {t('settings.readReceiptsHint')}
-          </Text>
+          <InfoRow info={t(p.messaging_policy === 'everyone' ? 'settings.messageRequestsOn' : 'settings.messageRequestsOff')}>
+            <Checkbox
+              label={t('settings.messageRequestsAllowed')}
+              checked={p.messaging_policy === 'everyone'}
+              onChange={(v) => privacy.mutate({ messaging_policy: v ? 'everyone' : 'nobody' })}
+            />
+          </InfoRow>
+          <InfoRow info={t('settings.readReceiptsHint')}>
+            <Checkbox label={t('settings.readReceipts')} checked={p.show_read_receipts} onChange={(v) => privacy.mutate({ show_read_receipts: v })} />
+          </InfoRow>
           {privacy.error ? <InlineMessage tone="danger" text={t(errorKey(privacy.error))} /> : null}
           <Button label={t('settings.blocked')} variant="secondary" fullWidth={false} onPress={() => router.push('/blocked')} />
         </View>
@@ -156,11 +153,12 @@ export default function Settings() {
       </SectionCard>
 
       <SectionCard dense icon={Download} tint={2} title={t('account.dataTitle')}>
-        <Text tone="secondary">{t('account.exportHint')}</Text>
         {exportData.error ? <InlineMessage tone="danger" text={t(errorKey(exportData.error))} /> : null}
-        <Button label={t('account.export')} variant="secondary" fullWidth={false} loading={exportData.isPending} onPress={() => exportData.mutate()} />
-        <Text tone="secondary">{t('account.deleteHint')}</Text>
+        <InfoRow info={t('account.exportHint')}>
+          <Button label={t('account.export')} variant="secondary" fullWidth={false} loading={exportData.isPending} onPress={() => exportData.mutate()} />
+        </InfoRow>
         {deleteAccount.error ? <InlineMessage tone="danger" text={t(errorKey(deleteAccount.error))} /> : null}
+        <InfoRow info={t('account.deleteHint')}>
         <Button
           label={t('account.delete')}
           variant="danger"
@@ -182,6 +180,7 @@ export default function Settings() {
             ])
           }
         />
+        </InfoRow>
       </SectionCard>
       <Text variant="caption" tone="secondary" align="center">
         {t('settings.version', { version: Constants.expoConfig?.version ?? '-' })}

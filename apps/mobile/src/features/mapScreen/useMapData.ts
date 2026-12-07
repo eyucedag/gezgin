@@ -48,8 +48,10 @@ export function useMapData(args: {
   selectedPlace: string | null;
   location: UserLocation | null;
   emergencyOn: boolean;
+  /** Kinds to show; empty = all. */
+  emergencyKinds?: readonly string[];
 }) {
-  const { bbox, zoom, ready, guest, selectedPlace, location, emergencyOn } = args;
+  const { bbox, zoom, ready, guest, selectedPlace, location, emergencyOn, emergencyKinds } = args;
   const { t: tr } = useTranslation();
   const dense = isDenseZoom(zoom);
   const { categories, subcategories, amenities } = usePlaceFilters();
@@ -79,8 +81,13 @@ export function useMapData(args: {
   const emergencyVisible = emergencyOn && zoom >= EMERGENCY_MIN_ZOOM;
   const emergencyQuery = useEmergencyPoints(bbox, emergencyVisible);
   const emergencyPoints = useMemo(
-    () => (emergencyVisible ? (emergencyQuery.data ?? []).map((p) => ({ ...p, letter: tr(`emergencyLayer.letter.${p.kind}`) })) : []),
-    [emergencyVisible, emergencyQuery.data, tr],
+    () =>
+      emergencyVisible
+        ? (emergencyQuery.data ?? [])
+            .filter((p) => !emergencyKinds || emergencyKinds.length === 0 || emergencyKinds.includes(p.kind))
+            .map((p) => ({ ...p, letter: tr(`emergencyLayer.letter.${p.kind}`) }))
+        : [],
+    [emergencyVisible, emergencyQuery.data, emergencyKinds, tr],
   );
 
   const areaAlerts = useAreaAlerts(location, bbox);

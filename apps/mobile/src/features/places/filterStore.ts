@@ -14,6 +14,14 @@ interface FilterState {
   toggleCategory: (slug: string) => void;
   toggleSubcategory: (slug: string) => void;
   clearAmenities: () => void;
+  /** Turns on what a place needs to be visible (its category, and its subcategory if that category is narrowed). */
+  reveal: (category: string, subcategory: string) => void;
+  /** "Acil durum ve güvenlik": the 112-related emergency points layer (hospital, fire station …). */
+  emergency: boolean;
+  /** Emergency kinds to show; empty = all kinds. */
+  emergencyKinds: string[];
+  toggleEmergency: () => void;
+  toggleEmergencyKind: (kind: string) => void;
   clear: () => void;
 }
 
@@ -21,6 +29,11 @@ export const usePlaceFilters = create<FilterState>()((set) => ({
   categories: [],
   subcategories: [],
   amenities: [],
+  emergency: false,
+  emergencyKinds: [],
+  toggleEmergency: () => set((s) => ({ emergency: !s.emergency, emergencyKinds: s.emergency ? [] : s.emergencyKinds })),
+  toggleEmergencyKind: (kind) =>
+    set((s) => ({ emergencyKinds: s.emergencyKinds.includes(kind) ? s.emergencyKinds.filter((k) => k !== kind) : [...s.emergencyKinds, kind] })),
   toggleAmenity: (key) =>
     set((s) => ({ amenities: s.amenities.includes(key) ? s.amenities.filter((x) => x !== key) : [...s.amenities, key] })),
   toggleCategory: (slug) =>
@@ -35,7 +48,17 @@ export const usePlaceFilters = create<FilterState>()((set) => ({
       subcategories: s.subcategories.includes(slug) ? s.subcategories.filter((x) => x !== slug) : [...s.subcategories, slug],
     })),
   clearAmenities: () => set({ amenities: [] }),
-  clear: () => set({ categories: [], subcategories: [], amenities: [] }),
+  reveal: (category, subcategory) =>
+    set((s) => {
+      const categories = s.categories.includes(category) ? s.categories : [...s.categories, category];
+      const narrowed = s.subcategories.some((x) => subcategoryBySlug(x)?.category === category);
+      const subcategories = narrowed && !s.subcategories.includes(subcategory) ? [...s.subcategories, subcategory] : s.subcategories;
+      // Amenity choices could still hide it: drop them when the place is an accommodation.
+      const amenities = category === AMENITY_CATEGORY ? [] : s.amenities;
+      if (categories === s.categories && subcategories === s.subcategories && amenities.length === s.amenities.length) return s;
+      return { categories, subcategories, amenities };
+    }),
+  clear: () => set({ categories: [], subcategories: [], amenities: [], emergency: false, emergencyKinds: [] }),
 }));
 
 /**

@@ -718,3 +718,6 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-07 — Ayarlar sıkılaştırıldı
 - Proje sahibi isteği: tema renk örnekleri tek sıra, 28 px, isimsiz; küçük vurgu noktaları kaldırıldı; ayarlarda satır aralıkları daraltıldı. Cihaz testi bekliyor.
+
+### 2026-12-07 — Filtre açma, acil kategoriler, bilgi düğmesi, sekme çubuğu
+- Proje sahibi istekleri (CHANGELOG). Ambulans ayrı bir nokta türü değil (112 çağrısıyla gelir); veri hastane/sağlık merkezi olarak var. Cihaz testi bekliyor: iPhone ana ekran çizgisi ile sekme yazılarının çakışmaması özellikle kontrol edilmeli.

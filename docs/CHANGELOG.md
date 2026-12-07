@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Haritada açılan yer (arama, mesaj, bildirim, profil …) filtresi kapalı olsa da görünür: kategorisi (daraltılmışsa alt kategorisi) otomatik açılır, konaklama imkân filtresi temizlenir (`filterStore.reveal`).
+- Kategori şeridine "Acil Durum ve Güvenlik" (112 kapsamı) eklendi: seçilince hastane, sağlık merkezi, eczane, polis, jandarma, itfaiye, AFAD seçilebilir; hiçbiri seçilmezse hepsi gösterilir. Haritadaki artı düğmesiyle aynı durumu paylaşır.
+- Ayarlardaki açıklama yazıları yuvarlak "i" düğmesine taşındı; basınca görünür (`InfoRow`).
+- Alt sekme çubuğu en alta indirildi; çubuğun üstündeki ekranlar artık alt güvenli alan boşluğu eklemiyor (boş şerit kalktı).
+
 - Ayarlar: satır aralıkları daraltıldı (`SectionCard dense`). Renk teması seçenekleri tek sırada, isimsiz, küçük yuvarlak renk örnekleri (vurgu noktası kaldırıldı); ad ekran okuyucu etiketi olarak kaldı.
 
 - "Acil Durum ve Güvenlik" kategorisi yeniden kapatıldı (pasif; migration 0051). "Yakıt ikmali" Yolculuk ihtiyaçlarına taşındı. "Üretici / atölye ziyareti" etiketi "Üretici ve atölye" oldu. Acil noktalar katmanı ve Acil kişilerim değişmedi.

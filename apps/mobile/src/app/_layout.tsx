@@ -5,9 +5,9 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvide
 import { StatusBar } from 'expo-status-bar';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaInsetsContext, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'react-native';
-import { AppTabBar } from '../features/app/AppTabBar';
+import { AppTabBar, useTabBarVisible } from '../features/app/AppTabBar';
 import { KeyboardDismissButton, ErrorState, LoadingState } from '../components/ui';
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
@@ -83,6 +83,9 @@ function RootNavigator() {
   useLocationSharer(!!session && !!profile.data);
   useMessagesRealtime(!!session && !!profile.data);
   usePushBootstrap(!!session && !!profile.data);
+  const insets = useSafeAreaInsets();
+  // Same condition as `ready || guest` below (hooks must run before the early returns).
+  const tabBarShown = useTabBarVisible(session ? !recovery && !!profile.data && !!name.data : guestFlag);
 
   if (!env) return <ConfigMissing />;
   if (!initialized || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
@@ -114,6 +117,8 @@ function RootNavigator() {
     <>
       <JourneyTracker enabled={ready} />
       <View style={{ flex: 1 }}>
+      {/* With the tab bar below, screens must not add their own bottom inset (it showed as an empty strip). */}
+      <SafeAreaInsetsContext.Provider value={tabBarShown ? { ...insets, bottom: 0 } : insets}>
       <Stack screenOptions={screenOptions}>
         {/* Navigation is driven only by these guards (no Redirects / manual replaces on state change).
           When a guard flips, Expo Router sends the user to `home`. */}
@@ -209,6 +214,7 @@ function RootNavigator() {
         <Stack.Screen name="auth/callback" options={{ headerShown: false }} />
         <Stack.Screen name="legal/[doc]" options={{ presentation: 'modal', ...headerBack, title: '' }} />
       </Stack>
+      </SafeAreaInsetsContext.Provider>
       </View>
       <AppTabBar enabled={ready || guest} />
       <KeyboardDismissButton />

@@ -18,8 +18,9 @@ import { useMapCamera } from '../../features/mapScreen/useMapCamera';
 import { useMapData } from '../../features/mapScreen/useMapData';
 import { useMapSelection } from '../../features/mapScreen/useMapSelection';
 import { useChatLocationPick } from '../../features/messages/pickStore';
-import { useIsAdmin } from '../../features/places/api';
+import { useIsAdmin, usePlaceDetail } from '../../features/places/api';
 import { CategoryRail, SubcategoryChips } from '../../features/places/CategoryRail';
+import { usePlaceFilters } from '../../features/places/filterStore';
 import { PlaceSheet } from '../../features/places/PlaceSheet';
 import { useRouteDraft } from '../../features/routes/draftStore';
 import { MapInfoStrip } from '../../features/tools/MapInfoStrip';
@@ -41,7 +42,9 @@ export default function MapTab() {
   const mapRef = useRef<MapViewHandle>(null);
   const [mapState, setMapState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [areaHeight, setAreaHeight] = useState(0);
-  const [emergencyOn, setEmergencyOn] = useState(false);
+  const emergencyOn = usePlaceFilters((s) => s.emergency);
+  const emergencyKinds = usePlaceFilters((s) => s.emergencyKinds);
+  const toggleEmergency = usePlaceFilters((s) => s.toggleEmergency);
   const isFocused = useIsFocused();
   const guest = useIsGuest();
   const isAdmin = useIsAdmin();
@@ -60,7 +63,14 @@ export default function MapTab() {
     autoLocate,
     onFocus: (f) => dispatch({ type: 'focus', placeId: f.placeId ?? null }),
   });
-  const data = useMapData({ bbox, zoom, ready: mapState === 'ready', guest, selectedPlace, location, emergencyOn });
+  // A place opened from search, a message, a notification … shows even if its category was filtered out.
+  const selectedDetail = usePlaceDetail(selectedPlace);
+  const reveal = usePlaceFilters((s) => s.reveal);
+  useEffect(() => {
+    const d = selectedDetail.data;
+    if (d && d.id === selectedPlace) reveal(d.category, d.subcategory);
+  }, [selectedDetail.data, selectedPlace, reveal]);
+  const data = useMapData({ bbox, zoom, ready: mapState === 'ready', guest, selectedPlace, location, emergencyOn, emergencyKinds });
   const emergencyPoint = data.emergencyPoints.find((e) => e.id === sel.emergencyId) ?? null;
   const pickingAny = picking || routePicking || chatPick !== null;
 
@@ -147,7 +157,7 @@ export default function MapTab() {
             guest={guest}
             emergencyOn={emergencyOn}
             onToggleEmergency={() => {
-              setEmergencyOn((v) => !v);
+              toggleEmergency();
               dispatch({ type: 'closeEmergency' });
             }}
             onSearch={() => {

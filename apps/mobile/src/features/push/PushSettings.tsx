@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, View } from 'react-native';
 import { BellRing } from 'lucide-react-native';
-import { Button, Checkbox, InlineMessage, SectionCard, Text } from '../../components/ui';
+import { Button, Checkbox, InfoRow, InlineMessage, SectionCard, Text } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useIsAdmin } from '../places/api';
@@ -64,10 +64,9 @@ export function PushSettings({ profile }: { profile: ProfileRow }) {
               onChange={(v) => update.mutate({ push_prefs: { ...prefs, [c]: v } })}
             />
           ))}
-          <Checkbox label={tr('settings.pushPreview')} checked={profile.push_show_preview} onChange={(v) => update.mutate({ push_show_preview: v })} />
-          <Text variant="caption" tone="secondary">
-            {tr('settings.pushPreviewHint')}
-          </Text>
+          <InfoRow info={tr('settings.pushPreviewHint')}>
+            <Checkbox label={tr('settings.pushPreview')} checked={profile.push_show_preview} onChange={(v) => update.mutate({ push_show_preview: v })} />
+          </InfoRow>
           {update.error ? <InlineMessage tone="danger" text={tr(errorKey(update.error))} /> : null}
         </>
       ) : null}

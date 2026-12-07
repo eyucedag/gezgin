@@ -1,5 +1,7 @@
 {
   "common": {
+    "infoShow": "Açıklamayı göster",
+    "infoHide": "Açıklamayı gizle",
     "continue": "Devam et",
     "save": "Kaydet",
     "cancel": "Vazgeç",
