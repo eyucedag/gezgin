@@ -1,8 +1,6 @@
 import { subcategoryBySlug } from '@gezgin/shared';
 import { useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
 import { topSeverity, useAreaAlerts } from '../alerts/api';
-import { EMERGENCY_MIN_ZOOM, useEmergencyPoints } from '../emergencyPoints/api';
 import type { MapDensityPoint, MapFriend, MapPlacePoint, UserLocation } from '../map/bridge';
 import { usePlaceAmenitiesInView, usePlacesInView } from '../places/api';
 import { DENSITY_MAX_ZOOM, filterDensity, usePlacesDensity } from '../places/density';
@@ -47,12 +45,8 @@ export function useMapData(args: {
   guest: boolean;
   selectedPlace: string | null;
   location: UserLocation | null;
-  emergencyOn: boolean;
-  /** Kinds to show; empty = all. */
-  emergencyKinds?: readonly string[];
 }) {
-  const { bbox, zoom, ready, guest, selectedPlace, location, emergencyOn, emergencyKinds } = args;
-  const { t: tr } = useTranslation();
+  const { bbox, zoom, ready, guest, selectedPlace, location } = args;
   const dense = isDenseZoom(zoom);
   const { categories, subcategories, amenities } = usePlaceFilters();
 
@@ -78,18 +72,6 @@ export function useMapData(args: {
     [shared.data],
   );
 
-  const emergencyVisible = emergencyOn && zoom >= EMERGENCY_MIN_ZOOM;
-  const emergencyQuery = useEmergencyPoints(bbox, emergencyVisible);
-  const emergencyPoints = useMemo(
-    () =>
-      emergencyVisible
-        ? (emergencyQuery.data ?? [])
-            .filter((p) => !emergencyKinds || emergencyKinds.length === 0 || emergencyKinds.includes(p.kind))
-            .map((p) => ({ ...p, letter: tr(`emergencyLayer.letter.${p.kind}`) }))
-        : [],
-    [emergencyVisible, emergencyQuery.data, emergencyKinds, tr],
-  );
-
   const areaAlerts = useAreaAlerts(location, bbox);
   const alertList = areaAlerts.data ?? [];
 
@@ -109,10 +91,6 @@ export function useMapData(args: {
       placeCount: visiblePlaces.length,
     }),
     friends,
-    emergencyPoints,
-    emergencyTooFar: emergencyOn && zoom < EMERGENCY_MIN_ZOOM,
-    emergencyError: emergencyOn && emergencyQuery.isError ? emergencyQuery.error : null,
-    emergencyVisible,
     alertList,
     alertLevel: topSeverity(alertList),
   };

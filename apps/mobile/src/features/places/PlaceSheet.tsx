@@ -266,7 +266,18 @@ function PlaceBody({
             return v === undefined ? null : (
               <View key={d.key} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: t.spacing.md }}>
                 <Text tone="secondary">{tr(`attributes.${d.key}.label`)}</Text>
-                <Text style={{ flexShrink: 1, textAlign: 'right' }}>{attrValue(d.key, v)}</Text>
+                {d.key === 'phone' && typeof v === 'string' ? (
+                  // Emergency places: the number is a call link.
+                  <Text
+                    accessibilityRole="link"
+                    onPress={() => void Linking.openURL(`tel:${v.replace(/[^0-9+]/g, '')}`)}
+                    style={{ flexShrink: 1, textAlign: 'right', color: t.colors.primary, textDecorationLine: 'underline' }}
+                  >
+                    {v}
+                  </Text>
+                ) : (
+                  <Text style={{ flexShrink: 1, textAlign: 'right' }}>{attrValue(d.key, v)}</Text>
+                )}
               </View>
             );
           })}

@@ -19,12 +19,6 @@ export const eventsScript = `
     var f = e.features && e.features[0];
     if (f && f.properties && f.properties.id) post({ type: 'placePress', id: String(f.properties.id) });
   });
-  ['emergency-dot'].forEach(function (id) {
-    map.on('click', id, function (e) {
-      var f = e.features && e.features[0];
-      if (f && f.properties && f.properties.id) post({ type: 'emergencyPress', id: String(f.properties.id) });
-    });
-  });
   ['friends-dot', 'friends-avatar', 'friends-label'].forEach(function (id) {
     map.on('click', id, function (e) {
       var f = e.features && e.features[0];

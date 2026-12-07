@@ -1,13 +1,12 @@
-import { AMENITY_KEYS, EMERGENCY_KINDS, activeCategories, subcategoriesOf } from '@gezgin/shared';
-import { ChevronLeft, ChevronRight, TriangleAlert, SlidersHorizontal, X } from 'lucide-react-native';
+import { AMENITY_KEYS, activeCategories, subcategoriesOf } from '@gezgin/shared';
+import { ChevronLeft, ChevronRight, SlidersHorizontal, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Chip, CountBadge, Text, cardShadow, floatShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
-import { EMERGENCY_COLORS, categoryColor } from '../map/markers';
-import { EmergencyKindIcon } from './CatalogIcon';
+import { categoryColor } from '../map/markers';
 import { CatalogIcon } from './CatalogIcon';
 import { useIsGuest } from '../auth/authStore';
 import { AMENITY_CATEGORY, usePlaceFilters } from './filterStore';
@@ -20,9 +19,9 @@ export function CategoryRail({ top }: { top: number }) {
   const { t: tr } = useTranslation();
   const [open, setOpen] = useState(true);
   const [picking, setPicking] = useState(false);
-  const { categories, subcategories, amenities, emergency, toggleEmergency, toggleCategory, clear } = usePlaceFilters();
+  const { categories, subcategories, amenities, toggleAmenity, toggleCategory, clear } = usePlaceFilters();
   const guest = useIsGuest();
-  const hasFilter = categories.length > 0 || subcategories.length > 0 || amenities.length > 0 || emergency;
+  const hasFilter = categories.length > 0 || subcategories.length > 0 || amenities.length > 0;
   const showAmenities = !guest && categories.includes(AMENITY_CATEGORY);
 
   const shadow = floatShadow;
@@ -87,24 +86,6 @@ export function CategoryRail({ top }: { top: number }) {
               </Pressable>
             );
           })}
-          <Pressable
-            accessibilityRole="checkbox"
-            accessibilityLabel={tr('categories.emergency')}
-            accessibilityHint={tr('filters.category', { name: tr('categories.emergency') })}
-            accessibilityState={{ checked: emergency }}
-            onPress={toggleEmergency}
-            style={({ pressed }) => ({
-              width: RAIL_BUTTON,
-              height: RAIL_BUTTON,
-              borderRadius: t.radius.button,
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: emergency ? t.colors.danger : 'transparent',
-              opacity: pressed ? 0.8 : 1,
-            })}
-          >
-            <TriangleAlert size={24} color={emergency ? t.colors.onDanger : t.colors.danger} />
-          </Pressable>
           {showAmenities ? (
             <Pressable
               accessibilityRole="button"
@@ -188,8 +169,8 @@ function AmenityPicker({ visible, onClose }: { visible: boolean; onClose: () => 
 export function SubcategoryChips({ top }: { top: number }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  const { categories, subcategories, toggleSubcategory, emergency, emergencyKinds, toggleEmergencyKind } = usePlaceFilters();
-  if (categories.length === 0 && !emergency) return null;
+  const { categories, subcategories, toggleSubcategory } = usePlaceFilters();
+  if (categories.length === 0) return null;
   const options = categories.flatMap((c) => subcategoriesOf(c));
   return (
     <View style={{ position: 'absolute', left: 0, right: RAIL_BUTTON + t.spacing.lg, top }}>
@@ -204,19 +185,6 @@ export function SubcategoryChips({ top }: { top: number }) {
             />
           </View>
         ))}
-        {/* 112-related kinds; none chosen = all shown. */}
-        {emergency
-          ? EMERGENCY_KINDS.map((k) => (
-              <View key={k} style={{ borderRadius: t.radius.chip, backgroundColor: t.colors.surfaceRaised }}>
-                <Chip
-                  label={tr(`emergencyLayer.kinds.${k}`)}
-                  icon={<EmergencyKindIcon kind={k} size={16} color={EMERGENCY_COLORS[k]} />}
-                  selected={emergencyKinds.includes(k)}
-                  onToggle={() => toggleEmergencyKind(k)}
-                />
-              </View>
-            ))
-          : null}
       </ScrollView>
     </View>
   );

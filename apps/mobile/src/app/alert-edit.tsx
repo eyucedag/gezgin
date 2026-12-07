@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, ChipGroup, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
 import { useProvinces, useSaveAreaAlert } from '../features/alerts/api';
-import { useIsModerator } from '../features/emergencyPoints/api';
+import { useIsModerator } from '../features/places/api';
 import { errorKey } from '../lib/errors';
 
 const RADII = ['5', '10', '25', '50', '100'] as const;

@@ -724,3 +724,6 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-07 — Acil noktalar filtre şeridinde, ekleme konum seçerek
 - Proje sahibi isteği. Cihaz testi bekliyor (moderatör hesabıyla konum seçip acil nokta ekleme).
+
+### 2026-12-07 — Acil noktalar yerlere birleştirildi
+- Proje sahibi onayı ("Evet, birleştir"). `emergency_points` tablosu boştu (0 kayıt), migration 0052 ile silindi; uzak veritabanına uygulandı, tipler yeniden üretildi. Acil yerler artık normal yer akışında (moderasyon dahil). Cihaz testi bekliyor: acil alt kategorileri filtreleme, acil yer ekleme, telefon bağlantısı.

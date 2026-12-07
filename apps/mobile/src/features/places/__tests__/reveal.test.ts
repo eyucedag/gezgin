@@ -1,28 +1,5 @@
 import { usePlaceFilters } from '../filterStore';
 
-describe('emergency filter', () => {
-  beforeEach(() => usePlaceFilters.getState().clear());
-
-  it('toggles the layer and its kinds; turning it off or clearing resets kinds', () => {
-    const s = () => usePlaceFilters.getState();
-    s().toggleEmergency();
-    s().toggleEmergencyKind('hospital');
-    s().toggleEmergencyKind('fire_station');
-    expect(s().emergency).toBe(true);
-    expect(s().emergencyKinds).toEqual(['hospital', 'fire_station']);
-    s().toggleEmergencyKind('hospital');
-    expect(s().emergencyKinds).toEqual(['fire_station']);
-    s().toggleEmergency();
-    expect(s().emergency).toBe(false);
-    expect(s().emergencyKinds).toEqual([]);
-    s().toggleEmergency();
-    s().toggleEmergencyKind('police');
-    s().clear();
-    expect(s().emergency).toBe(false);
-    expect(s().emergencyKinds).toEqual([]);
-  });
-});
-
 describe('reveal', () => {
   beforeEach(() => usePlaceFilters.getState().clear());
   const s = () => usePlaceFilters.getState();

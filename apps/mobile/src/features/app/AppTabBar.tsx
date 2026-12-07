@@ -22,7 +22,7 @@ const LABEL: Record<TabName, string> = { index: 'tabs.map', routes: 'tabs.routes
 const HIDDEN = new Set([
   '(auth)', 'auth', 'legal', 'profile-setup', 'name-setup', 'reset-password', 'chat', 'sos-light',
   'emergency', 'search', 'place-new', 'place-review', 'place-report', 'journey-start', 'route-pick', 'post-edit',
-  'report', 'alert-edit', 'emergency-point', 'send-place',
+  'report', 'alert-edit', 'send-place',
 ]);
 
 /** Pure: which tab is active and whether the bar shows, from the current route segments. */

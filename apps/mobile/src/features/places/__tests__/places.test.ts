@@ -1,7 +1,7 @@
-import { ATTRIBUTE_DEFS, CATEGORY_DEFS, EMERGENCY_KINDS, EMERGENCY_KIND_ICONS, SOURCE_KINDS, SUBCATEGORY_DEFS, subcategoryBySlug } from '@gezgin/shared';
+import { ATTRIBUTE_DEFS, CATEGORY_DEFS, SOURCE_KINDS, SUBCATEGORY_DEFS, subcategoryBySlug } from '@gezgin/shared';
 import tr from '../../../locales/tr/translation.json';
 import { parseMapEvent } from '../../map/bridge';
-import { buildEmergencyImages, buildMarkerImages } from '../../map/markers';
+import { buildMarkerImages } from '../../map/markers';
 import { MARKER_ICON_SVG } from '../../map/markerIcons.generated';
 import { CATALOG_ICONS } from '../categoryIcons';
 import { applyFilters } from '../filterStore';
@@ -60,11 +60,6 @@ describe('catalog presentation', () => {
     expect(markers.map((m) => m.id).sort()).toEqual(SUBCATEGORY_DEFS.map((s) => `gz-${s.slug}`).sort());
     expect(SUBCATEGORY_DEFS.filter((s) => !MARKER_ICON_SVG[s.icon]).map((s) => s.slug)).toEqual([]);
     expect(markers.every((m) => m.svg.startsWith('<svg') && !m.svg.includes('<script'))).toBe(true);
-  });
-  it('builds one icon marker per emergency kind', () => {
-    const em = buildEmergencyImages();
-    expect(em.map((m) => m.id)).toEqual(EMERGENCY_KINDS.map((k) => `gz-em-${k}`));
-    expect(EMERGENCY_KINDS.filter((k) => !MARKER_ICON_SVG[EMERGENCY_KIND_ICONS[k]])).toEqual([]);
   });
   it('has Turkish labels for categories, subcategories, attributes and source kinds', () => {
     const t = tr as unknown as Record<string, Record<string, unknown>>;

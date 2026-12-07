@@ -679,7 +679,14 @@
     "phone_signal": "Telefonun çektiği nokta",
     "safe_stop": "Güvenli mola yeri",
     "help_point": "Yardım istenebilecek yer",
-    "fuel": "Yakıt ikmali"
+    "fuel": "Yakıt ikmali",
+    "hospital": "Hastane",
+    "health_center": "Sağlık merkezi",
+    "pharmacy": "Eczane",
+    "police": "Polis",
+    "gendarmerie": "Jandarma",
+    "fire_station": "İtfaiye",
+    "afad": "AFAD"
   },
   "attributes": {
     "fee": {
@@ -726,6 +733,9 @@
     },
     "season": {
       "label": "Mevsimsel uygunluk"
+    },
+    "phone": {
+      "label": "Telefon"
     },
     "opening_hours": {
       "label": "Çalışma saatleri"
@@ -1578,45 +1588,6 @@
     "waitUntil": "Bir sonraki değişiklik: {{date}}",
     "new": "Yeni kullanıcı adı",
     "save": "Kaydet"
-  },
-  "emergencyLayer": {
-    "toggle": "Acil noktaları göster",
-    "zoomIn": "Acil noktaları görmek için haritayı yakınlaştır.",
-    "addChoiceTitle": "Bu noktaya ne eklensin?",
-    "addChoicePlace": "Yer ekle",
-    "addChoiceEmergency": "Acil nokta ekle (hastane, itfaiye …)",
-    "editTitle": "Acil nokta",
-    "kind": "Tür",
-    "name": "Ad",
-    "phone": "Telefon (isteğe bağlı)",
-    "phoneInvalid": "Telefon yalnızca rakam, boşluk, +, ( ) ve - içerebilir.",
-    "positionCenter": "Nokta, haritanın ortasındaki konuma eklenir.",
-    "positionKept": "Noktanın konumu değişmez.",
-    "modsOnly": "Acil noktaları yalnızca moderatör ve yöneticiler düzenleyebilir.",
-    "edit": "Düzenle",
-    "delete": "Sil",
-    "deleteTitle": "Acil noktayı sil",
-    "deleteBody": "\"{{name}}\" haritadan kaldırılsın mı?",
-    "callPhone": "Ara: {{phone}}",
-    "source": "Veri: © OpenStreetMap katkıcıları (ODbL); Gezgin moderatörlerince düzenlenir. Acil durumda 112'yi ara.",
-    "kinds": {
-      "hospital": "Hastane",
-      "health_center": "Sağlık merkezi",
-      "pharmacy": "Eczane",
-      "police": "Polis",
-      "gendarmerie": "Jandarma",
-      "fire_station": "İtfaiye",
-      "afad": "AFAD"
-    },
-    "letter": {
-      "hospital": "H",
-      "health_center": "S",
-      "pharmacy": "E",
-      "police": "P",
-      "gendarmerie": "J",
-      "fire_station": "İ",
-      "afad": "A"
-    }
   },
   "alerts": {
     "title": "Uyarılar",

@@ -77,12 +77,6 @@ export const layersScript = `
       map.addLayer({ id: 'places', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: {
         'icon-image': ['concat', cfg.markerPrefix, ['get', 's']], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     }
-    if (!map.getSource('emergency')) {
-      // Emergency layer: a coloured disc with a universal-style icon per kind (hospital H, pill, flame …).
-      map.addSource('emergency', { type: 'geojson', data: emergencyData });
-      map.addLayer({ id: 'emergency-dot', type: 'symbol', source: 'emergency', layout: {
-        'icon-image': ['concat', cfg.markerPrefix, 'em-', ['get', 'kind']], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
-    }
     if (!map.getSource('friends')) {
       map.addSource('friends', { type: 'geojson', data: friendsData });
       map.addLayer({ id: 'friends-dot', type: 'circle', source: 'friends', paint: {

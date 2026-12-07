@@ -31,8 +31,8 @@ export const CATEGORY_DEFS = [
   { slug: 'nature', icon: 'mountain-snow', sort: 3, active: true, releasePhase: 'v1' },
   { slug: 'culture', icon: 'landmark', sort: 4, active: true, releasePhase: 'v1' },
   { slug: 'work', icon: 'tractor', sort: 5, active: false, releasePhase: 'v2' },
-  // Closed again 2026-12-07 (owner decision); fuel moved to travel needs. Hospitals, police etc. stay in the separate emergency layer.
-  { slug: 'emergency', icon: 'hand-heart', sort: 6, active: false, releasePhase: 'v1' },
+  // 112-related places (owner decision 2026-12-07): the former separate emergency layer merged into places.
+  { slug: 'emergency', icon: 'triangle-alert', sort: 6, active: true, releasePhase: 'v1' },
 ] as const satisfies readonly CategoryDef[];
 
 export type CategorySlug = (typeof CATEGORY_DEFS)[number]['slug'];
@@ -88,6 +88,14 @@ export const SUBCATEGORY_DEFS: readonly SubcategoryDef[] = [
   sub('safe_stop', 'emergency', 'shield-check', 3, 80, false),
   sub('help_point', 'emergency', 'life-buoy', 4, 60, false),
   sub('fuel', 'travel_needs', 'fuel', 9, 60),
+  // Universal-style signs: H, medical cross, pill, shield, flame, civil-defence triangle.
+  sub('hospital', 'emergency', 'hospital', 11, 100),
+  sub('health_center', 'emergency', 'cross', 12, 60),
+  sub('pharmacy', 'emergency', 'pill', 13, 40),
+  sub('police', 'emergency', 'shield', 14, 60),
+  sub('gendarmerie', 'emergency', 'shield-half', 15, 60),
+  sub('fire_station', 'emergency', 'flame', 16, 60),
+  sub('afad', 'emergency', 'triangle', 17, 80),
 
   sub('agriculture', 'work', 'wheat', 1, 100, false),
   sub('livestock', 'work', 'beef', 2, 100, false),
@@ -135,7 +143,8 @@ export const ATTRIBUTE_DEFS: readonly AttributeDef[] = [
   { key: 'vehicle_access', type: 'enum', options: ['car', 'four_by_four', 'foot_only', 'unknown'], categories: ['accommodation', 'nature'], subcategories: [], sort: 4 },
   { key: 'internet', type: 'enum', options: ['none', 'weak', 'good', 'unknown'], categories: ['accommodation'], subcategories: [], sort: 5 },
   { key: 'season', type: 'text', categories: ['accommodation', 'nature'], subcategories: [], maxLength: 120, sort: 6 },
-  { key: 'opening_hours', type: 'text', categories: ['culture'], subcategories: ['shower', 'toilet'], maxLength: 120, sort: 7 },
+  { key: 'opening_hours', type: 'text', categories: ['culture'], subcategories: ['shower', 'toilet', 'pharmacy', 'health_center'], maxLength: 120, sort: 7 },
+  { key: 'phone', type: 'text', categories: ['emergency'], subcategories: [], maxLength: 24, sort: 8 },
   // Amenities (owner decision 2026-12-03): yes/no, shown as icons on the card and usable as map filters.
   // "Water" means a tap is there; drinkability stays the official-only `potability` attribute.
   ...AMENITY_KEYS.map((key, i) => ({ key, type: 'boolean' as const, categories: ['accommodation'], subcategories: [], sort: 20 + i })),

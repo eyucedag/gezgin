@@ -5,8 +5,7 @@ import type { MapFriend } from '../map/bridge';
 export type MapSelection =
   | { kind: 'none' }
   | { kind: 'place'; id: string }
-  | { kind: 'friend'; friend: MapFriend }
-  | { kind: 'emergency'; id: string };
+  | { kind: 'friend'; friend: MapFriend };
 
 export interface MapSelectionState {
   selection: MapSelection;
@@ -19,12 +18,10 @@ export interface MapSelectionState {
 export type MapSelectionAction =
   | { type: 'placePress'; id: string; guest: boolean }
   | { type: 'friendPress'; friend: MapFriend | null }
-  | { type: 'emergencyPress'; id: string }
   | { type: 'focus'; placeId: string | null }
   | { type: 'startPicking' }
   | { type: 'stopPicking' }
   | { type: 'close' }
-  | { type: 'closeEmergency' }
   | { type: 'closeGuestHint' };
 
 export const initialMapSelection: MapSelectionState = { selection: { kind: 'none' }, picking: false, guestHint: false };
@@ -37,8 +34,6 @@ export function mapSelectionReducer(state: MapSelectionState, action: MapSelecti
       return action.guest ? { ...state, selection: NONE, guestHint: true } : { ...state, selection: { kind: 'place', id: action.id } };
     case 'friendPress':
       return { ...state, selection: action.friend ? { kind: 'friend', friend: action.friend } : NONE };
-    case 'emergencyPress':
-      return { ...state, selection: { kind: 'emergency', id: action.id } };
     case 'focus':
       return { ...state, picking: false, selection: action.placeId ? { kind: 'place', id: action.placeId } : NONE };
     case 'startPicking':
@@ -47,8 +42,6 @@ export function mapSelectionReducer(state: MapSelectionState, action: MapSelecti
       return { ...state, picking: false };
     case 'close':
       return { ...state, selection: NONE };
-    case 'closeEmergency':
-      return state.selection.kind === 'emergency' ? { ...state, selection: NONE } : state;
     case 'closeGuestHint':
       return { ...state, guestHint: false };
   }
@@ -63,6 +56,5 @@ export function useMapSelection() {
     dispatch,
     placeId: s.kind === 'place' ? s.id : null,
     friend: s.kind === 'friend' ? s.friend : null,
-    emergencyId: s.kind === 'emergency' ? s.id : null,
   };
 }

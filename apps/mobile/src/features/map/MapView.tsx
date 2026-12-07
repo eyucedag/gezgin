@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ComponentType, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
-import { commandToScript, parseMapEvent, type MapCommand, type MapDensityPoint, type MapEvent, type MapEmergencyPoint, type MapFriend, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
+import { commandToScript, parseMapEvent, type MapCommand, type MapDensityPoint, type MapEvent, type MapFriend, type MapPlacePoint, type MapRoute, type UserLocation } from './bridge';
 import { MAP_USER_AGENT_SUFFIX } from './config';
 import { buildMapHtml } from './mapHtml';
-import { buildEmergencyImages, buildMarkerImages } from './markers';
+import { buildMarkerImages } from './markers';
 import { readPackageFile } from '../offline/packages';
 import { OFFLINE_PATH } from '../offline/tiles';
 
@@ -17,7 +17,6 @@ interface WebViewImperative {
 }
 const NO_FRIENDS: MapFriend[] = [];
 const NO_DENSITY: MapDensityPoint[] = [];
-const NO_EMERGENCY: MapEmergencyPoint[] = [];
 const RefWebView = WebView as unknown as ComponentType<WebViewProps & { ref?: Ref<WebViewImperative> }>;
 
 export interface MapViewHandle {
@@ -49,9 +48,6 @@ export interface MapViewProps {
   offlineRouteId?: string | null;
   /** people sharing their location with me */
   friends?: MapFriend[];
-  /** emergency layer points (empty when the layer is off) */
-  emergency?: MapEmergencyPoint[];
-  onEmergencyPress?: (id: string) => void;
   /** planned route (and recorded track) to draw */
   route?: MapRoute | null;
   longPressEnabled: boolean;
@@ -80,8 +76,6 @@ export function MapView({
   density = NO_DENSITY,
   route = null,
   friends = NO_FRIENDS,
-  emergency = NO_EMERGENCY,
-  onEmergencyPress,
   offlineRouteId = null,
   longPressEnabled,
   onReady,
@@ -109,7 +103,7 @@ export function MapView({
         language: initial.language,
         clusterColor: initial.clusterColor,
         pinColor: initial.pinColor,
-        markers: [...buildMarkerImages(), ...buildEmergencyImages()],
+        markers: buildMarkerImages(),
       }),
     [initial],
   );
@@ -152,9 +146,6 @@ export function MapView({
   useEffect(() => {
     if (ready) send({ type: 'setPin', pin: pinLng !== undefined && pinLat !== undefined ? { lng: pinLng, lat: pinLat } : null });
   }, [ready, pinLng, pinLat, send]);
-  useEffect(() => {
-    if (ready) send({ type: 'setEmergency', points: emergency });
-  }, [ready, emergency, send]);
 
   useEffect(() => {
     if (ready) send({ type: 'setRoute', route });
@@ -174,7 +165,6 @@ export function MapView({
         onReady?.();
       } else if (event.type === 'camera') onCameraChange?.({ center: event.center, zoom: event.zoom, bearing: event.bearing ?? 0, bounds: event.bounds });
       else if (event.type === 'placePress') onPlacePress?.(event.id);
-      else if (event.type === 'emergencyPress') onEmergencyPress?.(event.id);
       else if (event.type === 'friendPress') onFriendPress?.(event.username);
       else if (event.type === 'longPress') onLongPress?.(event.lngLat);
       else if (event.type === 'offlineRequest') {
@@ -186,7 +176,7 @@ export function MapView({
       }
       else onError?.(event);
     },
-    [onReady, onError, onCameraChange, onPlacePress, onFriendPress, onEmergencyPress, onLongPress, initial.offlineRouteId, send],
+    [onReady, onError, onCameraChange, onPlacePress, onFriendPress, onLongPress, initial.offlineRouteId, send],
   );
 
   return (

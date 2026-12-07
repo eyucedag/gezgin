@@ -9,12 +9,6 @@ export const commandsScript = `
       case 'flyTo': map.flyTo({ center: cmd.center, zoom: cmd.zoom, essential: true }); break;
       case 'setRoute': setRoute(cmd.route); break;
       case 'offlineResponse': offlineResponse(cmd.id, cmd.data); break;
-      case 'setEmergency':
-        emergencyData = { type: 'FeatureCollection', features: (cmd.points || []).map(function (p) {
-          return { type: 'Feature', properties: { id: String(p.id), kind: String(p.kind), letter: String(p.letter || '').slice(0, 2) }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
-        }) };
-        if (map.getSource('emergency')) map.getSource('emergency').setData(emergencyData);
-        break;
       case 'setFriends':
         friendsData = { type: 'FeatureCollection', features: (cmd.friends || []).map(function (f) {
           return { type: 'Feature', properties: { label: String(f.label).slice(0, 40), username: String(f.username).slice(0, 40) }, geometry: { type: 'Point', coordinates: [f.lng, f.lat] } };

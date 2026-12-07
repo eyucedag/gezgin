@@ -107,6 +107,12 @@ export function useRoles() {
   });
 }
 
+/** Moderators and admins (alerts, moderation). */
+export function useIsModerator(): boolean {
+  const roles = useRoles().data ?? [];
+  return roles.includes('admin') || roles.includes('moderator');
+}
+
 export function useIsAdmin(): boolean {
   return useRoles().data?.includes('admin') ?? false;
 }

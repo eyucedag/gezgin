@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, EmptyState, ErrorState, LoadingState, Screen, SectionTitle, Text } from '../components/ui';
 import { AlertCard } from '../features/alerts/AlertCard';
 import { useAreaAlerts } from '../features/alerts/api';
-import { useIsModerator } from '../features/emergencyPoints/api';
+import { useIsModerator } from '../features/places/api';
 import type { Bbox } from '../features/places/geo';
 import { errorKey } from '../lib/errors';
 import { LocateFixed, Map as MapIcon, ShieldCheck } from 'lucide-react-native';

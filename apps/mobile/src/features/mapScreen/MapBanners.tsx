@@ -7,15 +7,13 @@ import { useTheme } from '../../theme';
 import type { AlertSeverity } from '@gezgin/shared';
 import { INFO_STRIP_HEIGHT } from '../tools/MapInfoStrip';
 
-/** Messages above the info strip: load errors, area alerts, emergency-layer hints, filter hints. */
+/** Messages above the info strip: load errors, area alerts, filter hints. */
 export function MapBanners(props: {
   pickingAny: boolean;
   placesError: unknown;
   alertLevel: AlertSeverity | null;
   alertTitles: string[];
   onOpenAlerts: () => void;
-  emergencyTooFar: boolean;
-  emergencyError: unknown;
   filterEmpty: boolean;
   showChooseHint: boolean;
 }) {
@@ -50,8 +48,6 @@ export function MapBanners(props: {
           </Text>
         </Pressable>
       ) : null}
-      {props.emergencyTooFar ? <InlineMessage tone="secondary" text={tr('emergencyLayer.zoomIn')} /> : null}
-      {props.emergencyError ? <InlineMessage tone="danger" text={tr(errorKey(props.emergencyError))} /> : null}
       {props.filterEmpty ? <InlineMessage tone="secondary" text={tr('filters.noResults')} /> : null}
       {props.showChooseHint ? <InlineMessage tone="secondary" singleLine text={tr('filters.chooseHint')} /> : null}
     </View>

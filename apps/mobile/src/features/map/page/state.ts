@@ -5,7 +5,6 @@ export const stateScript = `
   var pinData = empty;
   var placesData = empty;
   var friendsData = empty;
-  var emergencyData = empty;
   var densityData = empty;
   // Friends' profile photos as round map images ("fa-<username>"); the coloured dot shows until one loads.
   var avatarLoaded = {};

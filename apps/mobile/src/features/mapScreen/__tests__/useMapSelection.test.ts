@@ -8,8 +8,8 @@ describe('map selection: one card at a time', () => {
     expect(s.selection).toEqual({ kind: 'place', id: 'p1' });
     s = r(s, { type: 'friendPress', friend });
     expect(s.selection.kind).toBe('friend');
-    s = r(s, { type: 'emergencyPress', id: 'e1' });
-    expect(s.selection).toEqual({ kind: 'emergency', id: 'e1' });
+    s = r(s, { type: 'placePress', id: 'p2', guest: false });
+    expect(s.selection).toEqual({ kind: 'place', id: 'p2' });
   });
   it('guests get the sign-in prompt instead of a place card', () => {
     const s = r(init, { type: 'placePress', id: 'p1', guest: true });
@@ -21,9 +21,5 @@ describe('map selection: one card at a time', () => {
     expect(s).toMatchObject({ picking: true, selection: { kind: 'none' } });
     s = r(s, { type: 'focus', placeId: 'p2' });
     expect(s).toMatchObject({ picking: false, selection: { kind: 'place', id: 'p2' } });
-  });
-  it('closing the emergency layer only closes an emergency card', () => {
-    const s = r(init, { type: 'placePress', id: 'p1', guest: false });
-    expect(r(s, { type: 'closeEmergency' })).toBe(s);
   });
 });

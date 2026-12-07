@@ -8,7 +8,6 @@ import {
   BUDGET_CATEGORIES,
   PLACE_PRICE_KINDS,
   ALERT_SEVERITIES,
-  EMERGENCY_KINDS,
   INTERESTS,
   LANGUAGE_CODES,
   PLACE_REPORT_REASONS,
@@ -56,7 +55,6 @@ describe('DB ↔ shared constants', () => {
     expect(enumValues('route_mode')).toEqual([...ROUTE_MODES]);
     expect(enumValues('route_stop_type')).toEqual([...ROUTE_STOP_TYPES]);
     expect(enumValues('content_report_reason')).toEqual([...CONTENT_REPORT_REASONS]);
-    expect(enumValues('emergency_kind')).toEqual([...EMERGENCY_KINDS]);
     expect(enumValues('alert_severity')).toEqual([...ALERT_SEVERITIES]);
     expect(enumValues('budget_category')).toEqual([...BUDGET_CATEGORIES]);
     expect(enumValues('place_price_kind')).toEqual([...PLACE_PRICE_KINDS]);

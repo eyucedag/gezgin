@@ -4,22 +4,18 @@ import { View } from 'react-native';
 import { Button, Text, floatCardShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { GuestPrompt } from '../auth/GuestPrompt';
-import { EmergencyPointCard } from '../emergencyPoints/EmergencyPointCard';
 import { SearchPinCard } from '../geocode/SearchPinCard';
 import { useSearchPin } from '../geocode/photon';
 import type { MapFriend } from '../map/bridge';
 import { INFO_STRIP_HEIGHT } from '../tools/MapInfoStrip';
 
-type EmergencyCardPoint = Parameters<typeof EmergencyPointCard>[0]['point'];
-
 /**
- * Bottom card for what is selected on the map (emergency point, friend, searched location) or the guest
+ * Bottom card for what is selected on the map (friend, searched location) or the guest
  * sign-in prompt. The place sheet is separate (it is a draggable sheet, not a card).
  */
 export function MapSelectionCard(props: {
   hidden: boolean;
   placeOpen: boolean;
-  emergencyPoint: EmergencyCardPoint | null;
   friend: MapFriend | null;
   guest: boolean;
   guestHint: boolean;
@@ -34,7 +30,6 @@ export function MapSelectionCard(props: {
   const { hidden, friend } = props;
   return (
     <>
-      {props.emergencyPoint && !hidden ? <EmergencyPointCard point={props.emergencyPoint} onClose={props.onClose} /> : null}
       {friend && !hidden ? (
         <View
           style={{
