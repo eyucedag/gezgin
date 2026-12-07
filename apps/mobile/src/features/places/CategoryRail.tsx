@@ -6,7 +6,8 @@ import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Chip, CountBadge, Text, cardShadow, floatShadow } from '../../components/ui';
 import { useTheme } from '../../theme';
-import { categoryColor } from '../map/markers';
+import { EMERGENCY_COLORS, categoryColor } from '../map/markers';
+import { EmergencyKindIcon } from './CatalogIcon';
 import { CatalogIcon } from './CatalogIcon';
 import { useIsGuest } from '../auth/authStore';
 import { AMENITY_CATEGORY, usePlaceFilters } from './filterStore';
@@ -207,7 +208,12 @@ export function SubcategoryChips({ top }: { top: number }) {
         {emergency
           ? EMERGENCY_KINDS.map((k) => (
               <View key={k} style={{ borderRadius: t.radius.chip, backgroundColor: t.colors.surfaceRaised }}>
-                <Chip label={tr(`emergencyLayer.kinds.${k}`)} selected={emergencyKinds.includes(k)} onToggle={() => toggleEmergencyKind(k)} />
+                <Chip
+                  label={tr(`emergencyLayer.kinds.${k}`)}
+                  icon={<EmergencyKindIcon kind={k} size={16} color={EMERGENCY_COLORS[k]} />}
+                  selected={emergencyKinds.includes(k)}
+                  onToggle={() => toggleEmergencyKind(k)}
+                />
               </View>
             ))
           : null}

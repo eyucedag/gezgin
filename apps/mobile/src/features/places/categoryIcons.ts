@@ -1,5 +1,5 @@
 import {
-  Amphora, Backpack, Bed, BedDouble, Beef, Bike, Binoculars, Briefcase, Caravan, Castle, ChefHat, Droplet, Droplets, Footprints, Hammer, HandHeart, HardHat, Home, House, Landmark, MapPin, Mountain, MountainSnow, Palette, PlugZap, Recycle, Scissors, ShoppingBasket, ShowerHead, SoapDispenserDroplet, Sprout, Tent, TentTree, Theater, Toilet, Tractor, Trees, Waves, Wheat, Wifi, Warehouse, Signal, ShieldCheck, LifeBuoy, Fuel,
+  Amphora, Backpack, Bed, BedDouble, Beef, Bike, Binoculars, Briefcase, Caravan, Castle, ChefHat, Droplet, Droplets, Footprints, Hammer, HandHeart, HardHat, Home, House, Landmark, MapPin, Mountain, MountainSnow, Palette, PlugZap, Recycle, Scissors, ShoppingBasket, ShowerHead, SoapDispenserDroplet, Sprout, Tent, TentTree, Theater, Toilet, Tractor, Trees, Waves, Wheat, Wifi, Warehouse, Signal, ShieldCheck, LifeBuoy, Fuel, Hospital, Cross, Pill, Shield, ShieldHalf, Flame, Triangle,
   type LucideIcon,
 } from 'lucide-react-native';
 import { CATEGORY_DEFS, SUBCATEGORY_DEFS } from '@gezgin/shared';
@@ -51,6 +51,13 @@ export const CATALOG_ICONS: Record<string, LucideIcon> = {
   'waves': Waves,
   'wheat': Wheat,
   'wifi': Wifi,
+  'hospital': Hospital,
+  'cross': Cross,
+  'pill': Pill,
+  'shield': Shield,
+  'shield-half': ShieldHalf,
+  'flame': Flame,
+  'triangle': Triangle,
 };
 
 export const iconForSubcategory = (slug: string): LucideIcon =>
