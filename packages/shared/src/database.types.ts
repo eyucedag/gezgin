@@ -1785,6 +1785,7 @@ export type Database = {
           created_at: string
           done: boolean
           id: string
+          list_id: string | null
           position: number
           route_id: string
           text: string
@@ -1794,6 +1795,7 @@ export type Database = {
           created_at?: string
           done?: boolean
           id?: string
+          list_id?: string | null
           position?: number
           route_id: string
           text: string
@@ -1802,13 +1804,54 @@ export type Database = {
           created_at?: string
           done?: boolean
           id?: string
+          list_id?: string | null
           position?: number
           route_id?: string
           text?: string
         }
         Relationships: [
           {
+            foreignKeyName: "route_checklist_items_list_id_fkey"
+            columns: ["list_id"]
+            isOneToOne: false
+            referencedRelation: "route_checklists"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "route_checklist_items_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      route_checklists: {
+        Row: {
+          created_at: string
+          id: string
+          position: number
+          route_id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          position?: number
+          route_id: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          position?: number
+          route_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "route_checklists_route_id_fkey"
             columns: ["route_id"]
             isOneToOne: false
             referencedRelation: "routes"
@@ -2162,8 +2205,16 @@ export type Database = {
         Args: { p_body: string; p_parent?: string; p_post: string }
         Returns: string
       }
+      add_route_checklist: {
+        Args: { p_route: string; p_title: string }
+        Returns: string
+      }
       add_route_checklist_item: {
         Args: { p_route: string; p_text: string }
+        Returns: string
+      }
+      add_route_checklist_list_item: {
+        Args: { p_list: string; p_text: string }
         Returns: string
       }
       add_route_stop: {
@@ -2459,6 +2510,7 @@ export type Database = {
       delete_post_photo: { Args: { p_media: string }; Returns: string[] }
       delete_route: { Args: { p_route: string }; Returns: undefined }
       delete_route_budget_item: { Args: { p_id: string }; Returns: undefined }
+      delete_route_checklist: { Args: { p_id: string }; Returns: undefined }
       delete_route_checklist_item: {
         Args: { p_id: string }
         Returns: undefined
@@ -2469,6 +2521,10 @@ export type Database = {
       }
       edit_post: {
         Args: { p_body: string; p_post: string; p_title?: string }
+        Returns: undefined
+      }
+      edit_route_checklist_item: {
+        Args: { p_id: string; p_text: string }
         Returns: undefined
       }
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -2888,6 +2944,10 @@ export type Database = {
       }
       remove_route_member: {
         Args: { p_route: string; p_user: string }
+        Returns: undefined
+      }
+      rename_route_checklist: {
+        Args: { p_id: string; p_title: string }
         Returns: undefined
       }
       report_content: {

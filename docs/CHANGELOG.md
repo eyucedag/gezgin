@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Rotada birden çok adlandırılmış liste (`route_checklists`, migration 0054): liste ekleme, yeniden adlandırma, silme (maddeleriyle); listeler açılıp kapanır; maddeler düzenlenebilir. Eski maddeler her rotada "Liste" adlı listeye taşındı. pgTAP 40.
+
 - Rota düzenleme üç bölüm: Başlangıç, Ara duraklar, Bitiş. Başlangıç ve bitiş haritadan seçilir; "Araya durak ekle" yeni noktayı bitişten önce ekler (`insertStop`, `pickTarget`).
 - Rota sayfasında "Haritalarda yol tarifi al": telefonun harita uygulamasında (Google Maps bağlantısı; yüklü değilse tarayıcı) tüm duraklardan geçen yol tarifi, rota türüne göre yürüyüş/bisiklet/araç/toplu taşıma. En çok 9 ara durak (fazlası eşit aralıkla seçilir).
 

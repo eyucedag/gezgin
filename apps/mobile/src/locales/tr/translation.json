@@ -1418,13 +1418,22 @@
     "stopEndsOn": "Bitiş",
     "stopNotePlaceholder": "Ör. su doldur, kamp alanı girişi solda",
     "checklist": {
-      "title": "Liste",
-      "titleCount": "Liste ({{done}}/{{total}})",
-      "empty": "Yapılacakları ve yanına alacaklarını ekle.",
       "newLabel": "Yeni madde",
       "placeholder": "Ör. çadır, powerbank, rezervasyon",
       "add": "Ekle",
-      "remove": "{{item}} maddesini sil"
+      "remove": "{{item}} maddesini sil",
+      "edit": "{{item}} maddesini düzenle",
+      "editLabel": "Maddeyi düzenle",
+      "lists": "Listeler",
+      "noLists": "Yapılacaklar, yanına alacakların, belgeler… için listeler oluştur.",
+      "newList": "Yeni liste",
+      "newListPlaceholder": "Ör. Kamp malzemeleri, Belgeler",
+      "listName": "Liste adı",
+      "listCount": "{{title}} ({{done}}/{{total}})",
+      "renameList": "Listenin adını değiştir",
+      "deleteList": "Listeyi sil",
+      "deleteListTitle": "Liste silinsin mi?",
+      "deleteListBody": "\"{{title}}\" ve içindeki tüm maddeler silinecek."
     },
     "budget": {
       "title": "Bütçe",
