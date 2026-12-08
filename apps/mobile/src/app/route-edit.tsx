@@ -122,11 +122,6 @@ export default function RouteEdit() {
             />
           </View>
         </View>
-        {s.placeId ? (
-          <Text variant="caption" tone="secondary">
-            {tr('routes.linkedPlace')}
-          </Text>
-        ) : null}
       </View>
   );
 
@@ -177,22 +172,13 @@ export default function RouteEdit() {
         {startStop ? renderStop(startStop, 0) : <Button label={tr('routes.pickStart')} variant="secondary" onPress={() => pickOnMap('start')} />}
         <Text variant="heading">{tr('routes.middleStops')}</Text>
         {middleStops.map((x, k) => renderStop(x, k + 1))}
-        {startStop && endStop ? (
-          <Button label={tr('routes.addStopBetween')} variant="secondary" onPress={() => pickOnMap('stop')} />
-        ) : (
-          <Text variant="caption" tone="secondary">
-            {tr('routes.middleStopsHint')}
-          </Text>
-        )}
+        {startStop && endStop ? <Button label={tr('routes.addStopBetween')} variant="secondary" onPress={() => pickOnMap('stop')} /> : null}
         <Text variant="heading">{tr('routes.end')}</Text>
         {endStop ? (
           renderStop(endStop, draft.stops.length - 1)
         ) : (
           <Button label={tr('routes.pickEnd')} variant="secondary" disabled={!startStop} onPress={() => pickOnMap('end')} />
         )}
-        <Text variant="caption" tone="secondary">
-          {tr('routes.addFromPlaceHint')}
-        </Text>
       </View>
 
       <TextField label={`${tr('routes.notes')} (${tr('common.optional')})`} value={draft.notes} onChangeText={(v) => patch({ notes: v })} multiline maxLength={2000} />
