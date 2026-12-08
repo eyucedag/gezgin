@@ -1410,6 +1410,12 @@
       "stopName": "Her durağın bir adı olmalı."
     },
     "stopNote": "Durak notu",
+    "openInMaps": "Haritalarda yol tarifi al",
+    "pickStart": "Başlangıç konumunu haritada seç",
+    "pickEnd": "Bitiş konumunu haritada seç",
+    "middleStops": "Ara duraklar",
+    "addStopBetween": "Araya durak ekle",
+    "middleStopsHint": "Önce başlangıç ve bitişi seç; ara duraklar ikisinin arasına eklenir.",
     "stopStartsOn": "Başlangıç",
     "stopEndsOn": "Bitiş",
     "stopNotePlaceholder": "Ör. su doldur, kamp alanı girişi solda",

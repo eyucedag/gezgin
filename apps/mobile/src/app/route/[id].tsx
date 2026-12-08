@@ -2,11 +2,12 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { SunLine } from '../../features/astro/SunMoon';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { Alert, Linking, View } from 'react-native';
 import { Button, ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { useDeleteRoute, useRoute } from '../../features/routes/api';
+import { directionsUrl } from '../../features/routes/directions';
 import { Budget } from '../../features/routes/Budget';
 import { Checklist } from '../../features/routes/Checklist';
 import { RoutePeople } from '../../features/routes/RoutePeople';
@@ -44,6 +45,7 @@ export default function RouteDetail() {
       </Screen>
     );
   const bounds = boundsOf(stops);
+  const directions = directionsUrl(stops, r.mode);
   const dates = [r.starts_on, r.ends_on].filter((d): d is string => !!d).map((d) => fmtDate.format(new Date(`${d}T12:00:00`)));
   const confirmDelete = () =>
     Alert.alert(tr('routes.deleteConfirm'), undefined, [
@@ -101,6 +103,10 @@ export default function RouteDetail() {
       </Text>
       {r.starts_on && stops[0] ? <SunLine date={new Date(`${r.starts_on}T12:00:00`)} lat={stops[0].lat} lng={stops[0].lng} /> : null}
       {r.notes ? <Text>{r.notes}</Text> : null}
+      {directions ? (
+        // Turn-by-turn in the phone's maps app, through all stops in order.
+        <Button label={tr('routes.openInMaps')} variant="secondary" onPress={() => void Linking.openURL(directions)} />
+      ) : null}
       <View style={{ gap: t.spacing.xs }}>
         <Text variant="heading">{tr('routes.stops')}</Text>
         {stops.length === 0 ? <Text tone="secondary">{tr('routes.noStops')}</Text> : null}

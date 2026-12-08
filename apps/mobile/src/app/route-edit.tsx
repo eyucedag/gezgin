@@ -5,8 +5,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
 import { Button, Chip, DateField, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow, splitDate } from '../components/ui';
-import { useSaveRoute } from '../features/routes/api';
-import { draftSignature, useRouteDraft } from '../features/routes/draftStore';
+import { useSaveRoute, type DraftStop } from '../features/routes/api';
+import { draftSignature, useRouteDraft, type PickTarget } from '../features/routes/draftStore';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 
@@ -55,11 +55,80 @@ export default function RouteEdit() {
   const leave = useUnsavedChanges({ dirty, onSave: submit });
 
   // Picking on the map keeps the draft in the store, so leaving this screen for it is not "losing changes".
-  const pickOnMap = () =>
+  const pickOnMap = (target: PickTarget) =>
     leave(() => {
-      setPicking(true);
+      setPicking(true, target);
       router.navigate('/');
     });
+
+  // First stop = start, last = end (with at least two), the rest in between.
+  const startStop = draft.stops[0];
+  const endStop = draft.stops.length >= 2 ? draft.stops[draft.stops.length - 1] : undefined;
+  const middleStops = draft.stops.length >= 2 ? draft.stops.slice(1, -1) : [];
+  const renderStop = (s: DraftStop, i: number) => (
+      <View key={s.key} style={{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
+          <Text variant="label" tone="secondary" style={{ flex: 1 }}>
+            {i === 0 ? tr('routes.start') : i === draft.stops.length - 1 ? tr('routes.end') : tr('routes.stopN', { n: i + 1 })}
+          </Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveUp')} disabled={i === 0} onPress={() => moveStop(s.key, -1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: i === 0 ? 0.3 : 1 }}>
+            <ArrowUp size={20} color={t.colors.textPrimary} />
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveDown')} disabled={i === draft.stops.length - 1} onPress={() => moveStop(s.key, 1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: i === draft.stops.length - 1 ? 0.3 : 1 }}>
+            <ArrowDown size={20} color={t.colors.textPrimary} />
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.removeStop')} onPress={() => removeStop(s.key)} hitSlop={6} style={{ padding: t.spacing.xs }}>
+            <Trash2 size={20} color={t.colors.danger} />
+          </Pressable>
+        </View>
+        <TextField label={tr('routes.stopName')} value={s.name} onChangeText={(v) => updateStop(s.key, { name: v })} maxLength={120} />
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
+          {ROUTE_STOP_TYPES.map((k) => (
+            <Chip key={k} label={tr(`routes.stopTypes.${k}`)} selected={s.stopType === k} onToggle={() => updateStop(s.key, { stopType: k })} />
+          ))}
+        </View>
+        <TextField
+          label={`${tr('routes.stopNote')} (${tr('common.optional')})`}
+          placeholder={tr('routes.stopNotePlaceholder')}
+          value={s.note}
+          onChangeText={(v) => updateStop(s.key, { note: v })}
+          multiline
+          maxLength={500}
+        />
+        <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
+          <View style={{ flex: 1 }}>
+            <DateField
+              label={`${tr('routes.stopStartsOn')} (${tr('common.optional')})`}
+              value={formatBirthDate(s.startsOn ?? null)}
+              onChange={(v) => {
+                const iso = isoOf(v);
+                // An end before the new start is cleared.
+                updateStop(s.key, iso && s.endsOn && s.endsOn < iso ? { startsOn: iso, endsOn: null } : { startsOn: iso });
+              }}
+              minYear={new Date().getFullYear() - 1}
+              maxYear={new Date().getFullYear() + 5}
+              defaultYear={splitDate(startText)?.y}
+              {...(splitDate(startText) ? { minDate: startText } : {})}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <DateField
+              label={`${tr('routes.stopEndsOn')} (${tr('common.optional')})`}
+              value={formatBirthDate(s.endsOn ?? null)}
+              onChange={(v) => updateStop(s.key, { endsOn: isoOf(v) })}
+              minYear={new Date().getFullYear() - 1}
+              maxYear={new Date().getFullYear() + 5}
+              {...(s.startsOn ? { minDate: formatBirthDate(s.startsOn) } : {})}
+            />
+          </View>
+        </View>
+        {s.placeId ? (
+          <Text variant="caption" tone="secondary">
+            {tr('routes.linkedPlace')}
+          </Text>
+        ) : null}
+      </View>
+  );
 
   return (
     <Screen>
@@ -104,73 +173,23 @@ export default function RouteEdit() {
       </View>
 
       <View style={{ gap: t.spacing.sm }}>
-        <Text variant="heading">{tr('routes.stops')}</Text>
-        {draft.stops.length === 0 ? <Text tone="secondary">{tr('routes.noStops')}</Text> : null}
-        {draft.stops.map((s, i) => (
-          <View key={s.key} style={{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
-              <Text variant="label" tone="secondary" style={{ flex: 1 }}>
-                {i === 0 ? tr('routes.start') : i === draft.stops.length - 1 ? tr('routes.end') : tr('routes.stopN', { n: i + 1 })}
-              </Text>
-              <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveUp')} disabled={i === 0} onPress={() => moveStop(s.key, -1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: i === 0 ? 0.3 : 1 }}>
-                <ArrowUp size={20} color={t.colors.textPrimary} />
-              </Pressable>
-              <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveDown')} disabled={i === draft.stops.length - 1} onPress={() => moveStop(s.key, 1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: i === draft.stops.length - 1 ? 0.3 : 1 }}>
-                <ArrowDown size={20} color={t.colors.textPrimary} />
-              </Pressable>
-              <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.removeStop')} onPress={() => removeStop(s.key)} hitSlop={6} style={{ padding: t.spacing.xs }}>
-                <Trash2 size={20} color={t.colors.danger} />
-              </Pressable>
-            </View>
-            <TextField label={tr('routes.stopName')} value={s.name} onChangeText={(v) => updateStop(s.key, { name: v })} maxLength={120} />
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
-              {ROUTE_STOP_TYPES.map((k) => (
-                <Chip key={k} label={tr(`routes.stopTypes.${k}`)} selected={s.stopType === k} onToggle={() => updateStop(s.key, { stopType: k })} />
-              ))}
-            </View>
-            <TextField
-              label={`${tr('routes.stopNote')} (${tr('common.optional')})`}
-              placeholder={tr('routes.stopNotePlaceholder')}
-              value={s.note}
-              onChangeText={(v) => updateStop(s.key, { note: v })}
-              multiline
-              maxLength={500}
-            />
-            <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
-              <View style={{ flex: 1 }}>
-                <DateField
-                  label={`${tr('routes.stopStartsOn')} (${tr('common.optional')})`}
-                  value={formatBirthDate(s.startsOn ?? null)}
-                  onChange={(v) => {
-                    const iso = isoOf(v);
-                    // An end before the new start is cleared.
-                    updateStop(s.key, iso && s.endsOn && s.endsOn < iso ? { startsOn: iso, endsOn: null } : { startsOn: iso });
-                  }}
-                  minYear={new Date().getFullYear() - 1}
-                  maxYear={new Date().getFullYear() + 5}
-                  defaultYear={splitDate(startText)?.y}
-                  {...(splitDate(startText) ? { minDate: startText } : {})}
-                />
-              </View>
-              <View style={{ flex: 1 }}>
-                <DateField
-                  label={`${tr('routes.stopEndsOn')} (${tr('common.optional')})`}
-                  value={formatBirthDate(s.endsOn ?? null)}
-                  onChange={(v) => updateStop(s.key, { endsOn: isoOf(v) })}
-                  minYear={new Date().getFullYear() - 1}
-                  maxYear={new Date().getFullYear() + 5}
-                  {...(s.startsOn ? { minDate: formatBirthDate(s.startsOn) } : {})}
-                />
-              </View>
-            </View>
-            {s.placeId ? (
-              <Text variant="caption" tone="secondary">
-                {tr('routes.linkedPlace')}
-              </Text>
-            ) : null}
-          </View>
-        ))}
-        <Button label={tr('routes.addFromMap')} variant="secondary" onPress={pickOnMap} />
+        <Text variant="heading">{tr('routes.start')}</Text>
+        {startStop ? renderStop(startStop, 0) : <Button label={tr('routes.pickStart')} variant="secondary" onPress={() => pickOnMap('start')} />}
+        <Text variant="heading">{tr('routes.middleStops')}</Text>
+        {middleStops.map((x, k) => renderStop(x, k + 1))}
+        {startStop && endStop ? (
+          <Button label={tr('routes.addStopBetween')} variant="secondary" onPress={() => pickOnMap('stop')} />
+        ) : (
+          <Text variant="caption" tone="secondary">
+            {tr('routes.middleStopsHint')}
+          </Text>
+        )}
+        <Text variant="heading">{tr('routes.end')}</Text>
+        {endStop ? (
+          renderStop(endStop, draft.stops.length - 1)
+        ) : (
+          <Button label={tr('routes.pickEnd')} variant="secondary" disabled={!startStop} onPress={() => pickOnMap('end')} />
+        )}
         <Text variant="caption" tone="secondary">
           {tr('routes.addFromPlaceHint')}
         </Text>

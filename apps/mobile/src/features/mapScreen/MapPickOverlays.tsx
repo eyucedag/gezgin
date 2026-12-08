@@ -70,7 +70,8 @@ export function MapPickOverlays(props: {
           onPress={() => {
             const [lng, lat] = props.getCenter();
             const st = useRouteDraft.getState();
-            st.addStop({ name: tr('routes.stopN', { n: stopCount + 1 }), stopType: 'waypoint', placeId: null, lng, lat, note: '' });
+            const name = st.pickTarget === 'start' ? tr('routes.start') : st.pickTarget === 'end' ? tr('routes.end') : tr('routes.stopN', { n: Math.max(1, stopCount - 1) });
+            st.addPicked({ name, stopType: 'waypoint', placeId: null, lng, lat, note: '' });
             st.setPicking(false);
             router.push('/route-edit');
           }}

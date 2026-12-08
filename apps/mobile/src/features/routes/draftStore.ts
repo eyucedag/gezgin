@@ -26,13 +26,26 @@ interface DraftState {
   baseline: string;
   /** true while the map is picking a point for this draft */
   picking: boolean;
+  /** where a picked point goes: the start, the end, or a stop between them */
+  pickTarget: PickTarget;
   start: (d: RouteDraft) => void;
   patch: (p: Partial<Omit<RouteDraft, 'stops'>>) => void;
   addStop: (s: Omit<DraftStop, 'key'>) => void;
   updateStop: (key: string, p: Partial<Omit<DraftStop, 'key'>>) => void;
   removeStop: (key: string) => void;
   moveStop: (key: string, delta: -1 | 1) => void;
-  setPicking: (v: boolean) => void;
+  setPicking: (v: boolean, target?: PickTarget) => void;
+  /** Adds a picked point at the place `pickTarget` names. */
+  addPicked: (s: Omit<DraftStop, 'key'>) => void;
+}
+
+export type PickTarget = 'start' | 'end' | 'stop';
+
+/** Pure: where a new point goes. Start first; end last; a stop just before the end (or last when there is no end yet). */
+export function insertStop<T>(stops: readonly T[], item: T, target: PickTarget): T[] {
+  if (target === 'start') return [item, ...stops];
+  if (target === 'stop' && stops.length >= 2) return [...stops.slice(0, -1), item, ...stops.slice(-1)];
+  return [...stops, item];
 }
 
 /** The route being edited. Lives outside the screen so the map can add a picked point and the editor keeps it. */
@@ -40,6 +53,7 @@ export const useRouteDraft = create<DraftState>()((set) => ({
   draft: emptyDraft(),
   baseline: draftSignature(emptyDraft()),
   picking: false,
+  pickTarget: 'stop',
   // A new route counts as changed as soon as it has any content (e.g. a place it was started with).
   start: (draft) => set({ draft, picking: false, baseline: draftSignature(draft.id ? draft : emptyDraft()) }),
   patch: (p) => set((s) => ({ draft: { ...s.draft, ...p } })),
@@ -56,6 +70,8 @@ export const useRouteDraft = create<DraftState>()((set) => ({
       if (item) stops.splice(j, 0, item);
       return { draft: { ...s.draft, stops } };
     }),
-  setPicking: (picking) => set({ picking }),
+  setPicking: (picking, target) => set(target ? { picking, pickTarget: target } : { picking }),
+  addPicked: (stop) =>
+    set((s) => ({ draft: { ...s.draft, stops: insertStop(s.draft.stops, { ...stop, key: key() }, s.pickTarget).slice(0, 100) } })),
 }));
 

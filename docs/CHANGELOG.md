@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Rota düzenleme üç bölüm: Başlangıç, Ara duraklar, Bitiş. Başlangıç ve bitiş haritadan seçilir; "Araya durak ekle" yeni noktayı bitişten önce ekler (`insertStop`, `pickTarget`).
+- Rota sayfasında "Haritalarda yol tarifi al": telefonun harita uygulamasında (Google Maps bağlantısı; yüklü değilse tarayıcı) tüm duraklardan geçen yol tarifi, rota türüne göre yürüyüş/bisiklet/araç/toplu taşıma. En çok 9 ara durak (fazlası eşit aralıkla seçilir).
+
 - Rota duraklarına isteğe bağlı başlangıç ve bitiş tarihi (migration 0053: `route_stops.starts_on/ends_on`, bitiş başlangıçtan önce olamaz). Durak tarih seçicileri rotanın başlangıcından ve durağın başlangıcından önceki günleri sunmaz; rota sayfasında durağın altında gösterilir. pgTAP 39.
 
 - Rota düzenleme: bitiş tarihi seçicisi başlangıç tarihinden önceki günleri sunmuyor ve başlangıç gününde açılıyor; başlangıç bitişten sonraya alınırsa bitiş temizleniyor (`DateField minDate`).
