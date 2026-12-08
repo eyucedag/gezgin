@@ -1,9 +1,10 @@
+import { MapPin } from 'lucide-react-native';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { SunLine } from '../../features/astro/SunMoon';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Linking, View } from 'react-native';
-import { Button, ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
+import { Button, CollapsibleSection, ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { useDeleteRoute, useRoute } from '../../features/routes/api';
@@ -108,8 +109,7 @@ export default function RouteDetail() {
         // Turn-by-turn in the phone's maps app, through all stops in order.
         <Button label={tr('routes.openInMaps')} variant="secondary" onPress={() => void Linking.openURL(directions)} />
       ) : null}
-      <View style={{ gap: t.spacing.xs }}>
-        <Text variant="heading">{tr('routes.stops')}</Text>
+      <CollapsibleSection icon={MapPin} title={tr('routes.stops')} tint={0} summary={stops.length > 0 ? tr('routes.stopCount', { count: stops.length }) : null}>
         {stops.length === 0 ? <Text tone="secondary">{tr('routes.noStops')}</Text> : null}
         {stops.map((s, i) => (
           <View key={s.id} style={{ flexDirection: 'row', gap: t.spacing.sm, paddingVertical: t.spacing.xxs }}>
@@ -133,7 +133,7 @@ export default function RouteDetail() {
         <Text variant="caption" tone="secondary">
           {tr('routes.straightLineNote')}
         </Text>
-      </View>
+      </CollapsibleSection>
       <RoutePeople routeId={r.id} isOwner={r.owner_id === me} me={me} />
       <Budget routeId={r.id} people={r.people_count ?? null} stopNames={[...new Set(stops.map((s) => s.name))]} />
       <Checklist routeId={r.id} />

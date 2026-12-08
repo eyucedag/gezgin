@@ -3,7 +3,7 @@ import { Minus, Plus, Wallet, X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { Button, Chip, InlineMessage, SectionTitle, Text, TextField } from '../../components/ui';
+import { Button, Chip, CollapsibleSection, InlineMessage, Text, TextField } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { parseAmount, summarize, useBudget, useBudgetActions } from './budget';
@@ -47,8 +47,7 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
   };
   const error = budget.error ?? save.error ?? remove.error ?? setPeople.error;
   return (
-    <View style={{ gap: t.spacing.xs }}>
-      <SectionTitle icon={Wallet} title={tr('routes.budget.title')} tint={2} />
+    <CollapsibleSection icon={Wallet} title={tr('routes.budget.title')} tint={2} summary={items.length > 0 ? money.format(sum.total) : null}>
       {items.length > 0 ? (
         <View style={{ gap: 2 }}>
           <Text variant="title">{money.format(sum.total)}</Text>
@@ -133,6 +132,6 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
         <Button label={tr('routes.budget.addItem')} variant="secondary" onPress={() => setAdding(true)} />
       )}
       {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
-    </View>
+    </CollapsibleSection>
   );
 }

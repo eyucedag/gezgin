@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### 2026-12-08 — Rota sayfasında açılır-kapanır bölümler
+- Duraklar ve Bütçe başlığa dokununca açılıp kapanır (`CollapsibleSection`); kapalıyken durak sayısı / toplam bütçe başlıkta görünür.
+
 ### 2026-12-08 — Rota grup sohbeti, rota anı kartı, fotoğraf yakınlaştırma
 - Rotaya ilk kişi katılınca rotanın adıyla bir grup sohbeti açılır; daveti kabul eden girer, ayrılan çıkar. Rota sayfasında "Grup sohbeti" düğmesi; grupta gönderenin adı mesajın üstünde. Rota silinirse grup da silinir (migration 0057).
 - Rota anı kartı: rota sayfasından, geçmiş yolculuktan ya da rota yolculuğu bitince; seçilen bilgiler (tarih, ulaşım şekli, durak sayısı, mesafe, süre, rota çizgisi) + not + en çok 5 fotoğraf bir paylaşım olarak profilde ve akışta görünür (migration 0058).
