@@ -72,7 +72,13 @@ export default function RouteEdit() {
           <DateField
             label={`${tr('routes.startsOn')} (${tr('common.optional')})`}
             value={startText}
-            onChange={setStartText}
+            onChange={(v) => {
+              setStartText(v);
+              // An end before the new start is no longer valid: clear it.
+              const s = splitDate(v);
+              const e = splitDate(endText);
+              if (s && e && new Date(e.y, e.m - 1, e.d) < new Date(s.y, s.m - 1, s.d)) setEndText('');
+            }}
             minYear={new Date().getFullYear() - 1}
             maxYear={new Date().getFullYear() + 5}
           />
@@ -85,6 +91,7 @@ export default function RouteEdit() {
             minYear={new Date().getFullYear() - 1}
             maxYear={new Date().getFullYear() + 5}
             defaultYear={splitDate(startText)?.y}
+            minDate={splitDate(startText) ? startText : undefined}
           />
         </View>
       </View>

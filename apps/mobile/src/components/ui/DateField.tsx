@@ -41,10 +41,12 @@ export interface DateFieldProps {
   clearable?: boolean;
   /** Android: open on the year list (far-away years such as a birth date) */
   startOnYear?: boolean;
+  /** earliest selectable day, "GG.AA.YYYY" (e.g. a route's end on or after its start); also where an empty picker opens */
+  minDate?: string;
 }
 
 /** Date input that opens the phone's own date picker (Android dialog, iOS wheel in a window). */
-export function DateField({ label, value, onChange, minYear, maxYear, defaultYear, error, hint, clearable = true, startOnYear = false }: DateFieldProps) {
+export function DateField({ label, value, onChange, minYear, maxYear, defaultYear, error, hint, clearable = true, startOnYear = false, minDate }: DateFieldProps) {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
   const [iosOpen, setIosOpen] = useState(false);
@@ -54,11 +56,13 @@ export function DateField({ label, value, onChange, minYear, maxYear, defaultYea
     ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(parts.y, parts.m - 1, parts.d)))
     : '';
   const describe = error ? tr(error) : hint;
-  const min = new Date(minYear, 0, 1);
+  const minParts = minDate ? splitDate(minDate) : null;
+  const min = minParts ? toDate({ ...minParts }) : new Date(minYear, 0, 1);
+  min.setHours(0, 0, 0, 0);
   const max = new Date(maxYear, 11, 31, 23, 59);
   const now = new Date();
   const fallbackYear = Math.min(maxYear, Math.max(minYear, defaultYear ?? now.getFullYear()));
-  const initial = parts ? toDate(parts) : new Date(fallbackYear, fallbackYear === now.getFullYear() ? now.getMonth() : 0, fallbackYear === now.getFullYear() ? now.getDate() : 1, 12);
+  const initial = parts ? toDate(parts) : minParts ? toDate(minParts) : new Date(fallbackYear, fallbackYear === now.getFullYear() ? now.getMonth() : 0, fallbackYear === now.getFullYear() ? now.getDate() : 1, 12);
   const canClear = clearable && value !== '';
 
   const open = () => {

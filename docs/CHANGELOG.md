@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Rota düzenleme: bitiş tarihi seçicisi başlangıç tarihinden önceki günleri sunmuyor ve başlangıç gününde açılıyor; başlangıç bitişten sonraya alınırsa bitiş temizleniyor (`DateField minDate`).
+
 - Acil noktalar yerlerle birleştirildi (proje sahibi onayı): "Acil Durum ve Güvenlik" yeniden etkin kategori; alt kategoriler hastane, sağlık merkezi, eczane, polis, jandarma, itfaiye, AFAD (evrensel işarete yakın simgeler). Filtre, ekleme, arama, işaret ve yer kartı diğer yerlerle aynı; yeni "Telefon" bilgisi yer kartında arama bağlantısı. Ayrı acil katmanı, `emergency-point` ekranı, `features/emergencyPoints` ve filtre şeridindeki özel düğme kaldırıldı. Migration 0052: katalog + boş `emergency_points` tablosu, `emergency_kind` türü ve dört fonksiyonu silindi.
 
 - Acil noktalar harita üzerinde harf yerine evrensel işarete yakın simgelerle gösteriliyor: hastane (H), sağlık merkezi (tıbbi artı), eczane (hap), polis (kalkan), jandarma (yarım kalkan), itfaiye (alev), AFAD (sivil savunma üçgeni). Renkler aynı (`EMERGENCY_KIND_ICONS`, `buildEmergencyImages`).
