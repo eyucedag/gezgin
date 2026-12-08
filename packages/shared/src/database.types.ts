@@ -3461,6 +3461,7 @@ export type Database = {
         | "route_journey_started"
         | "route_owner_transferred"
         | "route_starts_soon"
+        | "equipment_maintenance_due"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_price_kind: "free" | "paid" | "donation"
@@ -3696,6 +3697,7 @@ export const Constants = {
         "route_journey_started",
         "route_owner_transferred",
         "route_starts_soon",
+        "equipment_maintenance_due",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

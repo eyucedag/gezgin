@@ -46,6 +46,8 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
       return '/routes';
     case 'route_journey_started':
       return p.routeId ? { pathname: '/journey-start', params: { routeId: p.routeId } } : '/routes';
+    case 'equipment_maintenance_due':
+      return p.equipmentId ? { pathname: '/equipment/[id]', params: { id: p.equipmentId } } : '/equipment';
     case 'route_owner_transferred':
     case 'route_starts_soon':
     case 'route_invite_accepted':

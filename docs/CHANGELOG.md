@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### 2026-12-08 — Ekipman bakım hatırlatması
+- Sonraki bakım tarihinden 7, 3 ve 1 gün önce saat 14:00'te (Türkiye) bildirim; dokununca ekipman açılır (pg_cron `equipment-reminders`, migration 0062, pgTAP 46). `push` fonksiyonu yeniden yayınlandı.
+
 ### 2026-12-08 — Bugünün en yüksek noktası
 - Yükseklik ekranının en altında o gün çıkılan en yüksek nokta (metre + saat). Uygulama açıkken ölçülen GPS yüksekliğinden (yükseklik ekranı ve yolculuk takibi), dikey doğruluğu 30 m'den kötü ölçümler sayılmaz; yalnızca telefonda tutulur, gece yarısı sıfırlanır.
 
