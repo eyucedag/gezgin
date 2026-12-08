@@ -39,6 +39,7 @@ export function renderNotification(kind: string, data: Record<string, unknown>):
     feedback: str(data.feedback) || str(data.note),
     username: str(data.username),
     closed: typeof data.closed === 'number' ? String(data.closed) : '',
+    days: typeof data.days === 'number' ? String(data.days) : '',
     kind: feedbackKind ? ((TEMPLATES.feedbackKinds as Record<string, string>)[feedbackKind] ?? '') : '',
   };
   return { title: TEMPLATES.push.title, body: interpolate(template, values) };
@@ -69,6 +70,7 @@ export function pathOf(kind: string, data: Record<string, unknown>): string {
   if (kind === 'message_request') return '/message-requests';
   if (kind === 'route_invite') return '/routes';
   if (kind === 'route_journey_started') return `/journey-start?routeId=${str(data.route_id)}`;
+  if (kind === 'route_owner_transferred' || kind === 'route_starts_soon') return `/route/${str(data.route_id)}`;
   if (kind === 'route_invite_accepted') return `/route/${str(data.route_id)}`;
   if (kind === 'verification_approved' || kind === 'verification_rejected') return '/verification';
   return '/notifications';

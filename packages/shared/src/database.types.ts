@@ -2621,6 +2621,10 @@ export type Database = {
           suspended: boolean
         }[]
       }
+      my_active_route_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       my_blocked_people: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -3007,6 +3011,18 @@ export type Database = {
         }
         Returns: undefined
       }
+      route_live_locations: {
+        Args: { p_route: string }
+        Returns: {
+          avatar_path: string
+          display_name: string
+          lat: number
+          lng: number
+          updated_at: string
+          user_id: string
+          username: string
+        }[]
+      }
       route_people: {
         Args: { p_route: string }
         Returns: {
@@ -3228,6 +3244,10 @@ export type Database = {
       toggle_comment_like: { Args: { p_comment: string }; Returns: boolean }
       toggle_post_like: { Args: { p_post: string }; Returns: boolean }
       touch_presence: { Args: Record<PropertyKey, never>; Returns: undefined }
+      transfer_route_owner: {
+        Args: { p_route: string; p_user: string }
+        Returns: undefined
+      }
       unblock_user: { Args: { p_target: string }; Returns: undefined }
       unfollow_user: { Args: { p_target: string }; Returns: undefined }
       unread_message_count: {
@@ -3318,6 +3338,8 @@ export type Database = {
         | "admin_new_verification"
         | "admin_place_maybe_closed"
         | "route_journey_started"
+        | "route_owner_transferred"
+        | "route_starts_soon"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_price_kind: "free" | "paid" | "donation"
@@ -3551,6 +3573,8 @@ export const Constants = {
         "admin_new_verification",
         "admin_place_maybe_closed",
         "route_journey_started",
+        "route_owner_transferred",
+        "route_starts_soon",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

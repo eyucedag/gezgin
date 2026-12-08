@@ -104,3 +104,15 @@ export function useLeaveRoute() {
     onSettled: () => qc.invalidateQueries({ queryKey: routeKeys.all }),
   });
 }
+
+/** The owner hands the route to an accepted member and leaves it. */
+export function useTransferRouteOwner(routeId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (userId: string) => {
+      const { error } = await requireSupabase().rpc('transfer_route_owner', { p_route: routeId, p_user: userId });
+      if (error) throw error;
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: routeKeys.all }),
+  });
+}

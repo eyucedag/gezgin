@@ -62,5 +62,6 @@ export function notificationParams(n: NotificationRow): Record<string, string> {
     routeId: str(d.route_id),
     placeId: str(d.place_id),
     closed: typeof d.closed === 'number' ? String(d.closed) : '',
+    days: typeof d.days === 'number' ? String(d.days) : '',
   };
 }

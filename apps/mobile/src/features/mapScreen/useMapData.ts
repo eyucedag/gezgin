@@ -8,6 +8,7 @@ import { applyAmenityFilter, applyFilters, usePlaceFilters, withOpenPlace } from
 import type { Bbox } from '../places/geo';
 import { avatarPublicUrl } from '../profile/api';
 import { useSharedWithMe } from '../sharing/api';
+import { useRouteLiveLocations } from '../routes/live';
 
 const NO_DENSITY: MapDensityPoint[] = [];
 const NO_PLACES: MapPlacePoint[] = [];
@@ -64,13 +65,16 @@ export function useMapData(args: {
   );
 
   const shared = useSharedWithMe();
-  const friends = useMemo<MapFriend[]>(
-    () =>
-      (shared.data ?? []).flatMap((s) =>
-        s.lng !== null && s.lat !== null ? [{ lng: s.lng, lat: s.lat, label: s.display_name, username: s.username, avatarUrl: avatarPublicUrl(s.avatar_path) }] : [],
-      ),
-    [shared.data],
-  );
+  const routeLive = useRouteLiveLocations();
+  const friends = useMemo<MapFriend[]>(() => {
+    // People on my route journey first (exact position); a location share from the same person is not drawn twice.
+    const onRoute: MapFriend[] = (routeLive.data ?? []).map((s) => ({ lng: s.lng, lat: s.lat, label: s.display_name, username: s.username, avatarUrl: avatarPublicUrl(s.avatar_path) }));
+    const seen = new Set(onRoute.map((f) => f.username));
+    const others = (shared.data ?? []).flatMap((s) =>
+      s.lng !== null && s.lat !== null && !seen.has(s.username) ? [{ lng: s.lng, lat: s.lat, label: s.display_name, username: s.username, avatarUrl: avatarPublicUrl(s.avatar_path) }] : [],
+    );
+    return [...onRoute, ...others];
+  }, [shared.data, routeLive.data]);
 
   const areaAlerts = useAreaAlerts(location, bbox);
   const alertList = areaAlerts.data ?? [];

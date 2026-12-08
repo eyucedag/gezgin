@@ -737,3 +737,10 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 ### 2026-12-08 — Yol tarifi + rota başlatma bildirimi
 - Yol tarifi bağlantısında `origin` yok; duraklar (sonuncu hariç, en çok 9) ara nokta, son durak varış.
 - `start_journey` artık kabul etmiş üyelere de açık; yeni yolculuk eklenince diğer katılımcılara `route_journey_started` bildirimi (tekrar senkronda yinelenmez). Bildirim → `/journey-start?routeId=`. pgTAP 41. `push` fonksiyonu yeniden yayınlandı. Cihaz testi bekliyor.
+
+### 2026-12-08 — Birlikte rota yolculuğu (proje sahibi kararları)
+- Konum: herkes herkesi görür (yalnızca o rotada yolculuğu süren, kabul etmiş katılımcılar), kesin konum, ön planda; `last_locations` konum paylaşımıyla ortak. `route_live_locations`, `my_active_route_ids`.
+- Başlatma: onaylayan başlar (otomatik başlatma yok).
+- Sahiplik: `transfer_route_owner` (yalnızca kabul etmiş üyeye; eski sahip çıkar), bildirim `route_owner_transferred`.
+- Hatırlatma: `route_starts_soon`, 14:00 Europe/Istanbul (11:00 UTC), sahip + kabul etmiş katılımcılar.
+- Cihaz testi bekliyor.

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { requireSupabase } from '../../lib/supabase';
 import { useAuthStore } from '../auth/authStore';
+import { useOnRouteJourney } from '../routes/live';
 
 export const SHARE_MINUTES = [30, 60, 120, 480, 1440] as const;
 export type ShareMinutes = (typeof SHARE_MINUTES)[number];
@@ -107,10 +108,14 @@ export function shouldSend(last: { lng: number; lat: number; at: number } | null
   return next.at - last.at >= SHARE_MIN_GAP_MS && distanceM(last, next) >= SHARE_MIN_MOVE_M;
 }
 
-/** While I share and the app is open, my position is sent when I move (foreground only); nothing is sent while I stand still. */
+/**
+ * While I share (or am on a route journey, for the others on it) and the app is open, my position is sent when I
+ * move (foreground only); nothing is sent while I stand still.
+ */
 export function useLocationSharer(enabled: boolean) {
   const shares = useMyShares();
-  const sharing = enabled && (shares.data?.length ?? 0) > 0;
+  const onRoute = useOnRouteJourney();
+  const sharing = enabled && ((shares.data?.length ?? 0) > 0 || onRoute);
   useEffect(() => {
     if (!sharing) return;
     let last: { lng: number; lat: number; at: number } | null = null;

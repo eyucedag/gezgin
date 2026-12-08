@@ -4,6 +4,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### 2026-12-08 — Birlikte rota yolculuğu, sahiplik devri, tarih hatırlatmaları
+- Aynı rotada yolculuğu başlatmış kişiler birbirinin kesin konumunu ana haritada görür (uygulama açıkken, hareket edince gönderilir; yolculuk bitince konum silinir). Bildirime "Katıl" ile dokunan kişi kendi yolculuğunu başlatır.
+- Rotalar sekmesinde "Aktif rotalar" bölümü: birinin yolculuğu süren rotalar üstte, "Yolda" etiketiyle.
+- Rota sahibi uzun basınca: sahipliği devret (rota sayfasında kişinin yanındaki taç) ya da sil. Devredilen kişiye bildirim gider; eski sahip rotadan çıkar.
+- Rota başlangıcından 7, 5, 3, 2 ve 1 gün önce saat 14:00'te (Türkiye) sahip ve katılımcılara hatırlatma (pg_cron `route-reminders`).
+- Migration 0056, pgTAP 42.
+
 ### 2026-12-08 — Yol tarifi ve rota başlatma bildirimi
 - "Haritalarda aç" artık mevcut konumdan ilk durağa, oradan sırayla diğer duraklara gider (Google Maps başlangıç olarak telefonun konumunu kullanır).
 - Paylaşılan bir rotada yolculuk başlatılınca rota sahibi ve katılımcılara bildirim gider (`route_journey_started`, migration 0055). Bildirime dokunan kişi aynı rota için yolculuk başlatma ekranına gelir; onaylarsa kendi yolculuğunu başlatır. Kabul etmiş katılımcılar da artık rotada yolculuk başlatabilir.
