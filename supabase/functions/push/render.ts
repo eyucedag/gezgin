@@ -68,6 +68,7 @@ export function pathOf(kind: string, data: Record<string, unknown>): string {
   if (kind === 'message') return `/chat/${str(data.conversation_id)}`;
   if (kind === 'message_request') return '/message-requests';
   if (kind === 'route_invite') return '/routes';
+  if (kind === 'route_journey_started') return `/journey-start?routeId=${str(data.route_id)}`;
   if (kind === 'route_invite_accepted') return `/route/${str(data.route_id)}`;
   if (kind === 'verification_approved' || kind === 'verification_rejected') return '/verification';
   return '/notifications';

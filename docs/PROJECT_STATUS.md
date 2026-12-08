@@ -733,3 +733,7 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-08 — Rota listeleri
 - Birden çok liste, aç/kapa, madde düzenleme (migration 0054, yalnızca ekleme + mevcut maddeleri listeye bağlama; uzak veritabanına uygulandı). Açık iş: "Verilerimi indir" çıktısı maddeleri içeriyor ama liste adlarını henüz içermiyor. Cihaz testi bekliyor.
+
+### 2026-12-08 — Yol tarifi + rota başlatma bildirimi
+- Yol tarifi bağlantısında `origin` yok; duraklar (sonuncu hariç, en çok 9) ara nokta, son durak varış.
+- `start_journey` artık kabul etmiş üyelere de açık; yeni yolculuk eklenince diğer katılımcılara `route_journey_started` bildirimi (tekrar senkronda yinelenmez). Bildirim → `/journey-start?routeId=`. pgTAP 41. `push` fonksiyonu yeniden yayınlandı. Cihaz testi bekliyor.

@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### 2026-12-08 — Yol tarifi ve rota başlatma bildirimi
+- "Haritalarda aç" artık mevcut konumdan ilk durağa, oradan sırayla diğer duraklara gider (Google Maps başlangıç olarak telefonun konumunu kullanır).
+- Paylaşılan bir rotada yolculuk başlatılınca rota sahibi ve katılımcılara bildirim gider (`route_journey_started`, migration 0055). Bildirime dokunan kişi aynı rota için yolculuk başlatma ekranına gelir; onaylarsa kendi yolculuğunu başlatır. Kabul etmiş katılımcılar da artık rotada yolculuk başlatabilir.
+
 - Rotada birden çok adlandırılmış liste (`route_checklists`, migration 0054): liste ekleme, yeniden adlandırma, silme (maddeleriyle); listeler açılıp kapanır; maddeler düzenlenebilir. Eski maddeler her rotada "Liste" adlı listeye taşındı. pgTAP 40.
 
 - Rota düzenleme üç bölüm: Başlangıç, Ara duraklar, Bitiş. Başlangıç ve bitiş haritadan seçilir; "Araya durak ekle" yeni noktayı bitişten önce ekler (`insertStop`, `pickTarget`).

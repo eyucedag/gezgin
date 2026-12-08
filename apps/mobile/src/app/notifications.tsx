@@ -44,6 +44,8 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
       return '/message-requests';
     case 'route_invite':
       return '/routes';
+    case 'route_journey_started':
+      return p.routeId ? { pathname: '/journey-start', params: { routeId: p.routeId } } : '/routes';
     case 'route_invite_accepted':
       return p.routeId ? { pathname: '/route/[id]', params: { id: p.routeId } } : '/routes';
     case 'admin_new_content_report':

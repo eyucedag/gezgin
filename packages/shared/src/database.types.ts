@@ -3317,6 +3317,7 @@ export type Database = {
         | "verification_rejected"
         | "admin_new_verification"
         | "admin_place_maybe_closed"
+        | "route_journey_started"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_price_kind: "free" | "paid" | "donation"
@@ -3549,6 +3550,7 @@ export const Constants = {
         "verification_rejected",
         "admin_new_verification",
         "admin_place_maybe_closed",
+        "route_journey_started",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],
