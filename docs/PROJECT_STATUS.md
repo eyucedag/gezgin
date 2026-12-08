@@ -750,3 +750,6 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Anı kartı: paylaşım olarak (`posts.route_card`, sunucuda üretilen kopya; mesafe/süre kişinin o rotadaki bitmiş yolculuklarının toplamı). pgTAP 43, 44.
 - Yakınlaştırma: PanResponder ile, bağımlılıksız.
 - Cihaz testi bekliyor.
+
+### 2026-12-08 — Ekipmanım
+- `equipment` + `equipment_maintenance`, yalnızca sahibine açık (RLS ile doğrudan tablo erişimi; durum/rol alanı olmadığı için RPC gerekmedi). Bakım hatırlatma bildirimi yok (istenirse eklenebilir). Cihaz testi bekliyor.

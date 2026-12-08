@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### 2026-12-08 — Ekipmanım
+- Profilde "Ekipman" kısayolu: kişiye özel ekipman listesi (yalnızca sahibi görür; RLS). Her ekipmanda notlar, sonraki bakım tarihi (yaklaşınca/geçince renkli uyarı) ve bakım geçmişi (tarih + not). En çok 200 ekipman (migration 0059, pgTAP 45).
+- "Verilerimi indir" artık ekipmanı ve kontrol listelerinin adlarını da içerir (migration 0060).
+
 ### 2026-12-08 — Rota sayfasında açılır-kapanır bölümler
 - Duraklar ve Bütçe başlığa dokununca açılıp kapanır (`CollapsibleSection`); kapalıyken durak sayısı / toplam bütçe başlıkta görünür.
 

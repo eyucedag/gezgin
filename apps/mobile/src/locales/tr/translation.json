@@ -231,6 +231,7 @@
     "quick": {
       "edit": "Düzenle",
       "journeys": "Yolculuklar",
+      "equipment": "Ekipman",
       "sharing": "Konum",
       "submissions": "Öneriler",
       "admin": "Yönetim"
@@ -1504,6 +1505,31 @@
       "overwrite": "Yine de kaydet"
     },
     "sendInChat": "Mesajla gönder"
+  },
+  "equipment": {
+    "title": "Ekipmanım",
+    "intro": "Yalnızca sen görürsün.",
+    "add": "Ekipman ekle",
+    "emptyTitle": "Henüz ekipman yok",
+    "emptyBody": "Çadır, uyku tulumu, ocak… Bakım tarihlerini ve notlarını burada tut.",
+    "name": "Ad",
+    "namePlaceholder": "Örn. Çadır",
+    "notes": "Notlar",
+    "nextMaintenance": "Sonraki bakım tarihi",
+    "nextOn_one": "Sonraki bakım: {{date}} (yarın)",
+    "nextOn_other": "Sonraki bakım: {{date}} ({{count}} gün)",
+    "overdue": "Bakım zamanı geçti: {{date}}",
+    "dueToday": "Bakım bugün",
+    "lastOn": "Son bakım: {{date}}",
+    "logTitle": "Bakım geçmişi",
+    "logEmpty": "Henüz bakım kaydı yok.",
+    "logDate": "Bakım tarihi",
+    "logNote": "Bakım notu",
+    "logAdd": "Bakım kaydı ekle",
+    "logDelete": "Bakım kaydını sil",
+    "delete": "Ekipmanı sil",
+    "deleteTitle": "Ekipman silinsin mi?",
+    "notFound": "Bu ekipman bulunamadı."
   },
   "memory": {
     "title": "Anı kartı",

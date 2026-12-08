@@ -158,6 +158,8 @@ function RootNavigator() {
           <Stack.Screen name="journeys" options={{ title: tr('journeys.historyTitle') }} />
           <Stack.Screen name="route-edit" options={{ title: tr('routes.editTitle') }} />
           <Stack.Screen name="route/[id]" options={{ title: '' }} />
+          <Stack.Screen name="equipment/index" options={{ title: tr('equipment.title') }} />
+          <Stack.Screen name="equipment/[id]" options={{ title: '' }} />
           <Stack.Screen name="route-memory" options={{ title: tr('memory.title') }} />
           <Stack.Screen name="route-invite" options={{ title: tr('routes.people.invite') }} />
           <Stack.Screen name="route-pick" options={{ title: tr('routes.addToRoute'), presentation: 'modal', ...headerBack }} />
