@@ -71,7 +71,9 @@ export const SUBCATEGORY_DEFS: readonly SubcategoryDef[] = [
   sub('lake', 'nature', 'waves', 6, 200),
   sub('viewpoint', 'nature', 'binoculars', 7, 80),
   sub('cave', 'nature', 'mountain', 8, 80),
-  sub('other_nature', 'nature', 'trees', 9, 80),
+  sub('national_park', 'nature', 'tree-pine', 9, 1000),
+  sub('beach', 'nature', 'tree-palm', 10, 200),
+  sub('other_nature', 'nature', 'trees', 11, 80),
 
   sub('historic_building', 'culture', 'castle', 1, 60),
   sub('archaeological_site', 'culture', 'amphora', 2, 150),

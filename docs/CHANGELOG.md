@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### 2026-12-08 — Doğa kategorisine milli park ve plaj
+- "Doğa" (dağ simgeli) kategorisine iki alt kategori: "Milli park / tabiat parkı" (çam ağacı simgesi) ve "Plaj / koy" (palmiye simgesi). Haritada kendi simgeleriyle görünür (migration 0061).
+
 ### 2026-12-08 — Sohbet düzeltmeleri
 - Grup sohbetinde menüden "Gruptakiler": kişiler listelenir, dokununca profil açılır.
 - Android'de "•••" ve ek menüleri artık alttan açılan bir liste (`ActionMenu`): tüm seçenekler görünür, Vazgeç / geri tuşu / boşluğa dokunma kapatır. (Android uyarısı en çok 3 düğme gösteriyordu; Vazgeç kayboluyordu.) Sohbet, ek, gönderi ve tüm "•••" menüleri.
