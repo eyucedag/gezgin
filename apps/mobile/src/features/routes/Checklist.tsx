@@ -58,7 +58,10 @@ export function Checklist({ routeId }: { routeId: string }) {
             submitBehavior="submit"
           />
         </View>
-        <Button label={tr('routes.checklist.add')} fullWidth={false} disabled={!title.trim()} loading={actions.addList.isPending} onPress={submit} />
+        {/* Wrapped: a non-full-width Button aligns itself to the top, which broke the row's bottom alignment. */}
+        <View>
+          <Button label={tr('routes.checklist.add')} fullWidth={false} disabled={!title.trim()} loading={actions.addList.isPending} onPress={submit} />
+        </View>
       </View>
       {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
     </View>
@@ -95,7 +98,9 @@ function ListCard({ list, open, onToggleOpen, actions }: { list: ChecklistData; 
           <View style={{ flex: 1 }}>
             <TextField label={tr('routes.checklist.listName')} value={renaming} onChangeText={setRenaming} maxLength={60} autoFocus returnKeyType="done" onSubmitEditing={saveTitle} submitBehavior="submit" />
           </View>
-          <Button label={tr('common.save')} fullWidth={false} disabled={!renaming.trim()} onPress={saveTitle} />
+          <View>
+            <Button label={tr('common.save')} fullWidth={false} disabled={!renaming.trim()} onPress={saveTitle} />
+          </View>
         </View>
       ) : (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
@@ -137,7 +142,9 @@ function ListCard({ list, open, onToggleOpen, actions }: { list: ChecklistData; 
                 submitBehavior="submit"
               />
             </View>
-            <Button label={tr('routes.checklist.add')} fullWidth={false} disabled={!text.trim()} loading={actions.add.isPending} onPress={submit} />
+            <View>
+              <Button label={tr('routes.checklist.add')} fullWidth={false} disabled={!text.trim()} loading={actions.add.isPending} onPress={submit} />
+            </View>
           </View>
         </>
       ) : null}
@@ -160,7 +167,9 @@ function ItemRow({ item, actions }: { item: ChecklistItem; actions: Actions }) {
         <View style={{ flex: 1 }}>
           <TextField label={tr('routes.checklist.editLabel')} value={editing} onChangeText={setEditing} maxLength={200} autoFocus returnKeyType="done" onSubmitEditing={saveText} submitBehavior="submit" />
         </View>
-        <Button label={tr('common.save')} fullWidth={false} disabled={!editing.trim()} onPress={saveText} />
+        <View>
+          <Button label={tr('common.save')} fullWidth={false} disabled={!editing.trim()} onPress={saveText} />
+        </View>
       </View>
     );
   }
