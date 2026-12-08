@@ -1157,6 +1157,8 @@
     "hpa": "{{value}} hPa",
     "baroAltitude": "Basınca göre yükseklik",
     "baroCalibrated": "Basınca göre yükseklik, hava tahminindeki deniz seviyesi basıncıyla ayarlandı.",
+    "todayPeak": "Bugünün en yüksek noktası",
+    "todayPeakNote": "Uygulama açıkken ölçülen GPS yüksekliğinden (yükseklik ekranı ve yolculuk sırasında). Yalnızca bu telefonda tutulur.",
     "baroUncalibrated": "Hava durumu alınamadığı için standart basınç (1013 hPa) kullanıldı; gerçek yükseklikten farklı olabilir.",
     "noBarometer": "Bu telefonda basınç sensörü yok; yalnızca GPS yüksekliği gösteriliyor.",
     "compassTitle": "Pusula",

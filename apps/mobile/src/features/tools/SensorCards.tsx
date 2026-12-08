@@ -8,6 +8,7 @@ import { Text } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { barometricAltitude, cardinalKey } from './weather';
 import { useNumberFormat } from './WeatherSummary';
+import { localDay, useDailyPeak } from './dailyPeak';
 
 /** GPS altitude, plus barometric altitude when the phone has a pressure sensor (calibrated with forecast sea-level pressure if known). */
 export function AltitudeAndPressure({ seaLevelHpa }: { seaLevelHpa: number | null }) {
@@ -17,13 +18,18 @@ export function AltitudeAndPressure({ seaLevelHpa }: { seaLevelHpa: number | nul
   const n1 = useNumberFormat(1);
   const [gps, setGps] = useState<{ alt: number | null; acc: number | null } | null>(null);
   const [baro, setBaro] = useState<'checking' | 'none' | number>('checking');
+  const peak = useDailyPeak((s) => s.peak);
+  const todayPeak = peak && peak.day === localDay(new Date()) ? peak : null;
+  const clock = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit' });
 
   useEffect(() => {
     let sub: Location.LocationSubscription | null = null;
     let cancelled = false;
-    void Location.watchPositionAsync({ accuracy: Location.Accuracy.High, distanceInterval: 5 }, (p) =>
-      setGps({ alt: p.coords.altitude, acc: p.coords.altitudeAccuracy }),
-    )
+    void useDailyPeak.getState().load();
+    void Location.watchPositionAsync({ accuracy: Location.Accuracy.High, distanceInterval: 5 }, (p) => {
+      setGps({ alt: p.coords.altitude, acc: p.coords.altitudeAccuracy });
+      useDailyPeak.getState().record({ altitude: p.coords.altitude, accuracy: p.coords.altitudeAccuracy, at: p.timestamp, lng: p.coords.longitude, lat: p.coords.latitude });
+    })
       .then((s) => {
         if (cancelled) s.remove();
         else sub = s;
@@ -72,6 +78,14 @@ export function AltitudeAndPressure({ seaLevelHpa }: { seaLevelHpa: number | nul
           </Text>
         </>
       )}
+      <View style={{ height: 1, backgroundColor: t.colors.border, marginVertical: t.spacing.xs }} />
+      <Row
+        label={tr('tools.todayPeak')}
+        value={todayPeak ? `${tr('tools.meters', { value: n0.format(todayPeak.altitude) })} · ${clock.format(new Date(todayPeak.at))}` : '—'}
+      />
+      <Text variant="caption" tone="secondary">
+        {tr('tools.todayPeakNote')}
+      </Text>
     </View>
   );
 }

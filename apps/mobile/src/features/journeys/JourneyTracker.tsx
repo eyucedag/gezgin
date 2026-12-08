@@ -2,6 +2,7 @@ import * as Location from 'expo-location';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { useJourneys } from './store';
+import { useDailyPeak } from '../tools/dailyPeak';
 
 /**
  * Mounted once at the app root: records GPS fixes for the active journey while the app is open
@@ -23,7 +24,10 @@ export function JourneyTracker({ enabled }: { enabled: boolean }) {
       .then(async (perm) => {
         if (!perm.granted || cancelled) return;
         const s = await Location.watchPositionAsync({ accuracy: Location.Accuracy.BestForNavigation, distanceInterval: 5, timeInterval: 3000 }, (l) =>
-          useJourneys.getState().addFix({ t: l.timestamp, lng: l.coords.longitude, lat: l.coords.latitude, acc: l.coords.accuracy ?? null }),
+          {
+            useJourneys.getState().addFix({ t: l.timestamp, lng: l.coords.longitude, lat: l.coords.latitude, acc: l.coords.accuracy ?? null });
+            useDailyPeak.getState().record({ altitude: l.coords.altitude, accuracy: l.coords.altitudeAccuracy, at: l.timestamp, lng: l.coords.longitude, lat: l.coords.latitude });
+          },
         );
         if (cancelled) s.remove();
         else sub = s;

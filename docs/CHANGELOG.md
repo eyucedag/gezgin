@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### 2026-12-08 — Bugünün en yüksek noktası
+- Yükseklik ekranının en altında o gün çıkılan en yüksek nokta (metre + saat). Uygulama açıkken ölçülen GPS yüksekliğinden (yükseklik ekranı ve yolculuk takibi), dikey doğruluğu 30 m'den kötü ölçümler sayılmaz; yalnızca telefonda tutulur, gece yarısı sıfırlanır.
+
 ### 2026-12-08 — Doğa kategorisine milli park ve plaj
 - "Doğa" (dağ simgeli) kategorisine iki alt kategori: "Milli park / tabiat parkı" (çam ağacı simgesi) ve "Plaj / koy" (palmiye simgesi). Haritada kendi simgeleriyle görünür (migration 0061).
 
