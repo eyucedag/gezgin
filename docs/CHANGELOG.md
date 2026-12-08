@@ -4,6 +4,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### 2026-12-08 — Sohbet düzeltmeleri
+- Grup sohbetinde menüden "Gruptakiler": kişiler listelenir, dokununca profil açılır.
+- Android'de "•••" ve ek menüleri artık alttan açılan bir liste (`ActionMenu`): tüm seçenekler görünür, Vazgeç / geri tuşu / boşluğa dokunma kapatır. (Android uyarısı en çok 3 düğme gösteriyordu; Vazgeç kayboluyordu.) Sohbet, ek, gönderi ve tüm "•••" menüleri.
+- Mesajlar listesinde grup sohbetinin fotoğrafı yerine rota simgesi (önceden rota adının ilk harfi çıkıyordu).
+- Uygulama açıkken bildirim gelince Mesajlar sekmesindeki okunmamış sayısı hemen yenilenir.
+
 ### 2026-12-08 — Ekipmanım
 - Profilde "Ekipman" kısayolu: kişiye özel ekipman listesi (yalnızca sahibi görür; RLS). Her ekipmanda notlar, sonraki bakım tarihi (yaklaşınca/geçince renkli uyarı) ve bakım geçmişi (tarih + not). En çok 200 ekipman (migration 0059, pgTAP 45).
 - "Verilerimi indir" artık ekipmanı ve kontrol listelerinin adlarını da içerir (migration 0060).

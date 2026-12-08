@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { SafeAreaInsetsContext, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'react-native';
 import { AppTabBar, useTabBarVisible } from '../features/app/AppTabBar';
-import { KeyboardDismissButton, ErrorState, LoadingState } from '../components/ui';
+import { ActionMenuHost, KeyboardDismissButton, ErrorState, LoadingState } from '../components/ui';
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
@@ -160,6 +160,7 @@ function RootNavigator() {
           <Stack.Screen name="route/[id]" options={{ title: '' }} />
           <Stack.Screen name="equipment/index" options={{ title: tr('equipment.title') }} />
           <Stack.Screen name="equipment/[id]" options={{ title: '' }} />
+          <Stack.Screen name="chat-people" options={{ title: tr('chat.people') }} />
           <Stack.Screen name="route-memory" options={{ title: tr('memory.title') }} />
           <Stack.Screen name="route-invite" options={{ title: tr('routes.people.invite') }} />
           <Stack.Screen name="route-pick" options={{ title: tr('routes.addToRoute'), presentation: 'modal', ...headerBack }} />
@@ -220,6 +221,7 @@ function RootNavigator() {
       </View>
       <AppTabBar enabled={ready || guest} />
       <KeyboardDismissButton />
+      <ActionMenuHost />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { Route } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { Avatar, Text } from '../../components/ui';
@@ -30,7 +31,14 @@ export function ConversationRow({ c }: { c: Conversation }) {
       onPress={() => router.push({ pathname: '/chat/[id]', params: { id: c.id } })}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, paddingVertical: t.spacing.sm, opacity: pressed ? 0.7 : 1 })}
     >
-      <Avatar uri={avatarPublicUrl(c.other_avatar)} name={c.other_name} size={48} />
+      {c.route_id ? (
+        // A route's group chat: the route sign instead of a person's photo.
+        <View style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: t.colors.primarySoft }}>
+          <Route size={24} color={t.colors.primary} />
+        </View>
+      ) : (
+        <Avatar uri={avatarPublicUrl(c.other_avatar)} name={c.other_name} size={48} />
+      )}
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
           <Text variant="bodyStrong" numberOfLines={1} style={{ flex: 1 }}>

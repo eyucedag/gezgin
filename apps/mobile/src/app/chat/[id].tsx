@@ -4,9 +4,9 @@ import { Stack, router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { MoreHorizontal } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActionSheetIOS, ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button, ErrorState, InlineMessage, LoadingState, Text, READABLE } from '../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Text, READABLE, showActionMenu } from '../../components/ui';
 import { useAuthStore } from '../../features/auth/authStore';
 import {
   useConversationDetail,
@@ -221,11 +221,7 @@ function ChatView({
       { label: tr('chat.attachMyLocation'), run: () => void attachMyLocation() },
       { label: tr('chat.attachPickLocation'), run: pickOnMap },
     ];
-    if (Platform.OS === 'ios') {
-      ActionSheetIOS.showActionSheetWithOptions({ options: [...actions.map((a) => a.label), tr('common.cancel')], cancelButtonIndex: actions.length }, (i) => actions[i]?.run());
-    } else {
-      Alert.alert(tr('chat.attach'), undefined, [...actions.map((a) => ({ text: a.label, onPress: a.run })), { text: tr('common.cancel'), style: 'cancel' as const }]);
-    }
+    showActionMenu(actions, undefined, tr('common.cancel'));
   };
 
   const showOnMap = (m: Row) => {
@@ -244,6 +240,7 @@ function ChatView({
   const openMenu = () => {
     if (!d) return;
     const actions = [
+      ...(d.route_id ? [{ label: tr('chat.people'), run: () => router.push({ pathname: '/chat-people', params: { id: d.id } }) }] : []),
       d.route_id
         ? { label: tr('chat.openRoute'), run: () => router.push({ pathname: '/route/[id]', params: { id: d.route_id ?? '' } }) }
         : { label: tr('chat.viewProfile'), run: () => router.push({ pathname: '/u/[username]', params: { username: d.other_username ?? '' } }) },
@@ -269,17 +266,7 @@ function ChatView({
           ]),
       },
     ];
-    if (Platform.OS === 'ios') {
-      ActionSheetIOS.showActionSheetWithOptions(
-        { options: [...actions.map((a) => a.label), tr('common.cancel')], cancelButtonIndex: actions.length, destructiveButtonIndex: 2 },
-        (i) => actions[i]?.run(),
-      );
-    } else {
-      Alert.alert(tr('chat.menu'), undefined, [
-        ...actions.map((a) => ({ text: a.label, style: a.destructive ? ('destructive' as const) : ('default' as const), onPress: a.run })),
-        { text: tr('common.cancel'), style: 'cancel' as const },
-      ]);
-    }
+    showActionMenu(actions, undefined, tr('common.cancel'));
   };
 
   // What the bottom of the screen offers.

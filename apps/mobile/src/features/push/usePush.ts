@@ -24,6 +24,7 @@ export function useRefreshPushPermission() {
  * change), shows banners in the foreground (except for the chat on screen) and opens the right screen on tap.
  */
 export function usePushBootstrap(enabled: boolean) {
+  const qc = useQueryClient();
   useEffect(() => {
     if (!enabled || !pushSupported()) return;
     Notifications.setNotificationHandler({
@@ -51,6 +52,14 @@ export function usePushBootstrap(enabled: boolean) {
       })
       .catch(() => undefined);
     const sub = Notifications.addNotificationResponseReceivedListener(open);
-    return () => sub.remove();
-  }, [enabled]);
+    // A notification arriving while the app is open refreshes the unread counts (Messages tab badge, bell).
+    const received = Notifications.addNotificationReceivedListener(() => {
+      void qc.invalidateQueries({ queryKey: ['messages'] });
+      void qc.invalidateQueries({ queryKey: ['notifications'] });
+    });
+    return () => {
+      sub.remove();
+      received.remove();
+    };
+  }, [enabled, qc]);
 }

@@ -3,8 +3,8 @@ import { router } from 'expo-router';
 import { Heart, MessageCircle, MoreHorizontal, Play, Video } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActionSheetIOS, Alert, Platform, Pressable, View } from 'react-native';
-import { Avatar, InlineMessage, Text, cardShadow, PhotoViewer } from '../../components/ui';
+import { Alert, Pressable, View } from 'react-native';
+import { Avatar, InlineMessage, Text, cardShadow, PhotoViewer, showActionMenu } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useIsAdmin } from '../places/api';
@@ -176,14 +176,7 @@ export function PostHeader({ post }: { post: Post }) {
       : []),
   ];
   const openMenu = () => {
-    if (Platform.OS === 'ios') {
-      ActionSheetIOS.showActionSheetWithOptions(
-        { options: [...actions.map((a) => a.label), tr('common.cancel')], cancelButtonIndex: actions.length, destructiveButtonIndex: actions.findIndex((a) => a.destructive) },
-        (i) => actions[i]?.run(),
-      );
-    } else {
-      Alert.alert(tr('posts.menu'), undefined, [...actions.map((a) => ({ text: a.label, style: a.destructive ? ('destructive' as const) : ('default' as const), onPress: a.run })), { text: tr('common.cancel'), style: 'cancel' as const }]);
-    }
+    showActionMenu(actions, undefined, tr('common.cancel'));
   };
   const error = del.error ?? setStatus.error;
   return (

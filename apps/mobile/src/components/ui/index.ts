@@ -24,3 +24,4 @@ export * from './HeaderSilhouette';
 export * from './DateField';
 export { InfoRow } from './InfoRow';
 export * from './CollapsibleSection';
+export { ActionMenuHost, showActionMenu } from './ActionMenu';
