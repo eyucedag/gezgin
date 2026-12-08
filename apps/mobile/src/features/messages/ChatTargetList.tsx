@@ -43,7 +43,7 @@ export function ChatTargetList({
   const choices: Choice[] = useMemo(() => {
     const open = (chats.data ?? []).filter((c) => !c.is_request && !c.waiting);
     const withChat = new Set((chats.data ?? []).map((c) => c.other_id));
-    const fromChats: Choice[] = open.map((c) => ({ key: c.id, name: c.other_name, username: c.other_username, avatar: c.other_avatar, conversationId: c.id }));
+    const fromChats: Choice[] = open.map((c) => ({ key: c.id, name: c.other_name, username: c.other_username ?? '', avatar: c.other_avatar, conversationId: c.id }));
     const fromFollowing: Choice[] = (following.data ?? [])
       .filter((p) => !withChat.has(p.id))
       .map((p) => ({ key: p.id, name: p.display_name, username: p.username, avatar: p.avatar_path, to: p.id }));

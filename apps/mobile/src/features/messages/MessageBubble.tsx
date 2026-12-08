@@ -17,6 +17,7 @@ export function MessageBubble({
   onLongPress,
   onRetry,
   attachment,
+  sender,
 }: {
   mine: boolean;
   body: string;
@@ -28,6 +29,8 @@ export function MessageBubble({
   onRetry?: () => void;
   /** Photo or location shown above the (optional) text. */
   attachment?: ReactNode;
+  /** Sender name above someone else's message in a group chat. */
+  sender?: string | undefined;
 }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
@@ -58,6 +61,11 @@ export function MessageBubble({
           </Text>
         ) : (
           <View style={{ gap: t.spacing.xxs }}>
+            {sender ? (
+              <Text variant="caption" style={{ color: t.colors.primary }}>
+                {sender}
+              </Text>
+            ) : null}
             {attachment}
             {body ? <Text tone={mine ? 'onPrimary' : 'primary'}>{body}</Text> : null}
           </View>

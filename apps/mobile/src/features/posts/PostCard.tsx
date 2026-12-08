@@ -11,6 +11,7 @@ import { useIsAdmin } from '../places/api';
 import { avatarPublicUrl } from '../profile/api';
 import { useDeletePost, useMediaUrls, useSetPostStatus, useToggleLike, useVideoUrl, type Post } from './api';
 import { MentionText } from '../mentions/MentionText';
+import { RouteMemoryCard } from './RouteMemoryCard';
 import { VideoView, useVideoPlayer } from 'expo-video';
 
 export const useDateTime = () => {
@@ -26,10 +27,13 @@ export function PostPhotos({ post }: { post: Post }) {
   const urls = useMediaUrls(photos.flatMap((m) => [m.thumb_path ?? m.storage_path, m.storage_path]));
   const [open, setOpen] = useState<string | null>(null);
   const video = post.media.find((m) => m.kind === 'video');
+  const card = post.route_card ? <RouteMemoryCard card={post.route_card} /> : null;
   if (video) return <PostVideo path={video.storage_path} width={video.width} height={video.height} />;
-  if (photos.length === 0) return null;
+  if (photos.length === 0) return card;
   const single = photos.length === 1;
   return (
+    <View style={{ gap: t.spacing.xs }}>
+    {card}
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xxs }}>
       {photos.map((m, i) => {
         const thumb = urls.data?.[single ? m.storage_path : (m.thumb_path ?? m.storage_path)];
@@ -50,6 +54,7 @@ export function PostPhotos({ post }: { post: Post }) {
         );
       })}
       <PhotoViewer uri={open} onClose={() => setOpen(null)} />
+    </View>
     </View>
   );
 }

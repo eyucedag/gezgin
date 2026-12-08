@@ -103,6 +103,7 @@ export default function RouteDetail() {
       </Text>
       {r.starts_on && stops[0] ? <SunLine date={new Date(`${r.starts_on}T12:00:00`)} lat={stops[0].lat} lng={stops[0].lng} /> : null}
       {r.notes ? <Text>{r.notes}</Text> : null}
+      <Button label={tr('memory.create')} variant="secondary" onPress={() => router.push({ pathname: '/route-memory', params: { routeId: r.id } })} />
       {directions ? (
         // Turn-by-turn in the phone's maps app, through all stops in order.
         <Button label={tr('routes.openInMaps')} variant="secondary" onPress={() => void Linking.openURL(directions)} />

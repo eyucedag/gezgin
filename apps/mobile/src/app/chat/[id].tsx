@@ -10,6 +10,7 @@ import { Button, ErrorState, InlineMessage, LoadingState, Text, READABLE } from 
 import { useAuthStore } from '../../features/auth/authStore';
 import {
   useConversationDetail,
+  useConversationPeople,
   useConversationWith,
   useMarkRead,
   useMessageAction,
@@ -107,6 +108,9 @@ function ChatView({
   const [topOffset, setTopOffset] = useState(0);
 
   const d = detail.data;
+  const group = !!d?.route_id;
+  const people = useConversationPeople(conversationId, group);
+  const senderName = (id: string | null) => (group && id ? people.data?.find((p) => p.user_id === id)?.display_name : undefined);
   const server = useMemo(() => thread.data?.pages.flat() ?? [], [thread.data]);
   const rows: Row[] = useMemo(() => {
     const ids = new Set(server.map((m) => m.id));
@@ -240,7 +244,9 @@ function ChatView({
   const openMenu = () => {
     if (!d) return;
     const actions = [
-      { label: tr('chat.viewProfile'), run: () => router.push({ pathname: '/u/[username]', params: { username: d.other_username } }) },
+      d.route_id
+        ? { label: tr('chat.openRoute'), run: () => router.push({ pathname: '/route/[id]', params: { id: d.route_id ?? '' } }) }
+        : { label: tr('chat.viewProfile'), run: () => router.push({ pathname: '/u/[username]', params: { username: d.other_username ?? '' } }) },
       {
         label: tr(d.archived ? 'chat.unarchive' : 'chat.archive'),
         run: () =>
@@ -353,7 +359,8 @@ function ChatView({
                     deleted={!!item.deleted_at}
                     time={clock.format(new Date(item.created_at))}
                     state={item.state}
-                    footer={mine ? seenFooter(item) : undefined}
+                    footer={mine && !group ? seenFooter(item) : undefined}
+                    sender={mine ? undefined : senderName(item.sender_id)}
                     onLongPress={
                       item.state !== 'sent' || item.deleted_at
                         ? undefined

@@ -1478,6 +1478,7 @@
         "invited": "Davet edildi"
       },
       "invite": "Arkadaş davet et",
+      "groupChat": "Grup sohbeti",
       "inviteOne": "Davet et",
       "inviteIntro": "Karşılıklı takipleştiğin kişileri davet edebilirsin. Kabul edenler durakları, listeyi, bütçeyi ve notları düzenleyebilir.",
       "noMutualTitle": "Davet edebileceğin kimse yok",
@@ -1503,6 +1504,25 @@
       "overwrite": "Yine de kaydet"
     },
     "sendInChat": "Mesajla gönder"
+  },
+  "memory": {
+    "title": "Anı kartı",
+    "create": "Anı kartı oluştur",
+    "offerTitle": "Yolculuk kaydedildi",
+    "offerBody": "Bu rota için bir anı kartı oluşturup profilinde paylaşmak ister misin?",
+    "later": "Sonra",
+    "fieldsTitle": "Kartta görünecek bilgiler",
+    "fields": {
+      "dates": "Tarihler",
+      "mode": "Ulaşım şekli",
+      "stops": "Durak sayısı",
+      "distance": "Gidilen mesafe",
+      "duration": "Hareket süresi",
+      "line": "Rota çizgisi"
+    },
+    "note": "Not",
+    "share": "Profilde paylaş",
+    "lineLabel": "Rotanın duraklardan geçen çizgisi"
   },
   "journeys": {
     "startTitle": "Yolculuğa başla",

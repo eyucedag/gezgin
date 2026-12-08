@@ -35,6 +35,7 @@ jest.mock('../api', () => ({
   MESSAGE_MAX: 4000,
   useConversationWith: () => ({ isPending: false, isError: false, data: null }),
   useConversationDetail: () => ({ isError: false, data: mockState.detail }),
+  useConversationPeople: () => ({ data: [] }),
   useThread: () => ({ data: { pages: [mockState.messages] }, isPending: false, isError: false, hasNextPage: false, isFetchingNextPage: false }),
   useMessagePermission: () => ({ data: mockState.permission }),
   useSendMessage: () => ({ mutateAsync: mockState.send }),
@@ -57,6 +58,7 @@ const detail = (over: Record<string, unknown> = {}) => ({
   can_send: true,
   other_read_at: null,
   archived: false,
+  route_id: null,
   ...over,
 });
 const msg = (id: string, sender: string, body: string, at: string, extra: Record<string, unknown> = {}) => ({

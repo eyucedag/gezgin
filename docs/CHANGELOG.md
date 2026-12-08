@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### 2026-12-08 — Rota grup sohbeti, rota anı kartı, fotoğraf yakınlaştırma
+- Rotaya ilk kişi katılınca rotanın adıyla bir grup sohbeti açılır; daveti kabul eden girer, ayrılan çıkar. Rota sayfasında "Grup sohbeti" düğmesi; grupta gönderenin adı mesajın üstünde. Rota silinirse grup da silinir (migration 0057).
+- Rota anı kartı: rota sayfasından, geçmiş yolculuktan ya da rota yolculuğu bitince; seçilen bilgiler (tarih, ulaşım şekli, durak sayısı, mesafe, süre, rota çizgisi) + not + en çok 5 fotoğraf bir paylaşım olarak profilde ve akışta görünür (migration 0058).
+- Fotoğraf görüntüleyicide iki parmakla yakınlaştırma, yakınken kaydırma, çift dokunuşla büyütme/sıfırlama (yeni paket yok).
+
 ### 2026-12-08 — Birlikte rota yolculuğu, sahiplik devri, tarih hatırlatmaları
 - Aynı rotada yolculuğu başlatmış kişiler birbirinin kesin konumunu ana haritada görür (uygulama açıkken, hareket edince gönderilir; yolculuk bitince konum silinir). Bildirime "Katıl" ile dokunan kişi kendi yolculuğunu başlatır.
 - Rotalar sekmesinde "Aktif rotalar" bölümü: birinin yolculuğu süren rotalar üstte, "Yolda" etiketiyle.

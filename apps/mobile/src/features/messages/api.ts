@@ -22,8 +22,8 @@ export const messageKeys = {
 
 const conversationSchema = z.object({
   id: z.uuid(),
-  other_id: z.uuid(),
-  other_username: z.string(),
+  other_id: z.uuid().nullable(),
+  other_username: z.string().nullable(),
   other_name: z.string(),
   other_avatar: z.string().nullable(),
   status: z.enum(['active', 'request', 'declined']),
@@ -36,13 +36,15 @@ const conversationSchema = z.object({
   last_message_at: z.string(),
   unread: z.number(),
   archived: z.boolean(),
+  /** Set for a route's group chat (other_* are then empty and other_name is the route title). */
+  route_id: z.uuid().nullable(),
 });
 export type Conversation = z.infer<typeof conversationSchema>;
 
 const detailSchema = z.object({
   id: z.uuid(),
-  other_id: z.uuid(),
-  other_username: z.string(),
+  other_id: z.uuid().nullable(),
+  other_username: z.string().nullable(),
   other_name: z.string(),
   other_avatar: z.string().nullable(),
   status: z.enum(['active', 'request', 'declined']),
@@ -51,6 +53,7 @@ const detailSchema = z.object({
   can_send: z.boolean(),
   other_read_at: z.string().nullable(),
   archived: z.boolean(),
+  route_id: z.uuid().nullable(),
 });
 export type ConversationDetail = z.infer<typeof detailSchema>;
 
@@ -351,4 +354,30 @@ export function useMessagesRealtime(enabled: boolean) {
       void sb.removeChannel(channel);
     };
   }, [enabled, userId, qc]);
+}
+
+/** Members of a conversation (for sender names in a route group). */
+export function useConversationPeople(id: string | undefined, enabled: boolean) {
+  return useQuery({
+    queryKey: ['messages', 'people', id],
+    enabled: !!id && enabled,
+    queryFn: async () => {
+      const { data, error } = await requireSupabase().rpc('conversation_people', { p_conversation: id ?? '' });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}
+
+/** The group chat of a route I take part in (null until someone has joined the route). */
+export function useRouteConversation(routeId: string | undefined) {
+  return useQuery({
+    queryKey: ['messages', 'route', routeId],
+    enabled: !!routeId,
+    queryFn: async () => {
+      const { data, error } = await requireSupabase().rpc('route_conversation', { p_route: routeId ?? '' });
+      if (error) throw error;
+      return data ?? null;
+    },
+  });
 }

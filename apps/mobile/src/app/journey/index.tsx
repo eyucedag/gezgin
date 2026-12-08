@@ -57,8 +57,15 @@ export default function JourneyScreen() {
       {
         text: tr('journeys.save'),
         onPress: () => {
+          const routeId = j.routeId;
           finish();
           router.replace('/journeys');
+          // A finished route journey offers a memory card (it can also be made later from the route page).
+          if (routeId)
+            Alert.alert(tr('memory.offerTitle'), tr('memory.offerBody'), [
+              { text: tr('memory.later'), style: 'cancel' },
+              { text: tr('memory.create'), onPress: () => router.push({ pathname: '/route-memory', params: { routeId } }) },
+            ]);
         },
       },
       {

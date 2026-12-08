@@ -744,3 +744,9 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Sahiplik: `transfer_route_owner` (yalnızca kabul etmiş üyeye; eski sahip çıkar), bildirim `route_owner_transferred`.
 - Hatırlatma: `route_starts_soon`, 14:00 Europe/Istanbul (11:00 UTC), sahip + kabul etmiş katılımcılar.
 - Cihaz testi bekliyor.
+
+### 2026-12-08 — Grup sohbeti, anı kartı, yakınlaştırma (proje sahibi kararları)
+- Grup: rotaya bağlı (`conversations.route_id`; birebir sohbetler `user_a/user_b` ile aynı), üyelik `route_members` tetikleyicileriyle eşitlenir. Görüldü bilgisi grupta yok.
+- Anı kartı: paylaşım olarak (`posts.route_card`, sunucuda üretilen kopya; mesafe/süre kişinin o rotadaki bitmiş yolculuklarının toplamı). pgTAP 43, 44.
+- Yakınlaştırma: PanResponder ile, bağımlılıksız.
+- Cihaz testi bekliyor.

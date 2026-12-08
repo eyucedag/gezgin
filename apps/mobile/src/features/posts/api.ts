@@ -6,6 +6,7 @@ import { requireSupabase } from '../../lib/supabase';
 import { useAuthStore } from '../auth/authStore';
 import type { PickedAsset } from '../media/pickImage';
 import { uploadPhotoSet } from '../photos/api';
+import { routeCardSchema, type RouteCardField } from './routeCard';
 
 const isVideoPath = (p: string) => /\.(mp4|mov)$/i.test(p);
 
@@ -113,6 +114,8 @@ export const postSchema = z.object({
   is_mine: z.boolean(),
   like_count: z.number(),
   liked_by_me: z.boolean(),
+  /** A route memory card (migration 0058); absent on older readers. */
+  route_card: routeCardSchema.nullable().optional(),
 });
 export type Post = z.infer<typeof postSchema>;
 
@@ -369,5 +372,24 @@ export function useProfileVisitedPlaces(userId: string | undefined) {
       if (error) throw error;
       return data ?? [];
     },
+  });
+}
+
+/** Shares a route memory card (chosen route details + optional note and photos) as a post. */
+export function useCreateRouteMemory() {
+  const userId = useAuthStore((s) => s.session?.user.id);
+  const invalidate = useInvalidatePosts();
+  return useMutation({
+    mutationFn: async ({ routeId, fields, body, photos }: { routeId: string; fields: RouteCardField[]; body: string; photos: PickedAsset[] }) => {
+      if (!userId) throw new Error('not signed in');
+      const uploaded = photos.length > 0 ? await uploadPhotoSet(POST_MEDIA_BUCKET, userId, photos) : { photos: [], cleanup: async () => undefined };
+      const { data, error } = await requireSupabase().rpc('create_route_memory', { p_route: routeId, p_fields: fields, p_body: body.trim(), p_photos: uploaded.photos });
+      if (error) {
+        await uploaded.cleanup();
+        throw error;
+      }
+      return data;
+    },
+    onSuccess: invalidate,
   });
 }

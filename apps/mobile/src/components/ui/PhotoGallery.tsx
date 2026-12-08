@@ -1,7 +1,7 @@
-import { Image } from 'expo-image';
 import { X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ZoomableImage } from './ZoomableImage';
 import { FlatList, Modal, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
@@ -41,7 +41,11 @@ function Gallery({ items, start, onClose }: { items: readonly GalleryItem[]; sta
         getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
         keyExtractor={(it) => it.key}
         onMomentumScrollEnd={(e) => setCurrent(Math.round(e.nativeEvent.contentOffset.x / width))}
-        renderItem={({ item }) => <Image source={{ uri: item.uri }} style={{ width, flex: 1 }} contentFit="contain" accessibilityIgnoresInvertColors />}
+        renderItem={({ item }) => (
+          <View style={{ width, flex: 1 }}>
+            <ZoomableImage uri={item.uri} />
+          </View>
+        )}
       />
       {caption ? (
         <Text style={{ color: t.colors.onMedia, padding: t.spacing.md, paddingBottom: t.spacing.md + insets.bottom }}>{caption}</Text>

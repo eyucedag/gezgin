@@ -1,10 +1,10 @@
-import { Image } from "expo-image";
 import { X } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Modal, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "../../theme";
 import { Text } from "./Text";
+import { ZoomableImage } from "./ZoomableImage";
 
 /** One full-screen photo viewer for places, posts and chats: black backdrop, close button, optional caption. */
 export function PhotoViewer({
@@ -42,7 +42,7 @@ function Viewer({
   const insets = useSafeAreaInsets();
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.mediaBackdrop }}>
-      <Image source={{ uri }} style={{ flex: 1 }} contentFit="contain" />
+      <ZoomableImage uri={uri} />
       {caption ? (
         <Text
           style={{

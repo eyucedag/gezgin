@@ -391,9 +391,10 @@ export type Database = {
           last_message_at: string
           read_tick: string | null
           requested_by: string | null
+          route_id: string | null
           status: string
-          user_a: string
-          user_b: string
+          user_a: string | null
+          user_b: string | null
         }
         ComputedFields: never
         Insert: {
@@ -402,9 +403,10 @@ export type Database = {
           last_message_at?: string
           read_tick?: string | null
           requested_by?: string | null
+          route_id?: string | null
           status: string
-          user_a: string
-          user_b: string
+          user_a?: string | null
+          user_b?: string | null
         }
         Update: {
           created_at?: string
@@ -412,9 +414,10 @@ export type Database = {
           last_message_at?: string
           read_tick?: string | null
           requested_by?: string | null
+          route_id?: string | null
           status?: string
-          user_a?: string
-          user_b?: string
+          user_a?: string | null
+          user_b?: string | null
         }
         Relationships: [
           {
@@ -422,6 +425,13 @@ export type Database = {
             columns: ["requested_by"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: true
+            referencedRelation: "routes"
             referencedColumns: ["id"]
           },
           {
@@ -1471,6 +1481,7 @@ export type Database = {
           edited_at: string | null
           id: string
           reject_reason: string | null
+          route_card: Json | null
           status: string
           title: string | null
         }
@@ -1482,6 +1493,7 @@ export type Database = {
           edited_at?: string | null
           id?: string
           reject_reason?: string | null
+          route_card?: Json | null
           status?: string
           title?: string | null
         }
@@ -1492,6 +1504,7 @@ export type Database = {
           edited_at?: string | null
           id?: string
           reject_reason?: string | null
+          route_card?: Json | null
           status?: string
           title?: string | null
         }
@@ -2332,6 +2345,7 @@ export type Database = {
           liked_by_me: boolean
           media: Json
           reject_reason: string
+          route_card: Json
           status: string
           title: string
         }[]
@@ -2485,8 +2499,18 @@ export type Database = {
           other_name: string
           other_read_at: string
           other_username: string
+          route_id: string
           status: string
           waiting: boolean
+        }[]
+      }
+      conversation_people: {
+        Args: { p_conversation: string }
+        Returns: {
+          avatar_path: string
+          display_name: string
+          user_id: string
+          username: string
         }[]
       }
       conversation_with: { Args: { p_user: string }; Returns: string }
@@ -2496,6 +2520,15 @@ export type Database = {
           p_photos?: Json
           p_title?: string
           p_video?: Json
+        }
+        Returns: string
+      }
+      create_route_memory: {
+        Args: {
+          p_body?: string
+          p_fields: string[]
+          p_photos?: Json
+          p_route: string
         }
         Returns: string
       }
@@ -2560,6 +2593,7 @@ export type Database = {
           liked_by_me: boolean
           media: Json
           reject_reason: string
+          route_card: Json
           status: string
           title: string
         }[]
@@ -2650,6 +2684,7 @@ export type Database = {
           other_id: string
           other_name: string
           other_username: string
+          route_id: string
           status: string
           unread: number
           waiting: boolean
@@ -2831,6 +2866,7 @@ export type Database = {
           liked_by_me: boolean
           media: Json
           reject_reason: string
+          route_card: Json
           status: string
           title: string
         }[]
@@ -2869,6 +2905,7 @@ export type Database = {
           liked_by_me: boolean
           media: Json
           reject_reason: string
+          route_card: Json
           status: string
           title: string
         }[]
@@ -3011,6 +3048,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      route_conversation: { Args: { p_route: string }; Returns: string }
       route_live_locations: {
         Args: { p_route: string }
         Returns: {
@@ -3237,6 +3275,7 @@ export type Database = {
           liked_by_me: boolean
           media: Json
           reject_reason: string
+          route_card: Json
           status: string
           title: string
         }[]

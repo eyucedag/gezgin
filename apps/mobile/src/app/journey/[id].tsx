@@ -2,7 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { formatDistance } from '../../features/places/geo';
@@ -74,6 +74,7 @@ export default function JourneyDetail() {
         {fmt.format(new Date(j.started_at))} · {formatDistance(j.distance_m, locale)} · {formatDuration(j.moving_s, { h: tr('journeys.h'), m: tr('journeys.m') })}
         {j.route_id ? ` · ${tr('journeys.stopsPassed', { count: j.stops_passed })}` : ''}
       </Text>
+      {j.route_id ? <Button label={tr('memory.create')} variant="secondary" onPress={() => router.push({ pathname: '/route-memory', params: { routeId: j.route_id ?? '' } })} /> : null}
       {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
 
     </Screen>

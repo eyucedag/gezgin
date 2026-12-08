@@ -6,6 +6,7 @@ import { Avatar, Button, InlineMessage, SectionTitle, Text } from '../../compone
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { avatarPublicUrl } from '../profile/api';
+import { useRouteConversation } from '../messages/api';
 import { useRouteMemberActions, useRoutePeople, useTransferRouteOwner } from './members';
 
 /** Who plans this route: owner, members and pending invites. The owner invites / removes; a member can leave. */
@@ -15,6 +16,7 @@ export function RoutePeople({ routeId, isOwner, me }: { routeId: string; isOwner
   const people = useRoutePeople(routeId);
   const { remove } = useRouteMemberActions(routeId);
   const transfer = useTransferRouteOwner(routeId);
+  const chat = useRouteConversation(routeId);
   const list = people.data ?? [];
   const confirmTransfer = (userId: string, name: string) =>
     Alert.alert(tr('routes.people.transferTitle', { name }), tr('routes.people.transferBody'), [
@@ -56,6 +58,9 @@ export function RoutePeople({ routeId, isOwner, me }: { routeId: string; isOwner
           ) : null}
         </View>
       ))}
+      {chat.data ? (
+        <Button label={tr('routes.people.groupChat')} variant="secondary" onPress={() => router.push({ pathname: '/chat/[id]', params: { id: chat.data ?? '' } })} />
+      ) : null}
       {isOwner ? (
         <Button label={tr('routes.people.invite')} variant="secondary" onPress={() => router.push({ pathname: '/route-invite', params: { id: routeId } })} />
       ) : (
