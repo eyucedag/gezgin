@@ -1858,6 +1858,7 @@ export type Database = {
       }
       route_stops: {
         Row: {
+          ends_on: string | null
           id: string
           lat: number
           lng: number
@@ -1866,10 +1867,12 @@ export type Database = {
           place_id: string | null
           position: number
           route_id: string
+          starts_on: string | null
           stop_type: Database["public"]["Enums"]["route_stop_type"]
         }
         ComputedFields: never
         Insert: {
+          ends_on?: string | null
           id?: string
           lat: number
           lng: number
@@ -1878,9 +1881,11 @@ export type Database = {
           place_id?: string | null
           position: number
           route_id: string
+          starts_on?: string | null
           stop_type?: Database["public"]["Enums"]["route_stop_type"]
         }
         Update: {
+          ends_on?: string | null
           id?: string
           lat?: number
           lng?: number
@@ -1889,6 +1894,7 @@ export type Database = {
           place_id?: string | null
           position?: number
           route_id?: string
+          starts_on?: string | null
           stop_type?: Database["public"]["Enums"]["route_stop_type"]
         }
         Relationships: [

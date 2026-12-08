@@ -13,7 +13,7 @@ export const draftFromRoute = (r: RouteRow): RouteDraft => ({
   startsOn: r.starts_on,
   endsOn: r.ends_on,
   notes: r.notes,
-  stops: r.route_stops.map((s) => ({ key: key(), name: s.name, stopType: s.stop_type, placeId: s.place_id, lng: s.lng, lat: s.lat, note: s.note })),
+  stops: r.route_stops.map((s) => ({ key: key(), name: s.name, stopType: s.stop_type, placeId: s.place_id, lng: s.lng, lat: s.lat, note: s.note, startsOn: s.starts_on ?? null, endsOn: s.ends_on ?? null })),
   baseVersion: r.stops_version ?? null,
 });
 

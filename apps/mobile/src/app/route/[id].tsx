@@ -114,6 +114,11 @@ export default function RouteDetail() {
               <Text variant="caption" tone="secondary">
                 {tr(`routes.stopTypes.${s.stop_type}`)}
               </Text>
+              {s.starts_on || s.ends_on ? (
+                <Text variant="caption" tone="secondary">
+                  {[s.starts_on, s.ends_on].filter((d): d is string => !!d).map((d) => fmtDate.format(new Date(`${d}T12:00:00`))).join(' – ')}
+                </Text>
+              ) : null}
               {s.note ? <Text tone="secondary">{s.note}</Text> : null}
             </View>
           </View>

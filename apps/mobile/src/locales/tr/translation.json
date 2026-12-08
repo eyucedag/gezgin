@@ -1410,6 +1410,8 @@
       "stopName": "Her durağın bir adı olmalı."
     },
     "stopNote": "Durak notu",
+    "stopStartsOn": "Başlangıç",
+    "stopEndsOn": "Bitiş",
     "stopNotePlaceholder": "Ör. su doldur, kamp alanı girişi solda",
     "checklist": {
       "title": "Liste",

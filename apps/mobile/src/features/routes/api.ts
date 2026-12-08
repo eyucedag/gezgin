@@ -19,6 +19,8 @@ const stopSchema = z.object({
   lng: z.number(),
   lat: z.number(),
   note: z.string(),
+  starts_on: z.string().nullable().optional(),
+  ends_on: z.string().nullable().optional(),
 });
 export const routeSchema = z.object({
   id: z.uuid(),
@@ -35,7 +37,7 @@ export const routeSchema = z.object({
 });
 export type RouteRow = z.infer<typeof routeSchema>;
 
-const SELECT = 'id, owner_id, title, mode, starts_on, ends_on, notes, people_count, stops_version, updated_at, route_stops(id, position, name, stop_type, place_id, lng, lat, note)';
+const SELECT = 'id, owner_id, title, mode, starts_on, ends_on, notes, people_count, stops_version, updated_at, route_stops(id, position, name, stop_type, place_id, lng, lat, note, starts_on, ends_on)';
 const sortStops = (r: RouteRow): RouteRow => ({ ...r, route_stops: [...r.route_stops].sort((a, b) => a.position - b.position) });
 
 /** My routes (private to me), newest first. */
@@ -73,6 +75,9 @@ export interface DraftStop {
   lng: number;
   lat: number;
   note: string;
+  /** optional ISO dates of the stay at this stop */
+  startsOn?: string | null;
+  endsOn?: string | null;
 }
 
 export interface RouteDraft {
@@ -110,8 +115,8 @@ export function useSaveRoute() {
         p_notes: d.notes.trim(),
         p_stops: d.stops.map((s) =>
           s.placeId
-            ? { place_id: s.placeId, name: s.name.trim(), stop_type: s.stopType, note: s.note.trim() }
-            : { name: s.name.trim(), stop_type: s.stopType, lng: s.lng, lat: s.lat, note: s.note.trim() },
+            ? { place_id: s.placeId, name: s.name.trim(), stop_type: s.stopType, note: s.note.trim(), starts_on: s.startsOn ?? null, ends_on: s.endsOn ?? null }
+            : { name: s.name.trim(), stop_type: s.stopType, lng: s.lng, lat: s.lat, note: s.note.trim(), starts_on: s.startsOn ?? null, ends_on: s.endsOn ?? null },
         ),
       });
       if (error) throw error;

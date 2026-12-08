@@ -727,3 +727,6 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-07 — Acil noktalar yerlere birleştirildi
 - Proje sahibi onayı ("Evet, birleştir"). `emergency_points` tablosu boştu (0 kayıt), migration 0052 ile silindi; uzak veritabanına uygulandı, tipler yeniden üretildi. Acil yerler artık normal yer akışında (moderasyon dahil). Cihaz testi bekliyor: acil alt kategorileri filtreleme, acil yer ekleme, telefon bağlantısı.
+
+### 2026-12-08 — Rota tarihleri
+- Bitiş tarihi başlangıçtan önceye seçilemez; duraklara isteğe bağlı başlangıç/bitiş tarihi eklendi (migration 0053, yalnızca ekleme, uzak veritabanına uygulandı). Cihaz testi bekliyor.

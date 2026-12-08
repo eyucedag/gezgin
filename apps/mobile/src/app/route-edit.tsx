@@ -11,6 +11,12 @@ import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 
 /** Create / edit a route. The draft lives in a store so "pick on map" can add a stop and come back here. */
+/** "GG.AA.YYYY" from the date field → ISO date (null when empty or invalid). */
+const isoOf = (text: string): string | null => {
+  const r = parseDateInput(text);
+  return r.ok ? r.iso : null;
+};
+
 export default function RouteEdit() {
   const t = useTheme();
   const { t: tr } = useTranslation();
@@ -28,6 +34,7 @@ export default function RouteEdit() {
     if (!s.ok || !e.ok) return setError('validation.date.format');
     if (s.iso && e.iso && e.iso < s.iso) return setError('routes.errors.dates');
     if (draft.stops.some((x) => x.name.trim().length === 0)) return setError('routes.errors.stopName');
+    if (draft.stops.some((x) => x.startsOn && x.endsOn && x.endsOn < x.startsOn)) return setError('routes.errors.dates');
     setError(null);
     const values = { ...draft, startsOn: s.iso, endsOn: e.iso };
     const done = { onSuccess: () => leave(() => router.back()) };
@@ -129,6 +136,33 @@ export default function RouteEdit() {
               multiline
               maxLength={500}
             />
+            <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
+              <View style={{ flex: 1 }}>
+                <DateField
+                  label={`${tr('routes.stopStartsOn')} (${tr('common.optional')})`}
+                  value={formatBirthDate(s.startsOn ?? null)}
+                  onChange={(v) => {
+                    const iso = isoOf(v);
+                    // An end before the new start is cleared.
+                    updateStop(s.key, iso && s.endsOn && s.endsOn < iso ? { startsOn: iso, endsOn: null } : { startsOn: iso });
+                  }}
+                  minYear={new Date().getFullYear() - 1}
+                  maxYear={new Date().getFullYear() + 5}
+                  defaultYear={splitDate(startText)?.y}
+                  {...(splitDate(startText) ? { minDate: startText } : {})}
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <DateField
+                  label={`${tr('routes.stopEndsOn')} (${tr('common.optional')})`}
+                  value={formatBirthDate(s.endsOn ?? null)}
+                  onChange={(v) => updateStop(s.key, { endsOn: isoOf(v) })}
+                  minYear={new Date().getFullYear() - 1}
+                  maxYear={new Date().getFullYear() + 5}
+                  {...(s.startsOn ? { minDate: formatBirthDate(s.startsOn) } : {})}
+                />
+              </View>
+            </View>
             {s.placeId ? (
               <Text variant="caption" tone="secondary">
                 {tr('routes.linkedPlace')}
