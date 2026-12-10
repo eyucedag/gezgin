@@ -97,9 +97,9 @@ export const PROFILE_ACCENTS = ['forest', 'terracotta', 'slate', 'info', 'succes
 export type ProfileAccentKey = (typeof PROFILE_ACCENTS)[number];
 
 /** Route travel modes and stop types. Must match DB enums `route_mode` / `route_stop_type` (migration 0015). */
-export const ROUTE_MODES = ['walking', 'hiking', 'bicycle', 'motorcycle', 'car', 'public_transport', 'mixed', 'caravan', 'hitchhiking'] as const;
+export const ROUTE_MODES = ['walking', 'hiking', 'bicycle', 'motorcycle', 'car', 'public_transport', 'mixed', 'caravan', 'hitchhiking', 'bus', 'plane', 'ferry'] as const;
 /** Travel types offered when creating a route (the others stay only for older routes). Several can be chosen. */
-export const ROUTE_MODE_CHOICES = ['walking', 'bicycle', 'motorcycle', 'car', 'caravan', 'hitchhiking'] as const satisfies readonly (typeof ROUTE_MODES)[number][];
+export const ROUTE_MODE_CHOICES = ['walking', 'bicycle', 'motorcycle', 'car', 'caravan', 'hitchhiking', 'bus', 'plane', 'ferry'] as const satisfies readonly (typeof ROUTE_MODES)[number][];
 export type RouteMode = (typeof ROUTE_MODES)[number];
 export const ROUTE_STOP_TYPES = ['waypoint', 'overnight', 'supply', 'sight'] as const;
 export type RouteStopType = (typeof ROUTE_STOP_TYPES)[number];

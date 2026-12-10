@@ -1,4 +1,4 @@
-import { Bike, Bus, Car, Caravan, Footprints, Hand, Mountain, Shuffle, type LucideIcon } from 'lucide-react-native';
+import { Bike, Bus, Car, Caravan, Footprints, Hand, Mountain, Plane, Ship, Shuffle, type LucideIcon } from 'lucide-react-native';
 import { View } from 'react-native';
 import { useTheme } from '../../theme';
 
@@ -12,6 +12,9 @@ const MODES: Record<string, [LucideIcon, number]> = {
   mixed: [Shuffle, 4],
   caravan: [Caravan, 3],
   hitchhiking: [Hand, 4],
+  bus: [Bus, 2],
+  plane: [Plane, 1],
+  ferry: [Ship, 0],
 };
 
 /** Coloured circle with the travel mode icon (routes and journeys lists). */

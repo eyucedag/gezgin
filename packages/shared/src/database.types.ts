@@ -3502,6 +3502,9 @@ export type Database = {
         | "mixed"
         | "caravan"
         | "hitchhiking"
+        | "bus"
+        | "plane"
+        | "ferry"
       route_stop_type: "waypoint" | "overnight" | "supply" | "sight"
       source_kind:
         | "municipality"
@@ -3742,6 +3745,9 @@ export const Constants = {
         "mixed",
         "caravan",
         "hitchhiking",
+        "bus",
+        "plane",
+        "ferry",
       ],
       route_stop_type: ["waypoint", "overnight", "supply", "sight"],
       source_kind: [

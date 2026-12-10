@@ -66,6 +66,23 @@ export default function RouteEdit() {
       router.navigate('/');
     });
 
+  // Search a place or location for the point: the search screen adds it to the draft and comes back here.
+  const searchFor = (target: PickTarget) => {
+    setPicking(false, target);
+    const c = draft.stops[draft.stops.length - 1];
+    router.push({ pathname: '/search', params: { ...(c ? { lng: String(c.lng), lat: String(c.lat), from: 'map' } : {}), routePick: 'editor' } });
+  };
+  const pickButtons = (target: PickTarget, label: string, disabled = false) => (
+    <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
+      <View style={{ flex: 1 }}>
+        <Button label={label} variant="secondary" disabled={disabled} onPress={() => pickOnMap(target)} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Button label={tr('routes.searchPoint')} variant="secondary" disabled={disabled} onPress={() => searchFor(target)} />
+      </View>
+    </View>
+  );
+
   // First stop = start, last = end (with at least two), the rest in between.
   const startStop = draft.stops[0];
   const endStop = hasEnd ? draft.stops[draft.stops.length - 1] : undefined;
@@ -195,15 +212,15 @@ export default function RouteEdit() {
 
       <View style={{ gap: t.spacing.sm }}>
         <Text variant="heading">{tr('routes.start')}</Text>
-        {startStop ? renderStop(startStop, 0) : <Button label={tr('routes.pickStart')} variant="secondary" onPress={() => pickOnMap('start')} />}
+        {startStop ? renderStop(startStop, 0) : pickButtons('start', tr('routes.pickStart'))}
         <Text variant="heading">{tr('routes.middleStops')}</Text>
         {middleStops.map((x, k) => renderStop(x, k + 1))}
-        {startStop ? <Button label={tr('routes.addStopBetween')} variant="secondary" onPress={() => pickOnMap('stop')} /> : null}
+        {startStop ? pickButtons('stop', tr('routes.addStopBetween')) : null}
         <Text variant="heading">{tr('routes.end')}</Text>
         {endStop ? (
           renderStop(endStop, draft.stops.length - 1)
         ) : (
-          <Button label={tr('routes.pickEnd')} variant="secondary" disabled={!startStop} onPress={() => pickOnMap('end')} />
+          pickButtons('end', tr('routes.pickEnd'), !startStop)
         )}
       </View>
 

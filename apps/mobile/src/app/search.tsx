@@ -28,7 +28,7 @@ export default function Search() {
   const { t: tr } = useTranslation();
   const params = useLocalSearchParams<{ lng?: string; lat?: string; from?: string; routePick?: string }>();
   // Opened from the route editor's map picker: a chosen result becomes the route point.
-  const routePick = params.routePick === '1';
+  const routePick = params.routePick === '1' || params.routePick === 'editor';
   const lng = parseCoord(params.lng, 180);
   const lat = parseCoord(params.lat, 90);
   const near = lng !== null && lat !== null ? { lng, lat } : null;
@@ -52,7 +52,9 @@ export default function Search() {
   const setPin = useSearchPin((s) => s.setPin);
   const toRoute = (p: { name: string; placeId: string | null; lng: number; lat: number }) => {
     addSearchedPoint(p);
-    router.replace('/route-edit');
+    // From the editor: back to it; from the map picker: the editor opens in place of the search.
+    if (params.routePick === 'editor') router.back();
+    else router.replace('/route-edit');
   };
   const openGeo = (hit: GeoHit) => {
     if (routePick) return toRoute({ name: hit.name, placeId: null, lng: hit.lng, lat: hit.lat });

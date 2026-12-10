@@ -31,6 +31,8 @@ describe('travel types', () => {
     expect(travelModeOf(['walking', 'hitchhiking'])).toBe('driving');
     expect(travelModeOf(['caravan'])).toBe('driving');
     expect(travelModeOf(['walking'])).toBe('walking');
+    expect(travelModeOf(['walking', 'bus'])).toBe('transit');
+    expect(travelModeOf(['bus', 'ferry'])).toBe('driving');
   });
   it('reads older copies that only have mode', () => {
     expect(modesOf({ mode: 'car' })).toEqual(['car']);

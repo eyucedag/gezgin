@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Rota: otobüs, uçak, deniz yolu ve düzenleyicide konum arama
+- Seyahat türlerine Otobüs, Uçak ve Deniz yolu eklendi (migration 0064, enum `bus`, `plane`, `ferry`; pgTAP 48). Yol tarifi: otobüs → toplu taşıma; uçak ve deniz yolu → sürüş (Google'da uçuş/feribot tarifi yok); araçlı tür varsa sürüş önceliklidir.
+- Rota düzenleyicide başlangıç, ara durak ve bitiş için "Haritada seç / Haritadan ekle" yanında "Konum ara" düğmesi. Arama ekranı seçilen sonucu ekleyip düzenleyiciye geri döner.
+
 ### Rota düzenleme: ara durak ve kaydetme sonrası
 - "Araya durak ekle" başlangıç seçilir seçilmez görünüyor. Taslak bitişin seçilip seçilmediğini tutuyor (`hasEnd`); bitiş seçilmeden eklenen duraklar başlangıçtan sonra sırayla diziliyor, bitiş hep en sonda kalıyor ve oklarla yer değiştirmiyor (`canMove`).
 - Yeni rota kaydedilince rotanın kendi sayfası açılıyor (düzenleyicinin yerine). Var olan rota düzenlenince önceki ekrana dönülüyor.

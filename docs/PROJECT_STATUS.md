@@ -775,3 +775,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Not: bitiş seçilmeden kaydedilen bir rotada, sonradan açıldığında son nokta bitiş sayılır (veritabanı sıraya göre tutuyor).
 - Yapılan testler: `pnpm check` (225 mobil test; ekleme sırası ve taşıma kuralları için yeni testler).
 - Yapılmayan testler: cihaz testi (başlangıçtan sonra ara durak ekleme, bitiş ekleme, oklar, kaydedince rota sayfasının açılması ve geri tuşu).
+
+### 2026-12-10 — Otobüs, uçak, deniz yolu; düzenleyicide konum arama
+- Migration 0064 uzak veritabanına uygulandı, tipler üretildi.
+- Yapılan testler: `pnpm check` (225 mobil test), yerel migration + RLS testleri (pgTAP 48 dâhil).
+- Yapılmayan testler: cihaz testi (yeni türlerin seçimi ve simgeleri, düzenleyiciden "Konum ara" → sonuç → düzenleyiciye dönüş).

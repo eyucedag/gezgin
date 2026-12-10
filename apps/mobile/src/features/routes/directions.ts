@@ -14,6 +14,10 @@ const TRAVEL_MODE: Record<RouteMode, TravelMode> = {
   mixed: 'driving',
   caravan: 'driving',
   hitchhiking: 'driving',
+  bus: 'transit',
+  // Google has no flight or ferry directions; driving includes car ferries.
+  plane: 'driving',
+  ferry: 'driving',
 };
 
 /** One Google Maps travel mode for several travel types: any vehicle → driving, else bicycle, else walking. */
