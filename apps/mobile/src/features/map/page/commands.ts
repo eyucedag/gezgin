@@ -31,6 +31,7 @@ export const commandsScript = `
           return { type: 'Feature', properties: { n: Number(p.n) || 0 }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
         }) };
         if (map.getSource('density')) map.getSource('density').setData(densityData);
+        if (map.getSource('density-count')) map.getSource('density-count').setData(densityData);
         break;
       case 'setPin':
         pinData = cmd.pin ? { type: 'FeatureCollection', features: [{ type: 'Feature',

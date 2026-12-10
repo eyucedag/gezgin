@@ -764,3 +764,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Proje sahibi isteği: başlangıç ve bitiş durak değil; durak türü ve tarih yalnızca ara duraklarda; uç nokta notu "Başlangıç/Bitiş notu"; uç nokta tarihi rota tarihinden otomatik; haritada seçerken arama.
 - Yapılan testler: `pnpm check` (typecheck + lint + 222 mobil test; uç nokta kuralları için yeni testler).
 - Yapılmayan testler: cihaz testi (düzenleme ekranı, harita seçiminde "Konum ara" → sonuç seçimi → düzenleme ekranına dönüş, rota sayfası görünümü).
+
+### 2026-12-10 — Yoğunluk haritasında yer sayısı
+- Proje sahibi isteği: yoğunluk gösterilirken yer sayıları da görünsün.
+- Yapılan testler: `pnpm check`; harita sayfası gerçek tarayıcıda (Playwright, yerel MapLibre 5.24.1) deneme verisiyle açıldı, sayılar ısı bölgelerinin üzerinde görüldü, konsol hatası yok.
+- Yapılmayan testler: telefonda gerçek veriyle görünüm.

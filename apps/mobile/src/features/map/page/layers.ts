@@ -65,6 +65,13 @@ export const layersScript = `
         'heatmap-opacity': 0.85,
         'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'],
           0, 'rgba(0,0,0,0)', 0.1, cfg.heatColors[0], 0.4, cfg.heatColors[1], 0.7, cfg.heatColors[2], 1, cfg.heatColors[3]] } });
+      // How many places: nearby cells are clustered so the numbers do not crowd; a cluster shows its cells' sum.
+      map.addSource('density-count', { type: 'geojson', data: densityData, cluster: true, clusterRadius: 70, clusterMaxZoom: 9,
+        clusterProperties: { total: ['+', ['get', 'n']] } });
+      map.addLayer({ id: 'density-count', type: 'symbol', source: 'density-count', layout: {
+        'text-field': ['number-format', ['coalesce', ['get', 'total'], ['get', 'n']], { locale: 'tr-TR' }],
+        'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-allow-overlap': false },
+        paint: { 'text-color': '#293330', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } });
     }
     if (!map.getSource('places')) {
       map.addSource('places', { type: 'geojson', data: placesData, cluster: true, clusterRadius: 48, clusterMaxZoom: 14 });

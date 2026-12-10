@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Yoğunluk haritasında yer sayısı
+- Uzaktaki görünümde (yakınlaştırma < 8) ısı katmanının üzerinde yer sayıları gösteriliyor. Yakın hücreler kümeleniyor ve toplamları yazılıyor (`density-count` kaynağı, `clusterProperties` toplamı, `tr-TR` sayı biçimi). Kategori filtresi sayılara da uygulanıyor.
+
 ### Rota başlangıç ve bitiş noktaları
 - Başlangıç ve bitiş artık durak sayılmıyor: durak türü seçenekleri (ara durak, konaklama, ikmal, görülecek yer) ve tarih alanları yalnızca ara duraklarda var. Uç noktalarda "Başlangıç yeri / notu" ve "Bitiş yeri / notu" yazıyor.
 - Uç noktaların tarihi rotanın başlangıç ve bitiş tarihinden kaydederken otomatik doluyor (`withEndpointDefaults`); türleri `waypoint` olarak kaydediliyor. Veritabanı değişikliği yok.
