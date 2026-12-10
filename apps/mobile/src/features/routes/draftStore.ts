@@ -28,6 +28,8 @@ interface DraftState {
   picking: boolean;
   /** where a picked point goes: the start, the end, or a stop between them */
   pickTarget: PickTarget;
+  /** true once an end point is chosen: it is then the last point. Before that, points after the start are stops. */
+  hasEnd: boolean;
   start: (d: RouteDraft) => void;
   patch: (p: Partial<Omit<RouteDraft, 'stops'>>) => void;
   addStop: (s: Omit<DraftStop, 'key'>) => void;
@@ -42,10 +44,17 @@ interface DraftState {
 export type PickTarget = 'start' | 'end' | 'stop';
 
 /** Pure: where a new point goes. Start first; end last; a stop just before the end (or last when there is no end yet). */
-export function insertStop<T>(stops: readonly T[], item: T, target: PickTarget): T[] {
+export function insertStop<T>(stops: readonly T[], item: T, target: PickTarget, hasEnd: boolean): T[] {
   if (target === 'start') return [item, ...stops];
-  if (target === 'stop' && stops.length >= 2) return [...stops.slice(0, -1), item, ...stops.slice(-1)];
+  if (target === 'stop' && hasEnd && stops.length >= 2) return [...stops.slice(0, -1), item, ...stops.slice(-1)];
   return [...stops, item];
+}
+
+/** Pure: whether a point may move by `delta` (the end stays last; nothing moves past it). */
+export function canMove(i: number, delta: -1 | 1, count: number, hasEnd: boolean): boolean {
+  const j = i + delta;
+  if (i < 0 || j < 0 || j >= count) return false;
+  return !(hasEnd && (i === count - 1 || j === count - 1));
 }
 
 /** The route being edited. Lives outside the screen so the map can add a picked point and the editor keeps it. */
@@ -54,17 +63,26 @@ export const useRouteDraft = create<DraftState>()((set) => ({
   baseline: draftSignature(emptyDraft()),
   picking: false,
   pickTarget: 'stop',
+  hasEnd: false,
   // A new route counts as changed as soon as it has any content (e.g. a place it was started with).
-  start: (draft) => set({ draft, picking: false, baseline: draftSignature(draft.id ? draft : emptyDraft()) }),
+  // A saved route's last point is its end.
+  start: (draft) => set({ draft, picking: false, hasEnd: draft.stops.length >= 2, baseline: draftSignature(draft.id ? draft : emptyDraft()) }),
   patch: (p) => set((s) => ({ draft: { ...s.draft, ...p } })),
   addStop: (stop) => set((s) => ({ draft: { ...s.draft, stops: [...s.draft.stops, { ...stop, key: key() }].slice(0, 100) } })),
   updateStop: (k, p) => set((s) => ({ draft: { ...s.draft, stops: s.draft.stops.map((x) => (x.key === k ? { ...x, ...p } : x)) } })),
-  removeStop: (k) => set((s) => ({ draft: { ...s.draft, stops: s.draft.stops.filter((x) => x.key !== k) } })),
+  removeStop: (k) =>
+    set((s) => {
+      const last = s.draft.stops[s.draft.stops.length - 1];
+      const stops = s.draft.stops.filter((x) => x.key !== k);
+      // Removing the end (or everything but one point) leaves no end.
+      const hasEnd = s.hasEnd && last?.key !== k && stops.length >= 2;
+      return { draft: { ...s.draft, stops }, hasEnd };
+    }),
   moveStop: (k, delta) =>
     set((s) => {
       const i = s.draft.stops.findIndex((x) => x.key === k);
       const j = i + delta;
-      if (i < 0 || j < 0 || j >= s.draft.stops.length) return s;
+      if (!canMove(i, delta, s.draft.stops.length, s.hasEnd)) return s;
       const stops = [...s.draft.stops];
       const [item] = stops.splice(i, 1);
       if (item) stops.splice(j, 0, item);
@@ -72,12 +90,16 @@ export const useRouteDraft = create<DraftState>()((set) => ({
     }),
   setPicking: (picking, target) => set(target ? { picking, pickTarget: target } : { picking }),
   addPicked: (stop) =>
-    set((s) => ({ draft: { ...s.draft, stops: insertStop(s.draft.stops, { ...stop, key: key() }, s.pickTarget).slice(0, 100) } })),
+    set((s) => ({
+      draft: { ...s.draft, stops: insertStop(s.draft.stops, { ...stop, key: key() }, s.pickTarget, s.hasEnd).slice(0, 100) },
+      hasEnd: s.hasEnd || (s.pickTarget === 'end' && s.draft.stops.length >= 1),
+    })),
 }));
 
 /** The first point is the start and the last (with at least two) the end; the rest are stops between them. */
 export type StopRole = 'start' | 'end' | 'middle';
-export const stopRole = (i: number, count: number): StopRole => (i === 0 ? 'start' : i === count - 1 ? 'end' : 'middle');
+export const stopRole = (i: number, count: number, hasEnd = true): StopRole =>
+  i === 0 ? 'start' : hasEnd && i === count - 1 ? 'end' : 'middle';
 
 /**
  * Start and end are not stops: they have no stop type of their own and take their date from the route
@@ -87,9 +109,10 @@ export function withEndpointDefaults<T extends { stopType: DraftStop['stopType']
   stops: readonly T[],
   startsOn: string | null,
   endsOn: string | null,
+  hasEnd = true,
 ): T[] {
   return stops.map((s, i) => {
-    const role = stopRole(i, stops.length);
+    const role = stopRole(i, stops.length, hasEnd);
     if (role === 'middle') return s;
     return { ...s, stopType: 'waypoint', startsOn: role === 'start' ? startsOn : endsOn, endsOn: null };
   });

@@ -769,3 +769,9 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Proje sahibi isteği: yoğunluk gösterilirken yer sayıları da görünsün.
 - Yapılan testler: `pnpm check`; harita sayfası gerçek tarayıcıda (Playwright, yerel MapLibre 5.24.1) deneme verisiyle açıldı, sayılar ısı bölgelerinin üzerinde görüldü, konsol hatası yok.
 - Yapılmayan testler: telefonda gerçek veriyle görünüm.
+
+### 2026-12-10 — Ara durak ekleme ve kaydetme sonrası rota sayfası
+- Proje sahibi isteği: ara durak eklemek için bitiş beklenmesin; yeni rota kaydedilince rota sayfası açılsın.
+- Not: bitiş seçilmeden kaydedilen bir rotada, sonradan açıldığında son nokta bitiş sayılır (veritabanı sıraya göre tutuyor).
+- Yapılan testler: `pnpm check` (225 mobil test; ekleme sırası ve taşıma kuralları için yeni testler).
+- Yapılmayan testler: cihaz testi (başlangıçtan sonra ara durak ekleme, bitiş ekleme, oklar, kaydedince rota sayfasının açılması ve geri tuşu).

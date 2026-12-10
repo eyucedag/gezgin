@@ -1,13 +1,28 @@
-import { insertStop, stopRole, withEndpointDefaults } from '../draftStore';
+import { canMove, insertStop, stopRole, withEndpointDefaults } from '../draftStore';
 import { stopCaption } from '../stopCaption';
 
 describe('insertStop', () => {
   it('start goes first, end last, a stop just before the end', () => {
-    expect(insertStop(['b'], 'a', 'start')).toEqual(['a', 'b']);
-    expect(insertStop(['a'], 'z', 'end')).toEqual(['a', 'z']);
-    expect(insertStop(['a', 'z'], 'm', 'stop')).toEqual(['a', 'm', 'z']);
-    expect(insertStop(['a', 'm', 'z'], 'n', 'stop')).toEqual(['a', 'm', 'n', 'z']);
-    expect(insertStop(['a'], 'm', 'stop')).toEqual(['a', 'm']);
+    expect(insertStop(['b'], 'a', 'start', false)).toEqual(['a', 'b']);
+    expect(insertStop(['a'], 'z', 'end', false)).toEqual(['a', 'z']);
+    expect(insertStop(['a', 'z'], 'm', 'stop', true)).toEqual(['a', 'm', 'z']);
+    expect(insertStop(['a', 'm', 'z'], 'n', 'stop', true)).toEqual(['a', 'm', 'n', 'z']);
+    expect(insertStop(['a'], 'm', 'stop', false)).toEqual(['a', 'm']);
+  });
+  it('before an end is chosen, stops follow the start in order', () => {
+    expect(insertStop(['a', 'm'], 'n', 'stop', false)).toEqual(['a', 'm', 'n']);
+    expect(insertStop(['a', 'm'], 'z', 'end', false)).toEqual(['a', 'm', 'z']);
+  });
+  it('keeps the end last when moving', () => {
+    expect(canMove(1, 1, 3, true)).toBe(false);
+    expect(canMove(2, -1, 3, true)).toBe(false);
+    expect(canMove(1, 1, 3, false)).toBe(true);
+    expect(canMove(1, -1, 3, true)).toBe(true);
+    expect(canMove(0, -1, 3, false)).toBe(false);
+  });
+  it('without an end, the last point is a stop', () => {
+    expect(stopRole(1, 2, false)).toBe('middle');
+    expect(withEndpointDefaults([{ stopType: 'sight' as const }, { stopType: 'overnight' as const }], '2027-01-02', null, false)[1]).toEqual({ stopType: 'overnight' });
   });
 });
 

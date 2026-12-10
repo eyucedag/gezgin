@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
 import { Button, Chip, DateField, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow, splitDate } from '../components/ui';
 import { useSaveRoute, type DraftStop } from '../features/routes/api';
-import { draftSignature, stopRole, useRouteDraft, withEndpointDefaults, type PickTarget } from '../features/routes/draftStore';
+import { canMove, draftSignature, stopRole, useRouteDraft, withEndpointDefaults, type PickTarget } from '../features/routes/draftStore';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 import { toggleMode } from '../features/routes/modes';
@@ -21,7 +21,7 @@ const isoOf = (text: string): string | null => {
 export default function RouteEdit() {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  const { draft, baseline, patch, updateStop, removeStop, moveStop, setPicking } = useRouteDraft();
+  const { draft, baseline, patch, updateStop, removeStop, moveStop, setPicking, hasEnd } = useRouteDraft();
   const save = useSaveRoute();
   const [startText, setStartText] = useState(formatBirthDate(draft.startsOn));
   const [endText, setEndText] = useState(formatBirthDate(draft.endsOn));
@@ -35,11 +35,14 @@ export default function RouteEdit() {
     if (!s.ok || !e.ok) return setError('validation.date.format');
     if (s.iso && e.iso && e.iso < s.iso) return setError('routes.errors.dates');
     if (draft.stops.some((x) => x.name.trim().length === 0)) return setError('routes.errors.stopName');
-    const stops = withEndpointDefaults(draft.stops, s.iso, e.iso);
+    const stops = withEndpointDefaults(draft.stops, s.iso, e.iso, hasEnd);
     if (stops.some((x) => x.startsOn && x.endsOn && x.endsOn < x.startsOn)) return setError('routes.errors.dates');
     setError(null);
     const values = { ...draft, startsOn: s.iso, endsOn: e.iso, stops };
-    const done = { onSuccess: () => leave(() => router.back()) };
+    // A new route opens its own page (in place of the editor); an edited one goes back to where it was opened.
+    const done = {
+      onSuccess: (id: string) => leave(() => (draft.id ? router.back() : router.replace({ pathname: '/route/[id]', params: { id } }))),
+    };
     save.mutate(values, {
       ...done,
       onError: (err) => {
@@ -65,10 +68,13 @@ export default function RouteEdit() {
 
   // First stop = start, last = end (with at least two), the rest in between.
   const startStop = draft.stops[0];
-  const endStop = draft.stops.length >= 2 ? draft.stops[draft.stops.length - 1] : undefined;
-  const middleStops = draft.stops.length >= 2 ? draft.stops.slice(1, -1) : [];
+  const endStop = hasEnd ? draft.stops[draft.stops.length - 1] : undefined;
+  const middleStops = draft.stops.slice(1, hasEnd ? -1 : undefined);
   const renderStop = (s: DraftStop, i: number) => {
-    const role = stopRole(i, draft.stops.length);
+    const role = stopRole(i, draft.stops.length, hasEnd);
+    const n = draft.stops.length;
+    const up = canMove(i, -1, n, hasEnd);
+    const down = canMove(i, 1, n, hasEnd);
     const routeDate = role === 'start' ? startText : role === 'end' ? endText : '';
     return (
       <View key={s.key} style={{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
@@ -76,10 +82,10 @@ export default function RouteEdit() {
           <Text variant="label" tone="secondary" style={{ flex: 1 }}>
             {role === 'start' ? tr('routes.start') : role === 'end' ? tr('routes.end') : tr('routes.stopN', { n: i })}
           </Text>
-          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveUp')} disabled={i === 0} onPress={() => moveStop(s.key, -1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: i === 0 ? 0.3 : 1 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveUp')} disabled={!up} onPress={() => moveStop(s.key, -1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: up ? 1 : 0.3 }}>
             <ArrowUp size={20} color={t.colors.textPrimary} />
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveDown')} disabled={i === draft.stops.length - 1} onPress={() => moveStop(s.key, 1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: i === draft.stops.length - 1 ? 0.3 : 1 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveDown')} disabled={!down} onPress={() => moveStop(s.key, 1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: down ? 1 : 0.3 }}>
             <ArrowDown size={20} color={t.colors.textPrimary} />
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.removeStop')} onPress={() => removeStop(s.key)} hitSlop={6} style={{ padding: t.spacing.xs }}>
@@ -192,7 +198,7 @@ export default function RouteEdit() {
         {startStop ? renderStop(startStop, 0) : <Button label={tr('routes.pickStart')} variant="secondary" onPress={() => pickOnMap('start')} />}
         <Text variant="heading">{tr('routes.middleStops')}</Text>
         {middleStops.map((x, k) => renderStop(x, k + 1))}
-        {startStop && endStop ? <Button label={tr('routes.addStopBetween')} variant="secondary" onPress={() => pickOnMap('stop')} /> : null}
+        {startStop ? <Button label={tr('routes.addStopBetween')} variant="secondary" onPress={() => pickOnMap('stop')} /> : null}
         <Text variant="heading">{tr('routes.end')}</Text>
         {endStop ? (
           renderStop(endStop, draft.stops.length - 1)

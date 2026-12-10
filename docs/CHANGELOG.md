@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Rota düzenleme: ara durak ve kaydetme sonrası
+- "Araya durak ekle" başlangıç seçilir seçilmez görünüyor. Taslak bitişin seçilip seçilmediğini tutuyor (`hasEnd`); bitiş seçilmeden eklenen duraklar başlangıçtan sonra sırayla diziliyor, bitiş hep en sonda kalıyor ve oklarla yer değiştirmiyor (`canMove`).
+- Yeni rota kaydedilince rotanın kendi sayfası açılıyor (düzenleyicinin yerine). Var olan rota düzenlenince önceki ekrana dönülüyor.
+
 ### Yoğunluk haritasında yer sayısı
 - Uzaktaki görünümde (yakınlaştırma < 8) ısı katmanının üzerinde yer sayıları gösteriliyor. Yakın hücreler kümeleniyor ve toplamları yazılıyor (`density-count` kaynağı, `clusterProperties` toplamı, `tr-TR` sayı biçimi). Kategori filtresi sayılara da uygulanıyor.
 
