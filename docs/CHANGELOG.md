@@ -4,6 +4,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Rota seyahat türleri (çoklu seçim)
+- Seyahat türü artık birden çok seçilebilir (`routes.modes`, migration 0063, `save_route_v2`). En az bir tür seçili kalır; `mode` ilk türü tutar (eski sürümler için).
+- Seçenekler: Yürüyüş, Bisiklet, Motosiklet, Araba ("Araç" yerine), Karavan (yeni), Otostop (yeni). Doğa yürüyüşü, Toplu taşıma ve Karma seçimden kaldırıldı; eski kayıtlar için etiketleri korunuyor (doğa yürüyüşü → yürüyüş olarak taşındı; toplu taşıma/karma kayıtlarda tek tür olarak kalır).
+- Rota sayfası, rota listesi, rota mesajı ve rota anı kartı birden çok türü "Araba + Karavan" biçiminde gösterir. Yol tarifi: araçlı bir tür varsa sürüş, yoksa bisiklet, yoksa yürüyüş.
+- `dbSync` testi sonradan eklenen enum değerlerini (`alter type … add value`) de okuyor.
+
 ### 2026-12-08 — Ekipman bakım hatırlatması
 - Sonraki bakım tarihinden 7, 3 ve 1 gün önce saat 14:00'te (Türkiye) bildirim; dokununca ekipman açılır (pg_cron `equipment-reminders`, migration 0062, pgTAP 46). `push` fonksiyonu yeniden yayınlandı.
 

@@ -1,85 +1,139 @@
 /** Travel styles (PRD §8.1). Must match DB enum `travel_style`. */
 export const TRAVEL_STYLES = [
-  'tent',
-  'caravan',
-  'bicycle',
-  'motorcycle',
-  'car',
-  'walking',
-  'public_transport',
-  'hitchhiking',
-  'mixed',
+  "tent",
+  "caravan",
+  "bicycle",
+  "motorcycle",
+  "car",
+  "walking",
+  "public_transport",
+  "hitchhiking",
+  "mixed",
 ] as const;
 export type TravelStyle = (typeof TRAVEL_STYLES)[number];
 
 /** Interest keys. Labels live in i18n (`interests.<key>`). */
 export const INTERESTS = [
-  'nature',
-  'camping',
-  'hiking',
-  'cycling',
-  'culture',
-  'history',
-  'local_food',
-  'crafts',
-  'photography',
-  'volunteering',
-  'sustainability',
-  'remote_work',
+  "nature",
+  "camping",
+  "hiking",
+  "cycling",
+  "culture",
+  "history",
+  "local_food",
+  "crafts",
+  "photography",
+  "volunteering",
+  "sustainability",
+  "remote_work",
 ] as const;
 export type Interest = (typeof INTERESTS)[number];
 
 /** Skill cards (self-declared). Must match DB check `profiles_skills_allowed`. Labels: `skills.<key>`. */
 export const SKILLS = [
-  'first_aid',
-  'bicycle_repair',
-  'motorcycle_repair',
-  'car_repair',
-  'navigation',
-  'camping',
-  'mountaineering',
-  'climbing',
-  'diving',
-  'swimming',
-  'sailing',
-  'kayaking',
-  'fishing',
-  'foraging',
-  'cooking',
-  'photography',
-  'carpentry',
-  'electrical',
-  'sewing',
-  'tour_guiding',
+  "first_aid",
+  "bicycle_repair",
+  "motorcycle_repair",
+  "car_repair",
+  "navigation",
+  "camping",
+  "mountaineering",
+  "climbing",
+  "diving",
+  "swimming",
+  "sailing",
+  "kayaking",
+  "fishing",
+  "foraging",
+  "cooking",
+  "photography",
+  "carpentry",
+  "electrical",
+  "sewing",
+  "tour_guiding",
 ] as const;
 export type Skill = (typeof SKILLS)[number];
 
 /** Report reasons for people / posts / comments / messages. Must match DB enum `content_report_reason`. Labels: `report.reasons.<key>`. */
-export const CONTENT_REPORT_REASONS = ['spam', 'inappropriate', 'harassment', 'other'] as const;
+export const CONTENT_REPORT_REASONS = [
+  "spam",
+  "inappropriate",
+  "harassment",
+  "other",
+] as const;
 export type ContentReportReason = (typeof CONTENT_REPORT_REASONS)[number];
 
 /** Languages offered in the picker (ISO 639-1). Labels live in i18n (`languages.<code>`). */
 export const LANGUAGE_CODES = [
-  'tr', 'en', 'de', 'fr', 'es', 'it', 'nl', 'pt', 'ru', 'ar', 'fa', 'ku', 'el', 'bg', 'ka', 'ja', 'zh',
+  "tr",
+  "en",
+  "de",
+  "fr",
+  "es",
+  "it",
+  "nl",
+  "pt",
+  "ru",
+  "ar",
+  "fa",
+  "ku",
+  "el",
+  "bg",
+  "ka",
+  "ja",
+  "zh",
 ] as const;
 export type LanguageCode = (typeof LANGUAGE_CODES)[number];
 
 /** App roles. Must match DB enum `app_role`. Guest = no session. */
-export const APP_ROLES = ['traveler', 'verified_traveler', 'moderator', 'admin', 'business_owner'] as const;
+export const APP_ROLES = [
+  "traveler",
+  "verified_traveler",
+  "moderator",
+  "admin",
+  "business_owner",
+] as const;
 
 /** Consent types (KVKK). Must match DB enum `consent_type`. */
-export const CONSENT_TYPES = ['terms', 'privacy_notice', 'location', 'cross_border_transfer', 'marketing'] as const;
+export const CONSENT_TYPES = [
+  "terms",
+  "privacy_notice",
+  "location",
+  "cross_border_transfer",
+  "marketing",
+] as const;
 export type ConsentType = (typeof CONSENT_TYPES)[number];
 
 /** Consents required to create an account. */
-export const REQUIRED_CONSENTS: readonly ConsentType[] = ['terms', 'privacy_notice', 'cross_border_transfer'];
+export const REQUIRED_CONSENTS: readonly ConsentType[] = [
+  "terms",
+  "privacy_notice",
+  "cross_border_transfer",
+];
 
 /** Current legal document version. Bump when texts change; users re-consent. */
-export const LEGAL_DOCS_VERSION = '2026-11-draft';
+export const LEGAL_DOCS_VERSION = "2026-11-draft";
 
 export const RESERVED_USERNAMES = [
-  'admin', 'administrator', 'moderator', 'mod', 'gezgin', 'support', 'destek', 'system', 'sistem',
-  'root', 'help', 'yardim', 'official', 'resmi', 'null', 'undefined', 'me', 'settings', 'ayarlar',
+  "admin",
+  "administrator",
+  "moderator",
+  "mod",
+  "gezgin",
+  "support",
+  "destek",
+  "system",
+  "sistem",
+  "root",
+  "help",
+  "yardim",
+  "official",
+  "resmi",
+  "null",
+  "undefined",
+  "me",
+  "settings",
+  "ayarlar",
 ] as const;
 
 /**
@@ -87,19 +141,73 @@ export const RESERVED_USERNAMES = [
  * digit swaps like 1→i, separators removed). Mirrors private.is_reserved_username_v2 (migration 0012).
  */
 export const RESERVED_USERNAME_PARTS = [
-  'admin', 'yonetic', 'yonetim', 'moderat', 'official', 'offical', 'resmi', 'destek', 'support',
-  'sysadmin', 'superuser', 'staff', 'gezginekip', 'gezginteam', 'gezginhq',
+  "admin",
+  "yonetic",
+  "yonetim",
+  "moderat",
+  "official",
+  "offical",
+  "resmi",
+  "destek",
+  "support",
+  "sysadmin",
+  "superuser",
+  "staff",
+  "gezginekip",
+  "gezginteam",
+  "gezginhq",
 ] as const;
-export const RESERVED_USERNAME_SKELETONS = ['gezgin', 'gezgn', 'mod', 'root', 'system', 'sistem', 'yardim', 'help'] as const;
+export const RESERVED_USERNAME_SKELETONS = [
+  "gezgin",
+  "gezgn",
+  "mod",
+  "root",
+  "system",
+  "sistem",
+  "yardim",
+  "help",
+] as const;
 
 /** Profile accent keys (colours in @gezgin/design-tokens `profileAccents`). Must match the DB check (migration 0012). */
-export const PROFILE_ACCENTS = ['forest', 'terracotta', 'slate', 'info', 'success', 'warning'] as const;
+export const PROFILE_ACCENTS = [
+  "forest",
+  "terracotta",
+  "slate",
+  "info",
+  "success",
+  "warning",
+] as const;
 export type ProfileAccentKey = (typeof PROFILE_ACCENTS)[number];
 
 /** Route travel modes and stop types. Must match DB enums `route_mode` / `route_stop_type` (migration 0015). */
-export const ROUTE_MODES = ['walking', 'hiking', 'bicycle', 'motorcycle', 'car', 'public_transport', 'mixed'] as const;
+/** Every value the database knows (old routes, messages and cards may still carry the retired ones). */
+export const ROUTE_MODES = [
+  "walking",
+  "hiking",
+  "bicycle",
+  "motorcycle",
+  "car",
+  "public_transport",
+  "mixed",
+  "caravan",
+  "hitchhiking",
+] as const;
+/** What the app offers when planning a route (several can be chosen; owner decision 2026-12-10). */
+export const ROUTE_MODE_CHOICES = [
+  "walking",
+  "bicycle",
+  "motorcycle",
+  "car",
+  "caravan",
+  "hitchhiking",
+] as const satisfies readonly (typeof ROUTE_MODES)[number][];
 export type RouteMode = (typeof ROUTE_MODES)[number];
-export const ROUTE_STOP_TYPES = ['waypoint', 'overnight', 'supply', 'sight'] as const;
+export const ROUTE_STOP_TYPES = [
+  "waypoint",
+  "overnight",
+  "supply",
+  "sight",
+] as const;
 export type RouteStopType = (typeof ROUTE_STOP_TYPES)[number];
 
 export const LIMITS = {
@@ -124,17 +232,17 @@ export const LIMITS = {
 
 /** Wrong-info report reasons. Must match DB enum `place_report_reason`. Labels: `placeReport.reasons.<key>`. */
 export const PLACE_REPORT_REASONS = [
-  'closed_permanently',
-  'wrong_location',
-  'wrong_info',
-  'duplicate',
-  'dangerous',
-  'other',
+  "closed_permanently",
+  "wrong_location",
+  "wrong_info",
+  "duplicate",
+  "dangerous",
+  "other",
 ] as const;
 export type PlaceReportReason = (typeof PLACE_REPORT_REASONS)[number];
 
 /** Must match DB enum `place_report_status`. */
-export const PLACE_REPORT_STATUSES = ['open', 'resolved', 'dismissed'] as const;
+export const PLACE_REPORT_STATUSES = ["open", "resolved", "dismissed"] as const;
 export type PlaceReportStatus = (typeof PLACE_REPORT_STATUSES)[number];
 
 export const INTERACTION_LIMITS = {
@@ -144,15 +252,20 @@ export const INTERACTION_LIMITS = {
   searchQueryMax: 100,
 } as const;
 
-
 /** Area alert severities (labels in i18n `alerts.severity.<s>`). */
-export const ALERT_SEVERITIES = ['info', 'warning', 'danger'] as const;
+export const ALERT_SEVERITIES = ["info", "warning", "danger"] as const;
 export type AlertSeverity = (typeof ALERT_SEVERITIES)[number];
 
 /** Route budget categories (labels in i18n `routes.budget.categories.<c>`). */
-export const BUDGET_CATEGORIES = ['accommodation', 'transport', 'food', 'entry', 'other'] as const;
+export const BUDGET_CATEGORIES = [
+  "accommodation",
+  "transport",
+  "food",
+  "entry",
+  "other",
+] as const;
 export type BudgetCategory = (typeof BUDGET_CATEGORIES)[number];
 
 /** Place price (entered by admins; labels in i18n `place.info.price.<k>`). */
-export const PLACE_PRICE_KINDS = ['free', 'paid', 'donation'] as const;
+export const PLACE_PRICE_KINDS = ["free", "paid", "donation"] as const;
 export type PlacePriceKind = (typeof PLACE_PRICE_KINDS)[number];

@@ -1,24 +1,40 @@
-import { MapPin } from 'lucide-react-native';
-import { Stack, router, useLocalSearchParams } from 'expo-router';
-import { SunLine } from '../../features/astro/SunMoon';
-import { useMemo, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Alert, Linking, View } from 'react-native';
-import { Button, CollapsibleSection, ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
-import { MapView, type MapViewHandle } from '../../features/map/MapView';
-import { MAP_STYLE_URL } from '../../features/map/config';
-import { useDeleteRoute, useRoute } from '../../features/routes/api';
-import { directionsUrl } from '../../features/routes/directions';
-import { Budget } from '../../features/routes/Budget';
-import { Checklist } from '../../features/routes/Checklist';
-import { RoutePeople } from '../../features/routes/RoutePeople';
-import { useRouteRealtime } from '../../features/routes/members';
-import { useAuthStore } from '../../features/auth/authStore';
-import { draftFromRoute, useRouteDraft } from '../../features/routes/draftStore';
-import { boundsOf, toMapRoute } from '../../features/routes/routeGeo';
-import { errorKey } from '../../lib/errors';
-import { OfflineSection, useOfflineMeta } from '../../features/offline/OfflineSection';
-import { useTheme } from '../../theme';
+import { MapPin } from "lucide-react-native";
+import { Stack, router, useLocalSearchParams } from "expo-router";
+import { SunLine } from "../../features/astro/SunMoon";
+import { useMemo, useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { Alert, Linking, View } from "react-native";
+import {
+  Button,
+  CollapsibleSection,
+  ErrorState,
+  InlineMessage,
+  LoadingState,
+  MoreMenu,
+  Screen,
+  Text,
+} from "../../components/ui";
+import { MapView, type MapViewHandle } from "../../features/map/MapView";
+import { MAP_STYLE_URL } from "../../features/map/config";
+import { useDeleteRoute, useRoute } from "../../features/routes/api";
+import { directionsUrl } from "../../features/routes/directions";
+import { Budget } from "../../features/routes/Budget";
+import { Checklist } from "../../features/routes/Checklist";
+import { RoutePeople } from "../../features/routes/RoutePeople";
+import { useRouteRealtime } from "../../features/routes/members";
+import { useAuthStore } from "../../features/auth/authStore";
+import {
+  draftFromRoute,
+  useRouteDraft,
+} from "../../features/routes/draftStore";
+import { boundsOf, toMapRoute } from "../../features/routes/routeGeo";
+import { errorKey } from "../../lib/errors";
+import {
+  OfflineSection,
+  useOfflineMeta,
+} from "../../features/offline/OfflineSection";
+import { useTheme } from "../../theme";
+import { modesLabel, modesOf } from "../../features/routes/modes";
 
 export default function RouteDetail() {
   const t = useTheme();
@@ -33,25 +49,38 @@ export default function RouteDetail() {
   const stops = useMemo(() => route.data?.route_stops ?? [], [route.data]);
   const offline = useOfflineMeta(id);
   const mapRoute = useMemo(() => toMapRoute(stops), [stops]);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
-  const fmtDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const locale = i18n.language === "tr" ? "tr-TR" : i18n.language;
+  const fmtDate = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
 
   if (route.isPending) return <LoadingState />;
-  if (route.isError) return <ErrorState messageKey={errorKey(route.error)} onRetry={() => void route.refetch()} />;
+  if (route.isError)
+    return (
+      <ErrorState
+        messageKey={errorKey(route.error)}
+        onRetry={() => void route.refetch()}
+      />
+    );
   const r = route.data;
   if (!r)
     return (
       <Screen>
-        <InlineMessage tone="secondary" text={tr('routes.notFound')} />
+        <InlineMessage tone="secondary" text={tr("routes.notFound")} />
       </Screen>
     );
   const bounds = boundsOf(stops);
-  const directions = directionsUrl(stops, r.mode);
-  const dates = [r.starts_on, r.ends_on].filter((d): d is string => !!d).map((d) => fmtDate.format(new Date(`${d}T12:00:00`)));
+  const modes = modesOf(r);
+  const directions = directionsUrl(stops, modes);
+  const dates = [r.starts_on, r.ends_on]
+    .filter((d): d is string => !!d)
+    .map((d) => fmtDate.format(new Date(`${d}T12:00:00`)));
   const confirmDelete = () =>
-    Alert.alert(tr('routes.deleteConfirm'), undefined, [
-      { text: tr('common.cancel'), style: 'cancel' },
-      { text: tr('routes.delete'), style: 'destructive', onPress: () => del.mutate(r.id, { onSuccess: () => router.back() }) },
+    Alert.alert(tr("routes.deleteConfirm"), undefined, [
+      { text: tr("common.cancel"), style: "cancel" },
+      {
+        text: tr("routes.delete"),
+        style: "destructive",
+        onPress: () => del.mutate(r.id, { onSuccess: () => router.back() }),
+      },
     ]);
 
   return (
@@ -63,22 +92,45 @@ export default function RouteDetail() {
             <MoreMenu
               actions={[
                 {
-                  label: tr('routes.edit'),
+                  label: tr("routes.edit"),
                   run: () => {
                     start(draftFromRoute(r));
-                    router.push('/route-edit');
+                    router.push("/route-edit");
                   },
                 },
-                { label: tr('routes.sendInChat'), run: () => router.push({ pathname: '/send-route', params: { routeId: r.id, name: r.title } }) },
-                ...(r.owner_id === me ? [{ label: tr('routes.delete'), destructive: true, run: confirmDelete }] : []),
+                {
+                  label: tr("routes.sendInChat"),
+                  run: () =>
+                    router.push({
+                      pathname: "/send-route",
+                      params: { routeId: r.id, name: r.title },
+                    }),
+                },
+                ...(r.owner_id === me
+                  ? [
+                      {
+                        label: tr("routes.delete"),
+                        destructive: true,
+                        run: confirmDelete,
+                      },
+                    ]
+                  : []),
               ]}
             />
           ),
         }}
       />
-      <View style={{ height: 260, borderRadius: t.radius.card, overflow: 'hidden', borderWidth: 1, borderColor: t.colors.border }}>
+      <View
+        style={{
+          height: 260,
+          borderRadius: t.radius.card,
+          overflow: "hidden",
+          borderWidth: 1,
+          borderColor: t.colors.border,
+        }}
+      >
         <MapView
-          key={offline ? 'offline' : 'online'}
+          key={offline ? "offline" : "online"}
           offlineRouteId={offline ? r.id : null}
           ref={mapRef}
           styleUrl={MAP_STYLE_URL}
@@ -98,21 +150,53 @@ export default function RouteDetail() {
         />
       </View>
       <Text tone="secondary">
-        {[tr(`routes.modes.${r.mode}`), dates.join(' – ')]
-          .filter(Boolean)
-          .join(' · ')}
+        {[modesLabel(modes, tr), dates.join(" – ")].filter(Boolean).join(" · ")}
       </Text>
-      {r.starts_on && stops[0] ? <SunLine date={new Date(`${r.starts_on}T12:00:00`)} lat={stops[0].lat} lng={stops[0].lng} /> : null}
+      {r.starts_on && stops[0] ? (
+        <SunLine
+          date={new Date(`${r.starts_on}T12:00:00`)}
+          lat={stops[0].lat}
+          lng={stops[0].lng}
+        />
+      ) : null}
       {r.notes ? <Text>{r.notes}</Text> : null}
-      <Button label={tr('memory.create')} variant="secondary" onPress={() => router.push({ pathname: '/route-memory', params: { routeId: r.id } })} />
+      <Button
+        label={tr("memory.create")}
+        variant="secondary"
+        onPress={() =>
+          router.push({ pathname: "/route-memory", params: { routeId: r.id } })
+        }
+      />
       {directions ? (
         // Turn-by-turn in the phone's maps app, through all stops in order.
-        <Button label={tr('routes.openInMaps')} variant="secondary" onPress={() => void Linking.openURL(directions)} />
+        <Button
+          label={tr("routes.openInMaps")}
+          variant="secondary"
+          onPress={() => void Linking.openURL(directions)}
+        />
       ) : null}
-      <CollapsibleSection icon={MapPin} title={tr('routes.stops')} tint={0} summary={stops.length > 0 ? tr('routes.stopCount', { count: stops.length }) : null}>
-        {stops.length === 0 ? <Text tone="secondary">{tr('routes.noStops')}</Text> : null}
+      <CollapsibleSection
+        icon={MapPin}
+        title={tr("routes.stops")}
+        tint={0}
+        summary={
+          stops.length > 0
+            ? tr("routes.stopCount", { count: stops.length })
+            : null
+        }
+      >
+        {stops.length === 0 ? (
+          <Text tone="secondary">{tr("routes.noStops")}</Text>
+        ) : null}
         {stops.map((s, i) => (
-          <View key={s.id} style={{ flexDirection: 'row', gap: t.spacing.sm, paddingVertical: t.spacing.xxs }}>
+          <View
+            key={s.id}
+            style={{
+              flexDirection: "row",
+              gap: t.spacing.sm,
+              paddingVertical: t.spacing.xxs,
+            }}
+          >
             <Text variant="bodyStrong" style={{ width: 24 }}>
               {i + 1}
             </Text>
@@ -123,7 +207,10 @@ export default function RouteDetail() {
               </Text>
               {s.starts_on || s.ends_on ? (
                 <Text variant="caption" tone="secondary">
-                  {[s.starts_on, s.ends_on].filter((d): d is string => !!d).map((d) => fmtDate.format(new Date(`${d}T12:00:00`))).join(' – ')}
+                  {[s.starts_on, s.ends_on]
+                    .filter((d): d is string => !!d)
+                    .map((d) => fmtDate.format(new Date(`${d}T12:00:00`)))
+                    .join(" – ")}
                 </Text>
               ) : null}
               {s.note ? <Text tone="secondary">{s.note}</Text> : null}
@@ -131,18 +218,31 @@ export default function RouteDetail() {
           </View>
         ))}
         <Text variant="caption" tone="secondary">
-          {tr('routes.straightLineNote')}
+          {tr("routes.straightLineNote")}
         </Text>
       </CollapsibleSection>
       <RoutePeople routeId={r.id} isOwner={r.owner_id === me} me={me} />
-      <Budget routeId={r.id} people={r.people_count ?? null} stopNames={[...new Set(stops.map((s) => s.name))]} />
+      <Budget
+        routeId={r.id}
+        people={r.people_count ?? null}
+        stopNames={[...new Set(stops.map((s) => s.name))]}
+      />
       <Checklist routeId={r.id} />
       <OfflineSection routeId={r.id} stops={stops} />
       {stops.length > 0 ? (
-        <Button label={tr('journeys.startOnRoute')} onPress={() => router.push({ pathname: '/journey-start', params: { routeId: r.id } })} />
+        <Button
+          label={tr("journeys.startOnRoute")}
+          onPress={() =>
+            router.push({
+              pathname: "/journey-start",
+              params: { routeId: r.id },
+            })
+          }
+        />
       ) : null}
-      {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
-
+      {del.error ? (
+        <InlineMessage tone="danger" text={tr(errorKey(del.error))} />
+      ) : null}
     </Screen>
   );
 }

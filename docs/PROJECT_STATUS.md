@@ -753,3 +753,9 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 
 ### 2026-12-08 — Ekipmanım
 - `equipment` + `equipment_maintenance`, yalnızca sahibine açık (RLS ile doğrudan tablo erişimi; durum/rol alanı olmadığı için RPC gerekmedi). Bakım hatırlatma bildirimi yok (istenirse eklenebilir). Cihaz testi bekliyor.
+
+### 2026-12-10 — Rota seyahat türleri çoklu seçim
+- Proje sahibi isteği: toplu taşıma, karma ve doğa yürüyüşü kaldırıldı; karavan ve otostop eklendi; "Araç" → "Araba"; çoklu seçim.
+- Migration 0063 (uzak veritabanına uygulandı): enum'a `caravan`, `hitchhiking`; `routes.modes` dizisi + eşitleme tetikleyicisi; `save_route_v2`; rota mesajı ve anı kartına `modes`. pgTAP 47.
+- Yapılan testler: `pnpm check` (typecheck + lint + tüm birim testleri), yerel migration + RLS testleri.
+- Yapılmayan testler: cihaz testi (seçim, kaydetme, rota mesajı ve anı kartı görünümü, yol tarifi).

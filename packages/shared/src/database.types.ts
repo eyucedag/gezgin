@@ -2058,6 +2058,7 @@ export type Database = {
           ends_on: string | null
           id: string
           mode: Database["public"]["Enums"]["route_mode"]
+          modes: Database["public"]["Enums"]["route_mode"][]
           notes: string
           owner_id: string
           people_count: number | null
@@ -2072,6 +2073,7 @@ export type Database = {
           ends_on?: string | null
           id?: string
           mode?: Database["public"]["Enums"]["route_mode"]
+          modes?: Database["public"]["Enums"]["route_mode"][]
           notes?: string
           owner_id: string
           people_count?: number | null
@@ -2085,6 +2087,7 @@ export type Database = {
           ends_on?: string | null
           id?: string
           mode?: Database["public"]["Enums"]["route_mode"]
+          modes?: Database["public"]["Enums"]["route_mode"][]
           notes?: string
           owner_id?: string
           people_count?: number | null
@@ -3189,6 +3192,19 @@ export type Database = {
         }
         Returns: string
       }
+      save_route_v2: {
+        Args: {
+          p_ends_on: string
+          p_expected_version: number
+          p_id: string
+          p_modes: Database["public"]["Enums"]["route_mode"][]
+          p_notes: string
+          p_starts_on: string
+          p_stops: Json
+          p_title: string
+        }
+        Returns: string
+      }
       search_people: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
@@ -3484,6 +3500,8 @@ export type Database = {
         | "car"
         | "public_transport"
         | "mixed"
+        | "caravan"
+        | "hitchhiking"
       route_stop_type: "waypoint" | "overnight" | "supply" | "sight"
       source_kind:
         | "municipality"
@@ -3722,6 +3740,8 @@ export const Constants = {
         "car",
         "public_transport",
         "mixed",
+        "caravan",
+        "hitchhiking",
       ],
       route_stop_type: ["waypoint", "overnight", "supply", "sight"],
       source_kind: [

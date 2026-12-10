@@ -1,13 +1,18 @@
-import { ROUTE_MODES, ROUTE_STOP_TYPES, type RouteMode, type RouteStopType } from '@gezgin/shared';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { z } from 'zod';
-import { requireSupabase } from '../../lib/supabase';
-import { useAuthStore } from '../auth/authStore';
+import {
+  ROUTE_MODES,
+  ROUTE_STOP_TYPES,
+  type RouteMode,
+  type RouteStopType,
+} from "@gezgin/shared";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
+import { requireSupabase } from "../../lib/supabase";
+import { useAuthStore } from "../auth/authStore";
 
 export const routeKeys = {
-  all: ['routes'] as const,
-  list: ['routes', 'list'] as const,
-  one: (id: string) => ['routes', 'one', id] as const,
+  all: ["routes"] as const,
+  list: ["routes", "list"] as const,
+  one: (id: string) => ["routes", "one", id] as const,
 };
 
 const stopSchema = z.object({
@@ -27,6 +32,8 @@ export const routeSchema = z.object({
   owner_id: z.uuid(),
   title: z.string(),
   mode: z.enum(ROUTE_MODES),
+  /** Every chosen travel type, in order (migration 0063); `mode` is the first. */
+  modes: z.array(z.enum(ROUTE_MODES)),
   starts_on: z.string().nullable(),
   ends_on: z.string().nullable(),
   notes: z.string(),
@@ -37,8 +44,12 @@ export const routeSchema = z.object({
 });
 export type RouteRow = z.infer<typeof routeSchema>;
 
-const SELECT = 'id, owner_id, title, mode, starts_on, ends_on, notes, people_count, stops_version, updated_at, route_stops(id, position, name, stop_type, place_id, lng, lat, note, starts_on, ends_on)';
-const sortStops = (r: RouteRow): RouteRow => ({ ...r, route_stops: [...r.route_stops].sort((a, b) => a.position - b.position) });
+const SELECT =
+  "id, owner_id, title, mode, modes, starts_on, ends_on, notes, people_count, stops_version, updated_at, route_stops(id, position, name, stop_type, place_id, lng, lat, note, starts_on, ends_on)";
+const sortStops = (r: RouteRow): RouteRow => ({
+  ...r,
+  route_stops: [...r.route_stops].sort((a, b) => a.position - b.position),
+});
 
 /** My routes (private to me), newest first. */
 export function useMyRoutes() {
@@ -47,19 +58,30 @@ export function useMyRoutes() {
     queryKey: routeKeys.list,
     enabled: userId !== undefined,
     queryFn: async (): Promise<RouteRow[]> => {
-      const { data, error } = await requireSupabase().from('routes').select(SELECT).order('updated_at', { ascending: false }).limit(200);
+      const { data, error } = await requireSupabase()
+        .from("routes")
+        .select(SELECT)
+        .order("updated_at", { ascending: false })
+        .limit(200);
       if (error) throw error;
-      return z.array(routeSchema).parse(data ?? []).map(sortStops);
+      return z
+        .array(routeSchema)
+        .parse(data ?? [])
+        .map(sortStops);
     },
   });
 }
 
 export function useRoute(id: string | undefined) {
   return useQuery({
-    queryKey: routeKeys.one(id ?? ''),
+    queryKey: routeKeys.one(id ?? ""),
     enabled: !!id,
     queryFn: async (): Promise<RouteRow | null> => {
-      const { data, error } = await requireSupabase().from('routes').select(SELECT).eq('id', id ?? '').maybeSingle();
+      const { data, error } = await requireSupabase()
+        .from("routes")
+        .select(SELECT)
+        .eq("id", id ?? "")
+        .maybeSingle();
       if (error) throw error;
       return data ? sortStops(routeSchema.parse(data)) : null;
     },
@@ -83,7 +105,7 @@ export interface DraftStop {
 export interface RouteDraft {
   id: string | null;
   title: string;
-  mode: RouteMode;
+  modes: RouteMode[];
   /** ISO dates or null */
   startsOn: string | null;
   endsOn: string | null;
@@ -103,20 +125,38 @@ export function useSaveRoute() {
   const qc = useQueryClient();
   return useMutation({
     /** `force`: save even if someone else changed the stops since the edit started. */
-    mutationFn: async ({ force, ...d }: RouteDraft & { force?: boolean }): Promise<string> => {
+    mutationFn: async ({
+      force,
+      ...d
+    }: RouteDraft & { force?: boolean }): Promise<string> => {
       const expected = force || d.baseVersion == null ? null : d.baseVersion;
-      const { data, error } = await requireSupabase().rpc('save_route_checked', {
+      const { data, error } = await requireSupabase().rpc("save_route_v2", {
         p_expected_version: expected ?? (null as unknown as number),
         p_id: d.id ?? sqlNull,
         p_title: d.title.trim(),
-        p_mode: d.mode,
+        p_modes: d.modes,
         p_starts_on: d.startsOn ?? sqlNull,
         p_ends_on: d.endsOn ?? sqlNull,
         p_notes: d.notes.trim(),
         p_stops: d.stops.map((s) =>
           s.placeId
-            ? { place_id: s.placeId, name: s.name.trim(), stop_type: s.stopType, note: s.note.trim(), starts_on: s.startsOn ?? null, ends_on: s.endsOn ?? null }
-            : { name: s.name.trim(), stop_type: s.stopType, lng: s.lng, lat: s.lat, note: s.note.trim(), starts_on: s.startsOn ?? null, ends_on: s.endsOn ?? null },
+            ? {
+                place_id: s.placeId,
+                name: s.name.trim(),
+                stop_type: s.stopType,
+                note: s.note.trim(),
+                starts_on: s.startsOn ?? null,
+                ends_on: s.endsOn ?? null,
+              }
+            : {
+                name: s.name.trim(),
+                stop_type: s.stopType,
+                lng: s.lng,
+                lat: s.lat,
+                note: s.note.trim(),
+                starts_on: s.startsOn ?? null,
+                ends_on: s.endsOn ?? null,
+              },
         ),
       });
       if (error) throw error;
@@ -130,7 +170,9 @@ export function useDeleteRoute() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await requireSupabase().rpc('delete_route', { p_route: id });
+      const { error } = await requireSupabase().rpc("delete_route", {
+        p_route: id,
+      });
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: routeKeys.all }),
@@ -140,8 +182,17 @@ export function useDeleteRoute() {
 export function useAddPlaceToRoute() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ routeId, placeId }: { routeId: string; placeId: string }) => {
-      const { error } = await requireSupabase().rpc('add_route_stop', { p_route: routeId, p_place: placeId });
+    mutationFn: async ({
+      routeId,
+      placeId,
+    }: {
+      routeId: string;
+      placeId: string;
+    }) => {
+      const { error } = await requireSupabase().rpc("add_route_stop", {
+        p_route: routeId,
+        p_place: placeId,
+      });
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: routeKeys.all }),
