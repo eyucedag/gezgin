@@ -788,3 +788,9 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Not: o günkü üyenin yolculuğu sunucuda hâlâ açık (eski davranıştan); üyenin telefonundan bitirilmesi gerekiyor.
 - Yapılan testler: `pnpm check` (226 mobil test), yerel migration + RLS testleri (pgTAP 49), push metin testi.
 - Yapılmayan testler: iki telefonla cihaz testi (sahip bitirince diğerinde uyarı + bildirim, aktif rotalardan düşme), beyaz ekranın yeniden üretilmesi.
+
+### 2026-12-10 — Sahipsiz yolculuklar
+- Sorun (sunucuda doğrulandı): üyenin yolculuğu sunucuda `active`, telefonda yok; rota aktif görünürken telefonda "Yolculuğa başla" çıkıyordu. Yerel kopyanın neden kaybolduğu bilinmiyor.
+- Migration 0066 uzak veritabanına uygulandı.
+- Yapılan testler: `pnpm check` (227 mobil test), yerel migration + RLS testleri (pgTAP 50).
+- Yapılmayan testler: cihazda (uygulama açılınca eski yolculuğun kapanması ve rotanın aktif listeden düşmesi). Not: aynı hesap iki telefonda açıksa birindeki süren yolculuğu diğeri kapatabilir.

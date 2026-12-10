@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Sahipsiz kalan yolculuklar
+- Sunucuda açık kalan ama telefonda olmayan yolculuklar (yerel kopya kaybolmuş) rotayı herkes için "aktif" tutuyordu. Uygulama açılınca ve öne gelince bunları kapatır (`finish_stale_journeys`, migration 0066; pgTAP 50). Toplamlar korunur, bitiş zamanı son kayıtlı nokta; başkalarının yolculuğuna dokunmaz.
+- Rota sayfası: bu rotada süren bir yolculuğun varsa "Yolculuğa devam et" gösterir.
+
 ### Rota yolculuğunu bitirme
 - Rota sahibi yolculuğunu bitirince (kaydederek ya da kaydetmeden) rotadaki herkesin yolculuğu sunucuda biter ve onlara `route_journey_ended` bildirimi gider (migration 0065, `private.end_route_journeys`, yeni `update_journey` / `delete_journey`; pgTAP 49). Diğer kişiler bitirirse yalnızca kendi yolculukları biter.
 - Bitirilen yolculuk, telefonun son toplamlarını (mesafe, süre, geçilen durak) yine alır.

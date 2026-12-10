@@ -56,6 +56,8 @@ interface JourneyState {
   sync: () => Promise<void>;
   /** Route journey ended on the server (the route owner finished it): finish it here too. Returns the route title if so. */
   checkEnded: () => Promise<string | null>;
+  /** Finishes my journeys still open on the server that this device does not have (a lost local copy). */
+  finishStale: () => Promise<void>;
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -232,6 +234,16 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
     // Kept as a finished journey of mine; its final totals are still uploaded.
     get().finish();
     return j.routeTitle ?? '';
+  },
+
+  finishStale: async () => {
+    const s = get();
+    if (!s.loaded) return;
+    const keep = [...(s.active ? [s.active.id] : []), ...s.pending.map((j) => j.id)];
+    const { data, error } = await requireSupabase().rpc('finish_stale_journeys', { p_keep: keep });
+    if (error || !data) return;
+    void queryClient.invalidateQueries({ queryKey: ['routes', 'active-ids'] });
+    void queryClient.invalidateQueries({ queryKey: ['journeys'] });
   },
 
   sync: async () => {

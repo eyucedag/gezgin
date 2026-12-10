@@ -2660,6 +2660,7 @@ export type Database = {
           subcategory: string
         }[]
       }
+      finish_stale_journeys: { Args: { p_keep: string[] }; Returns: number }
       follow_user: { Args: { p_target: string }; Returns: string }
       following_feed: {
         Args: { p_before?: string; p_limit?: number }

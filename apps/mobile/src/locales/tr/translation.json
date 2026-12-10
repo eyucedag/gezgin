@@ -1622,6 +1622,7 @@
     "delete": "Yolculuğu sil",
     "deleteConfirm": "Yolculuk tamamen silinsin mi?",
     "finishTitle": "Yolculuğu bitir",
+    "continueOnRoute": "Yolculuğa devam et",
     "finishOwnerNote": "Rotanın sahibi sensin: yolculuk rotadaki herkes için biter.",
     "finishMemberNote": "Yalnızca senin yolculuğun biter; diğerleri devam eder.",
     "endedByOwnerTitle": "Yolculuk bitti",

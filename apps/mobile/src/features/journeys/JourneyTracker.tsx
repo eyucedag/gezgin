@@ -15,6 +15,8 @@ export function JourneyTracker({ enabled }: { enabled: boolean }) {
 
   useEffect(() => {
     if (enabled && !loaded) void useJourneys.getState().load();
+    // Once the device's journeys are known: close the ones left open on the server that it no longer has.
+    if (enabled && loaded) void useJourneys.getState().finishStale().catch(() => undefined);
   }, [enabled, loaded]);
 
   useEffect(() => {
@@ -56,7 +58,10 @@ export function JourneyTracker({ enabled }: { enabled: boolean }) {
     };
     const timer = setInterval(run, 30_000);
     const appSub = AppState.addEventListener('change', (st) => {
-      if (st === 'active') run();
+      if (st === 'active') {
+        run();
+        void useJourneys.getState().finishStale().catch(() => undefined);
+      }
     });
     return () => {
       clearInterval(timer);

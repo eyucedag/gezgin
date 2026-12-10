@@ -4,9 +4,10 @@ jest.mock('@react-native-async-storage/async-storage', () => ({ setItem: jest.fn
 jest.mock('expo-crypto', () => ({ randomUUID: () => '10000000-0000-4000-8000-000000000001' }));
 const mockRpc = jest.fn(() => Promise.resolve({ error: null }));
 const mockStatus = { value: 'active' as string };
+const mockStale = jest.fn((_args: unknown) => Promise.resolve({ data: 1, error: null }));
 jest.mock('../../../lib/supabase', () => ({
   requireSupabase: () => ({
-    rpc: mockRpc,
+    rpc: (fn: string, args: unknown) => (fn === 'finish_stale_journeys' ? mockStale(args) : (mockRpc as jest.Mock)(fn, args)),
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { status: mockStatus.value }, error: null }) }) }) }),
   }),
 }));
@@ -85,5 +86,15 @@ describe('discarding a journey', () => {
     mockStatus.value = 'finished';
     expect(await useJourneys.getState().checkEnded()).toBe('Likya');
     expect(useJourneys.getState().active).toBeNull();
+  });
+
+  it('closes server journeys the device does not have, keeping its own', async () => {
+    useJourneys.setState({ loaded: false });
+    await useJourneys.getState().finishStale();
+    expect(mockStale).not.toHaveBeenCalled();
+    useJourneys.getState().start({ routeId: null, routeTitle: null, stops: [], keepTrack: false });
+    useJourneys.setState({ loaded: true });
+    await useJourneys.getState().finishStale();
+    expect(mockStale).toHaveBeenCalledWith({ p_keep: [useJourneys.getState().active?.id] });
   });
 });

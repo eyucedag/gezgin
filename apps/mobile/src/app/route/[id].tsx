@@ -21,6 +21,7 @@ import { OfflineSection, useOfflineMeta } from '../../features/offline/OfflineSe
 import { useTheme } from '../../theme';
 import { modesLabel, modesOf } from '../../features/routes/modes';
 import { stopCaption } from '../../features/routes/stopCaption';
+import { useJourneys } from '../../features/journeys/store';
 
 export default function RouteDetail() {
   const t = useTheme();
@@ -34,6 +35,7 @@ export default function RouteDetail() {
   const mapRef = useRef<MapViewHandle>(null);
   const stops = useMemo(() => route.data?.route_stops ?? [], [route.data]);
   const offline = useOfflineMeta(id);
+  const activeJourney = useJourneys((s) => s.active);
   const mapRoute = useMemo(() => toMapRoute(stops), [stops]);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const fmtDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
@@ -141,7 +143,9 @@ export default function RouteDetail() {
       <Budget routeId={r.id} people={r.people_count ?? null} stopNames={[...new Set(stops.map((s) => s.name))]} />
       <Checklist routeId={r.id} />
       <OfflineSection routeId={r.id} stops={stops} />
-      {stops.length > 0 ? (
+      {activeJourney?.routeId === r.id ? (
+        <Button label={tr('journeys.continueOnRoute')} onPress={() => router.push('/journey')} />
+      ) : stops.length > 0 ? (
         <Button label={tr('journeys.startOnRoute')} onPress={() => router.push({ pathname: '/journey-start', params: { routeId: r.id } })} />
       ) : null}
       {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
