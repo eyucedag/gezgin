@@ -1,4 +1,3 @@
-import { ROUTE_STOP_TYPES } from '@gezgin/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,8 +12,8 @@ import { boundsOf, toMapRoute } from '../../features/routes/routeGeo';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { modesLabel, modesOf } from '../../features/routes/modes';
+import { stopCaption } from '../../features/routes/stopCaption';
 
-const known = (list: readonly string[], v: string) => list.includes(v);
 
 /** A route sent in a chat: the read-only copy stored in the message (map, stops, distances). */
 export default function SharedRoute() {
@@ -94,7 +93,7 @@ export default function SharedRoute() {
               <Text variant="bodyStrong">{s.name}</Text>
               <Text variant="caption" tone="secondary">
                 {[
-                  known(ROUTE_STOP_TYPES, s.stop_type) ? tr(`routes.stopTypes.${s.stop_type}`) : null,
+                  stopCaption(s.stop_type, i, stops.length, tr),
                 ]
                   .filter(Boolean)
                   .join(' · ')}

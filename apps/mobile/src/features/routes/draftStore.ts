@@ -75,3 +75,30 @@ export const useRouteDraft = create<DraftState>()((set) => ({
     set((s) => ({ draft: { ...s.draft, stops: insertStop(s.draft.stops, { ...stop, key: key() }, s.pickTarget).slice(0, 100) } })),
 }));
 
+/** The first point is the start and the last (with at least two) the end; the rest are stops between them. */
+export type StopRole = 'start' | 'end' | 'middle';
+export const stopRole = (i: number, count: number): StopRole => (i === 0 ? 'start' : i === count - 1 ? 'end' : 'middle');
+
+/**
+ * Start and end are not stops: they have no stop type of their own and take their date from the route
+ * (start → the route's start date, end → its end date).
+ */
+export function withEndpointDefaults<T extends { stopType: DraftStop['stopType']; startsOn?: string | null; endsOn?: string | null }>(
+  stops: readonly T[],
+  startsOn: string | null,
+  endsOn: string | null,
+): T[] {
+  return stops.map((s, i) => {
+    const role = stopRole(i, stops.length);
+    if (role === 'middle') return s;
+    return { ...s, stopType: 'waypoint', startsOn: role === 'start' ? startsOn : endsOn, endsOn: null };
+  });
+}
+
+/** Adds a point chosen from search to the draft at the place being picked and ends picking. */
+export function addSearchedPoint(p: { name: string; placeId: string | null; lng: number; lat: number }) {
+  const st = useRouteDraft.getState();
+  st.addPicked({ name: p.name.slice(0, 120), stopType: 'waypoint', placeId: p.placeId, lng: p.lng, lat: p.lat, note: '' });
+  st.setPicking(false);
+}
+

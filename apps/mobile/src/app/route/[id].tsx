@@ -20,6 +20,7 @@ import { errorKey } from '../../lib/errors';
 import { OfflineSection, useOfflineMeta } from '../../features/offline/OfflineSection';
 import { useTheme } from '../../theme';
 import { modesLabel, modesOf } from '../../features/routes/modes';
+import { stopCaption } from '../../features/routes/stopCaption';
 
 export default function RouteDetail() {
   const t = useTheme();
@@ -121,7 +122,7 @@ export default function RouteDetail() {
             <View style={{ flex: 1 }}>
               <Text variant="bodyStrong">{s.name}</Text>
               <Text variant="caption" tone="secondary">
-                {tr(`routes.stopTypes.${s.stop_type}`)}
+                {stopCaption(s.stop_type, i, stops.length, tr)}
               </Text>
               {s.starts_on || s.ends_on ? (
                 <Text variant="caption" tone="secondary">

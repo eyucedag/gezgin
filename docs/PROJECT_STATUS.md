@@ -759,3 +759,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Migration 0063 (uzak veritabanına uygulandı): enum'a `caravan`, `hitchhiking`; `routes.modes` dizisi + eşitleme tetikleyicisi; `save_route_v2`; rota mesajı ve anı kartına `modes`. pgTAP 47.
 - Yapılan testler: `pnpm check` (typecheck + lint + tüm birim testleri), yerel migration + RLS testleri.
 - Yapılmayan testler: cihaz testi (seçim, kaydetme, rota mesajı ve anı kartı görünümü, yol tarifi).
+
+### 2026-12-10 — Rota başlangıç/bitiş noktaları
+- Proje sahibi isteği: başlangıç ve bitiş durak değil; durak türü ve tarih yalnızca ara duraklarda; uç nokta notu "Başlangıç/Bitiş notu"; uç nokta tarihi rota tarihinden otomatik; haritada seçerken arama.
+- Yapılan testler: `pnpm check` (typecheck + lint + 222 mobil test; uç nokta kuralları için yeni testler).
+- Yapılmayan testler: cihaz testi (düzenleme ekranı, harita seçiminde "Konum ara" → sonuç seçimi → düzenleme ekranına dönüş, rota sayfası görünümü).

@@ -66,6 +66,14 @@ export function MapPickOverlays(props: {
     return (
       <PickPanel hint={tr('routes.pickHint')}>
         <Button
+          label={tr('routes.searchPoint')}
+          variant="secondary"
+          onPress={() => {
+            const [lng, lat] = props.getCenter();
+            router.push({ pathname: '/search', params: { lng: String(lng), lat: String(lat), from: 'map', routePick: '1' } });
+          }}
+        />
+        <Button
           label={tr('routes.pickConfirm')}
           onPress={() => {
             const [lng, lat] = props.getCenter();

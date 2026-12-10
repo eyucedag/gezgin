@@ -4,6 +4,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Rota başlangıç ve bitiş noktaları
+- Başlangıç ve bitiş artık durak sayılmıyor: durak türü seçenekleri (ara durak, konaklama, ikmal, görülecek yer) ve tarih alanları yalnızca ara duraklarda var. Uç noktalarda "Başlangıç yeri / notu" ve "Bitiş yeri / notu" yazıyor.
+- Uç noktaların tarihi rotanın başlangıç ve bitiş tarihinden kaydederken otomatik doluyor (`withEndpointDefaults`); türleri `waypoint` olarak kaydediliyor. Veritabanı değişikliği yok.
+- Haritada nokta seçerken "Konum ara" düğmesi: Gezgin yerleri, OSM konumları (Photon), koordinat ya da Google Haritalar bağlantısı seçilince doğrudan rotaya ekleniyor.
+- Rota sayfası ve paylaşılan rota ilk/son noktayı "Başlangıç"/"Bitiş" olarak gösteriyor; ara duraklar "1. ara durak" diye numaralanıyor.
+- Önceki committe yanlışlıkla değişen dosya biçimi (prettier) eski hâline döndürüldü.
+
 ### Rota seyahat türleri (çoklu seçim)
 - Seyahat türü artık birden çok seçilebilir (`routes.modes`, migration 0063, `save_route_v2`). En az bir tür seçili kalır; `mode` ilk türü tutar (eski sürümler için).
 - Seçenekler: Yürüyüş, Bisiklet, Motosiklet, Araba ("Araç" yerine), Karavan (yeni), Otostop (yeni). Doğa yürüyüşü, Toplu taşıma ve Karma seçimden kaldırıldı; eski kayıtlar için etiketleri korunuyor (doğa yürüyüşü → yürüyüş olarak taşındı; toplu taşıma/karma kayıtlarda tek tür olarak kalır).

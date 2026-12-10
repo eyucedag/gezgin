@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
 import { Button, Chip, DateField, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow, splitDate } from '../components/ui';
 import { useSaveRoute, type DraftStop } from '../features/routes/api';
-import { draftSignature, useRouteDraft, type PickTarget } from '../features/routes/draftStore';
+import { draftSignature, stopRole, useRouteDraft, withEndpointDefaults, type PickTarget } from '../features/routes/draftStore';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 import { toggleMode } from '../features/routes/modes';
@@ -35,9 +35,10 @@ export default function RouteEdit() {
     if (!s.ok || !e.ok) return setError('validation.date.format');
     if (s.iso && e.iso && e.iso < s.iso) return setError('routes.errors.dates');
     if (draft.stops.some((x) => x.name.trim().length === 0)) return setError('routes.errors.stopName');
-    if (draft.stops.some((x) => x.startsOn && x.endsOn && x.endsOn < x.startsOn)) return setError('routes.errors.dates');
+    const stops = withEndpointDefaults(draft.stops, s.iso, e.iso);
+    if (stops.some((x) => x.startsOn && x.endsOn && x.endsOn < x.startsOn)) return setError('routes.errors.dates');
     setError(null);
-    const values = { ...draft, startsOn: s.iso, endsOn: e.iso };
+    const values = { ...draft, startsOn: s.iso, endsOn: e.iso, stops };
     const done = { onSuccess: () => leave(() => router.back()) };
     save.mutate(values, {
       ...done,
@@ -66,11 +67,14 @@ export default function RouteEdit() {
   const startStop = draft.stops[0];
   const endStop = draft.stops.length >= 2 ? draft.stops[draft.stops.length - 1] : undefined;
   const middleStops = draft.stops.length >= 2 ? draft.stops.slice(1, -1) : [];
-  const renderStop = (s: DraftStop, i: number) => (
+  const renderStop = (s: DraftStop, i: number) => {
+    const role = stopRole(i, draft.stops.length);
+    const routeDate = role === 'start' ? startText : role === 'end' ? endText : '';
+    return (
       <View key={s.key} style={{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
           <Text variant="label" tone="secondary" style={{ flex: 1 }}>
-            {i === 0 ? tr('routes.start') : i === draft.stops.length - 1 ? tr('routes.end') : tr('routes.stopN', { n: i + 1 })}
+            {role === 'start' ? tr('routes.start') : role === 'end' ? tr('routes.end') : tr('routes.stopN', { n: i })}
           </Text>
           <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveUp')} disabled={i === 0} onPress={() => moveStop(s.key, -1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: i === 0 ? 0.3 : 1 }}>
             <ArrowUp size={20} color={t.colors.textPrimary} />
@@ -82,20 +86,33 @@ export default function RouteEdit() {
             <Trash2 size={20} color={t.colors.danger} />
           </Pressable>
         </View>
-        <TextField label={tr('routes.stopName')} value={s.name} onChangeText={(v) => updateStop(s.key, { name: v })} maxLength={120} />
+        <TextField
+          label={tr(role === 'start' ? 'routes.startName' : role === 'end' ? 'routes.endName' : 'routes.stopName')}
+          value={s.name}
+          onChangeText={(v) => updateStop(s.key, { name: v })}
+          maxLength={120}
+        />
+        {role !== 'middle' ? (
+          <Text variant="caption" tone="secondary">
+            {routeDate ? tr(role === 'start' ? 'routes.startDateAuto' : 'routes.endDateAuto', { date: routeDate }) : tr('routes.endpointDateHint')}
+          </Text>
+        ) : null}
+        {role === 'middle' ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
           {ROUTE_STOP_TYPES.map((k) => (
             <Chip key={k} label={tr(`routes.stopTypes.${k}`)} selected={s.stopType === k} onToggle={() => updateStop(s.key, { stopType: k })} />
           ))}
         </View>
+        ) : null}
         <TextField
-          label={`${tr('routes.stopNote')} (${tr('common.optional')})`}
-          placeholder={tr('routes.stopNotePlaceholder')}
+          label={`${tr(role === 'start' ? 'routes.startNote' : role === 'end' ? 'routes.endNote' : 'routes.stopNote')} (${tr('common.optional')})`}
+          placeholder={tr(role === 'middle' ? 'routes.stopNotePlaceholder' : 'routes.endpointNotePlaceholder')}
           value={s.note}
           onChangeText={(v) => updateStop(s.key, { note: v })}
           multiline
           maxLength={500}
         />
+        {role === 'middle' ? (
         <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
           <View style={{ flex: 1 }}>
             <DateField
@@ -123,8 +140,10 @@ export default function RouteEdit() {
             />
           </View>
         </View>
+        ) : null}
       </View>
-  );
+    );
+  };
 
   return (
     <Screen>

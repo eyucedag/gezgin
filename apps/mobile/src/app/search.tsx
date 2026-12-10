@@ -12,6 +12,7 @@ import { CatalogIcon } from '../features/places/CatalogIcon';
 import { GeoSearchError, resolveShortMapsLink, useGeoSearch, useSearchPin, type GeoHit } from '../features/geocode/photon';
 import { sortPlaceHits, useNearbyPlaces, useSearchPlaces, type PlaceHit, type PlaceSort } from '../features/places/interactions';
 import { errorKey } from '../lib/errors';
+import { addSearchedPoint } from '../features/routes/draftStore';
 import { useDebouncedValue } from '../lib/useDebouncedValue';
 import { useTheme } from '../theme';
 
@@ -25,7 +26,9 @@ export default function Search() {
   const t = useTheme();
   const refreshControl = useRefreshControl();
   const { t: tr } = useTranslation();
-  const params = useLocalSearchParams<{ lng?: string; lat?: string; from?: string }>();
+  const params = useLocalSearchParams<{ lng?: string; lat?: string; from?: string; routePick?: string }>();
+  // Opened from the route editor's map picker: a chosen result becomes the route point.
+  const routePick = params.routePick === '1';
   const lng = parseCoord(params.lng, 180);
   const lat = parseCoord(params.lat, 90);
   const near = lng !== null && lat !== null ? { lng, lat } : null;
@@ -47,7 +50,12 @@ export default function Search() {
   const [linkState, setLinkState] = useState<'idle' | 'loading' | 'failed'>('idle');
   const geo = useGeoSearch(searching && !point && !shortLink && !/^https?:/i.test(query) ? query : '');
   const setPin = useSearchPin((s) => s.setPin);
+  const toRoute = (p: { name: string; placeId: string | null; lng: number; lat: number }) => {
+    addSearchedPoint(p);
+    router.replace('/route-edit');
+  };
   const openGeo = (hit: GeoHit) => {
+    if (routePick) return toRoute({ name: hit.name, placeId: null, lng: hit.lng, lat: hit.lat });
     setPin({ name: hit.name, area: hit.area, lng: hit.lng, lat: hit.lat });
     focus({ center: [hit.lng, hit.lat], zoom: hit.zoom });
     router.back();
@@ -65,12 +73,14 @@ export default function Search() {
     }
     if (!p) return;
     const label = `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`;
+    if (routePick) return toRoute({ name: name ?? label, placeId: null, lng: p.lng, lat: p.lat });
     setPin({ name: name ?? tr('search.pointName'), area: label, lng: p.lng, lat: p.lat });
     focus({ center: [p.lng, p.lat], zoom: PLACE_FOCUS_ZOOM });
     router.back();
   };
 
   const open = (hit: PlaceHit) => {
+    if (routePick) return toRoute({ name: hit.name, placeId: hit.id, lng: hit.lng, lat: hit.lat });
     setPin(null);
     focus({ center: [hit.lng, hit.lat], zoom: PLACE_FOCUS_ZOOM, placeId: hit.id });
     router.back();
@@ -101,6 +111,7 @@ export default function Search() {
           returnKeyType="search"
           maxLength={INTERACTION_LIMITS.searchQueryMax}
         />
+        {routePick ? <Text tone="secondary">{tr('routes.searchPointHint')}</Text> : null}
         {!near && !searching ? <Text tone="secondary">{tr('search.noLocation')}</Text> : null}
         {!point && !shortLink ? (
           <Text variant="caption" tone="secondary">
