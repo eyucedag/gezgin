@@ -3,7 +3,13 @@ import { useJourneys } from '../store';
 jest.mock('@react-native-async-storage/async-storage', () => ({ setItem: jest.fn(() => Promise.resolve()), getItem: jest.fn(() => Promise.resolve(null)) }));
 jest.mock('expo-crypto', () => ({ randomUUID: () => '10000000-0000-4000-8000-000000000001' }));
 const mockRpc = jest.fn(() => Promise.resolve({ error: null }));
-jest.mock('../../../lib/supabase', () => ({ requireSupabase: () => ({ rpc: mockRpc }) }));
+const mockStatus = { value: 'active' as string };
+jest.mock('../../../lib/supabase', () => ({
+  requireSupabase: () => ({
+    rpc: mockRpc,
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { status: mockStatus.value }, error: null }) }) }) }),
+  }),
+}));
 jest.mock('../../../lib/queryClient', () => ({ queryClient: { invalidateQueries: jest.fn(() => Promise.resolve()) } }));
 
 const fix = (t: number, lat: number) => ({ t, lng: 29, lat, acc: 5 });
@@ -67,5 +73,17 @@ describe('discarding a journey', () => {
     const j = useJourneys.getState().active;
     expect(j?.points).toHaveLength(0);
     expect(j?.lastFix).toEqual({ lng: 29, lat: 41, acc: 120, t: 0 });
+  });
+
+  it('finishes a route journey here when the route owner ended it for everyone', async () => {
+    useJourneys.getState().start({ routeId: 'r1', routeTitle: 'Likya', stops: [], keepTrack: false });
+    const a = useJourneys.getState().active;
+    if (a) useJourneys.setState({ active: { ...a, serverStarted: true } });
+    mockStatus.value = 'active';
+    expect(await useJourneys.getState().checkEnded()).toBeNull();
+    expect(useJourneys.getState().active).not.toBeNull();
+    mockStatus.value = 'finished';
+    expect(await useJourneys.getState().checkEnded()).toBe('Likya');
+    expect(useJourneys.getState().active).toBeNull();
   });
 });

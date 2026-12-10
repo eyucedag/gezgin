@@ -1,14 +1,14 @@
 import '../lib/i18n';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider, type Href } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider, type ErrorBoundaryProps, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaInsetsContext, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'react-native';
 import { AppTabBar, useTabBarVisible } from '../features/app/AppTabBar';
-import { ActionMenuHost, KeyboardDismissButton, ErrorState, LoadingState } from '../components/ui';
+import { ActionMenuHost, Button, KeyboardDismissButton, ErrorState, LoadingState, Text } from '../components/ui';
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
@@ -223,5 +223,36 @@ function RootNavigator() {
       <KeyboardDismissButton />
       <ActionMenuHost />
     </>
+  );
+}
+
+/**
+ * Last resort for a screen that fails while rendering: without it the release app shows a blank, frozen screen.
+ * Shows the error text so it can be reported, and lets the user try again.
+ */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider>
+        <AppError message={error.message} onRetry={() => void retry()} />
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}
+
+function AppError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const t = useTheme();
+  const { t: tr } = useTranslation();
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', padding: t.spacing.xl, gap: t.spacing.md, backgroundColor: t.colors.background }}>
+      <Text variant="heading" accessibilityRole="alert">
+        {tr('appError.title')}
+      </Text>
+      <Text tone="secondary">{tr('appError.body')}</Text>
+      <Text variant="caption" tone="secondary" selectable>
+        {message.slice(0, 500)}
+      </Text>
+      <Button label={tr('appError.retry')} onPress={onRetry} />
+    </View>
   );
 }

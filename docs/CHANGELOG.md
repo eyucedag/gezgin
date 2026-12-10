@@ -4,6 +4,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Rota yolculuğunu bitirme
+- Rota sahibi yolculuğunu bitirince (kaydederek ya da kaydetmeden) rotadaki herkesin yolculuğu sunucuda biter ve onlara `route_journey_ended` bildirimi gider (migration 0065, `private.end_route_journeys`, yeni `update_journey` / `delete_journey`; pgTAP 49). Diğer kişiler bitirirse yalnızca kendi yolculukları biter.
+- Bitirilen yolculuk, telefonun son toplamlarını (mesafe, süre, geçilen durak) yine alır.
+- Telefon, yolculuğun sunucuda bittiğini 30 saniyede bir ve uygulama öne gelince denetler; bittiyse yolculuğu kendinde de bitirip kaydeder ve uyarı gösterir (`checkEnded`). Bildirim gelince aktif rota listesi yenilenir.
+- Bitirme onayında rota sahibine "herkes için biter", diğerlerine "yalnızca senin yolculuğun biter" notu.
+- Kök düzene `ErrorBoundary`: bir ekran çizilirken hata verirse boş ve donmuş ekran yerine hata metni ve "Tekrar dene" görünür.
+
 ### Rota: otobüs, uçak, deniz yolu ve düzenleyicide konum arama
 - Seyahat türlerine Otobüs, Uçak ve Deniz yolu eklendi (migration 0064, enum `bus`, `plane`, `ferry`; pgTAP 48). Yol tarifi: otobüs → toplu taşıma; uçak ve deniz yolu → sürüş (Google'da uçuş/feribot tarifi yok); araçlı tür varsa sürüş önceliklidir.
 - Rota düzenleyicide başlangıç, ara durak ve bitiş için "Haritada seç / Haritadan ekle" yanında "Konum ara" düğmesi. Arama ekranı seçilen sonucu ekleyip düzenleyiciye geri döner.

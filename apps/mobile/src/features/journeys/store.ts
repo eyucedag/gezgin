@@ -54,6 +54,8 @@ interface JourneyState {
   /** Stop without saving: nothing stays on the device; anything already uploaded is deleted. */
   discard: () => void;
   sync: () => Promise<void>;
+  /** Route journey ended on the server (the route owner finished it): finish it here too. Returns the route title if so. */
+  checkEnded: () => Promise<string | null>;
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -220,6 +222,16 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
     set({ active: null, pending: [...get().pending, { ...j, points: [], discarded: true, serverStarted: true }] });
     persist(get(), true);
     void get().sync();
+  },
+
+  checkEnded: async () => {
+    const j = get().active;
+    if (!j || !j.routeId || !j.serverStarted) return null;
+    const { data, error } = await requireSupabase().from('journeys').select('status').eq('id', j.id).maybeSingle();
+    if (error || data?.status !== 'finished' || get().active?.id !== j.id) return null;
+    // Kept as a finished journey of mine; its final totals are still uploaded.
+    get().finish();
+    return j.routeTitle ?? '';
   },
 
   sync: async () => {

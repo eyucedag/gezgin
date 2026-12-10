@@ -11,9 +11,10 @@ const keys = {
   invites: ['route-invites'] as const,
 };
 
-export function useRoutePeople(routeId: string) {
+export function useRoutePeople(routeId: string, enabled = true) {
   return useQuery({
     queryKey: keys.people(routeId),
+    enabled,
     queryFn: async (): Promise<RoutePerson[]> => {
       const { data, error } = await requireSupabase().rpc('route_people', { p_route: routeId });
       if (error) throw error;

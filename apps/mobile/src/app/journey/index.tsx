@@ -14,6 +14,9 @@ import { toMapRoute } from '../../features/routes/routeGeo';
 import { useOfflineMeta } from '../../features/offline/OfflineSection';
 import { useTheme } from '../../theme';
 import { Footprints } from 'lucide-react-native';
+import { useAuthStore } from '../../features/auth/authStore';
+import { useRoute } from '../../features/routes/api';
+import { useRoutePeople } from '../../features/routes/members';
 
 function KeepAwake() {
   useKeepAwake();
@@ -38,6 +41,10 @@ export default function JourneyScreen() {
   const here = j?.lastFix ?? j?.points[j.points.length - 1] ?? null;
   const user = useMemo(() => (here ? { lng: here.lng, lat: here.lat, accuracy: here.acc } : null), [here]);
   const [mapReady, setMapReady] = useState(false);
+  const me = useAuthStore((s) => s.session?.user.id);
+  const journeyRoute = useRoute(j?.routeId ?? undefined);
+  const routeOwner = journeyRoute.data?.owner_id;
+  const routePeople = useRoutePeople(j?.routeId ?? '', !!j?.routeId);
 
   // Keep the map on me while "follow" is on; before the first fix, start from the last known position.
   useEffect(() => {
@@ -51,9 +58,11 @@ export default function JourneyScreen() {
       .catch(() => undefined);
   }, [mapReady, here]);
 
+  // On a shared route: the owner ends it for everyone, the others only for themselves.
+  const routeNote = j?.routeId && (routePeople.data ?? []).length > 1 ? tr(routeOwner === me ? 'journeys.finishOwnerNote' : 'journeys.finishMemberNote') : null;
   if (!j) return <EmptyState icon={Footprints} title={tr('journeys.noneActive')} body={tr('journeys.noneActiveBody')} />;
   const confirmFinish = () =>
-    Alert.alert(tr('journeys.finishTitle'), tr('journeys.finishBody'), [
+    Alert.alert(tr('journeys.finishTitle'), [tr('journeys.finishBody'), routeNote].filter(Boolean).join('\n\n'), [
       {
         text: tr('journeys.save'),
         onPress: () => {

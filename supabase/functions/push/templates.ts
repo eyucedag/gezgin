@@ -30,6 +30,7 @@ export const TEMPLATES = {
     "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı.",
     "route_journey_started": "@{{username}} \"{{name}}\" rotasını başlattı. Katılmak için dokun.",
     "route_owner_transferred": "@{{username}} \"{{name}}\" rotasının sahipliğini sana devretti.",
+    "route_journey_ended": "@{{username}} \"{{name}}\" rotasındaki yolculuğu herkes için bitirdi.",
     "equipment_maintenance_due": "\"{{name}}\" bakımına {{days}} gün kaldı.",
     "route_starts_soon": "\"{{name}}\" rotasının başlamasına {{days}} gün kaldı.",
     "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",

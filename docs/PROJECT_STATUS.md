@@ -780,3 +780,11 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Migration 0064 uzak veritabanına uygulandı, tipler üretildi.
 - Yapılan testler: `pnpm check` (225 mobil test), yerel migration + RLS testleri (pgTAP 48 dâhil).
 - Yapılmayan testler: cihaz testi (yeni türlerin seçimi ve simgeleri, düzenleyiciden "Konum ara" → sonuç → düzenleyiciye dönüş).
+
+### 2026-12-10 — Rota yolculuğunu herkes için bitirme; beyaz ekran
+- Sorun (sunucuda doğrulandı): sahip bitirince yalnızca kendi yolculuğu bitiyordu; üyenin yolculuğu `active` kaldığı için rota ikisinde de "Aktif" görünüyordu.
+- Migration 0065 uzak veritabanına uygulandı; `push` fonksiyonu yeniden yayınlandı (yeni bildirim metni).
+- Beyaz ekran: rota sayfası gerçek verilerle (duraklar, bütçe, kişiler) testte sorunsuz açıldı; neden bulunamadı. Hata yakalayıcı eklendi, tekrar olursa ekrandaki hata metni istenecek.
+- Not: o günkü üyenin yolculuğu sunucuda hâlâ açık (eski davranıştan); üyenin telefonundan bitirilmesi gerekiyor.
+- Yapılan testler: `pnpm check` (226 mobil test), yerel migration + RLS testleri (pgTAP 49), push metin testi.
+- Yapılmayan testler: iki telefonla cihaz testi (sahip bitirince diğerinde uyarı + bildirim, aktif rotalardan düşme), beyaz ekranın yeniden üretilmesi.

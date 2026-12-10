@@ -56,6 +56,7 @@ export function usePushBootstrap(enabled: boolean) {
     const received = Notifications.addNotificationReceivedListener(() => {
       void qc.invalidateQueries({ queryKey: ['messages'] });
       void qc.invalidateQueries({ queryKey: ['notifications'] });
+      void qc.invalidateQueries({ queryKey: ['routes', 'active-ids'] });
     });
     return () => {
       sub.remove();

@@ -1,6 +1,7 @@
 import * as Location from 'expo-location';
 import { useEffect } from 'react';
-import { AppState } from 'react-native';
+import { Alert, AppState } from 'react-native';
+import i18n from '../../lib/i18n';
 import { useJourneys } from './store';
 import { useDailyPeak } from '../tools/dailyPeak';
 
@@ -45,6 +46,13 @@ export function JourneyTracker({ enabled }: { enabled: boolean }) {
     const run = () => {
       const s = useJourneys.getState();
       if (s.active || s.pending.length > 0) void s.sync();
+      // The route owner may have ended the route journey for everyone.
+      void s
+        .checkEnded()
+        .then((title) => {
+          if (title !== null) Alert.alert(i18n.t('journeys.endedByOwnerTitle'), i18n.t('journeys.endedByOwnerBody', { name: title }));
+        })
+        .catch(() => undefined);
     };
     const timer = setInterval(run, 30_000);
     const appSub = AppState.addEventListener('change', (st) => {

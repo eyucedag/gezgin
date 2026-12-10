@@ -544,6 +544,7 @@
       "route_invite_accepted": "@{{username}} \"{{name}}\" rotasına katıldı.",
       "route_journey_started": "@{{username}} \"{{name}}\" rotasını başlattı. Katılmak için dokun.",
       "route_owner_transferred": "@{{username}} \"{{name}}\" rotasının sahipliğini sana devretti.",
+      "route_journey_ended": "@{{username}} \"{{name}}\" rotasındaki yolculuğu herkes için bitirdi.",
       "equipment_maintenance_due": "\"{{name}}\" bakımına {{days}} gün kaldı.",
       "route_starts_soon": "\"{{name}}\" rotasının başlamasına {{days}} gün kaldı.",
       "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",
@@ -1112,6 +1113,11 @@
       "other": "Diğer"
     }
   },
+  "appError": {
+    "title": "Bir şeyler ters gitti",
+    "body": "Bu ekran açılırken bir hata oluştu. Tekrar deneyebilirsin; sorun sürerse aşağıdaki hata metnini bize ilet.",
+    "retry": "Tekrar dene"
+  },
   "search": {
     "title": "Ara",
     "open": "Yer ara",
@@ -1616,6 +1622,10 @@
     "delete": "Yolculuğu sil",
     "deleteConfirm": "Yolculuk tamamen silinsin mi?",
     "finishTitle": "Yolculuğu bitir",
+    "finishOwnerNote": "Rotanın sahibi sensin: yolculuk rotadaki herkes için biter.",
+    "finishMemberNote": "Yalnızca senin yolculuğun biter; diğerleri devam eder.",
+    "endedByOwnerTitle": "Yolculuk bitti",
+    "endedByOwnerBody": "Rota sahibi \"{{name}}\" yolculuğunu herkes için bitirdi. Yolculuğun kaydedildi.",
     "finishBody": "Yolculuğu kaydetmek ister misin? Kaydedersen Yolculuklarım'da görünür.",
     "save": "Kaydet",
     "discard": "Kaydetmeden sil",
