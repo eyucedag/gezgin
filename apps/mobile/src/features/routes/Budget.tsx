@@ -47,7 +47,7 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
   };
   const error = budget.error ?? save.error ?? remove.error ?? setPeople.error;
   return (
-    <CollapsibleSection icon={Wallet} title={tr('routes.budget.title')} tint={2} summary={items.length > 0 ? money.format(sum.total) : null}>
+    <CollapsibleSection icon={Wallet} title={tr('routes.budget.title')} tint={2} defaultOpen={false} summary={items.length > 0 ? money.format(sum.total) : null}>
       {items.length > 0 ? (
         <View style={{ gap: 2 }}>
           <Text variant="title">{money.format(sum.total)}</Text>

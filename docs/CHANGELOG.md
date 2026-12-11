@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Rota sayfası ve rota oluşturma sadeleştirildi (proje sahibi onayı)
+- Rota sayfası: harita, tek satır özet (tür · tarih · durak · kişi sayısı), hemen altında "Yolculuğa başla / devam et" ve "Yol tarifi" yan yana. Duraklar, Kişiler, Bütçe, Listeler ve Çevrimdışı harita kapalı açılır bölümler; başlıkta özetleri görünür. "Rota anı kartı oluştur" sayfanın sonunda.
+- Rota oluşturma (tek sayfa, kompakt): sıra ad → başlangıç / ara duraklar / bitiş → seyahat türü → "Tarihler ve notlar" (kapalı; doluysa açık). Noktalar tek satır (ad + tür/not, oklar, sil); dokununca ad, not, tür ve tarih açılır. "Konum ara" düğmesi haritadan seçmenin önünde.
+
 ### Sahipsiz kalan yolculuklar
 - Sunucuda açık kalan ama telefonda olmayan yolculuklar (yerel kopya kaybolmuş) rotayı herkes için "aktif" tutuyordu. Uygulama açılınca ve öne gelince bunları kapatır (`finish_stale_journeys`, migration 0066; pgTAP 50). Toplamlar korunur, bitiş zamanı son kayıtlı nokta; başkalarının yolculuğuna dokunmaz.
 - Rota sayfası: bu rotada süren bir yolculuğun varsa "Yolculuğa devam et" gösterir.

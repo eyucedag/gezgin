@@ -12,7 +12,7 @@ import { directionsUrl } from '../../features/routes/directions';
 import { Budget } from '../../features/routes/Budget';
 import { Checklist } from '../../features/routes/Checklist';
 import { RoutePeople } from '../../features/routes/RoutePeople';
-import { useRouteRealtime } from '../../features/routes/members';
+import { useRoutePeople, useRouteRealtime } from '../../features/routes/members';
 import { useAuthStore } from '../../features/auth/authStore';
 import { draftFromRoute, useRouteDraft } from '../../features/routes/draftStore';
 import { boundsOf, toMapRoute } from '../../features/routes/routeGeo';
@@ -36,6 +36,8 @@ export default function RouteDetail() {
   const stops = useMemo(() => route.data?.route_stops ?? [], [route.data]);
   const offline = useOfflineMeta(id);
   const activeJourney = useJourneys((s) => s.active);
+  const people = useRoutePeople(id ?? '', !!id);
+  const peopleCount = (people.data ?? []).filter((p) => p.role !== 'invited').length;
   const mapRoute = useMemo(() => toMapRoute(stops), [stops]);
   const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
   const fmtDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
@@ -103,18 +105,30 @@ export default function RouteDetail() {
         />
       </View>
       <Text tone="secondary">
-        {[modesLabel(modes, tr), dates.join(' – ')]
+        {[modesLabel(modes, tr), dates.join(' – '), stops.length > 0 ? tr('routes.stopCount', { count: stops.length }) : null, peopleCount > 1 ? tr('routes.peopleCount', { count: peopleCount }) : null]
           .filter(Boolean)
           .join(' · ')}
       </Text>
       {r.starts_on && stops[0] ? <SunLine date={new Date(`${r.starts_on}T12:00:00`)} lat={stops[0].lat} lng={stops[0].lng} /> : null}
       {r.notes ? <Text>{r.notes}</Text> : null}
-      <Button label={tr('memory.create')} variant="secondary" onPress={() => router.push({ pathname: '/route-memory', params: { routeId: r.id } })} />
-      {directions ? (
-        // Turn-by-turn in the phone's maps app, through all stops in order.
-        <Button label={tr('routes.openInMaps')} variant="secondary" onPress={() => void Linking.openURL(directions)} />
+      {stops.length > 0 ? (
+        <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
+          <View style={{ flex: 1 }}>
+            {activeJourney?.routeId === r.id ? (
+              <Button label={tr('journeys.continueOnRoute')} onPress={() => router.push('/journey')} />
+            ) : (
+              <Button label={tr('routes.startJourney')} onPress={() => router.push({ pathname: '/journey-start', params: { routeId: r.id } })} />
+            )}
+          </View>
+          {directions ? (
+            <View style={{ flex: 1 }}>
+              {/* Turn-by-turn in the phone's maps app, through all stops in order. */}
+              <Button label={tr('routes.directions')} variant="secondary" onPress={() => void Linking.openURL(directions)} />
+            </View>
+          ) : null}
+        </View>
       ) : null}
-      <CollapsibleSection icon={MapPin} title={tr('routes.stops')} tint={0} summary={stops.length > 0 ? tr('routes.stopCount', { count: stops.length }) : null}>
+      <CollapsibleSection icon={MapPin} title={tr('routes.stops')} tint={0} defaultOpen={false} summary={stops.length > 0 ? tr('routes.stopCount', { count: stops.length }) : null}>
         {stops.length === 0 ? <Text tone="secondary">{tr('routes.noStops')}</Text> : null}
         {stops.map((s, i) => (
           <View key={s.id} style={{ flexDirection: 'row', gap: t.spacing.sm, paddingVertical: t.spacing.xxs }}>
@@ -143,11 +157,7 @@ export default function RouteDetail() {
       <Budget routeId={r.id} people={r.people_count ?? null} stopNames={[...new Set(stops.map((s) => s.name))]} />
       <Checklist routeId={r.id} />
       <OfflineSection routeId={r.id} stops={stops} />
-      {activeJourney?.routeId === r.id ? (
-        <Button label={tr('journeys.continueOnRoute')} onPress={() => router.push('/journey')} />
-      ) : stops.length > 0 ? (
-        <Button label={tr('journeys.startOnRoute')} onPress={() => router.push({ pathname: '/journey-start', params: { routeId: r.id } })} />
-      ) : null}
+      <Button label={tr('memory.create')} variant="ghost" onPress={() => router.push({ pathname: '/route-memory', params: { routeId: r.id } })} />
       {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
 
     </Screen>

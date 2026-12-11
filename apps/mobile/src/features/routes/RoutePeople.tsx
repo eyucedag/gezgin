@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Crown, Users, X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
-import { Avatar, Button, InlineMessage, SectionTitle, Text } from '../../components/ui';
+import { Avatar, Button, CollapsibleSection, InlineMessage, Text } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { avatarPublicUrl } from '../profile/api';
@@ -29,8 +29,13 @@ export function RoutePeople({ routeId, isOwner, me }: { routeId: string; isOwner
       { text: tr('routes.people.leave'), style: 'destructive', onPress: () => me && remove.mutate(me, { onSuccess: () => router.back() }) },
     ]);
   return (
-    <View style={{ gap: t.spacing.xs }}>
-      <SectionTitle icon={Users} title={tr('routes.people.title')} tint={1} />
+    <CollapsibleSection
+      icon={Users}
+      title={tr('routes.people.title')}
+      tint={1}
+      defaultOpen={false}
+      summary={list.length > 0 ? tr('routes.peopleCount', { count: list.filter((p) => p.role !== 'invited').length }) : null}
+    >
       {list.map((p) => (
         <View key={p.user_id} style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm, minHeight: 44 }}>
           <Pressable
@@ -70,6 +75,6 @@ export function RoutePeople({ routeId, isOwner, me }: { routeId: string; isOwner
         {isOwner && list.some((p) => p.role === 'accepted') ? `${tr('routes.people.ownerNote')} ${tr('routes.people.transferHint')}` : tr(isOwner ? 'routes.people.ownerNote' : 'routes.people.memberNote')}
       </Text>
       {people.error || remove.error || transfer.error ? <InlineMessage tone="danger" text={tr(errorKey(people.error ?? remove.error ?? transfer.error))} /> : null}
-    </View>
+    </CollapsibleSection>
   );
 }

@@ -1374,6 +1374,11 @@
     "emptyTitle": "Henüz rotan yok",
     "emptyBody": "Rota oluştur, duraklarını haritadan ya da yer kartlarından ekle.",
     "stopCount": "{{count}} durak",
+    "peopleCount": "{{count}} kişi",
+    "startJourney": "Yolculuğa başla",
+    "details": "Tarihler ve notlar",
+    "stopDetails": "ayrıntıları aç/kapat",
+    "directions": "Yol tarifi",
     "editTitle": "Rota",
     "title": "Rota adı",
     "mode": "Seyahat türü (birden çok seçilebilir)",
@@ -1458,6 +1463,7 @@
     "searchPoint": "Konum ara",
     "searchPointHint": "Seçtiğin yer ya da konum rotaya eklenecek.",
     "checklist": {
+      "count": "{{count}} liste",
       "newLabel": "Yeni madde",
       "placeholder": "Ör. çadır, powerbank, rezervasyon",
       "add": "Ekle",
@@ -1634,6 +1640,9 @@
     "uploading": "gönderiliyor"
   },
   "offline": {
+    "savedShort": "İndirildi",
+    "outdatedShort": "Güncellenmeli",
+    "downloadingShort": "İniyor…",
     "title": "Çevrimdışı harita",
     "explain": "Rotanın çevresindeki haritayı (her yöne yaklaşık 2 km) telefona indir; internet yokken rota, harita ve konumun görünür. Uydu görüntüsü yok.",
     "download": "Çevrimdışı kullanım için indir",

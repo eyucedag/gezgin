@@ -2,7 +2,7 @@ import { Check, ChevronDown, ChevronRight, ListChecks, Pencil, Trash2, X } from 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
-import { Button, InlineMessage, SectionTitle, Text, TextField, cardShadow } from '../../components/ui';
+import { Button, CollapsibleSection, InlineMessage, Text, TextField, cardShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 import { useChecklistActions, useChecklists, type Checklist as ChecklistData, type ChecklistItem } from './checklist';
@@ -26,8 +26,7 @@ export function Checklist({ routeId }: { routeId: string }) {
   };
   const error = lists.error ?? actions.addList.error ?? actions.renameList.error ?? actions.removeList.error ?? actions.add.error ?? actions.edit.error ?? actions.toggle.error ?? actions.remove.error;
   return (
-    <View style={{ gap: t.spacing.xs }}>
-      <SectionTitle icon={ListChecks} title={tr('routes.checklist.lists')} tint={3} />
+    <CollapsibleSection icon={ListChecks} title={tr('routes.checklist.lists')} tint={3} defaultOpen={false} summary={data.length > 0 ? tr('routes.checklist.count', { count: data.length }) : null}>
       {lists.isSuccess && data.length === 0 ? <Text tone="secondary">{tr('routes.checklist.noLists')}</Text> : null}
       {data.map((l) => (
         <ListCard
@@ -64,7 +63,7 @@ export function Checklist({ routeId }: { routeId: string }) {
         </View>
       </View>
       {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
-    </View>
+    </CollapsibleSection>
   );
 }
 

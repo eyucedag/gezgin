@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
-import { Button, InlineMessage, Text, cardShadow } from '../../components/ui';
-import { useTheme } from '../../theme';
+import { CloudDownload } from 'lucide-react-native';
+import { Alert } from 'react-native';
+import { Button, CollapsibleSection, InlineMessage, Text } from '../../components/ui';
 import { readMeta, stopsSignature, useOfflineDownloads, type OfflineMeta } from './packages';
 import type { LngLat } from './tiles';
 
@@ -15,7 +15,6 @@ export function useOfflineMeta(routeId: string | null | undefined): OfflineMeta 
 
 /** Download / update / delete the offline map for a route, with progress. */
 export function OfflineSection({ routeId, stops }: { routeId: string; stops: LngLat[] }) {
-  const t = useTheme();
   const { t: tr, i18n } = useTranslation();
   const meta = useOfflineMeta(routeId);
   const progress = useOfflineDownloads((s) => s.progress[routeId]);
@@ -31,8 +30,13 @@ export function OfflineSection({ routeId, stops }: { routeId: string; stops: Lng
     ]);
   if (stops.length === 0) return null;
   return (
-    <View style={{ gap: t.spacing.xs, padding: t.spacing.md, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
-      <Text variant="heading">{tr('offline.title')}</Text>
+    <CollapsibleSection
+      icon={CloudDownload}
+      title={tr('offline.title')}
+      tint={4}
+      defaultOpen={false}
+      summary={progress ? tr('offline.downloadingShort') : meta ? tr(outdated ? 'offline.outdatedShort' : 'offline.savedShort') : null}
+    >
       {progress ? (
         <>
           <Text tone="secondary">{progress.total > 0 ? tr('offline.progress', { done: progress.done, total: progress.total }) : tr('offline.preparing')}</Text>
@@ -57,6 +61,6 @@ export function OfflineSection({ routeId, stops }: { routeId: string; stops: Lng
         </>
       )}
       {error ? <InlineMessage tone="danger" text={tr(error)} /> : null}
-    </View>
+    </CollapsibleSection>
   );
 }

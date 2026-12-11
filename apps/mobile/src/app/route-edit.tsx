@@ -1,10 +1,10 @@
 import { ROUTE_MODE_CHOICES, ROUTE_STOP_TYPES, formatBirthDate, parseDateInput } from '@gezgin/shared';
 import { router } from 'expo-router';
-import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react-native';
+import { ArrowDown, ArrowUp, CalendarDays, ChevronDown, ChevronRight, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
-import { Button, Chip, DateField, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow, splitDate } from '../components/ui';
+import { Button, Chip, CollapsibleSection, DateField, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow, splitDate } from '../components/ui';
 import { useSaveRoute, type DraftStop } from '../features/routes/api';
 import { canMove, draftSignature, stopRole, useRouteDraft, withEndpointDefaults, type PickTarget } from '../features/routes/draftStore';
 import { errorKey } from '../lib/errors';
@@ -75,10 +75,10 @@ export default function RouteEdit() {
   const pickButtons = (target: PickTarget, label: string, disabled = false) => (
     <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
       <View style={{ flex: 1 }}>
-        <Button label={label} variant="secondary" disabled={disabled} onPress={() => pickOnMap(target)} />
+        <Button label={tr('routes.searchPoint')} variant="secondary" disabled={disabled} onPress={() => searchFor(target)} />
       </View>
       <View style={{ flex: 1 }}>
-        <Button label={tr('routes.searchPoint')} variant="secondary" disabled={disabled} onPress={() => searchFor(target)} />
+        <Button label={label} variant="secondary" disabled={disabled} onPress={() => pickOnMap(target)} />
       </View>
     </View>
   );
@@ -87,18 +87,51 @@ export default function RouteEdit() {
   const startStop = draft.stops[0];
   const endStop = hasEnd ? draft.stops[draft.stops.length - 1] : undefined;
   const middleStops = draft.stops.slice(1, hasEnd ? -1 : undefined);
+  const [openKeys, setOpenKeys] = useState<ReadonlySet<string>>(new Set());
+  const toggleOpen = (k: string) =>
+    setOpenKeys((cur) => {
+      const next = new Set(cur);
+      if (next.has(k)) next.delete(k);
+      else next.add(k);
+      return next;
+    });
   const renderStop = (s: DraftStop, i: number) => {
     const role = stopRole(i, draft.stops.length, hasEnd);
     const n = draft.stops.length;
     const up = canMove(i, -1, n, hasEnd);
     const down = canMove(i, 1, n, hasEnd);
     const routeDate = role === 'start' ? startText : role === 'end' ? endText : '';
+    // A point shows as one line (name and what it is); tapping it opens its details.
+    const isOpen = openKeys.has(s.key) || s.name.trim().length === 0;
+    const caption = [role === 'middle' ? tr(`routes.stopTypes.${s.stopType}`) : null, s.note.trim() || null].filter(Boolean).join(' · ');
+    const Chevron = isOpen ? ChevronDown : ChevronRight;
     return (
       <View key={s.key} style={{ gap: t.spacing.xs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
-          <Text variant="label" tone="secondary" style={{ flex: 1 }}>
-            {role === 'start' ? tr('routes.start') : role === 'end' ? tr('routes.end') : tr('routes.stopN', { n: i })}
-          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ expanded: isOpen }}
+            accessibilityLabel={`${s.name || tr('routes.stopName')}, ${tr('routes.stopDetails')}`}
+            onPress={() => toggleOpen(s.key)}
+            style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs, minHeight: 40 }}
+          >
+            {role === 'middle' ? (
+              <Text variant="label" tone="secondary" style={{ minWidth: 18 }}>
+                {i}
+              </Text>
+            ) : null}
+            <View style={{ flex: 1 }}>
+              <Text variant="bodyStrong" numberOfLines={1}>
+                {s.name || tr('routes.stopName')}
+              </Text>
+              {caption ? (
+                <Text variant="caption" tone="secondary" numberOfLines={1}>
+                  {caption}
+                </Text>
+              ) : null}
+            </View>
+            <Chevron size={18} color={t.colors.textSecondary} />
+          </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={tr('routes.moveUp')} disabled={!up} onPress={() => moveStop(s.key, -1)} hitSlop={6} style={{ padding: t.spacing.xs, opacity: up ? 1 : 0.3 }}>
             <ArrowUp size={20} color={t.colors.textPrimary} />
           </Pressable>
@@ -109,6 +142,8 @@ export default function RouteEdit() {
             <Trash2 size={20} color={t.colors.danger} />
           </Pressable>
         </View>
+        {isOpen ? (
+          <>
         <TextField
           label={tr(role === 'start' ? 'routes.startName' : role === 'end' ? 'routes.endName' : 'routes.stopName')}
           value={s.name}
@@ -164,6 +199,8 @@ export default function RouteEdit() {
           </View>
         </View>
         ) : null}
+          </>
+        ) : null}
       </View>
     );
   };
@@ -171,49 +208,10 @@ export default function RouteEdit() {
   return (
     <Screen>
       <TextField label={tr('routes.title')} value={draft.title} onChangeText={(v) => patch({ title: v })} maxLength={120} />
-      <View style={{ gap: t.spacing.xs }}>
-        <Text variant="label" tone="secondary">
-          {tr('routes.mode')}
-        </Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
-          {ROUTE_MODE_CHOICES.map((m) => (
-            <Chip key={m} label={tr(`routes.modes.${m}`)} selected={draft.modes.includes(m)} onToggle={() => patch({ modes: toggleMode(draft.modes, m) })} />
-          ))}
-        </View>
-      </View>
-      <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
-        <View style={{ flex: 1 }}>
-          <DateField
-            label={`${tr('routes.startsOn')} (${tr('common.optional')})`}
-            value={startText}
-            onChange={(v) => {
-              setStartText(v);
-              // An end before the new start is no longer valid: clear it.
-              const s = splitDate(v);
-              const e = splitDate(endText);
-              if (s && e && new Date(e.y, e.m - 1, e.d) < new Date(s.y, s.m - 1, s.d)) setEndText('');
-            }}
-            minYear={new Date().getFullYear() - 1}
-            maxYear={new Date().getFullYear() + 5}
-          />
-        </View>
-        <View style={{ flex: 1 }}>
-          <DateField
-            label={`${tr('routes.endsOn')} (${tr('common.optional')})`}
-            value={endText}
-            onChange={setEndText}
-            minYear={new Date().getFullYear() - 1}
-            maxYear={new Date().getFullYear() + 5}
-            defaultYear={splitDate(startText)?.y}
-            minDate={splitDate(startText) ? startText : undefined}
-          />
-        </View>
-      </View>
-
       <View style={{ gap: t.spacing.sm }}>
         <Text variant="heading">{tr('routes.start')}</Text>
         {startStop ? renderStop(startStop, 0) : pickButtons('start', tr('routes.pickStart'))}
-        <Text variant="heading">{tr('routes.middleStops')}</Text>
+        {startStop ? <Text variant="heading">{tr('routes.middleStops')}</Text> : null}
         {middleStops.map((x, k) => renderStop(x, k + 1))}
         {startStop ? pickButtons('stop', tr('routes.addStopBetween')) : null}
         <Text variant="heading">{tr('routes.end')}</Text>
@@ -224,7 +222,49 @@ export default function RouteEdit() {
         )}
       </View>
 
-      <TextField label={`${tr('routes.notes')} (${tr('common.optional')})`} value={draft.notes} onChangeText={(v) => patch({ notes: v })} multiline maxLength={2000} />
+      <View style={{ gap: t.spacing.xs }}>
+        <Text variant="label" tone="secondary">
+          {tr('routes.mode')}
+        </Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.xs }}>
+          {ROUTE_MODE_CHOICES.map((m) => (
+            <Chip key={m} label={tr(`routes.modes.${m}`)} selected={draft.modes.includes(m)} onToggle={() => patch({ modes: toggleMode(draft.modes, m) })} />
+          ))}
+        </View>
+      </View>
+      {/* Optional: dates (reminders, start/end dates) and notes. Open when something is already filled in. */}
+      <CollapsibleSection icon={CalendarDays} title={tr('routes.details')} tint={2} defaultOpen={!!(startText || endText || draft.notes)} summary={[startText, endText].filter(Boolean).join(' – ') || null}>
+        <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
+          <View style={{ flex: 1 }}>
+            <DateField
+              label={`${tr('routes.startsOn')} (${tr('common.optional')})`}
+              value={startText}
+              onChange={(v) => {
+                setStartText(v);
+                // An end before the new start is no longer valid: clear it.
+                const s = splitDate(v);
+                const e = splitDate(endText);
+                if (s && e && new Date(e.y, e.m - 1, e.d) < new Date(s.y, s.m - 1, s.d)) setEndText('');
+              }}
+              minYear={new Date().getFullYear() - 1}
+              maxYear={new Date().getFullYear() + 5}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <DateField
+              label={`${tr('routes.endsOn')} (${tr('common.optional')})`}
+              value={endText}
+              onChange={setEndText}
+              minYear={new Date().getFullYear() - 1}
+              maxYear={new Date().getFullYear() + 5}
+              defaultYear={splitDate(startText)?.y}
+              minDate={splitDate(startText) ? startText : undefined}
+            />
+          </View>
+        </View>
+
+        <TextField label={`${tr('routes.notes')} (${tr('common.optional')})`} value={draft.notes} onChangeText={(v) => patch({ notes: v })} multiline maxLength={2000} />
+      </CollapsibleSection>
       {error ? <InlineMessage tone="danger" text={tr(error)} /> : null}
       {save.error ? <InlineMessage tone="danger" text={tr(errorKey(save.error))} /> : null}
       <Button label={tr('common.save')} loading={save.isPending} onPress={submit} />

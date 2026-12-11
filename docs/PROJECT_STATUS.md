@@ -795,3 +795,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Yapılan testler: `pnpm check` (227 mobil test), yerel migration + RLS testleri (pgTAP 50).
 - Yapılmayan testler: cihazda (uygulama açılınca eski yolculuğun kapanması ve rotanın aktif listeden düşmesi). Not: aynı hesap iki telefonda açıksa birindeki süren yolculuğu diğeri kapatabilir.
 - Cihaz testi (proje sahibi, 2026-12-10): rota artık aktif görünmüyor. Sunucuda üyenin açık yolculuğu kapatılmak yerine silinmiş görünüyor (kendi silme ya da "kaydetme" isteği; `finish_stale_journeys` yalnızca durum günceller). Telefonda yerel kopyanın neden kaybolduğu hâlâ bilinmiyor.
+
+### 2026-12-11 — Rota sayfası ve oluşturma ekranı sadeleştirme
+- Kararlar (proje sahibi): rota sayfasında açılır bölümler; oluşturmada tek sayfa kompakt düzen. Menüye taşıma sorusu yanıtlanmadı, bir şey taşınmadı.
+- Yapılan testler: `pnpm check` (228 mobil test; düzenleyicide satırların açılması için yeni test).
+- Yapılmayan testler: cihazda görünüm (iki ekran, açık/koyu tema, küçük ekranda yan yana düğmeler).
