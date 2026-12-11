@@ -1,6 +1,7 @@
 // Gezgin — `storage-cleanup` Edge Function. Called once a day by pg_cron (migration 0037) with a secret that
 // lives only in Vault; the function asks the database to compare it. Deletes message photos that were uploaded
-// but never attached to a message (failed sends) and are older than a day.
+// but never attached to a message (failed sends) and are older than a day, and feedback screenshots whose report
+// is gone (purged by the retention job, migration 0069, or never saved).
 // Deploy: bash supabase/scripts/deploy-function.sh storage-cleanup
 import { removeAll } from './storage.ts';
 
@@ -21,7 +22,9 @@ Deno.serve(async (req) => {
     if (!(await rpc<boolean>('check_cleanup_secret', { p_secret: secret }))) return json(403, { error: 'forbidden' });
     const names = await rpc<string[]>('orphan_message_photos', { p_limit: 1000 });
     if (names.length > 0) await removeAll(env('SUPABASE_URL'), service, 'message-photos', names);
-    return json(200, { removed: names.length });
+    const shots = await rpc<string[]>('orphan_feedback_screenshots', { p_limit: 1000 });
+    if (shots.length > 0) await removeAll(env('SUPABASE_URL'), service, 'feedback', shots);
+    return json(200, { removed: names.length, feedback: shots.length });
   } catch (e) {
     return json(500, { error: String(e).slice(0, 200) });
   }

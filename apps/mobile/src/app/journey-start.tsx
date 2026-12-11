@@ -13,7 +13,7 @@ export default function JourneyStart() {
   const route = useRoute(routeId);
   const active = useJourneys((s) => s.active);
   const start = useJourneys((s) => s.start);
-  const [keepTrack, setKeepTrack] = useState(true);
+  const [keepTrack, setKeepTrack] = useState(false); // Privacy by default (KVKK): the track is kept only if the user asks.
   const [error, setError] = useState<string | null>(null);
   if (routeId && route.isPending) return <LoadingState />;
 

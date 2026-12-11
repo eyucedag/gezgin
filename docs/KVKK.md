@@ -75,7 +75,7 @@
 | Konum paylaşımları (kime, ne zamana kadar, kesin/yaklaşık) | Konum paylaşımı ekranı | `location_shares` (yalnızca RPC) | Sahip ve izleyen | Karşılıklı takipçilerle süreli paylaşım | S. **Hukukçuya sor:** R gerekir mi? | Süre dolsa da satır kalıyor | Süre dolduktan 30 gün sonra sil | ✅ |
 | Son paylaşılan konum | Paylaşım açıkken / rotalı yolculukta | `last_locations` (yalnızca RPC). Yaklaşık paylaşımda sunucu ~1 km'ye yuvarlıyor | Paylaşım yapılan kişiler; rotalı yolculukta rota üyeleri | Canlı konum | S | Paylaşım ya da yolculuk bitince siliniyor | Ayrıca 24 saat güncellenmezse sil | ✅ |
 | Yolculuk özeti (başlangıç, bitiş, mesafe, süre, rota) | Yolculuk | `journeys` | Yalnızca sahip. İstatistikler `show_travel_stats` ile özet olarak | Kişisel seyahat kaydı, istatistik | S | Kullanıcı silene kadar | Aynı | ✅ |
-| **Yolculuk konum noktaları** (enlem, boylam, zaman, doğruluk) | Yolculuk (yalnızca uygulama açıkken) | Önce cihaz (`journeys/store.ts`, AsyncStorage), sonra `journey_points` | Yalnızca sahip | Yolculuk izini çizmek, mesafe hesaplamak | S. **Hukukçuya sor:** ayrıntılı konum geçmişi için R gerekir mi? | **Süresiz** | **Karar gerekli.** Öneri: kullanıcıya "izi sakla / sakla­ma" seçeneği (`keep_track` alanı var) ve saklanmayan izler yolculuk bitince silinir | ✅ |
+| **Yolculuk konum noktaları** (enlem, boylam, zaman, doğruluk) | Yolculuk (yalnızca uygulama açıkken) | Önce cihaz (`journeys/store.ts`, AsyncStorage), sonra `journey_points` | Yalnızca sahip | Yolculuk izini çizmek, mesafe hesaplamak | S. **Hukukçuya sor:** ayrıntılı konum geçmişi için R gerekir mi? | **Süresiz** | Karar verildi: "İzimi sakla" varsayılan kapalı (`keep_track`); iz saklanmazsa noktalar sunucuya hiç gönderilmez. Saklanan iz kullanıcı silene kadar kalır | ✅ |
 | Ziyaret edilen yerler (tarihiyle) | Yer kartı | `visited_places` | Sahip. İl haritası ve istatistik özeti `show_travel_stats` ile | Kişisel ziyaret kaydı | S | Kullanıcı kaldırana kadar | Aynı | ✅ |
 | Kaydedilen yerler | Yer kartı | `saved_places` | Sahip | Listem | S | Kaldırılana kadar | Aynı | ✅ |
 | Çevrimdışı harita paketleri (bölge) | Rota sayfası | Yalnızca cihaz | Cihaz | Çevrimdışı kullanım | S | Kullanıcı silene kadar | Aynı | — |
@@ -137,6 +137,23 @@
 | Tema, son konum önbelleği, günlük zirve verisi | AsyncStorage | Kişisel veri sayılabilir (son konum); cihazda kalır |
 | Çevrimdışı haritalar | Dosya sistemi | Hangi bölgelerin indirildiği seyahat planını ele verebilir; cihazda kalır |
 
+## 3.11 Onaylanan saklama süreleri (C, 2026-12-11)
+
+Her gece 02:41'de `private.purge_expired_data()` süresi dolan kayıtları kalıcı olarak siler (migration 0069). Ekran görüntüleri 03:17'deki `storage-cleanup` ile silinir. Yukarıdaki tablolarda "Önerilen saklama" sütununun bu satırlara karşılık gelen değerleri artık uygulanıyor.
+
+| Veri | Süre |
+|---|---|
+| Gönderilmiş telefon bildirimi kuyruğu (`push_outbox`) | 7 gün |
+| Hız sınırı olayları (`rate_limit_events`) | 30 gün |
+| Uygulama içi bildirimler (`notifications`) | 90 gün |
+| Konum paylaşımları (`location_shares`) | Bitişinden 30 gün sonra |
+| Son paylaşılan konum (`last_locations`) | 24 saat güncellenmezse |
+| "Açık mı?" bildirimleri (`place_status_checks`) | 90 gün |
+| Kapanmış hata bildirimleri ve ekran görüntüleri, yer bildirimleri | Kapanıştan 1 yıl sonra |
+| Karara bağlanmış doğrulama başvuruları | Karardan 1 yıl sonra |
+| Yolculuk izi (`journey_points`) | "İzimi sakla" artık **varsayılan kapalı**. Saklanan iz kullanıcı silene kadar kalır |
+| Şikâyetler, moderasyon kayıtları, KVKK başvuruları, onaylar | Hukukçu görüşüne kadar süresiz |
+
 ## 4. Üçüncü taraflar ve yurt dışına aktarım
 
 | Servis | Rolü | Giden veri | Konum | KVKK m.9 | Durum |
@@ -179,7 +196,7 @@ Uygulamada **analitik, reklam ya da hata izleme SDK'sı yok** (bağımlılık li
 | 4 | "Verilerimi indir" eksik | ✅ `export_my_data` tamamlandı (migration 0068): ad-soyad, yolculuk noktaları, ekipman, konum paylaşımları, rota üyelikleri, sohbetler, bildirimler, şikâyetler, geri bildirimler, KVKK başvuruları vb. | B |
 | 5 | 18+ yalnızca doğum tarihi girilirse kontrol ediliyor | ✅ Kayıtta zorunlu "18 yaşını doldurdum" beyanı (`age_confirmation`). Eski hesaplar Onaylarım'dan ekleyebilir | B |
 | 6 | KVKK başvuru yolu yok | ✅ Ayarlar → KVKK başvurusu. Son tarih 30 gün; yönetim sitesinde "KVKK başvuruları"; yanıt uygulamada görünür ve bildirim olarak gider | B |
-| 7 | Saklama süreleri yok (`journey_points`, `notifications`, `push_outbox`, `rate_limit_events`, `location_shares` vb.) | Gece çalışan temizlik görevi; süreler proje sahibinin onayıyla (veri silen işlem) | C |
+| 7 | Saklama süreleri yok | ✅ Proje sahibi onayıyla (2026-12-11) her gece 02:41'de `private.purge_expired_data()` çalışıyor (migration 0069). Silinmeyenler (şikâyet, moderasyon, KVKK başvurusu, onay) hukukçu görüşü bekliyor | C |
 | 8 | Yönetici hesaplarında iki adımlı doğrulama yok | Supabase TOTP MFA + yönetici RPC'lerinde `aal2` şartı | D |
 | 9 | İhlal müdahale prosedürü yok (Kurul'a 72 saat içinde bildirim) | `SECURITY.md`'ye prosedür | Claude taslak |
 | 10 | Paylaşım kuralları: üçüncü kişilerin görüntüleri, hassas doğal alanlar | Kullanım Koşulları + topluluk kuralları | Hukukçu + proje sahibi |

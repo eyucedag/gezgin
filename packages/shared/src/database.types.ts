@@ -2881,6 +2881,10 @@ export type Database = {
           thumb_path: string
         }[]
       }
+      orphan_feedback_screenshots: {
+        Args: { p_limit?: number }
+        Returns: string[]
+      }
       orphan_message_photos: { Args: { p_limit?: number }; Returns: string[] }
       place_amenities_in_view: {
         Args: {

@@ -820,3 +820,10 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Migration 0067–0068 uzak veritabanına uygulandı; pgTAP 51 eklendi. `push` fonksiyonu yeni bildirim metinleriyle yeniden yayınlandı.
   - Cihaz testi bekliyor.
   - Sırada: C (saklama süreleri, onay gerekli), D (yönetici iki adımlı doğrulama).
+- 2026-12-11 KVKK C adımı kodlandı:
+  - Saklama süreleri proje sahibi onayıyla belirlendi (`docs/KVKK.md` §3.11).
+  - Migration 0069 uygulandı; pgTAP 52 eklendi. `storage-cleanup` yeniden yayınlandı.
+  - Deneme çalıştırması (geri alındı): ilk gece yalnızca 12 gönderilmiş bildirim kuyruğu kaydı silinecek.
+  - Şikâyet, moderasyon kaydı, KVKK başvurusu ve onaylar hukukçu görüşüne kadar silinmiyor.
+  - "İzimi sakla" varsayılan kapalı.
+  - Sırada: D (yönetici iki adımlı doğrulama).

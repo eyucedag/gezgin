@@ -4,6 +4,18 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- KVKK (C): saklama süreleri, proje sahibi onayıyla.
+  - Gece görevi `retention-purge` (02:41, `private.purge_expired_data`) şunları siliyor:
+    - gönderilmiş bildirim kuyruğu: 7 gün
+    - hız sınırı kayıtları: 30 gün
+    - bildirimler: 90 gün
+    - konum paylaşımları: bitişten 30 gün sonra
+    - 24 saat güncellenmeyen son konum
+    - "Açık mı?" yanıtları: 90 gün
+    - kapanmış hata ve yer bildirimleri ile doğrulama başvuruları: 1 yıl
+  - `storage-cleanup` artık sahipsiz geri bildirim ekran görüntülerini de siliyor.
+  - Yolculuk başlatırken "İzimi sakla" varsayılan olarak kapalı.
+
 - KVKK (B):
   - Kayıtta zorunlu "18 yaşını doldurdum" beyanı (`consent_type` `age_confirmation`). Aydınlatma metni onay kutusu yerine bağlantı; "bilgilendirildi" olarak sürümüyle kaydediliyor.
   - Ayarlar → Onaylarım: onay tarihleri ve metin sürümleri. Eski hesaplar 18+ beyanını ekleyebilir. Yurt dışı aktarım rızası geri çekilince hesap silme akışı açılıyor.
