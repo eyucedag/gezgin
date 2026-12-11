@@ -857,3 +857,10 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Bulunan hata: hesapla ilgili 4 bildirim türü ve `admin_new_data_request`, listede dokununca "Önerilerim"e gidiyordu. Düzeltildi; yönlendirme artık her türü açıkça ele alıyor (derleme denetimi).
   - Yapılan testler: 19 yeni birim testi (medya 6, hesap 4, bildirim 4, uyarılar 3, hata bildirimi 2); `pnpm check`.
   - Yapılmayan testler: ekran okuyucu ve büyük yazıyla cihazda gezinme (cihaz listesi G2–G3), bildirim listesinde dokunma (B7).
+- 2026-12-11 Çökme ve hata takibi, seçenek B (proje sahibi kararı: kendi veritabanımız, dış servis yok).
+  - Sunucu: `client_errors` tablosu (kullanıcı sütunu yok), `report_client_error` RPC (yalnızca oturum açmış kullanıcı, saatte 30, fazlası sessizce düşer), yalnızca yönetici okur, 90 gün saklama (`purge_expired_data` yeniden tanımlandı). Migration 0071 canlıya uygulandı, tipler üretildi.
+  - Uygulama: `features/errors/reporter.ts`. Kök `ErrorBoundary` (ekran çökmesi), `ErrorUtils` genel hata yakalayıcı, TanStack Query/mutation hataları (yalnızca hata belirtisi olanlar: Zod, TypeError vb., 5xx; internet yok, yetki, doğrulama, istek sınırı gönderilmez). Ekran yolu kimliksiz.
+  - Web: "Uygulama hataları" sayfası (24 saat / 7 gün / 30 gün).
+  - Bilinen sınır: Yakalanmayan Promise hataları (async işlemlerde `await` edilmemiş hatalar) şimdilik yakalanmıyor; Hermes'e özel ayar gerektiriyor. Misafirlerin hataları gönderilmiyor.
+  - Yapılan testler: pgTAP 54 (12 kontrol: misafir engeli, normalleştirme, kullanıcının okuyamaması ve doğrudan yazamaması, saatlik sınır, yönetici okuma, kullanıcı sütunu olmaması, 90 gün temizlik); tüm pgTAP; mobil 10 birim testi (e-posta/anahtar/koordinat temizliği, kimliksiz ekran yolu, hangi hataların gönderildiği, tek gönderim, oturumsuz ve internetsiz bekletme, 7 gün sınırı, sunucu reddinde düşme, hiç hata fırlatmama); web gruplama testi; dönüştürücü eski aydınlatma belgesinden uygulamadaki metnin aynısını üretti; `pnpm check`.
+  - Yapılmayan testler: telefonda gerçek bir hatanın web sayfasında görünmesi (cihaz listesi YA8), canlıda bir kullanıcı oturumuyla kayıt gönderimi.

@@ -208,6 +208,52 @@ export type Database = {
         }
         Relationships: []
       }
+      client_errors: {
+        Row: {
+          app_version: string | null
+          created_at: string
+          device_model: string | null
+          fatal: boolean
+          id: number
+          message: string
+          os_version: string | null
+          platform: string | null
+          screen: string | null
+          source: string
+          stack: string | null
+          update_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          app_version?: string | null
+          created_at?: string
+          device_model?: string | null
+          fatal?: boolean
+          id?: never
+          message: string
+          os_version?: string | null
+          platform?: string | null
+          screen?: string | null
+          source: string
+          stack?: string | null
+          update_id?: string | null
+        }
+        Update: {
+          app_version?: string | null
+          created_at?: string
+          device_model?: string | null
+          fatal?: boolean
+          id?: never
+          message?: string
+          os_version?: string | null
+          platform?: string | null
+          screen?: string | null
+          source?: string
+          stack?: string | null
+          update_id?: string | null
+        }
+        Relationships: []
+      }
       comment_likes: {
         Row: {
           comment_id: string
@@ -3124,6 +3170,21 @@ export type Database = {
       rename_route_checklist: {
         Args: { p_id: string; p_title: string }
         Returns: undefined
+      }
+      report_client_error: {
+        Args: {
+          p_app_version?: string
+          p_device_model?: string
+          p_fatal?: boolean
+          p_message: string
+          p_os_version?: string
+          p_platform?: string
+          p_screen?: string
+          p_source: string
+          p_stack?: string
+          p_update_id?: string
+        }
+        Returns: boolean
       }
       report_content: {
         Args: {

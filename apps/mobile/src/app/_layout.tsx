@@ -1,9 +1,9 @@
 import '../lib/i18n';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider, type ErrorBoundaryProps, type Href } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider, usePathname, type ErrorBoundaryProps, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaInsetsContext, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'react-native';
@@ -12,6 +12,7 @@ import { ActionMenuHost, Button, KeyboardDismissButton, ErrorState, LoadingState
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
+import { flushErrorQueue, installErrorReporting, reportError, setCurrentScreen } from '../features/errors/reporter';
 import { useMyName, useMyProfile } from '../features/profile/api';
 import { usePresenceHeartbeat } from '../features/social/api';
 import { JourneyTracker } from '../features/journeys/JourneyTracker';
@@ -24,6 +25,9 @@ import { queryClient } from '../lib/queryClient';
 import { ThemeProvider, useTheme } from '../theme';
 import { headerBack } from '../features/app/HeaderBack';
 import { useStackScreenOptions } from '../features/app/stackOptions';
+
+// Crash / error reports (own database; see features/errors/reporter.ts).
+installErrorReporting(queryClient);
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -83,6 +87,13 @@ function RootNavigator() {
   useLocationSharer(!!session && !!profile.data);
   useMessagesRealtime(!!session && !!profile.data);
   usePushBootstrap(!!session && !!profile.data);
+  const pathname = usePathname();
+  useEffect(() => setCurrentScreen(pathname), [pathname]);
+  // Reports saved while offline or signed out are sent once signed in.
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (userId) void flushErrorQueue();
+  }, [userId]);
   const insets = useSafeAreaInsets();
   // Same condition as `ready || guest` below (hooks must run before the early returns).
   const tabBarShown = useTabBarVisible(session ? !recovery && !!profile.data && !!name.data : guestFlag);
@@ -234,6 +245,9 @@ function RootNavigator() {
  * Shows the error text so it can be reported, and lets the user try again.
  */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  useEffect(() => {
+    void reportError(error, 'render', true);
+  }, [error]);
   return (
     <SafeAreaProvider>
       <ThemeProvider>

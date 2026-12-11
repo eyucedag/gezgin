@@ -188,6 +188,7 @@
 | YA5 | Web sitesinde iki **deneme** yerini birleştir (gerçek yerlerle yapma, geri alınamaz) | Kopya yer arşivlenir. Kayıtlar asıl yere taşınır |
 | YA6 | Kullanıcılar: B'yi moderatör yap, sonra rolü geri al | B uygulamada kod ekranıyla karşılaşır (doğrulama kurulumu yoksa web sitesine yönlendirilir) |
 | YA7 | Ayarlar: doğrulama eşiklerini değiştir | Kaydedilir |
+| YA8 | Web sitesinde "Uygulama hataları" sayfasını aç (test boyunca bir hata çıktıysa orada görünmeli) | Hatalar gruplanmış görünür. Kullanıcı adı ya da e-posta görünmez |
 
 > Doğrulama uygulamasını kaybedersen kurtarma adımı `docs/SECURITY.md` §9a'da: Supabase → Authentication → Users → kullanıcı → MFA faktörünü sil.
 

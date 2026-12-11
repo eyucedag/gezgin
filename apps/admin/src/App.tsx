@@ -8,6 +8,7 @@ import { match, useRoute } from './lib/router';
 import { supabase } from './lib/supabase';
 import { Dashboard } from './pages/Dashboard';
 import { DataRequests } from './pages/DataRequests';
+import { ClientErrors } from './pages/ClientErrors';
 import { FeedbackDetail, FeedbackList } from './pages/Feedback';
 import { PlaceReportDetail, PlaceReportList } from './pages/PlaceReports';
 import { ContentReports } from './pages/ContentReports';
@@ -110,6 +111,7 @@ function Shell() {
     { to: '/places', label: t('web.nav.places'), active: route.path === '/places' },
     { to: '/users', label: t('web.nav.users'), active: route.path === '/users' },
     { to: '/settings', label: t('web.nav.settings'), active: route.path === '/settings' },
+    { to: '/client-errors', label: t('web.nav.clientErrors'), active: route.path === '/client-errors' },
     { to: '/logs', label: t('web.nav.logs'), active: route.path === '/logs' },
   ];
 
@@ -126,6 +128,7 @@ function Shell() {
   else if ((p = match('/feedback/:id', route.path))) page = <FeedbackDetail id={p.id ?? ''} />;
   else if (route.path === '/feedback') page = <FeedbackList />;
   else if (route.path === '/logs') page = <Logs />;
+  else if (route.path === '/client-errors') page = <ClientErrors />;
   else if (route.path === '/data-requests') page = <DataRequests />;
   else if (route.path === '/verifications') page = <Verifications />;
   else if (route.path === '/reviews') page = <Reviews />;

@@ -69,6 +69,7 @@ Fotoğraflardaki konum bilgisi (EXIF) yüklenmeden önce cihazında silinir.
 **Güvenlik, destek ve başvuru kayıtları**
 - Gönderdiğin şikâyetler ve yer bildirimleri
 - Hata bildirimlerin: açıklama, cihaz modeli, işletim sistemi, uygulama sürümü ve isteğe bağlı ekran görüntüsü
+- Otomatik hata kayıtları: Uygulamada bir hata oluştuğunda hatanın metni, oluştuğu ekran, uygulama sürümü, işletim sistemi ve cihaz modeli. Bu kayıtlar seninle ilişkilendirilmeden saklanır. E-posta adresi ve konum gibi bilgiler gönderilmeden önce telefonunda silinir.
 - Doğrulama başvuruların ve KVKK başvuruların
 - Kötüye kullanımı önlemek için tutulan işlem sayaçları
 - Hesabınla ilgili moderasyon işlemleri
@@ -161,6 +162,7 @@ Toplama mobil uygulama ve sunucularımız aracılığıyla, elektronik ortamda v
 | Son paylaşılan konum | Paylaşım bitince ya da 24 saat güncellenmezse |
 | "Açık mı?" yanıtları | 90 gün |
 | Kapanmış hata bildirimleri, yer bildirimleri ve karara bağlanmış doğrulama başvuruları | 1 yıl |
+| Otomatik hata kayıtları | 90 gün |
 | Kötüye kullanım sayaçları | 30 gün |
 | Gönderilmiş bildirim kuyruğu | 7 gün |
 | Şikâyetler, moderasyon kayıtları, onay kayıtları ve KVKK başvuruları | [SÜRE — hukukçu belirleyecek] |

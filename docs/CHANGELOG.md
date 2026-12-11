@@ -4,6 +4,13 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Otomatik hata takibi (proje sahibi kararı: dış servis yerine kendi veritabanımız). Yeni bağımlılık yok.
+  - Uygulama; ekran çökmelerini, genel JavaScript hatalarını ve hataya işaret eden veri/sunucu yanıtlarını (beklenmeyen veri biçimi, kod hatası, 5xx) kaydediyor. İnternet yokken ya da oturum kapalıyken telefonda bekletiyor (en çok 20 kayıt, 7 gün).
+  - Kayıtlar kullanıcıyla ilişkilendirilmiyor: tabloda kullanıcı sütunu yok. E-posta, anahtar, koordinat ve kayıt kimlikleri telefonda siliniyor. Aynı hata bir oturumda bir kez gönderiliyor; kullanıcı başına saatte en çok 30 kayıt.
+  - Web yönetim sitesinde yeni "Uygulama hataları" sayfası: aynı hata ve ekran tek satırda, kaç kez, çökme sayısı, cihazlar, sürümler, kod konumu.
+  - Kayıtlar 90 gün sonra gece temizliğinde siliniyor. Migration 0071, pgTAP 54.
+  - Aydınlatma metni (belge ve uygulama) ve `docs/KVKK.md` güncellendi.
+
 - Bildirim listesi: uyarı, kısıtlama, askı ve hesabın yeniden açılması bildirimlerine dokununca ilgisiz "Önerilerim" ekranı açılıyordu; artık açılmıyor (metin bildirimin kendisinde). Yönlendirme `features/notifications/target.ts`'e taşındı; yeni bir bildirim türü yönlendirilmeden eklenirse derleme hatası verir.
 - Erişilebilirlik: menü ve pencere arka planlarına ekran okuyucu için "düğme" rolü eklendi; dokunmayı engelleyen iç katmanlar ekran okuyucuda ayrı bir öğe olarak okunmuyor. Tarama sonucu: adı olmayan simge düğmesi yok.
 - Testi olmayan bölümlere testler: fotoğraf hazırlama (boyut küçültme, JPEG ile konum bilgisinin silinmesi, izin reddi, boyut sınırı, kendi klasörüne yükleme), hesap silme ve veri indirme, bildirim yönlendirme, bölge uyarıları, hata bildirimi.

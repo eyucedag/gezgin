@@ -127,6 +127,7 @@
 | KVKK başvuruları (tür, açıklama, yanıt, son tarih = 30 gün) | Ayarlar → KVKK başvurusu | `data_requests` (yalnızca RPC ile yazılır) | Sahip, yönetici | KVKK m.11 başvurularını yanıtlamak | Y | Hesap silinene kadar | **Hukukçuya sor:** ispat için silmeden sonra da saklanmalı mı? | ✅ |
 | Hız sınırı olayları | Sunucu | `rate_limit_events` | Sunucu | Kötüye kullanımı önleme | M | **Süresiz** | 30 gün | — |
 | Hata bildirimi (açıklama, cihaz modeli, işletim sistemi, uygulama sürümü, ekran görüntüsü) | Geri bildirim ekranı | `feedback_reports`, `feedback` bucket (özel) | Sahip, yönetici | Destek | M / S | Süresiz | Çözümden 1 yıl sonra | ✅ |
+| Otomatik hata kayıtları (hata metni, kod konumu, ekran yolu, uygulama ve güncelleme sürümü, platform, işletim sistemi, cihaz modeli) | Uygulama kendiliğinden (`features/errors/reporter.ts`) | `client_errors`; gönderilemeyenler cihazda en çok 20 kayıt / 7 gün | Yalnızca yönetici | Hata ayıklama, hizmet güvenliği | M | — | 90 gün | ✅ Kullanıcıyla ilişkilendirilmez (tabloda kullanıcı sütunu yok; kimlik yalnızca istek sınırı için `rate_limit_events`'te 30 gün). E-posta, anahtar, koordinat ve kayıt kimlikleri cihazda silinir. Misafirlerin hataları gönderilmez |
 
 ### 3.10 Yalnızca cihazda tutulanlar (sunucuya gitmez)
 
@@ -151,6 +152,7 @@ Her gece 02:41'de `private.purge_expired_data()` süresi dolan kayıtları kalı
 | Son paylaşılan konum (`last_locations`) | 24 saat güncellenmezse |
 | "Açık mı?" bildirimleri (`place_status_checks`) | 90 gün |
 | Kapanmış hata bildirimleri ve ekran görüntüleri, yer bildirimleri | Kapanıştan 1 yıl sonra |
+| Otomatik hata kayıtları | 90 gün |
 | Karara bağlanmış doğrulama başvuruları | Karardan 1 yıl sonra |
 | Yolculuk izi (`journey_points`) | "İzimi sakla" artık **varsayılan kapalı**. Saklanan iz kullanıcı silene kadar kalır |
 | Şikâyetler, moderasyon kayıtları, KVKK başvuruları, onaylar | Hukukçu görüşüne kadar süresiz |

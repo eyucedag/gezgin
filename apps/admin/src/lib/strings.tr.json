@@ -25,7 +25,8 @@
     "places": "Yerler ve birleştirme",
     "settings": "Ayarlar",
     "addPlace": "Yer ekle",
-    "dataRequests": "KVKK başvuruları"
+    "dataRequests": "KVKK başvuruları",
+    "clientErrors": "Uygulama hataları"
   },
   "dashboard": {
     "title": "Özet",
@@ -214,6 +215,27 @@
     "answerLabel": "Yanıt (başvuru sahibi görecek)",
     "send": "Yanıtla ve kapat",
     "answer": "Verilen yanıt"
+  },
+  "clientErrors": {
+    "intro": "Uygulamada kendiliğinden oluşan hatalar (çökmeler, beklenmeyen veri, sunucu hataları). Kayıtlarda kullanıcı bilgisi yoktur; e-posta, anahtar ve koordinatlar telefonda silinir. Aynı hata ve ekran tek satırda toplanır. Kayıtlar 90 gün sonra silinir.",
+    "range1": "Son 24 saat",
+    "range7": "Son 7 gün",
+    "range30": "Son 30 gün",
+    "summary": "{{reports}} kayıt, {{groups}} farklı hata",
+    "message": "Hata",
+    "fatal": "{{count}} çökme",
+    "count": "Kaç kez",
+    "screen": "Ekran",
+    "seen": "İlk → son",
+    "devices": "Cihazlar",
+    "versions": "Sürüm",
+    "stack": "Kod konumu",
+    "showStack": "Son kaydın ayrıntısını göster",
+    "source": {
+      "render": "Ekran çöktü",
+      "global": "Genel hata",
+      "query": "Veri / sunucu"
+    }
   },
   "mfa": {
     "enrollTitle": "İki adımlı doğrulamayı kur",
