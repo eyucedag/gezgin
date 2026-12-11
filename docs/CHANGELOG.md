@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Sadeleştirme (proje sahibi seçimi): Rotalar, Keşfet ve Mesajlar sekmelerindeki başlık şeridi tek satıra indi (başlık · alt başlık). Profil kısayolları tek satırda yana kayan küçük renkli düğmeler oldu.
+
 ### Rota sayfası ve rota oluşturma sadeleştirildi (proje sahibi onayı)
 - Rota sayfası: harita, tek satır özet (tür · tarih · durak · kişi sayısı), hemen altında "Yolculuğa başla / devam et" ve "Yol tarifi" yan yana. Duraklar, Kişiler, Bütçe, Listeler ve Çevrimdışı harita kapalı açılır bölümler; başlıkta özetleri görünür. "Rota anı kartı oluştur" sayfanın sonunda.
 - Rota oluşturma (tek sayfa, kompakt): sıra ad → başlangıç / ara duraklar / bitiş → seyahat türü → "Tarihler ve notlar" (kapalı; doluysa açık). Noktalar tek satır (ad + tür/not, oklar, sil); dokununca ad, not, tür ve tarih açılır. "Konum ara" düğmesi haritadan seçmenin önünde.

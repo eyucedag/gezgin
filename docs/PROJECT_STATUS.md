@@ -800,3 +800,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Kararlar (proje sahibi): rota sayfasında açılır bölümler; oluşturmada tek sayfa kompakt düzen. Menüye taşıma sorusu yanıtlanmadı, bir şey taşınmadı.
 - Yapılan testler: `pnpm check` (228 mobil test; düzenleyicide satırların açılması için yeni test).
 - Yapılmayan testler: cihazda görünüm (iki ekran, açık/koyu tema, küçük ekranda yan yana düğmeler).
+
+### 2026-12-11 — Genel sadeleştirme
+- Önerilen 5 maddeden proje sahibi yalnızca "başlık şeritleri + profil kısayolları"nı seçti. Rotalar sekmesi butonları, harita +/− butonları ve yer ekleme formu değiştirilmedi.
+- Hero bileşeni kompakt (tek satır); profil kısayolları yatay kaydırılabilir hap düğmeler.
+- Cihaz testi bekliyor.

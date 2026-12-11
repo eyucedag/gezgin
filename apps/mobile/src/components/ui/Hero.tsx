@@ -17,31 +17,28 @@ export function Hero({
   children?: ReactNode;
 }) {
   const t = useTheme();
+  // Compact band: one line (title · subtitle) so the content starts near the top.
   return (
     <View
       style={{
         paddingHorizontal: t.spacing.md,
-        paddingTop: t.spacing.sm,
-        paddingBottom: t.spacing.md,
-        gap: t.spacing.xxs,
+        paddingTop: t.spacing.xxs,
+        paddingBottom: t.spacing.sm,
+        gap: t.spacing.xs,
         backgroundColor: t.colors.header,
       }}
     >
-      <Text
-        variant="title"
-        style={{ color: t.colors.onHeader }}
-        accessibilityRole="header"
-      >
-        {title}
-      </Text>
-      {subtitle ? (
-        <Text variant="caption" style={{ color: t.colors.onHeaderMuted }}>
-          {subtitle}
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: t.spacing.xs, flexWrap: 'wrap' }}>
+        <Text variant="bodyStrong" style={{ color: t.colors.onHeader }} accessibilityRole="header">
+          {title}
         </Text>
-      ) : null}
-      {children ? (
-        <View style={{ marginTop: t.spacing.xs }}>{children}</View>
-      ) : null}
+        {subtitle ? (
+          <Text variant="caption" style={{ color: t.colors.onHeaderMuted, flexShrink: 1 }} numberOfLines={1}>
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+      {children}
     </View>
   );
 }
