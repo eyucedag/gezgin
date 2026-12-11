@@ -12,6 +12,8 @@ type Result = { data: unknown; error: unknown };
 export const tables: Record<string, unknown[]> = {};
 export const rpcData: Record<string, unknown> = {};
 export const rpcErrors: Record<string, unknown> = {};
+/** Files uploaded and removed through storage, by bucket. */
+export const storageLog: { op: 'upload' | 'remove'; bucket: string; paths: string[] }[] = [];
 
 const builder = (table: string) => {
   const rows = (): Result => ({ data: tables[table] ?? [], error: null });
@@ -40,7 +42,15 @@ export const supabase = {
   rpc: vi.fn(async (name: string, _args?: unknown): Promise<Result> => ({ data: rpcData[name] ?? null, error: rpcErrors[name] ?? null })),
   from: vi.fn((table: string) => builder(table)),
   storage: {
-    from: () => ({
+    from: (bucket: string) => ({
+      upload: async (path: string) => {
+        storageLog.push({ op: 'upload', bucket, paths: [path] });
+        return { data: { path }, error: null };
+      },
+      remove: async (paths: string[]) => {
+        storageLog.push({ op: 'remove', bucket, paths });
+        return { data: null, error: null };
+      },
       createSignedUrls: async (paths: string[]) => ({ data: paths.map((p) => ({ path: p, signedUrl: `https://files.test/${p}` })), error: null }),
     }),
   },
@@ -53,6 +63,7 @@ export const supabase = {
 
 export function resetFake() {
   for (const o of [tables, rpcData, rpcErrors]) for (const k of Object.keys(o)) delete o[k];
+  storageLog.length = 0;
   vi.clearAllMocks();
 }
 

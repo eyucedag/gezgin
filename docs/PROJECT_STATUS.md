@@ -882,3 +882,9 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Testlerin işe yaradığı denetlendi: Kodu bilerek bozdum (ret notu zorunluluğu, moderatör onay sorusu, "burada konakladım" zorunluluğu, engelleme, hatada avatar silme, eski indirme kodu); testler her birini yakaladı. Bozulan kod geri alındı.
   - Yapılan testler: `pnpm check` (mobil 327, web 34, ortak 42, tasarım 62).
   - Yapılmayan testler: Bu değişiklik telefonda denenmedi; yalnızca çevrimdışı indirmede davranış değişti (cihaz listesi Ç4). Testi hâlâ az olan yerler: harita ekranı, rota düzenleme ekranı, web sitesinde yer ekleme ve yer listesi sayfaları.
+- 2026-12-11 Kalan bölümlere testler (proje sahibi isteği: "kalan yerlere de test yazalım").
+  - Yeni test dosyaları: `apps/admin/src/pages/__tests__/places.test.tsx` (yer ekleme + yer listesi, 10 test), `features/routes/__tests__/routeEditSave.test.tsx` (7), `features/mapScreen/__tests__/mapTab.test.tsx` (7). Web sahte sunucusuna dosya yükleme/silme eklendi.
+  - Harita ekranı testinde harita (WebView) ve ağır parçalar yerine basit yedekler kullanılıyor; testler ekranın parçaları doğru bağladığını denetliyor. Haritanın kendisi bu testlerle denenmiyor.
+  - Testlerin işe yaradığı denetlendi: kodu bilerek bozdum (birleştirme adaylarında yerin kendisi, hata olunca fotoğraf silme, durak adı zorunluluğu, "yine de kaydet"in sürüm denetimini atlaması, harita içi betik hatasının "harita yüklenemedi" sayılmaması); testler her birini yakaladı. Bozulan kod geri alındı.
+  - Yapılan testler: `pnpm check` (mobil 341, web 44, ortak 42, tasarım 62).
+  - Yapılmayan testler: Uygulama kodu değişmediği için telefonda deneme gerekmiyor. Haritanın kendi davranışı (işaretler, kümeler, dokunma) yalnızca telefonda ve tarayıcı testinde denenebiliyor.

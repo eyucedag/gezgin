@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Kalan bölümlere otomatik testler (proje sahibi isteği; davranış değişmedi, hata bulunmadı):
+  - Web sitesi (34 → 44 test): yer ekleme (konum yazma, Google Haritalar bağlantısından ad alma, kısa bağlantı uyarısı, yakın yer uyarısı, fotoğrafların küçültülüp yüklenmesi, sunucu reddederse yüklenen fotoğrafların silinmesi), yer listesi (arama, birleştirme onayı, kimlikle birleştirmede geçersiz kimlik, arşivlenmiş yer, çalışma saati/sezon/ücret düzenleme).
+  - Uygulama (327 → 341 test): rota düzenleme (kaydedilen bilgiler, başlangıç ve bitişin rota tarihlerini alması, ad/tarih hataları, başkası kaydettiyse "yine de kaydet" sorusu, nokta sıralama ve silme, haritadan ve aramadan nokta seçme), harita ekranı (yüklenme ve hata, arama, uzun basınca yer ekleme, misafir sınırları, aynı anda tek kart, başka yerden açılan yerin filtreyi açması, uyarı şeridi, konum izni ve mesajı).
+
 - Testi az olan bölümlere otomatik testler (proje sahibi isteği; davranış değişmedi, bir hata düzeltildi):
   - Web yönetim sitesi (5 → 34 test): öneri onayı/reddi (ret için not zorunlu, onay için soru, başka yöneticinin kilidi), kişi işlemleri (moderatör yapma/kaldırma, rozet, yeniden açma, yetki hatası), KVKK başvurusu yanıtlama, şikâyet işlemleri (gün kısıtlama, iptal, askıdaki kişiyi açma), doğrulama başvuruları, fotoğraf onayı, yer bildirimleri, iki adımlı doğrulama ekranı. Yeni geliştirme araçları (yalnızca testlerde): `jsdom`, `@testing-library/react`, `@testing-library/dom` (proje sahibi onayı).
   - Uygulama (288 → 327 test): yer fotoğrafı ekleme, paylaşım kutusu, yorum ve beğeni, gönderi silinince dosyaların silinmesi, profil kaydetme (avatar değişimi, hata olunca yüklenen dosyanın silinmesi), gizlilik ayarının hata olunca geri dönmesi, takip/takipten çıkma/engelleme, takip istekleri, engellenenler, çevrimdışı harita indirme.
