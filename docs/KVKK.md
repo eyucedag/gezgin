@@ -197,7 +197,7 @@ Uygulamada **analitik, reklam ya da hata izleme SDK'sı yok** (bağımlılık li
 | 5 | 18+ yalnızca doğum tarihi girilirse kontrol ediliyor | ✅ Kayıtta zorunlu "18 yaşını doldurdum" beyanı (`age_confirmation`). Eski hesaplar Onaylarım'dan ekleyebilir | B |
 | 6 | KVKK başvuru yolu yok | ✅ Ayarlar → KVKK başvurusu. Son tarih 30 gün; yönetim sitesinde "KVKK başvuruları"; yanıt uygulamada görünür ve bildirim olarak gider | B |
 | 7 | Saklama süreleri yok | ✅ Proje sahibi onayıyla (2026-12-11) her gece 02:41'de `private.purge_expired_data()` çalışıyor (migration 0069). Silinmeyenler (şikâyet, moderasyon, KVKK başvurusu, onay) hukukçu görüşü bekliyor | C |
-| 8 | Yönetici hesaplarında iki adımlı doğrulama yok | Supabase TOTP MFA + yönetici RPC'lerinde `aal2` şartı | D |
+| 8 | Yönetici hesaplarında iki adımlı doğrulama yok | ✅ Supabase TOTP. Yönetici ve moderatör yetkisi yalnızca iki adımı tamamlamış (aal2) oturumda geçerli: `private.has_role`, migration 0070. Kurulum web sitesinde QR ile; uygulamada Yönetim'e girerken kod isteniyor. Telefon kaybolursa: Supabase panelinde Authentication → Users → kullanıcı → MFA faktörünü sil | D |
 | 9 | İhlal müdahale prosedürü yok (Kurul'a 72 saat içinde bildirim) | `SECURITY.md`'ye prosedür | Claude taslak |
 | 10 | Paylaşım kuralları: üçüncü kişilerin görüntüleri, hassas doğal alanlar | Kullanım Koşulları + topluluk kuralları | Hukukçu + proje sahibi |
 | 11 | Veri sorumlusu, VERBİS, DPA'lar | Karar ve sözleşmeler | Proje sahibi + hukukçu |

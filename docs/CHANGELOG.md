@@ -4,6 +4,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- KVKK (D): yönetici iki adımlı doğrulama (TOTP).
+  - `private.has_role` artık `admin` ve `moderator` için aal2 oturum istiyor (migration 0070).
+  - Web yönetim sitesine ilk girişte QR ile kurulum, sonraki girişlerde 6 haneli kod.
+  - Mobil uygulamada Yönetim'e girerken kod ekranı. Kurulum yoksa web sitesine yönlendiriyor.
+  - `useIsAdmin` / `useIsModerator` aal2 istiyor. Profil kısayolu ve bildirim ayarları rolü `useHasAdminRole` ile gösteriyor.
+
 - KVKK (C): saklama süreleri, proje sahibi onayıyla.
   - Gece görevi `retention-purge` (02:41, `private.purge_expired_data`) şunları siliyor:
     - gönderilmiş bildirim kuyruğu: 7 gün

@@ -214,5 +214,17 @@
     "answerLabel": "Yanıt (başvuru sahibi görecek)",
     "send": "Yanıtla ve kapat",
     "answer": "Verilen yanıt"
+  },
+  "mfa": {
+    "enrollTitle": "İki adımlı doğrulamayı kur",
+    "enrollBody": "Yönetici hesapları için iki adımlı doğrulama zorunlu. Telefonundaki doğrulama uygulamasıyla (Google Authenticator, Microsoft Authenticator, iPhone Parolalar vb.) bu QR kodunu okut, ardından uygulamanın gösterdiği 6 haneli kodu yaz.",
+    "verifyTitle": "Doğrulama kodu",
+    "verifyBody": "Telefonundaki doğrulama uygulamasının gösterdiği 6 haneli kodu yaz.",
+    "qrAlt": "Doğrulama uygulaması için QR kodu",
+    "secret": "QR okutamıyorsan bu anahtarı elle gir:",
+    "code": "6 haneli kod",
+    "submit": "Doğrula",
+    "wrongCode": "Kod doğrulanamadı. Telefonundaki saatin doğru olduğundan emin olup yeni kodu dene.",
+    "failed": "İki adımlı doğrulama başlatılamadı: {{message}}"
   }
 }

@@ -5,7 +5,7 @@ import { BellRing } from 'lucide-react-native';
 import { Button, Checkbox, InfoRow, InlineMessage, SectionCard, Text } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
-import { useIsAdmin } from '../places/api';
+import { useHasAdminRole } from '../places/api';
 import type { ProfileRow } from '../../lib/database.types';
 import { useUpdatePrivacy } from '../profile/api';
 import { enablePush } from './push';
@@ -20,7 +20,7 @@ export function PushSettings({ profile }: { profile: ProfileRow }) {
   const permission = usePushPermission();
   const refresh = useRefreshPushPermission();
   const update = useUpdatePrivacy();
-  const isAdmin = useIsAdmin();
+  const isAdmin = useHasAdminRole();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const raw = (profile.push_prefs ?? {}) as Record<string, unknown>;

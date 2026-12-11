@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text } from '../../components/ui';
 import { useAccountStatus } from '../../features/reports/api';
-import { useIsAdmin } from '../../features/places/api';
+import { useHasAdminRole } from '../../features/places/api';
 import { useMyProfile } from '../../features/profile/api';
 import { useFollowRequests, useProfileView } from '../../features/social/api';
 import { ProfileHeader } from '../../features/social/ProfileHeader';
@@ -27,7 +27,7 @@ function ProfileTabSigned() {
   const profile = useMyProfile();
   const view = useProfileView(profile.data?.username);
   const requests = useFollowRequests();
-  const isAdmin = useIsAdmin();
+  const isAdmin = useHasAdminRole();
   const status = useAccountStatus();
   if (profile.isPending || view.isPending) return <LoadingState />;
   if (profile.isError || view.isError || !view.data)

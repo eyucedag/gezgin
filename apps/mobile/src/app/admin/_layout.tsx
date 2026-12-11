@@ -1,6 +1,8 @@
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { InlineMessage, LoadingState, Screen } from '../../components/ui';
+import { StaffCodeScreen } from '../../features/admin/StaffCodeScreen';
+import { useSessionAal } from '../../features/admin/mfa';
 import { useRoles } from '../../features/places/api';
 import { headerBack } from '../../features/app/HeaderBack';
 import { useStackScreenOptions } from '../../features/app/stackOptions';
@@ -10,13 +12,16 @@ export default function AdminLayout() {
   const screenOptions = useStackScreenOptions();
   const { t: tr } = useTranslation();
   const roles = useRoles();
-  if (roles.isPending) return <LoadingState />;
+  const aal = useSessionAal();
+  if (roles.isPending || aal.isPending) return <LoadingState />;
   if (!roles.data?.includes('admin'))
     return (
       <Screen>
         <InlineMessage tone="danger" text={tr('admin.notAdmin')} />
       </Screen>
     );
+  // Staff rights need a two-step verified session (the server enforces it too).
+  if (aal.data !== 'aal2') return <StaffCodeScreen />;
   return (
     <Stack
       screenOptions={screenOptions}

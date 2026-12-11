@@ -827,3 +827,7 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Şikâyet, moderasyon kaydı, KVKK başvurusu ve onaylar hukukçu görüşüne kadar silinmiyor.
   - "İzimi sakla" varsayılan kapalı.
   - Sırada: D (yönetici iki adımlı doğrulama).
+- 2026-12-11 KVKK D adımı kodlandı:
+  - Yönetici ve moderatör için iki adımlı doğrulama (TOTP, aal2). Migration 0070, pgTAP 53, mobil ve web kod ekranları.
+  - Proje sahibi ilk girişte web sitesinden kurulum yapmalı.
+  - KVKK teknik adımları (A–D) tamamlandı. Kalanlar hukukçu ve proje sahibi işleri: veri sorumlusu, aktarım yöntemi, VERBİS, metinler (`docs/KVKK.md` §6–7).

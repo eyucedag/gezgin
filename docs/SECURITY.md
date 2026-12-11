@@ -78,6 +78,13 @@ Supabase Security Advisor (2026-11-29) 6 uyarı verdi: `anon/authenticated_secur
 
 Yeni bir RPC eklendiğinde bu liste güncellenir. `public` şemasındaki yeni fonksiyonlar varsayılan olarak `anon` tarafından çalıştırılamaz (migration 0004).
 
+## 9a. Yönetici iki adımlı doğrulama (2026-12-11)
+- `admin` ve `moderator` rolleri yalnızca iki adımı tamamlamış oturumlarda (JWT `aal` = `aal2`) geçerlidir (`private.has_role`, migration 0070). Bütün yönetici RPC'leri, RLS ve storage kuralları bu fonksiyondan geçer.
+- Yöntem TOTP'dur (Supabase Auth, ücretsiz). Kurulum web yönetim sitesinde QR ile yapılır. Mobil uygulama Yönetim'e girerken kod ister.
+- İstemcide `useIsAdmin` / `useIsModerator` da aal2 ister. Doğrulanmamış oturumda yönetici, gezgin gibi davranır.
+- **Kurtarma:** Telefon kaybolursa Supabase panelinde Authentication → Users → kullanıcı → MFA faktörü silinir. Sonra web sitesinden yeniden kurulur.
+- Testlerde `tests.as_user` aal2 oturumu, `tests.as_user_aal1` yalnızca şifreyle açılmış oturumu taklit eder.
+
 ## 10. Denetim
 - `moderation_logs` yalnızca ekleme yapılabilen bir tablodur. Rol değişiklikleri, kullanıcı yasaklamaları ve veri dışa aktarma istekleri de loglanır.
 - Yayın öncesinde Supabase Security Advisor ve RLS testleri çalıştırılır, bağımlılıklar `npm audit` ile taranır ve sırların repoya girip girmediği kontrol edilir (gitleaks).

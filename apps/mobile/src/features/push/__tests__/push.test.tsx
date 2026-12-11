@@ -12,7 +12,7 @@ const mockUpdate = jest.fn();
 jest.mock('expo-notifications', () => ({}));
 jest.mock('../push', () => ({ ...jest.requireActual('../push'), enablePush: jest.fn(() => Promise.resolve('granted')) }));
 jest.mock('../usePush', () => ({ usePushPermission: () => mockPermission, useRefreshPushPermission: () => jest.fn() }));
-jest.mock('../../places/api', () => ({ useIsAdmin: () => false }));
+jest.mock('../../places/api', () => ({ useHasAdminRole: () => false }));
 jest.mock('../../profile/api', () => ({ useUpdatePrivacy: () => ({ mutate: mockUpdate, error: null }) }));
 
 describe('push routing', () => {

@@ -1062,7 +1062,16 @@
       "reason": "Ret sebebi (paylaşan kişiye gider)",
       "reasonRequired": "Reddetmek için sebep yaz."
     },
-    "storage": "Depolama: {{used}} MB kullanılıyor (videolar {{videos}} MB). Ücretsiz katman sınırı 1 GB."
+    "storage": "Depolama: {{used}} MB kullanılıyor (videolar {{videos}} MB). Ücretsiz katman sınırı 1 GB.",
+    "mfa": {
+      "title": "Doğrulama kodu",
+      "body": "Yönetim için iki adımlı doğrulama gerekiyor. Telefonundaki doğrulama uygulamasının gösterdiği 6 haneli kodu yaz.",
+      "code": "6 haneli kod",
+      "submit": "Doğrula",
+      "wrongCode": "Kod doğrulanamadı. Telefonundaki saatin doğru olduğundan emin olup yeni kodu dene.",
+      "notEnrolled": "Henüz iki adımlı doğrulama kurulmamış. Önce web yönetim sitesine giriş yap; site bir QR kodu gösterecek. Doğrulama uygulamanla okuttuktan sonra buraya dönüp kodu girebilirsin.",
+      "openWeb": "Yönetim sitesini aç"
+    }
   },
   "photos": {
     "counter": "{{current}} / {{total}}",
