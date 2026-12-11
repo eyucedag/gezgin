@@ -806,3 +806,4 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Hero bileşeni kompakt (tek satır); profil kısayolları yatay kaydırılabilir hap düğmeler.
 - Cihaz testi bekliyor.
 - 2026-12-11: Profil seyahat biçiminden "Karma" kaldırıldı (enum değeri silinmedi; yıkıcı işlem yok). Cihaz testi bekliyor.
+- 2026-12-11: Profil üst kısmı "Yan yana, kompakt" düzene geçti (ProfileHeader; kendi profilim ve başkalarının profili). Cihaz testi bekliyor.

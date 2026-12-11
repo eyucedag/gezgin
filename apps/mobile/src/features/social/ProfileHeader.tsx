@@ -1,4 +1,3 @@
-import { isTravelStyleChoice } from '@gezgin/shared';
 import { useState } from 'react';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { profileAccents, type ProfileAccent } from '@gezgin/design-tokens';
@@ -16,7 +15,7 @@ import { useProfilePeople, type ProfileView } from './api';
 
 const accentColor = (key: string) => profileAccents[(key in profileAccents ? key : 'forest') as ProfileAccent];
 
-/** Cover / accent band, avatar, name, @username, city · age, online status, bio, follow counts, mutual friends. */
+/** Compact header: thin cover band, avatar beside name / @username · city · age / follow counts, then bio, links, mutual friends. */
 export function ProfileHeader({ view }: { view: ProfileView }) {
   const [bioOpen, setBioOpen] = useState(false);
   const t = useTheme();
@@ -30,67 +29,72 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
   const openPeople = (kind: 'followers' | 'following' | 'mutual') =>
     router.push({ pathname: '/people', params: { userId: view.id, kind, username: view.username } });
 
+  const handleLine = [`@${view.username}`, meta].filter(Boolean).join(' · ');
   return (
     <View style={{ gap: t.spacing.sm }}>
       {cover ? (
-        <Image source={{ uri: cover }} style={{ width: '100%', height: 140, borderRadius: t.radius.card }} contentFit="cover" accessibilityIgnoresInvertColors />
+        <Image source={{ uri: cover }} style={{ width: '100%', height: 72, borderRadius: t.radius.card }} contentFit="cover" accessibilityIgnoresInvertColors />
       ) : (
-        <View style={{ width: '100%', height: 96, borderRadius: t.radius.card, backgroundColor: accent, overflow: 'hidden' }}>
+        <View style={{ width: '100%', height: 72, borderRadius: t.radius.card, backgroundColor: accent, overflow: 'hidden' }}>
           {/* Decorative mountains and sun over the profile colour (no cover photo). */}
-          <Svg width="100%" height="100%" viewBox="0 0 400 96" preserveAspectRatio="xMidYMax slice" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            <Circle cx={330} cy={30} r={14} fill="#FFFFFF" opacity={0.35} />
-            <Path d="M0 96 L70 40 L120 72 L190 22 L270 80 L330 50 L400 86 L400 96 Z" fill="#FFFFFF" opacity={0.16} />
-            <Path d="M0 96 L50 70 L110 88 L170 58 L240 92 L300 72 L400 96 Z" fill="#FFFFFF" opacity={0.22} />
+          <Svg width="100%" height="100%" viewBox="0 0 400 72" preserveAspectRatio="xMidYMax slice" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Circle cx={330} cy={24} r={11} fill="#FFFFFF" opacity={0.35} />
+            <Path d="M0 72 L70 30 L120 54 L190 16 L270 60 L330 38 L400 64 L400 72 Z" fill="#FFFFFF" opacity={0.16} />
+            <Path d="M0 72 L50 52 L110 66 L170 44 L240 69 L300 54 L400 72 Z" fill="#FFFFFF" opacity={0.22} />
           </Svg>
         </View>
       )}
-      <View style={{ alignItems: 'center', marginTop: -56, gap: t.spacing.xxs }}>
-        <View style={{ borderRadius: 52, borderWidth: 4, borderColor: accent }}>
-          <Avatar uri={avatarPublicUrl(view.avatar_path)} name={view.display_name} size={96} />
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: t.spacing.sm, marginTop: -40, paddingHorizontal: t.spacing.xs }}>
+        <View style={{ borderRadius: 40, borderWidth: 3, borderColor: accent }}>
+          <Avatar uri={avatarPublicUrl(view.avatar_path)} name={view.display_name} size={74} />
         </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
-          <Text variant="title" accessibilityRole="header">
-            {view.display_name}
-          </Text>
-          {extras.data?.isVerified ? (
-            <Pressable accessibilityRole="button" accessibilityLabel={tr('profileVerify.badge')} hitSlop={8} onPress={() => (view.is_me ? router.push('/verification') : undefined)} disabled={!view.is_me}>
-              <BadgeCheck size={20} color={t.colors.success} />
-            </Pressable>
-          ) : null}
-          {view.is_private ? <Lock size={16} color={t.colors.textSecondary} accessibilityLabel={tr('profile.private')} /> : null}
-        </View>
-        <Text tone="secondary">@{view.username}</Text>
-        {!view.is_me && view.online !== null ? (
+        <View style={{ flex: 1, gap: 2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs }}>
-            <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: view.online ? t.colors.success : t.colors.border }} />
-            <Text variant="caption" tone="secondary">
-              {view.online ? tr('profile.online') : tr('profile.offline')}
+            <Text variant="heading" accessibilityRole="header" numberOfLines={1} style={{ flexShrink: 1 }}>
+              {view.display_name}
             </Text>
+            {extras.data?.isVerified ? (
+              <Pressable accessibilityRole="button" accessibilityLabel={tr('profileVerify.badge')} hitSlop={8} onPress={() => (view.is_me ? router.push('/verification') : undefined)} disabled={!view.is_me}>
+                <BadgeCheck size={18} color={t.colors.success} />
+              </Pressable>
+            ) : null}
+            {view.is_private ? <Lock size={14} color={t.colors.textSecondary} accessibilityLabel={tr('profile.private')} /> : null}
+            {!view.is_me && view.online !== null ? (
+              <View
+                accessible
+                accessibilityLabel={view.online ? tr('profile.online') : tr('profile.offline')}
+                style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: view.online ? t.colors.success : t.colors.border }}
+              />
+            ) : null}
           </View>
-        ) : null}
-        {meta ? <Text tone="secondary">{meta}</Text> : null}
+          <Text variant="caption" tone="secondary" numberOfLines={1}>
+            {handleLine}
+          </Text>
+          {view.can_see ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs }}>
+              <CountLink value={view.follower_count} labelKey="profile.counts.followers" onPress={() => openPeople('followers')} />
+              <Text variant="caption" tone="secondary">·</Text>
+              <CountLink value={view.following_count} labelKey="profile.counts.following" onPress={() => openPeople('following')} />
+            </View>
+          ) : null}
+        </View>
       </View>
-      {/* Minimal "about": two centred lines (tap for all), travel styles in one line. */}
+      {/* Minimal "about": two lines (tap for all); travel styles live in the profile tabs. */}
       {view.bio ? (
         <Pressable accessibilityRole="button" accessibilityHint={tr('profile.bioMore')} onPress={() => setBioOpen((v) => !v)}>
-          <Text align="center" numberOfLines={bioOpen ? undefined : 2}>
+          <Text numberOfLines={bioOpen ? undefined : 2}>
             {view.bio}
           </Text>
         </Pressable>
       ) : view.is_me ? (
         <Pressable accessibilityRole="link" onPress={() => router.push('/profile-edit')} hitSlop={6}>
-          <Text variant="caption" tone="brand" align="center">
+          <Text variant="caption" tone="brand">
             {tr('profile.bioAdd')}
           </Text>
         </Pressable>
       ) : null}
-      {(view.travel_styles ?? []).filter(isTravelStyleChoice).length > 0 ? (
-        <Text variant="caption" tone="secondary" align="center" numberOfLines={1}>
-          {(view.travel_styles ?? []).filter(isTravelStyleChoice).map((s) => tr(`travelStyles.${s}`)).join(' · ')}
-        </Text>
-      ) : null}
       {links.length > 0 ? (
-        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: t.spacing.sm }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.sm }}>
           {links.map((l, i) => {
             const Icon = LINK_ICON[l.kind];
             return (
@@ -109,15 +113,9 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
           })}
         </View>
       ) : null}
-      {view.can_see ? (
-        <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
-          <CountTile value={view.follower_count} label={tr('profile.lists.followers')} onPress={() => openPeople('followers')} />
-          <CountTile value={view.following_count} label={tr('profile.lists.following')} onPress={() => openPeople('following')} />
-        </View>
-      ) : null}
       {mutual.data && mutual.data.length > 0 ? (
         <Pressable accessibilityRole="button" onPress={() => openPeople('mutual')} hitSlop={8} style={{ minHeight: 28, justifyContent: 'center' }}>
-          <Text tone="secondary" align="center">
+          <Text variant="caption" tone="secondary">
             {tr(mutual.data.length > 2 ? 'profile.mutualSummaryMore' : 'profile.mutualSummary', {
               names: mutual.data.slice(0, 2).map((p) => p.display_name).join(', '),
               count: mutual.data.length - 2,
@@ -137,28 +135,14 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
   );
 }
 
-/** Tappable count tile (big number, small label) that opens the people list. */
-function CountTile({ value, label, onPress }: { value: number; label: string; onPress: () => void }) {
+/** Inline "12 takipçi" link that opens the people list. */
+function CountLink({ value, labelKey, onPress }: { value: number; labelKey: string; onPress: () => void }) {
   const t = useTheme();
+  const { t: tr } = useTranslation();
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${value} ${label}`}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        flex: 1,
-        alignItems: 'center',
-        paddingVertical: t.spacing.xs,
-        borderRadius: t.radius.card,
-        backgroundColor: t.colors.primarySoft,
-        opacity: pressed ? 0.7 : 1,
-      })}
-    >
-      <Text variant="heading" style={{ color: t.colors.primary }}>
-        {String(value)}
-      </Text>
-      <Text variant="caption" tone="secondary">
-        {label}
+    <Pressable accessibilityRole="button" onPress={onPress} hitSlop={{ top: 10, bottom: 10, left: 4, right: 4 }} style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}>
+      <Text variant="caption" style={{ color: t.colors.primary, fontFamily: t.fontFamily.semibold }}>
+        {tr(labelKey, { count: value })}
       </Text>
     </Pressable>
   );

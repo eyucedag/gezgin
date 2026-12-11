@@ -272,6 +272,10 @@
     "blockConfirmBody": "Profilini ve paylaşımlarını göremez, seni takip edemez. Karşılıklı takipler kaldırılır. Engeli ayarlardan kaldırabilirsin.",
     "blockedTitle": "Engellenenler",
     "blockedEmpty": "Engellediğin kimse yok.",
+    "counts": {
+      "followers": "{{count}} takipçi",
+      "following": "{{count}} takip"
+    },
     "lists": {
       "followers": "Takipçiler",
       "following": "Takip edilenler",
