@@ -1872,6 +1872,7 @@ export type Database = {
       }
       push_tokens: {
         Row: {
+          locale: string
           platform: string
           token: string
           updated_at: string
@@ -1879,12 +1880,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          locale?: string
           platform: string
           token: string
           updated_at?: string
           user_id: string
         }
         Update: {
+          locale?: string
           platform?: string
           token?: string
           updated_at?: string
@@ -3388,6 +3391,10 @@ export type Database = {
       }
       set_my_name: {
         Args: { p_first: string; p_last: string }
+        Returns: undefined
+      }
+      set_push_token_locale: {
+        Args: { p_locale: string; p_token: string }
         Returns: undefined
       }
       set_route_checklist_item: {

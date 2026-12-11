@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import * as Location from 'expo-location';
 import { Barometer } from 'expo-sensors';
 import { Navigation2 } from 'lucide-react-native';
@@ -20,7 +21,7 @@ export function AltitudeAndPressure({ seaLevelHpa }: { seaLevelHpa: number | nul
   const [baro, setBaro] = useState<'checking' | 'none' | number>('checking');
   const peak = useDailyPeak((s) => s.peak);
   const todayPeak = peak && peak.day === localDay(new Date()) ? peak : null;
-  const clock = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  const clock = new Intl.DateTimeFormat(localeTag(), { hour: '2-digit', minute: '2-digit' });
 
   useEffect(() => {
     let sub: Location.LocationSubscription | null = null;

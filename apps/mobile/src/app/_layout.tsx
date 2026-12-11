@@ -12,6 +12,7 @@ import { ActionMenuHost, Button, KeyboardDismissButton, ErrorState, LoadingState
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
 import { useIntroStore } from '../features/intro/introStore';
+import { useLanguageStore } from '../features/app/languageStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
 import { flushErrorQueue, installErrorReporting, reportError, setCurrentScreen } from '../features/errors/reporter';
 import { useMyName, useMyProfile } from '../features/profile/api';
@@ -84,6 +85,8 @@ function RootNavigator() {
   const guestFlag = useAuthStore((s) => s.guest);
   const introHydrated = useIntroStore((s) => s.hydrated);
   const introSeen = useIntroStore((s) => s.seen);
+  // The saved language is applied before the first screen, so it does not flash in the phone's language.
+  const languageHydrated = useLanguageStore((s) => s.hydrated);
   const profile = useMyProfile();
   const name = useMyName();
   usePresenceHeartbeat(!!session && !!profile.data);
@@ -102,7 +105,7 @@ function RootNavigator() {
   const tabBarShown = useTabBarVisible(session ? !recovery && !!profile.data && !!name.data : guestFlag);
 
   if (!env) return <ConfigMissing />;
-  if (!initialized || !introHydrated || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
+  if (!initialized || !introHydrated || !languageHydrated || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
   // With a saved copy (offline start) a failed refresh keeps the app usable; only block when there is no data at all.
   if (session && profile.isError && profile.data === undefined) return <ErrorState messageKey={errorKey(profile.error)} onRetry={() => void profile.refetch()} />;
   if (session && profile.data && name.isError && name.data === undefined) return <ErrorState messageKey={errorKey(name.error)} onRetry={() => void name.refetch()} />;

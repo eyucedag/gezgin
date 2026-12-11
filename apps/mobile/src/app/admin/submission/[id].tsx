@@ -1,3 +1,4 @@
+import { localeTag } from '../../../lib/i18n';
 import { ATTRIBUTE_DEFS, attributesForAll, subcategoryBySlug } from '@gezgin/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -37,7 +38,7 @@ export default function ReviewSubmission() {
   const names = useUsernames(s?.submitter_id ? [s.submitter_id] : []);
   const photos = useSubmissionPhotos(s?.id ?? null);
   const duplicates = useDuplicateCandidates(s ? { lng: s.lng, lat: s.lat, subcategory: s.subcategory, name: s.name } : null);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const fmt = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 5 }), [locale]);
 
   // Opening a pending submission marks it "in review" and locks it for 30 min.

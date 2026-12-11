@@ -114,7 +114,7 @@
 | Veri | Toplandığı yer | Saklandığı yer | Kim görür | Amaç | Hukuki sebep (öneri) | Şu anki saklama | Önerilen saklama | İndir |
 |---|---|---|---|---|---|---|---|---|
 | Uygulama içi bildirimler | Sunucu | `notifications` | Sahip | Bilgilendirme | S | **Süresiz** | 90 gün | ✅ |
-| Telefon bildirim anahtarı (push token), platform | İzin verilince | `push_tokens` (yalnızca RPC) | Sunucu | Telefona bildirim | S / R (işletim sistemi izni) | Çıkış ya da hesap silinene kadar | Aynı; geçersiz anahtar silinir | — |
+| Telefon bildirim anahtarı (push token), platform, uygulama dili (`tr`/`en`, bildirim metninin dili; 2026-12-11) | İzin verilince; dil uygulama dili değişince | `push_tokens` (yalnızca RPC) | Sunucu | Telefona bildirim | S / R (işletim sistemi izni) | Çıkış ya da hesap silinene kadar | Aynı; geçersiz anahtar silinir | — |
 | Gönderilecek bildirim kuyruğu | Sunucu | `push_outbox` | Sunucu | Gönderim | S | **Süresiz** | Gönderimden 7 gün sonra | — |
 | Bildirim tercihleri, önizleme gizleme | Ayarlar | `profiles.push_prefs`, `push_show_preview` | Sahip | Tercihler | S | Hesap süresince | Aynı | ✅ |
 
@@ -213,3 +213,4 @@ Uygulamada **analitik, reklam ya da hata izleme SDK'sı yok** (bağımlılık li
 4. 5651 sayılı Kanun kapsamında "yer sağlayıcı" olarak trafik kaydı (IP, zaman) tutma yükümlülüğümüz var mı? Varsa saklama süresi ne?
 5. VERBİS kaydı gerekiyor mu (veri sorumlusunun yapısına göre)?
 6. Doğum tarihi yerine "18 yaşından büyüğüm" beyanı yeterli mi?
+7. Yasal metinlerin İngilizce çevirisi (`docs/legal/en/`, uygulamada İngilizce seçildiğinde gösterilir) bilgi amaçlıdır; başında "bağlayıcı metin Türkçedir" notu var. Bu yaklaşım yeterli mi? İngilizce kullanan yabancı kullanıcılar için onayların Türkçe metne verilmesi sorun yaratır mı? Çeviri, Türkçe metin kesinleşince birlikte gözden geçirilmeli.

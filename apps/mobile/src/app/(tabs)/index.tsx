@@ -93,6 +93,8 @@ export default function MapTab() {
     <View style={{ flex: 1, backgroundColor: t.colors.background }} onLayout={(e) => setAreaHeight(e.nativeEvent.layout.height)}>
       <MapView
         ref={mapRef}
+        // Map labels are set when the map loads: a language change reloads it.
+        key={i18n.language}
         styleUrl={MAP_STYLE_URL}
         initialCenter={DEFAULT_CAMERA.center}
         initialZoom={DEFAULT_CAMERA.zoom}

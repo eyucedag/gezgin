@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -24,7 +25,7 @@ export default function LocationSharing() {
   const [minutes, setMinutes] = useState<ShareMinutes>(60);
   const [precision, setPrecision] = useState<SharePrecision>('approximate');
   const [error, setError] = useState<string | null>(null);
-  const time = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { timeStyle: 'short' });
+  const time = new Intl.DateTimeFormat(localeTag(i18n.language), { timeStyle: 'short' });
   if (mutual.isPending || mine.isPending) return <LoadingState />;
 
   const start = async () => {

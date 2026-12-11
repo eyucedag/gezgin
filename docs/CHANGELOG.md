@@ -4,6 +4,14 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- İngilizce dil desteği (proje sahibi kararları: telefonun dili + Ayarlar'da seçim; yasal metinler bilgi amaçlı çeviri; telefon bildirimleri kullanıcının dilinde).
+  - Uygulama telefon Türkçeyse Türkçe, başka bir dildeyse İngilizce açılıyor. Ayarlar → Dil: "Telefonun dili", Türkçe, English (seçim telefonda saklanıyor).
+  - Arayüzün tamamı İngilizceye çevrildi (`locales/en/translation.json`, 1.600'den fazla metin, İngiliz İngilizcesi). Tarih, saat ve sayı biçimleri dile göre; harita etiketleri seçilen dilde.
+  - Yasal metinlerin İngilizce çevirisi `docs/legal/en/`. Uygulamada başında "bağlayıcı metin Türkçedir" notu var. Hukukçu sorusu eklendi (`docs/KVKK.md` §7).
+  - Telefon bildirimleri her telefonun kendi uygulama dilinde gidiyor: `push_tokens.locale` ve `set_push_token_locale` (migration 0072, veri silmiyor; pgTAP 55). `push` fonksiyonu iki dilli şablonlarla yeniden yayımlandı. "Verilerimi indir" cihaz dilini de içeriyor.
+  - İngilizce bütçe tutarı "1,250.50" biçiminde de girilebiliyor.
+  - Kapsam dışı: kullanıcı içerikleri çevrilmiyor, web yönetim sitesi ve giriş e-postaları Türkçe kalıyor.
+
 - İlk açılış rehberi: uygulama telefonda ilk kez açıldığında karşılama ekranından önce 4 kısa tanıtım sayfası (harita ve yerler, rotalar ve yolculuk, acil durum ve araçlar, topluluk). "Geç" ile atlanabiliyor, bir kez gösteriliyor (cihazda saklanan işaret). Ayarlar → Yardım → "Tanıtımı yeniden göster" ile yeniden açılabiliyor. Yeni bağımlılık yok.
 - Kod bakımı (davranış değişmedi):
   - Web yönetim sitesinin `lib/api.ts` dosyası (791 satır) konu başına 15 dosyaya bölündü (`lib/api/`). Sayfalar aynı yoldan içe aktarıyor.

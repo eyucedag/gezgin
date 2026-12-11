@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { CalendarDays } from 'lucide-react-native';
 import { useState } from 'react';
@@ -50,7 +51,7 @@ export function DateField({ label, value, onChange, minYear, maxYear, defaultYea
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
   const [iosOpen, setIosOpen] = useState(false);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const parts = splitDate(value);
   const shown = parts
     ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(parts.y, parts.m - 1, parts.d)))

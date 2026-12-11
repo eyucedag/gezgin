@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { GuestPrompt } from '../../features/auth/GuestPrompt';
 import { useIsGuest } from '../../features/auth/authStore';
 import { ModeIcon } from '../../features/routes/ModeIcon';
@@ -29,7 +30,7 @@ export default function RoutesTab() {
 function RoutesTabSigned() {
   const t = useTheme();
   const refreshControl = useRefreshControl();
-  const { t: tr } = useTranslation();
+  const { t: tr, i18n } = useTranslation();
   const routes = useMyRoutes();
   const del = useDeleteRoute();
   const leave = useLeaveRoute();
@@ -44,7 +45,7 @@ function RoutesTabSigned() {
     return [...all.filter((r) => act.has(r.id)), ...all.filter((r) => !act.has(r.id))];
   }, [routes.data, activeKey]);
   const isActive = (id: string) => activeIds.has(id);
-  const fmtDate = useMemo(() => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }), []);
+  const fmtDate = useMemo(() => new Intl.DateTimeFormat(localeTag(i18n.language), { day: 'numeric', month: 'short', year: 'numeric' }), [i18n.language]);
   const confirmDelete = (id: string, title: string) =>
     Alert.alert(tr('routes.deleteConfirm'), title, [
       { text: tr('common.cancel'), style: 'cancel' },

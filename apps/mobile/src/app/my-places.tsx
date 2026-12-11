@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Bookmark, CircleCheck, Navigation, Route } from 'lucide-react-native';
 import { Alert } from 'react-native';
@@ -24,7 +25,7 @@ export default function MyPlaces() {
   const addJourneyStop = useJourneys((s) => s.addStop);
   const journeyOn = !!journey && journey.status !== 'finished';
   const title = kind === 'saved' ? tr('myPlaces.saved') : tr('myPlaces.visited');
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium' });
 
   const body = list.isPending ? (
     <LoadingState />

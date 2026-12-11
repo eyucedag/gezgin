@@ -2,7 +2,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
-import { getPushPermission, pushSupported, registerThisDevice, safePath, useOpenChat } from './push';
+import i18n from '../../lib/i18n';
+import { getPushPermission, pushSupported, registerThisDevice, safePath, syncPushLanguage, useOpenChat } from './push';
 
 export const pushKeys = { permission: ['push', 'permission'] as const };
 
@@ -52,6 +53,9 @@ export function usePushBootstrap(enabled: boolean) {
       })
       .catch(() => undefined);
     const sub = Notifications.addNotificationResponseReceivedListener(open);
+    // Switching the app language (Settings) also switches the language of this phone's notifications.
+    const onLanguage = (lng: string) => void syncPushLanguage(lng).catch(() => undefined);
+    i18n.on('languageChanged', onLanguage);
     // A notification arriving while the app is open refreshes the unread counts (Messages tab badge, bell).
     const received = Notifications.addNotificationReceivedListener(() => {
       void qc.invalidateQueries({ queryKey: ['messages'] });
@@ -61,6 +65,7 @@ export function usePushBootstrap(enabled: boolean) {
     return () => {
       sub.remove();
       received.remove();
+      i18n.off('languageChanged', onLanguage);
     };
   }, [enabled, qc]);
 }

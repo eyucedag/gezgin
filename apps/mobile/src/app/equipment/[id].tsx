@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { Trash2, Wrench } from 'lucide-react-native';
 import { useState } from 'react';
@@ -29,7 +30,7 @@ function EquipmentForm({ item }: { item: Equipment | null }) {
   const [logDate, setLogDate] = useState('');
   const [logNote, setLogNote] = useState('');
   const year = new Date().getFullYear();
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const error = save.error ?? remove.error ?? addMaintenance.error ?? removeMaintenance.error;
 
   const submit = () =>

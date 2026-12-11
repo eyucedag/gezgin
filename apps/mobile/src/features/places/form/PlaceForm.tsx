@@ -1,3 +1,4 @@
+import { localeTag } from '../../../lib/i18n';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   OFFICIAL_SOURCE_KINDS,
@@ -84,14 +85,14 @@ export function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Pla
       setChosen(chosen.filter((x) => subcategoryBySlug(x)?.category !== slug));
     } else setOpenCats([...openCats, slug]);
   };
-  const fmt = useMemo(() => new Intl.NumberFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { maximumFractionDigits: 5 }), [i18n.language]);
+  const fmt = useMemo(() => new Intl.NumberFormat(localeTag(i18n.language), { maximumFractionDigits: 5 }), [i18n.language]);
 
   const name = useWatch({ control, name: 'name' });
   const debouncedName = useDebouncedValue(name, 500);
   const duplicates = useDuplicateCandidates(
     subcategory ? { lng, lat, subcategory, name: mode === 'fix' ? '' : debouncedName } : null,
   );
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
 
   const onSubmit = handleSubmit(async (values) => {
     try {

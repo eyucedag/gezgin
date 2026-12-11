@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { INTERACTION_LIMITS, googleMapsPlaceName, isShortMapsLink, parsePointInput } from '@gezgin/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Image } from 'expo-image';
@@ -237,12 +238,12 @@ export default function Search() {
               {item.rating_count > 0 && item.rating_avg !== null ? (
                 <View
                   accessible
-                  accessibilityLabel={tr('search.ratingA11y', { avg: item.rating_avg.toLocaleString('tr-TR'), count: item.rating_count })}
+                  accessibilityLabel={tr('search.ratingA11y', { avg: item.rating_avg.toLocaleString(localeTag()), count: item.rating_count })}
                   style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}
                 >
                   <Star size={12} color={t.colors.warning} fill={t.colors.warning} />
                   <Text variant="caption" tone="secondary">
-                    {tr('search.rating', { avg: item.rating_avg.toLocaleString('tr-TR', { minimumFractionDigits: 1 }), count: item.rating_count })}
+                    {tr('search.rating', { avg: item.rating_avg.toLocaleString(localeTag(), { minimumFractionDigits: 1 }), count: item.rating_count })}
                   </Text>
                 </View>
               ) : null}

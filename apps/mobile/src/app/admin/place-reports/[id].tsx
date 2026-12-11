@@ -1,3 +1,4 @@
+import { localeTag } from '../../../lib/i18n';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -23,7 +24,7 @@ export default function PlaceReportDetail() {
   const r = report.data;
   if (report.isError) return <ErrorState messageKey={errorKey(report.error)} onRetry={() => void report.refetch()} />;
   if (!r) return <ErrorState messageKey="place.notFound" />;
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
   const p = place.data;
 
   return (

@@ -1,3 +1,4 @@
+import { localeTag } from '../../../lib/i18n';
 import { PLACE_REPORT_STATUSES, type PlaceReportStatus } from '@gezgin/shared';
 import { router } from 'expo-router';
 import { Flag } from 'lucide-react-native';
@@ -17,7 +18,7 @@ export default function PlaceReportList() {
   const { t: tr, i18n } = useTranslation();
   const [filter, setFilter] = useState<PlaceReportStatus | 'all'>('open');
   const list = usePlaceReports(filter);
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
   const label = (f: PlaceReportStatus | 'all') => (f === 'all' ? tr('admin.placeReports.all') : tr(`admin.feedbackDetail.status.${f}`));
 
   return (

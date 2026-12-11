@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { Phone } from 'lucide-react-native';
@@ -38,7 +39,7 @@ export default function Emergency() {
       : tr('emergencyContacts.smsNoLocation');
     void Linking.openURL(smsUrl(phone, body, Platform.OS));
   };
-  const fmt = new Intl.NumberFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { minimumFractionDigits: 5, maximumFractionDigits: 5 });
+  const fmt = new Intl.NumberFormat(localeTag(i18n.language), { minimumFractionDigits: 5, maximumFractionDigits: 5 });
 
   return (
     <Screen>

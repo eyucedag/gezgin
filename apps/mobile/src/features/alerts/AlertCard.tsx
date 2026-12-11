@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { router } from 'expo-router';
 import { Info, TriangleAlert } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +14,7 @@ export function AlertCard({ alert, canEdit }: { alert: AreaAlert; canEdit: boole
   const del = useDeleteAreaAlert();
   const color = alert.severity === 'danger' ? t.colors.danger : alert.severity === 'warning' ? t.colors.warning : t.colors.primary;
   const Icon = alert.severity === 'info' ? Info : TriangleAlert;
-  const ends = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(alert.ends_at));
+  const ends = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(alert.ends_at));
   const area = alert.area_label ?? tr('alerts.radiusArea', { km: alert.radius_km ?? 0 });
   return (
     <View

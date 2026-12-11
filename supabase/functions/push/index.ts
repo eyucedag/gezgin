@@ -1,8 +1,8 @@
 // Gezgin — `push` Edge Function. Called by the database (pg_net) with {id} of a push_outbox row and the shared
-// secret in `x-push-secret`. Checks the user's preferences, writes the Turkish text and sends it through the Expo
+// secret in `x-push-secret`. Checks the user's preferences, writes the text in each phone's app language (Turkish or English) and sends it through the Expo
 // Push service to every registered phone of the user. Tokens Expo reports as unregistered are deleted.
 // Secrets: PUSH_WEBHOOK_SECRET (same value as Vault `push_webhook_secret`); SUPABASE_URL / SERVICE_ROLE_KEY are built in.
-import { pathOf, renderMessage, renderNotification, wanted } from './render.ts';
+import { localeOf, pathOf, renderMessage, renderNotification, wanted, type Locale } from './render.ts';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -62,33 +62,39 @@ Deno.serve(async (req) => {
     return json(200, { skipped: 'preference' });
   }
 
-  let content: { title: string; body: string } | null;
+  const tokensRes = await db(`push_tokens?user_id=eq.${row.user_id}&select=token,locale`);
+  const devices = tokensRes.ok ? ((await tokensRes.json()) as { token: string; locale: unknown }[]) : [];
+  if (devices.length === 0) {
+    await finish(row.id, row.attempts, 'no_tokens');
+    return json(200, { skipped: 'tokens' });
+  }
+
+  // Each phone gets the text in its own app language.
+  let render: (locale: Locale) => { title: string; body: string } | null;
   if (row.kind === 'message') {
     const msg = await one<{ kind: string; body: string; deleted_at: string | null; sender_id: string }>(
       `messages?id=eq.${String(row.data.message_id)}&select=kind,body,deleted_at,sender_id`,
     );
     const sender = msg ? await one<{ display_name: string }>(`profiles?id=eq.${msg.sender_id}&select=display_name`) : null;
-    content = msg && sender ? renderMessage(sender.display_name, msg, profile.push_show_preview) : null;
+    render = (locale) => (msg && sender ? renderMessage(sender.display_name, msg, profile.push_show_preview, locale) : null);
   } else {
-    content = renderNotification(row.kind, row.data);
+    render = (locale) => renderNotification(row.kind, row.data, locale);
   }
-  if (!content) {
+  const outgoing = devices.flatMap((d) => {
+    const content = render(localeOf(d.locale));
+    return content ? [{ to: d.token, ...content }] : [];
+  });
+  if (outgoing.length === 0) {
     await finish(row.id, row.attempts, 'no_content');
     return json(200, { skipped: 'content' });
   }
-
-  const tokensRes = await db(`push_tokens?user_id=eq.${row.user_id}&select=token`);
-  const tokens = tokensRes.ok ? ((await tokensRes.json()) as { token: string }[]).map((t) => t.token) : [];
-  if (tokens.length === 0) {
-    await finish(row.id, row.attempts, 'no_tokens');
-    return json(200, { skipped: 'tokens' });
-  }
+  const tokens = outgoing.map((o) => o.to);
 
   const path = pathOf(row.kind, row.data);
   const res = await fetch('https://exp.host/--/api/v2/push/send', {
     method: 'POST',
     headers: { 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify(tokens.map((to) => ({ to, title: content.title, body: content.body, sound: 'default', data: { path } }))),
+    body: JSON.stringify(outgoing.map((o) => ({ ...o, sound: 'default', data: { path } }))),
   });
   if (!res.ok) {
     await db(`push_outbox?id=eq.${row.id}`, { method: 'PATCH', body: JSON.stringify({ attempts: row.attempts + 1, last_error: `expo ${res.status}` }) });

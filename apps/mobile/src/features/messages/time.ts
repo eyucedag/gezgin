@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { useTranslation } from 'react-i18next';
 
 const sameDay = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -5,7 +6,7 @@ const sameDay = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.g
 /** "14:05" today, "Dün" yesterday, otherwise a short date — for the chat list. */
 export function useShortTime() {
   const { t, i18n } = useTranslation();
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const clock = new Intl.DateTimeFormat(locale, { timeStyle: 'short' });
   const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
   return (iso: string) => {
@@ -22,7 +23,7 @@ export function useShortTime() {
 /** Day separator label inside a chat: "Bugün", "Dün" or a long date. */
 export function useDayLabel() {
   const { t, i18n } = useTranslation();
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'long' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'long' });
   return (iso: string) => {
     const d = new Date(iso);
     const now = new Date();

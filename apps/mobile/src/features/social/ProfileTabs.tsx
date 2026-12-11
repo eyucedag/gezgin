@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { isTravelStyleChoice } from '@gezgin/shared';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -164,7 +165,7 @@ function AboutTab({ view }: { view: ProfileView }) {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
   const skills = useProfileSkills(view.id);
-  const joined = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { month: 'long', year: 'numeric' }).format(new Date(view.created_at));
+  const joined = new Intl.DateTimeFormat(localeTag(i18n.language), { month: 'long', year: 'numeric' }).format(new Date(view.created_at));
   return (
     <View style={{ gap: t.spacing.sm }}>
       <SectionCard icon={UserRound} tint={0} title={tr('profile.tabs.about')}>

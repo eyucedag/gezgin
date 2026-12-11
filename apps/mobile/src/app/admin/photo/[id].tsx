@@ -1,3 +1,4 @@
+import { localeTag } from '../../../lib/i18n';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -24,7 +25,7 @@ export default function ReviewPhoto() {
   if (photo.isPending) return <LoadingState />;
   if (photo.isError) return <ErrorState messageKey={errorKey(photo.error)} onRetry={() => void photo.refetch()} />;
   if (!p) return <ErrorState messageKey="place.notFound" />;
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
 
   const decide = (approve: boolean) => {
     setLocalError(null);

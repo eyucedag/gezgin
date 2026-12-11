@@ -77,7 +77,7 @@ Fotoğraflardaki konum bilgisi (EXIF) yüklenmeden önce cihazında silinir.
 
 **Bildirimler**
 - Uygulama içi bildirimlerin
-- Telefon bildirimleri için cihazının bildirim anahtarı ve platformu
+- Telefon bildirimleri için cihazının bildirim anahtarı, platformu ve uygulama dili
 
 **Yalnızca cihazında kalan veriler (sunucularımıza gönderilmez)**
 - Acil durum kişilerin

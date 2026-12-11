@@ -5,11 +5,15 @@ import { routeKeys } from './api';
 
 export type BudgetItem = { id: string; category: BudgetCategory; title: string; amount: number; stop_name: string | null };
 
-/** "1.250,50", "1250.5", "1 250" → number; null when not a valid non-negative amount. */
-export function parseAmount(input: string): number | null {
+/**
+ * Turkish: "1.250,50", "1250.5", "1 250" → number. English: "1,250.50", "1250.5" → number.
+ * null when not a valid non-negative amount.
+ */
+export function parseAmount(input: string, language = 'tr'): number | null {
   let s = input.replace(/[\s₺]/g, '');
   if (s === '') return null;
-  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  if (language !== 'tr') s = /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.');
+  else if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
   else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
   if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
   const n = Number(s);

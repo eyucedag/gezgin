@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { MapPin } from 'lucide-react-native';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { SunLine } from '../../features/astro/SunMoon';
@@ -39,7 +40,7 @@ export default function RouteDetail() {
   const people = useRoutePeople(id ?? '', !!id);
   const peopleCount = (people.data ?? []).filter((p) => p.role !== 'invited').length;
   const mapRoute = useMemo(() => toMapRoute(stops), [stops]);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const fmtDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
 
   if (route.isPending) return <LoadingState />;

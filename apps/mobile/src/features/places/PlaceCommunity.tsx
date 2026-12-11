@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { useIsGuest } from '../auth/authStore';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +11,7 @@ import { Stars } from './Stars';
 
 const useDateFormat = () => {
   const { i18n } = useTranslation();
-  return new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium' });
+  return new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium' });
 };
 
 /** "★★★★☆ 4,2 · 12 değerlendirme" — rendered next to the verification badge. */
@@ -21,7 +22,7 @@ export function RatingSummary({ placeId }: { placeId: string }) {
   if (!rating.data) return null;
   const { avg, count } = rating.data;
   if (count === 0 || avg === null) return <Text tone="secondary">{tr('reviews.none')}</Text>;
-  const avgText = new Intl.NumberFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(avg);
+  const avgText = new Intl.NumberFormat(localeTag(i18n.language), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(avg);
   return (
     <View
       style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs }}

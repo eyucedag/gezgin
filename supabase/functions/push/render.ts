@@ -1,6 +1,11 @@
 // Pure helpers of the `push` Edge Function (no Deno APIs), tested with render.test.mjs.
 import { TEMPLATES } from './templates.ts';
 
+export type Locale = keyof typeof TEMPLATES;
+
+/** A stored device language; anything unknown falls back to Turkish. */
+export const localeOf = (v: unknown): Locale => (v === 'en' ? 'en' : 'tr');
+
 export type Category = 'messages' | 'follows' | 'comments' | 'places' | 'location' | 'admin' | 'account';
 
 /** Which preference switch controls a notification kind. */
@@ -30,8 +35,9 @@ export function interpolate(template: string, values: Record<string, string>): s
 }
 
 /** Title and body of a notification-table row, same wording as the in-app list. */
-export function renderNotification(kind: string, data: Record<string, unknown>): { title: string; body: string } | null {
-  const template = (TEMPLATES.types as Record<string, string>)[kind];
+export function renderNotification(kind: string, data: Record<string, unknown>, locale: Locale = 'tr'): { title: string; body: string } | null {
+  const T = TEMPLATES[locale];
+  const template = (T.types as Record<string, string>)[kind];
   if (!template) return null;
   const feedbackKind = str(data.kind);
   const values = {
@@ -40,9 +46,9 @@ export function renderNotification(kind: string, data: Record<string, unknown>):
     username: str(data.username),
     closed: typeof data.closed === 'number' ? String(data.closed) : '',
     days: typeof data.days === 'number' ? String(data.days) : '',
-    kind: feedbackKind ? ((TEMPLATES.feedbackKinds as Record<string, string>)[feedbackKind] ?? '') : '',
+    kind: feedbackKind ? ((T.feedbackKinds as Record<string, string>)[feedbackKind] ?? '') : '',
   };
-  return { title: TEMPLATES.push.title, body: interpolate(template, values) };
+  return { title: T.push.title, body: interpolate(template, values) };
 }
 
 /** A chat message: sender as title; the text (or 📷 / 📍 / 🗺️) unless the recipient hides previews. */
@@ -50,12 +56,14 @@ export function renderMessage(
   sender: string,
   message: { kind: string; body: string; deleted_at: string | null },
   showPreview: boolean,
+  locale: Locale = 'tr',
 ): { title: string; body: string } {
-  if (!showPreview) return { title: sender, body: TEMPLATES.push.messageHidden };
-  if (message.deleted_at) return { title: sender, body: TEMPLATES.push.deleted };
-  if (message.kind === 'photo') return { title: sender, body: message.body ? `${TEMPLATES.push.messagePhoto} ${truncate(message.body)}` : TEMPLATES.push.messagePhoto };
-  if (message.kind === 'location') return { title: sender, body: TEMPLATES.push.messageLocation };
-  if (message.kind === 'route') return { title: sender, body: TEMPLATES.push.messageRoute };
+  const P = TEMPLATES[locale].push;
+  if (!showPreview) return { title: sender, body: P.messageHidden };
+  if (message.deleted_at) return { title: sender, body: P.deleted };
+  if (message.kind === 'photo') return { title: sender, body: message.body ? `${P.messagePhoto} ${truncate(message.body)}` : P.messagePhoto };
+  if (message.kind === 'location') return { title: sender, body: P.messageLocation };
+  if (message.kind === 'route') return { title: sender, body: P.messageRoute };
   return { title: sender, body: truncate(message.body) };
 }
 

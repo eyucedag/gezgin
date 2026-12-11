@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { GuestPrompt } from '../auth/GuestPrompt';
 import { useIsGuest } from '../auth/authStore';
 import { AmenityList, amenitiesOf, isAmenity } from './amenities';
@@ -186,7 +187,7 @@ function PlaceBody({
   const { t: tr, i18n } = useTranslation();
   const archive = useArchivePlace();
   const color = categoryColor(place.category);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const attrDefs = attributesForAll([place.subcategory, ...place.extra_subcategories]);
   const attrs = attrDefs.filter((d) => !isAmenity(d.key) && place.attributes[d.key] !== undefined);
   const amenities = amenitiesOf(place.attributes);

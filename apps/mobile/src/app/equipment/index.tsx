@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { router } from 'expo-router';
 import { Backpack } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +13,7 @@ export default function EquipmentList() {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
   const list = useEquipment();
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const date = (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`));
   if (list.isPending) return <LoadingState />;
   if (list.isError) return <ErrorState messageKey={errorKey(list.error)} onRetry={() => void list.refetch()} />;

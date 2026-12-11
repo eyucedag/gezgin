@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowUp, Eye } from 'lucide-react-native';
@@ -20,7 +21,7 @@ export default function Weather() {
   const n0 = useNumberFormat(0);
   const n1 = useNumberFormat(1);
   const formatVisibility = useVisibilityFormat();
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const hour = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' });
   const weekday = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'short' });
   const now = new Date();

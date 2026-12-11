@@ -1,3 +1,4 @@
+import { localeTag } from '../../../lib/i18n';
 import { router } from 'expo-router';
 import { MessageSquareWarning } from 'lucide-react-native';
 import { useState } from 'react';
@@ -16,7 +17,7 @@ export default function FeedbackList() {
   const { t: tr, i18n } = useTranslation();
   const [filter, setFilter] = useState<FeedbackStatus | 'all'>('open');
   const list = useFeedbackList(filter);
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
   const label = (f: FeedbackStatus | 'all') => (f === 'all' ? tr('admin.feedbackAll') : tr(`admin.feedbackDetail.status.${f}`));
 
   return (

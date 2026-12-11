@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, FlatList, Pressable, View } from 'react-native';
@@ -52,7 +53,7 @@ function ReportCard({ r }: { r: ContentReport }) {
   const moderate = useModerate();
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState('');
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
   const snap = r.snapshot;
   const text = (k: string) => (typeof snap[k] === 'string' ? (snap[k] as string) : '');
   const content = r.target_kind === 'user' ? [text('display_name'), text('bio')].filter(Boolean).join(' — ') : [text('title'), text('body') || text('location_label')].filter(Boolean).join(' — ');

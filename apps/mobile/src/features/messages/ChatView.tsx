@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { randomUUID } from 'expo-crypto';
 import * as Location from 'expo-location';
 import { Stack, router, useIsFocused } from 'expo-router';
@@ -60,7 +61,7 @@ export function ChatView({
   const act = useMessageAction();
   const markRead = useMarkRead();
   const dayLabel = useDayLabel();
-  const clock = useMemo(() => new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { timeStyle: 'short' }), [i18n.language]);
+  const clock = useMemo(() => new Intl.DateTimeFormat(localeTag(i18n.language), { timeStyle: 'short' }), [i18n.language]);
   const [text, setText] = useState('');
   const key = outboxKey(conversationId, newWith);
   const pending = useOutbox((st) => st.byChat[key]) ?? NO_PENDING;

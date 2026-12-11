@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { Image } from 'expo-image';
 import { MapPin, Route } from 'lucide-react-native';
 import { useState } from 'react';
@@ -34,7 +35,7 @@ export function PhotoAttachment({ uri, width, height }: { uri: string | null; wi
 export function LocationAttachment({ label, lng, lat, mine, onOpen }: { label: string | null; lng: number; lat: number; mine: boolean; onOpen: () => void }) {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
-  const num = new Intl.NumberFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { minimumFractionDigits: 5, maximumFractionDigits: 5 });
+  const num = new Intl.NumberFormat(localeTag(i18n.language), { minimumFractionDigits: 5, maximumFractionDigits: 5 });
   const fg = mine ? t.colors.textOnPrimary : t.colors.primary;
   return (
     <Pressable

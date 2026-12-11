@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { Route } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -16,7 +17,7 @@ const H = 120;
 export function RouteMemoryCard({ card }: { card: RouteCard }) {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const fmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' });
   const date = (d: string) => fmt.format(new Date(`${d}T12:00:00`));
   const details = [

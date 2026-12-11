@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { GuestPrompt } from '../../features/auth/GuestPrompt';
 import { useIsGuest } from '../../features/auth/authStore';
 import { Backpack, Footprints, Lightbulb, MapPinned, Pencil, ShieldCheck, type LucideIcon } from 'lucide-react-native';
@@ -39,7 +40,7 @@ function ProfileTabSigned() {
       {status.data?.suspended ? (
         <InlineMessage tone="danger" text={tr('report.suspendedBanner')} />
       ) : status.data?.restrictedUntil ? (
-        <InlineMessage tone="danger" text={tr('report.restrictedBanner', { date: new Date(status.data.restrictedUntil).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) })} />
+        <InlineMessage tone="danger" text={tr('report.restrictedBanner', { date: new Date(status.data.restrictedUntil).toLocaleString(localeTag(), { dateStyle: 'medium', timeStyle: 'short' }) })} />
       ) : null}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -t.spacing.md, flexGrow: 0 }} contentContainerStyle={{ gap: t.spacing.xs, paddingHorizontal: t.spacing.md }}>
         <QuickAction icon={Pencil} tint={0} label={tr('profile.quick.edit')} onPress={() => router.push('/profile-edit')} />

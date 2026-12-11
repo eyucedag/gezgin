@@ -9,6 +9,7 @@ import { Pressable, Text } from 'react-native';
 import { create } from 'zustand';
 import { useAuthStore } from '../../auth/authStore';
 import { useIntroStore } from '../../intro/introStore';
+import { useLanguageStore } from '../languageStore';
 
 type ProfileState = { isPending: boolean; isError: boolean; error: null; data: { id: string } | null; refetch: () => void };
 const mockProfileStore = create<{ state: ProfileState }>(() => ({
@@ -180,6 +181,7 @@ beforeEach(() => {
   mockNameStore.setState({ state: { isPending: false, isError: false, error: null, data: { firstName: 'Ece', lastName: 'Y' }, refetch: () => undefined } });
   useAuthStore.setState({ initialized: true, session: null, recovery: false, pendingEmail: null, guest: false });
   useIntroStore.setState({ hydrated: true, seen: true });
+  useLanguageStore.setState({ hydrated: true });
 });
 
 describe('auth deep link flow', () => {

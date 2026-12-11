@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { BadgeCheck, CircleCheck, Circle } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +18,7 @@ export default function Verification() {
   if (v.isPending) return <LoadingState />;
   if (v.isError || !v.data) return <ErrorState messageKey={errorKey(v.error)} onRetry={() => void v.refetch()} />;
   const d = v.data;
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium' });
   const pending = d.request?.status === 'pending';
   const requestError = request.error
     ? (request.error as { code?: string }).code === 'P0409'

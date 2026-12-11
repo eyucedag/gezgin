@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { TriangleAlert } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
@@ -9,7 +10,7 @@ import { WeatherIcon } from './WeatherIcon';
 
 export const useNumberFormat = (digits = 0) => {
   const { i18n } = useTranslation();
-  return new Intl.NumberFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { maximumFractionDigits: digits });
+  return new Intl.NumberFormat(localeTag(i18n.language), { maximumFractionDigits: digits });
 };
 
 /** Current conditions + forecast-based warnings (clearly marked as not official). */
@@ -34,7 +35,7 @@ export function WeatherNow({ data, isPending, error }: { data: Forecast | undefi
   const now = new Date();
   const cur = currentEntry(data.series, now);
   const warnings = forecastWarnings(data.series, now);
-  const time = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { timeStyle: 'short' });
+  const time = new Intl.DateTimeFormat(localeTag(i18n.language), { timeStyle: 'short' });
   if (!cur) return <InlineMessage tone="secondary" text={tr('weather.noData')} />;
   const sym = cur.symbol1h ?? cur.symbol6h;
   return (
@@ -81,7 +82,7 @@ export function WeatherNow({ data, isPending, error }: { data: Forecast | undefi
 /** Data source and freshness (MET Norway terms: attribution + show when data was retrieved). */
 export function WeatherAttribution({ data }: { data: Forecast | undefined }) {
   const { t: tr, i18n } = useTranslation();
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'short', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'short', timeStyle: 'short' });
   return (
     <Text variant="caption" tone="secondary">
       {tr('weather.attribution')}

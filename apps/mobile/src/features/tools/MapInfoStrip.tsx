@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { useIsGuest } from '../auth/authStore';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
@@ -85,7 +86,7 @@ export function MapInfoStrip({ active }: { active: boolean }) {
   const color = t.colors.textPrimary;
   // Next sunrise / sunset for the same point (computed on the phone, also for guests).
   const sun = point ? nextSunEvent(now, point.lat, point.lng) : null;
-  const sunTime = sun ? new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { hour: '2-digit', minute: '2-digit' }).format(sun.at) : '—';
+  const sunTime = sun ? new Intl.DateTimeFormat(localeTag(i18n.language), { hour: '2-digit', minute: '2-digit' }).format(sun.at) : '—';
   const SunIcon = sun?.kind === 'sunrise' ? Sunrise : Sunset;
 
   return (

@@ -69,7 +69,7 @@ export const layersScript = `
       map.addSource('density-count', { type: 'geojson', data: densityData, cluster: true, clusterRadius: 70, clusterMaxZoom: 9,
         clusterProperties: { total: ['+', ['get', 'n']] } });
       map.addLayer({ id: 'density-count', type: 'symbol', source: 'density-count', layout: {
-        'text-field': ['number-format', ['coalesce', ['get', 'total'], ['get', 'n']], { locale: 'tr-TR' }],
+        'text-field': ['number-format', ['coalesce', ['get', 'total'], ['get', 'n']], { locale: cfg.language === 'tr' ? 'tr-TR' : 'en-GB' }],
         'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-allow-overlap': false },
         paint: { 'text-color': '#293330', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } });
     }

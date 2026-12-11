@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { subcategoryBySlug } from '@gezgin/shared';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Inbox } from 'lucide-react-native';
@@ -22,7 +23,7 @@ export default function SubmissionQueue() {
   const statuses = status === 'changes' ? CHANGES : PENDING;
   const list = useSubmissionQueue(statuses);
   const names = useUsernames((list.data ?? []).map((s) => s.submitter_id).filter((x): x is string => !!x));
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
 
   const title = status === 'changes' ? tr('admin.changes') : tr('admin.pending');
   if (list.isPending) return <LoadingState />;

@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,7 +30,7 @@ export default function SharedRoute() {
   const mapRef = useRef<MapViewHandle>(null);
   const stops = useMemo(() => m?.route_snapshot?.stops ?? [], [m]);
   const mapRoute = useMemo(() => toMapRoute(stops), [stops]);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
 
   if (message.isPending) return <LoadingState />;
   if (message.isError) return <ErrorState messageKey={errorKey(message.error)} onRetry={() => void message.refetch()} />;

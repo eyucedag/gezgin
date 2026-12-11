@@ -2,6 +2,7 @@ import '../../../lib/i18n';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import en from '../../../locales/en/translation.json';
 import tr from '../../../locales/tr/translation.json';
 import { safePath } from '../push';
 import { PushSettings } from '../PushSettings';
@@ -29,7 +30,8 @@ describe('push templates', () => {
   it('the Edge Function texts are generated from the current translations (node scripts/gen-push-templates.mjs)', () => {
     const src = readFileSync(join(__dirname, '../../../../../../supabase/functions/push/templates.ts'), 'utf8');
     const json = src.slice(src.indexOf('= ') + 2, src.lastIndexOf(' as const'));
-    expect(JSON.parse(json)).toEqual({ types: tr.notifications.types, feedbackKinds: tr.feedback.kinds, push: tr.push });
+    const pick = (t: typeof tr | typeof en) => ({ types: t.notifications.types, feedbackKinds: t.feedback.kinds, push: t.push });
+    expect(JSON.parse(json)).toEqual({ tr: pick(tr), en: pick(en) });
   });
 });
 

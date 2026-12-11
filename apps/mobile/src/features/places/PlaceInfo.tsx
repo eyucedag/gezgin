@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { PLACE_PRICE_KINDS, type PlacePriceKind } from '@gezgin/shared';
 import { CircleCheck, CircleX } from 'lucide-react-native';
 import { useState } from 'react';
@@ -36,7 +37,7 @@ function agoText(tr: TFunction, base: 'updated' | 'lastOpen', days: number, extr
 
 function useMonthName() {
   const { i18n } = useTranslation();
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const fmt = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' });
   return (m: number) => fmt.format(new Date(Date.UTC(2026, m - 1, 15)));
 }

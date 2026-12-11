@@ -8,12 +8,15 @@ import { Button, Checkbox, Chip, InfoRow, InlineMessage, Screen, Text, SectionCa
 import { useMyProfile, useUpdatePrivacy } from '../features/profile/api';
 import { signOut } from '../features/auth/api';
 import { useAuthStore } from '../features/auth/authStore';
+import { useLanguageStore, type LanguagePreference } from '../features/app/languageStore';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 import { THEME_NAMES, themes } from '@gezgin/design-tokens';
 import { useThemeStore, type ThemePreference } from '../theme/themeStore';
 import { PushSettings } from '../features/push/PushSettings';
 import { useDeleteAccount, useExportMyData } from '../features/account/api';
+
+const LANGUAGES: LanguagePreference[] = ['system', 'tr', 'en'];
 
 const THEMES: { value: ThemePreference; key: string }[] = [
   { value: 'system', key: 'settings.themeSystem' },
@@ -29,6 +32,8 @@ export default function Settings() {
   const setPreference = useThemeStore((s) => s.setPreference);
   const palette = useThemeStore((s) => s.palette);
   const setPalette = useThemeStore((s) => s.setPalette);
+  const language = useLanguageStore((s) => s.preference);
+  const setLanguage = useLanguageStore((s) => s.setPreference);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const profile = useMyProfile();
@@ -115,7 +120,14 @@ export default function Settings() {
 
 
       <SectionCard dense icon={Languages} tint={0} title={t('settings.language')}>
-      <Text tone="secondary">{t('settings.languageOnlyTurkish')}</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+        {LANGUAGES.map((l) => (
+          <Chip key={l} label={t(`settings.languages.${l}`)} selected={language === l} onToggle={() => setLanguage(l)} />
+        ))}
+      </View>
+      <Text variant="caption" tone="secondary">
+        {t('settings.languageContentNote')}
+      </Text>
 
       </SectionCard>
 

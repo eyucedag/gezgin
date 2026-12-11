@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { useKeepAwake } from 'expo-keep-awake';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
@@ -34,7 +35,7 @@ export default function JourneyScreen() {
   const [awake, setAwake] = useState(true);
   const offline = useOfflineMeta(j?.routeId);
   const mapRef = useRef<MapViewHandle>(null);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const track = useMemo(() => (j?.points ?? []).map((p) => [p.lng, p.lat] as [number, number]), [j?.points]);
   const mapRoute = useMemo(() => toMapRoute(j?.stops ?? [], track), [j?.stops, track]);
   // "You are here" uses the latest raw fix (shown even when it is too inaccurate to record).

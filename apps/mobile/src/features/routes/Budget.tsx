@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { BUDGET_CATEGORIES, type BudgetCategory } from '@gezgin/shared';
 import { Minus, Plus, Wallet, X } from 'lucide-react-native';
 import { useState } from 'react';
@@ -21,10 +22,10 @@ export function Budget({ routeId, people, stopNames }: { routeId: string; people
   const [title, setTitle] = useState('');
   const [amountText, setAmountText] = useState('');
   const [stop, setStop] = useState<string | null>(null);
-  const money = new Intl.NumberFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { style: 'currency', currency: 'TRY', maximumFractionDigits: 2 });
+  const money = new Intl.NumberFormat(localeTag(i18n.language), { style: 'currency', currency: 'TRY', maximumFractionDigits: 2 });
   const items = budget.data ?? [];
   const sum = summarize(items, people);
-  const amount = parseAmount(amountText);
+  const amount = parseAmount(amountText, i18n.language);
   const count = people ?? 1;
   const reset = () => {
     setTitle('');

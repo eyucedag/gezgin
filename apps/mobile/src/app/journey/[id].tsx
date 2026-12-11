@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,7 +23,7 @@ export default function JourneyDetail() {
   const mapRef = useRef<MapViewHandle>(null);
   const j = list.data?.find((x) => x.id === id);
   const mapRoute = useMemo(() => ({ stops: [], track: track.data ?? [] }), [track.data]);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   if (list.isPending || track.isPending) return <LoadingState />;
   if (list.isError) return <ErrorState messageKey={errorKey(list.error)} onRetry={() => void list.refetch()} />;
   if (!j) return <ErrorState messageKey="journeys.notFound" />;

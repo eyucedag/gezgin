@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { LIMITS, usernameSchema } from '@gezgin/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
@@ -40,7 +41,7 @@ export default function UsernameChange() {
   const last = profile.data.username_changed_at ? new Date(profile.data.username_changed_at) : null;
   const next = last ? new Date(last.getTime() + COOLDOWN_DAYS * 86_400_000) : null;
   const waiting = next !== null && next > new Date();
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
   const status =
     candidate === null || candidate === profile.data.username
       ? undefined

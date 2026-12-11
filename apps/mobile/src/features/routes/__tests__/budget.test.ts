@@ -12,6 +12,15 @@ describe('budget', () => {
     expect(parseAmount('-5')).toBeNull();
     expect(parseAmount('abc')).toBeNull();
   });
+
+  it('reads English amounts', () => {
+    expect(parseAmount('1,250.50', 'en')).toBe(1250.5);
+    expect(parseAmount('1250.5', 'en')).toBe(1250.5);
+    expect(parseAmount('12,5', 'en')).toBe(12.5);
+    expect(parseAmount('1,25', 'en')).toBe(1.25);
+    expect(parseAmount('12.345', 'en')).toBeNull();
+  });
+
   it('sums by category and per person', () => {
     const s = summarize(
       [

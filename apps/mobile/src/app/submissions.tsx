@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { router } from 'expo-router';
 import { MapPinPlus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +17,7 @@ export default function MySubmissions() {
   const refreshControl = useRefreshControl();
   const { t: tr, i18n } = useTranslation();
   const list = useMySubmissions();
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium' });
 
   if (list.isPending) return <LoadingState />;
   if (list.isError) return <ErrorState messageKey={errorKey(list.error)} onRetry={() => void list.refetch()} />;

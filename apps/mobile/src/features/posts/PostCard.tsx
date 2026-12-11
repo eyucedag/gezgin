@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Heart, MessageCircle, MoreHorizontal, Play, Video } from 'lucide-react-native';
@@ -16,7 +17,7 @@ import { VideoView, useVideoPlayer } from 'expo-video';
 
 export const useDateTime = () => {
   const { i18n } = useTranslation();
-  return new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  return new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
 };
 
 /** Photo grid with a full-screen viewer. */

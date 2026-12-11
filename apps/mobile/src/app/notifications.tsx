@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { router, useFocusEffect } from 'expo-router';
 import { AtSign, BadgeCheck, Bell, Camera, MapPin, MapPinned, MessageCircle, MessageSquare, ShieldAlert, ShieldCheck, UserPlus, Users, type LucideIcon } from 'lucide-react-native';
 import { useQueryClient } from '@tanstack/react-query';
@@ -38,7 +39,7 @@ export default function Notifications() {
   const { t: tr, i18n } = useTranslation();
   const list = useNotifications();
   const markAll = useMarkAllRead();
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
 
   // Opening the screen marks everything read (after it was shown once as unread).
   useFocusEffect(

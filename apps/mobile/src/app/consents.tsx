@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
@@ -16,11 +17,11 @@ const ROWS = [
   { kind: 'cross_border_transfer', doc: 'cross_border_transfer' },
 ] as const;
 
-const fmt = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium' });
 
 export default function Consents() {
   const t = useTheme();
-  const { t: tr } = useTranslation();
+  const { t: tr, i18n } = useTranslation();
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium' });
   const consents = useMyConsents();
   const record = useRecordConsent();
   const exportData = useExportMyData();

@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { DATA_REQUEST_KINDS } from '@gezgin/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,12 +9,12 @@ import { useMyDataRequests, useSubmitDataRequest, type DataRequest } from '../fe
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 
-const fmt = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium' });
 
 /** KVKK m.11 requests: send one (type + description) and follow the answer (due within 30 days). */
 export default function DataRequests() {
   const t = useTheme();
-  const { t: tr } = useTranslation();
+  const { t: tr, i18n } = useTranslation();
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium' });
   const list = useMyDataRequests();
   const submit = useSubmitDataRequest();
   const [kind, setKind] = useState<DataRequest['kind']>('access');

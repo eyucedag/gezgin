@@ -1,3 +1,4 @@
+import { localeTag } from '../lib/i18n';
 import { router } from 'expo-router';
 import { Footprints } from 'lucide-react-native';
 import { useMemo } from 'react';
@@ -19,7 +20,7 @@ export default function Journeys() {
   // Select the stable array and filter outside the selector (a new array per render loops forever).
   const pending = useJourneys((s) => s.pending);
   const local = useMemo(() => pending.filter((j) => !j.discarded), [pending]);
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
   if (list.isPending) return <LoadingState />;
   if (list.isError) return <ErrorState messageKey={errorKey(list.error)} onRetry={() => void list.refetch()} />;

@@ -170,6 +170,7 @@
 | B5 | Bildirim kategorilerini kapat | O türden bildirim gelmez |
 | B6 | Çıkış yap, B mesaj atsın | Telefona bildirim **gelmemeli** |
 | B7 | Zil simgesi (uygulama içi bildirimler) | Liste doğru. Dokununca ilgili ekran açılır |
+| B8 | Ayarlar → Dil → English seç, sonra B sana mesaj atsın ve seni takip etsin | Telefon bildirimleri İngilizce gelir ("Sent you a message" gibi). Türkçe'ye dönünce yine Türkçe gelir |
 
 ## 10. Şikâyet ve moderasyon (Ş)
 
@@ -201,6 +202,8 @@
 | G1 | Tüm sekmeleri açık ve koyu temada gez | Yazılar okunaklı. Beyaz ya da boş ekran yok |
 | G2 | Telefonun yazı boyutunu en büyüğe al | Metinler kesilmez, düğmeler üst üste binmez |
 | G3 | Ekran okuyucu (VoiceOver ya da TalkBack) ile alt sekmeler ve ana düğmeler | Düğmeler anlamlı adlarla okunur |
+| G7 ⭐ | Ayarlar → Dil → English. Tüm sekmeleri, haritayı, bir yer kartını, Ayarlar'ı ve Yasal metinleri gez | Bütün yazılar İngilizce; taşan ya da kesilen yazı yok. Harita etiketleri İngilizce. Tarih ve saat İngilizce biçimde. Yasal metinlerin başında "bağlayıcı metin Türkçedir" notu var |
+| G8 | Ayarlar → Dil → "Telefonun dili" seç. Telefonun dilini İngilizce yapıp uygulamayı aç (sonra geri al) | Telefon Türkçeyse Türkçe, başka bir dildeyse İngilizce açılır |
 | G4 | Alt sekme çubuğu | Her ekranda doğru yerde. Altında boş şerit yok |
 | G5 | Zayıf internet ya da internetsiz açılış | Hata ekranında "Tekrar dene" çalışır. Uygulama donmaz |
 | G6 ⭐ | Uygulamayı internetle bir kez aç, Rotalarım'a gir. Sonra uygulamayı tamamen kapat, uçak moduna al, 1 saatten uzun bekle ve yeniden aç | Giriş ekranına düşmeden açılır. Acil durum, pusula ve Rotalarım çalışır. Rotalarım'da "İnternete bağlanılamadı" notu çıkar. Çevrimdışı haritası indirilmiş rota haritasıyla açılır |

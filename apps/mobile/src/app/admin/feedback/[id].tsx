@@ -1,3 +1,4 @@
+import { localeTag } from '../../../lib/i18n';
 import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +21,7 @@ export default function FeedbackDetail() {
   if (fb.isPending) return <LoadingState />;
   const f = fb.data;
   if (!f) return <InlineMessage tone="danger" text={tr('place.notFound')} />;
-  const fmt = new Intl.DateTimeFormat(i18n.language === 'tr' ? 'tr-TR' : i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  const fmt = new Intl.DateTimeFormat(localeTag(i18n.language), { dateStyle: 'medium', timeStyle: 'short' });
 
   return (
     <Screen>

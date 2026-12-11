@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CloudDownload } from 'lucide-react-native';
@@ -20,7 +21,7 @@ export function OfflineSection({ routeId, stops }: { routeId: string; stops: Lng
   const progress = useOfflineDownloads((s) => s.progress[routeId]);
   const error = useOfflineDownloads((s) => s.errors[routeId]);
   const { start, cancel, remove } = useOfflineDownloads.getState();
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   const mb = (b: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(b / 1048576);
   const outdated = meta && meta.signature !== stopsSignature(stops);
   const confirmDelete = () =>

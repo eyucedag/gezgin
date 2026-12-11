@@ -1,3 +1,4 @@
+import { localeTag } from '../../lib/i18n';
 import { Moon, Sunrise, Sunset } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -8,7 +9,7 @@ import { moonIllumination, moonPhaseName, nextFullMoon, sunTimes } from './astro
 
 function useFormats() {
   const { i18n } = useTranslation();
-  const locale = i18n.language === 'tr' ? 'tr-TR' : i18n.language;
+  const locale = localeTag(i18n.language);
   return {
     time: new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }),
     day: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', weekday: 'short' }),
