@@ -125,6 +125,7 @@
 | Ç1 ⭐ | Bir bölgeyi indir | İlerleme görünür, boyut gösterilir |
 | Ç2 ⭐ | Uçak moduna al, o bölgeye bak | Harita görünür. Kaydedilen rota görüntülenir |
 | Ç3 | İndirileni sil | Yer açılır |
+| Ç4 | İndirme sürerken "Vazgeç"e bas, sonra yeniden indir | İndirme durur, yarım kalan dosyalar silinir; yeniden indirme sorunsuz tamamlanır |
 
 ## 7. Sosyal: profil, takip, paylaşım (S)
 

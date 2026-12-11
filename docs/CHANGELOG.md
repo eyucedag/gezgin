@@ -4,6 +4,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Testi az olan bölümlere otomatik testler (proje sahibi isteği; davranış değişmedi, bir hata düzeltildi):
+  - Web yönetim sitesi (5 → 34 test): öneri onayı/reddi (ret için not zorunlu, onay için soru, başka yöneticinin kilidi), kişi işlemleri (moderatör yapma/kaldırma, rozet, yeniden açma, yetki hatası), KVKK başvurusu yanıtlama, şikâyet işlemleri (gün kısıtlama, iptal, askıdaki kişiyi açma), doğrulama başvuruları, fotoğraf onayı, yer bildirimleri, iki adımlı doğrulama ekranı. Yeni geliştirme araçları (yalnızca testlerde): `jsdom`, `@testing-library/react`, `@testing-library/dom` (proje sahibi onayı).
+  - Uygulama (288 → 327 test): yer fotoğrafı ekleme, paylaşım kutusu, yorum ve beğeni, gönderi silinince dosyaların silinmesi, profil kaydetme (avatar değişimi, hata olunca yüklenen dosyanın silinmesi), gizlilik ayarının hata olunca geri dönmesi, takip/takipten çıkma/engelleme, takip istekleri, engellenenler, çevrimdışı harita indirme.
+  - Ortak test yardımcıları: `apps/mobile/src/test/fakeSupabase.tsx`, `apps/admin/src/test/fakeSupabase.tsx` (sahte sunucu; gerçek veriye dokunmaz).
+  - Düzeltilen hata: Çevrimdışı harita indirmesi iptal edildiğinde ya da yarıda kesildiğinde, paralel indirme kolları silinen klasöre birkaç parça daha yazıyordu; telefonda artık dosya kalıyordu. Artık tüm kollar durduktan sonra yarım paket siliniyor.
+
 - İngilizce dil desteği (proje sahibi kararları: telefonun dili + Ayarlar'da seçim; yasal metinler bilgi amaçlı çeviri; telefon bildirimleri kullanıcının dilinde).
   - Uygulama telefon Türkçeyse Türkçe, başka bir dildeyse İngilizce açılıyor. Ayarlar → Dil: "Telefonun dili", Türkçe, English (seçim telefonda saklanıyor).
   - Arayüzün tamamı İngilizceye çevrildi (`locales/en/translation.json`, 1.600'den fazla metin, İngiliz İngilizcesi). Tarih, saat ve sayı biçimleri dile göre; harita etiketleri seçilen dilde.

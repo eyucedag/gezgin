@@ -47,6 +47,7 @@ Aşama 2 kodlandı (harita, yerler, öneriler + moderasyon, bildirimler, fotoğr
 - Edge Function yayını: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/deploy-function.sh <ad>`. Yayında: `push` (telefon bildirimleri, test: `node --experimental-strip-types supabase/functions/push/render.test.mjs`), `weather` (MET Norway ara sunucusu, test: `node --experimental-strip-types supabase/functions/weather/slim.test.mjs <örnek.json>`). `delete-account` (kullanıcının kendi hesabı + dosyaları; test: `node --experimental-strip-types supabase/functions/delete-account/storage.test.mjs`), `storage-cleanup` (pg_cron günlük, Vault `cleanup_secret`; `storage.ts` iki fonksiyonda kopyadır, birlikte değiştirilir). Photon ve Nominatim, Supabase sunucularından gelen istekleri engelliyor (403)
 - Sınır verisi (istatistikler) değişirse: `node scripts/gen-admin-areas.mjs <ne_50m_admin_0_countries.geojson> <ne_10m_admin_1_states_provinces.geojson>` (Natural Earth v5.1.2, yeni migration olarak yazılmalı; mevcut 0022 değiştirilmez)
 - `bash supabase/tests/run-local.sh` — migration + RLS testleri (Docker gerekmez)
+- Ekran ve hook testleri için sahte sunucu: `apps/mobile/src/test/fakeSupabase.tsx` (`jest.mock('<rel>/lib/supabase', () => require('<rel>/test/fakeSupabase').supabaseModule)`), web: `apps/admin/src/test/fakeSupabase.tsx` (`// @vitest-environment jsdom` + `vi.mock`)
 - Yeni Expo paketi: `cd apps/mobile && npx expo install <paket>` (bulut ortamında `EXPO_OFFLINE=1` gerekir)
 
 ## Web yönetim sitesi

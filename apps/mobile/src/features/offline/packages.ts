@@ -109,17 +109,27 @@ export async function downloadPackage(routeId: string, stops: LngLat[], onProgre
     const total = plan.tiles.length;
     let done = 0;
     let next = 0;
+    // The first failure (or a cancel) stops every worker; the package is removed only after all have stopped,
+    // so no worker writes a tile into it afterwards.
+    let failure: { error: unknown } | null = null;
     const worker = async () => {
-      while (next < total) {
-        if (isCancelled()) throw new Error('cancelled');
-        const key = plan.tiles[next++] as string;
-        const [z, x, y] = key.split('/');
-        await save(`tiles/${key}.pbf`, await fetchBytes(template.replace('{z}', z ?? '').replace('{x}', x ?? '').replace('{y}', y ?? '')));
-        done += 1;
-        if (done % 20 === 0 || done === total) onProgress(done, total);
+      try {
+        while (next < total && !failure) {
+          if (isCancelled()) throw new Error('cancelled');
+          const key = plan.tiles[next++] as string;
+          const [z, x, y] = key.split('/');
+          const data = await fetchBytes(template.replace('{z}', z ?? '').replace('{x}', x ?? '').replace('{y}', y ?? ''));
+          if (failure) return;
+          await save(`tiles/${key}.pbf`, data);
+          done += 1;
+          if (done % 20 === 0 || done === total) onProgress(done, total);
+        }
+      } catch (e) {
+        failure ??= { error: e };
       }
     };
     await Promise.all(Array.from({ length: OFFLINE_LIMITS.parallel }, worker));
+    if (failure) throw (failure as { error: unknown }).error;
 
     const meta: OfflineMeta = { routeId, createdAt: new Date().toISOString(), maxZoom: plan.maxZoom, tiles: total, bytes, signature: stopsSignature(stops) };
     await fileAt(routeId, 'meta.json').write(JSON.stringify(meta));

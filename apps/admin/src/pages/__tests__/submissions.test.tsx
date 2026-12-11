@@ -1,0 +1,101 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { t } from '../../lib/i18n';
+import { renderPage, resetFake, rpcCalls, tables } from '../../test/fakeSupabase';
+import { SubmissionDetail, Submissions } from '../Submissions';
+
+vi.mock('../../lib/supabase', () => import('../../test/fakeSupabase'));
+vi.mock('../../components/MiniMap', () => ({ MiniMap: () => null }));
+
+const row = (over: Record<string, unknown> = {}) => ({
+  id: 's1',
+  name: 'Göl kenarı kamp',
+  subcategory: 'campsite',
+  status: 'pending_review',
+  location: 'POINT(30.5 40.1)',
+  submitter_id: 'u1',
+  created_at: '2026-12-01T10:00:00Z',
+  description: 'Gölgeli',
+  attributes: {},
+  source_kind: 'personal_visit',
+  source_name: null,
+  source_url: null,
+  sensitivity: 'exact',
+  reviewer_feedback: null,
+  locked_by: null,
+  locked_until: null,
+  ...over,
+});
+
+beforeEach(() => {
+  resetFake();
+  window.location.hash = '';
+});
+afterEach(cleanup);
+
+describe('suggestion queue', () => {
+  it('lists waiting suggestions and opens one', async () => {
+    tables.place_submissions = [row()];
+    renderPage(<Submissions status="pending" />);
+    fireEvent.click(await screen.findByText('Göl kenarı kamp'));
+    expect(window.location.hash).toBe('#/submission/s1');
+  });
+
+  it('shows the empty state', async () => {
+    tables.place_submissions = [];
+    renderPage(<Submissions status="pending" />);
+    expect(await screen.findByText(t('admin.queueEmpty'))).toBeTruthy();
+  });
+});
+
+describe('suggestion review', () => {
+  it('claims a newly opened suggestion so two admins do not review it at once', async () => {
+    tables.place_submissions = [row()];
+    renderPage(<SubmissionDetail id="s1" />);
+    await waitFor(() => expect(rpcCalls()).toContainEqual(['admin_claim_submission', { p_submission_id: 's1' }]));
+  });
+
+  it('rejecting needs a note; with a note the decision is sent', async () => {
+    tables.place_submissions = [row({ status: 'in_review', locked_by: 'me' })];
+    renderPage(<SubmissionDetail id="s1" />);
+    fireEvent.click(await screen.findByText(t('admin.detail.reject')));
+    expect(screen.getAllByText(t('admin.detail.feedbackRequired')).length).toBeGreaterThan(1);
+    expect(rpcCalls().some(([n]) => n === 'admin_review_submission')).toBe(false);
+
+    fireEvent.change(screen.getByLabelText(t('admin.detail.feedbackLabel')), { target: { value: '  Konum yanlış  ' } });
+    fireEvent.click(screen.getByText(t('admin.detail.reject')));
+    await waitFor(() =>
+      expect(rpcCalls()).toContainEqual(['admin_review_submission', { p_submission_id: 's1', p_action: 'reject', p_feedback: 'Konum yanlış' }]),
+    );
+    await waitFor(() => expect(window.location.hash).toBe('#/submissions'));
+  });
+
+  it('approving asks for confirmation first', async () => {
+    tables.place_submissions = [row({ status: 'in_review', locked_by: 'me' })];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+    renderPage(<SubmissionDetail id="s1" />);
+    fireEvent.click(await screen.findByText(t('admin.detail.approve')));
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(rpcCalls().some(([n]) => n === 'admin_review_submission')).toBe(false);
+    fireEvent.click(screen.getByText(t('admin.detail.approve')));
+    await waitFor(() =>
+      expect(rpcCalls()).toContainEqual(['admin_review_submission', { p_submission_id: 's1', p_action: 'approve', p_feedback: undefined }]),
+    );
+  });
+
+  it('hides the decision buttons while another admin holds the suggestion', async () => {
+    tables.place_submissions = [row({ status: 'in_review', locked_by: 'other', locked_until: new Date(Date.now() + 600_000).toISOString() })];
+    renderPage(<SubmissionDetail id="s1" />);
+    expect(await screen.findByText(t('admin.lockedByOther'))).toBeTruthy();
+    expect(screen.queryByText(t('admin.detail.approve'))).toBeNull();
+  });
+
+  it('shows a decided suggestion without decision buttons', async () => {
+    tables.place_submissions = [row({ status: 'approved' })];
+    renderPage(<SubmissionDetail id="s1" />);
+    expect(await screen.findByText(t('admin.detail.notAwaiting'))).toBeTruthy();
+    expect(screen.queryByText(t('admin.detail.reject'))).toBeNull();
+    expect(rpcCalls().some(([n]) => n === 'admin_claim_submission')).toBe(false);
+  });
+});
