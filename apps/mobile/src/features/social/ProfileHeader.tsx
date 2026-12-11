@@ -1,3 +1,4 @@
+import { isTravelStyleChoice } from '@gezgin/shared';
 import { useState } from 'react';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { profileAccents, type ProfileAccent } from '@gezgin/design-tokens';
@@ -83,9 +84,9 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
           </Text>
         </Pressable>
       ) : null}
-      {(view.travel_styles ?? []).length > 0 ? (
+      {(view.travel_styles ?? []).filter(isTravelStyleChoice).length > 0 ? (
         <Text variant="caption" tone="secondary" align="center" numberOfLines={1}>
-          {(view.travel_styles ?? []).map((s) => tr(`travelStyles.${s}`)).join(' · ')}
+          {(view.travel_styles ?? []).filter(isTravelStyleChoice).map((s) => tr(`travelStyles.${s}`)).join(' · ')}
         </Text>
       ) : null}
       {links.length > 0 ? (

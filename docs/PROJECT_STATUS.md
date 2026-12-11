@@ -805,3 +805,4 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Önerilen 5 maddeden proje sahibi yalnızca "başlık şeritleri + profil kısayolları"nı seçti. Rotalar sekmesi butonları, harita +/− butonları ve yer ekleme formu değiştirilmedi.
 - Hero bileşeni kompakt (tek satır); profil kısayolları yatay kaydırılabilir hap düğmeler.
 - Cihaz testi bekliyor.
+- 2026-12-11: Profil seyahat biçiminden "Karma" kaldırıldı (enum değeri silinmedi; yıkıcı işlem yok). Cihaz testi bekliyor.

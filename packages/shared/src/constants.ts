@@ -11,6 +11,9 @@ export const TRAVEL_STYLES = [
   'mixed',
 ] as const;
 export type TravelStyle = (typeof TRAVEL_STYLES)[number];
+/** Travel styles offered on the profile ('mixed' stays only in the DB enum for older profiles and is not shown). */
+export const TRAVEL_STYLE_CHOICES = ['tent', 'caravan', 'bicycle', 'motorcycle', 'car', 'walking', 'public_transport', 'hitchhiking'] as const satisfies readonly TravelStyle[];
+export const isTravelStyleChoice = (s: string): s is (typeof TRAVEL_STYLE_CHOICES)[number] => (TRAVEL_STYLE_CHOICES as readonly string[]).includes(s);
 
 /** Interest keys. Labels live in i18n (`interests.<key>`). */
 export const INTERESTS = [

@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Profildeki seyahat biçimlerinden "Karma" çıkarıldı (`TRAVEL_STYLE_CHOICES`). Veritabanı enum değeri eski kayıtlar için kalıyor; profillerde gösterilmiyor, düzenlemede kaydedilince düşüyor.
+
 - Sadeleştirme (proje sahibi seçimi): Rotalar, Keşfet ve Mesajlar sekmelerindeki başlık şeridi tek satıra indi (başlık · alt başlık). Profil kısayolları tek satırda yana kayan küçük renkli düğmeler oldu.
 
 ### Rota sayfası ve rota oluşturma sadeleştirildi (proje sahibi onayı)

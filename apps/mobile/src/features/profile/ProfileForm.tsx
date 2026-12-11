@@ -6,7 +6,7 @@ import {
   LANGUAGE_CODES,
   SKILLS,
   LIMITS,
-  TRAVEL_STYLES,
+  TRAVEL_STYLE_CHOICES,
   profileSetupSchema,
   profileUpdateSchema,
   usernameSchema,
@@ -318,7 +318,7 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
         render={({ field, fieldState }) => (
           <ChipGroup
             label={tr('profile.fields.travelStyles')}
-            options={TRAVEL_STYLES}
+            options={TRAVEL_STYLE_CHOICES}
             value={field.value}
             onChange={field.onChange}
             getLabel={(o) => tr(`travelStyles.${o}`)}

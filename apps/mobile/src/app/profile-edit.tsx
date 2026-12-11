@@ -1,4 +1,4 @@
-import { PROFILE_ACCENTS, formatBirthDate, type Interest, type LanguageCode, type ProfileAccentKey, type Skill, type TravelStyle } from '@gezgin/shared';
+import { PROFILE_ACCENTS, formatBirthDate, type Interest, type LanguageCode, type ProfileAccentKey, type Skill, type TravelStyle, isTravelStyleChoice } from '@gezgin/shared';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Button, ErrorState, LoadingState, Screen } from '../components/ui';
@@ -30,7 +30,7 @@ export default function ProfileEdit() {
           accent: (PROFILE_ACCENTS as readonly string[]).includes(p.accent) ? (p.accent as ProfileAccentKey) : 'forest',
           coverPath: p.cover_path,
           bio: p.bio,
-          travelStyles: p.travel_styles as TravelStyle[],
+          travelStyles: (p.travel_styles as TravelStyle[]).filter(isTravelStyleChoice),
           languages: p.languages as LanguageCode[],
           interests: p.interests as Interest[],
           skills: p.skills as Skill[],

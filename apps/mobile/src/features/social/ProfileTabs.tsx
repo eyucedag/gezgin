@@ -1,3 +1,4 @@
+import { isTravelStyleChoice } from '@gezgin/shared';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -170,7 +171,7 @@ function AboutTab({ view }: { view: ProfileView }) {
         <Text tone={view.bio ? 'primary' : 'secondary'}>{view.bio || tr('profile.noBio')}</Text>
       </SectionCard>
       <SectionCard icon={Compass} tint={1} title={tr('profile.fields.travelStyles')}>
-        <Tags title={tr('profile.fields.travelStyles')} items={(view.travel_styles ?? []).map((s) => tr(`travelStyles.${s}`))} />
+        <Tags title={tr('profile.fields.travelStyles')} items={(view.travel_styles ?? []).filter(isTravelStyleChoice).map((s) => tr(`travelStyles.${s}`))} />
         <Tags title={tr('profile.fields.languages')} items={(view.languages ?? []).map((s) => tr(`languages.${s}`))} />
         <Tags title={tr('profile.fields.interests')} items={(view.interests ?? []).map((s) => tr(`interests.${s}`))} />
       </SectionCard>
