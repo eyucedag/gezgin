@@ -138,6 +138,8 @@ function RootNavigator() {
           <Stack.Screen name="place-new" options={{ title: tr('place.new.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="submissions" options={{ title: tr('submissions.title') }} />
           <Stack.Screen name="feedback" options={{ title: tr('feedback.title') }} />
+          <Stack.Screen name="consents" options={{ title: tr('kvkk.consents.title') }} />
+          <Stack.Screen name="data-requests" options={{ title: tr('kvkk.requests.title') }} />
           <Stack.Screen name="place-review" options={{ title: tr('reviews.formTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="place-report" options={{ title: tr('placeReport.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="my-places" options={{ title: '' }} />

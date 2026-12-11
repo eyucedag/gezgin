@@ -58,6 +58,8 @@ function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
     case 'verification_approved':
     case 'verification_rejected':
       return '/verification';
+    case 'account_data_request_answered':
+      return '/data-requests';
     case 'admin_new_verification':
       return null;
     case 'admin_place_maybe_closed':

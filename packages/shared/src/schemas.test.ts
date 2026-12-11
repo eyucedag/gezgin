@@ -25,13 +25,13 @@ describe('signUpSchema', () => {
     email: 'gezgin@example.com',
     password: 'cokguvenli123',
     passwordConfirm: 'cokguvenli123',
-    consents: { terms: true, privacy_notice: true, cross_border_transfer: true },
+    consents: { terms: true, privacy_notice: true, age_confirmation: true, cross_border_transfer: true },
   };
   it('accepts valid input', () => {
     expect(signUpSchema.safeParse(base).success).toBe(true);
   });
   it('requires all mandatory consents', () => {
-    const r = signUpSchema.safeParse({ ...base, consents: { terms: true, privacy_notice: true } });
+    const r = signUpSchema.safeParse({ ...base, consents: { terms: true, privacy_notice: true, cross_border_transfer: true } });
     expect(firstMessage(r)).toBe('validation.consents.required');
   });
   it('rejects short and mismatched passwords', () => {

@@ -24,7 +24,8 @@
     "users": "Kullanıcılar",
     "places": "Yerler ve birleştirme",
     "settings": "Ayarlar",
-    "addPlace": "Yer ekle"
+    "addPlace": "Yer ekle",
+    "dataRequests": "KVKK başvuruları"
   },
   "dashboard": {
     "title": "Özet",
@@ -202,5 +203,16 @@
     "photoCount": "{{n}} fotoğraf seçildi",
     "saving": "Ekleniyor…",
     "done": "Yer haritaya eklendi."
+  },
+  "dataRequests": {
+    "intro": "KVKK madde 11 başvuruları. Kanuna göre en geç 30 gün içinde yanıtlanmalı; yanıt başvuru sahibine uygulamada gösterilir ve bildirim olarak gider.",
+    "open": "Açık",
+    "answered": "Yanıtlandı",
+    "all": "Tümü",
+    "due": "Son tarih: {{date}}",
+    "overdue": "Süresi geçti: {{date}}",
+    "answerLabel": "Yanıt (başvuru sahibi görecek)",
+    "send": "Yanıtla ve kapat",
+    "answer": "Verilen yanıt"
   }
 }

@@ -74,5 +74,6 @@ export function pathOf(kind: string, data: Record<string, unknown>): string {
   if (kind === 'route_owner_transferred' || kind === 'route_starts_soon' || kind === 'route_journey_ended') return `/route/${str(data.route_id)}`;
   if (kind === 'route_invite_accepted') return `/route/${str(data.route_id)}`;
   if (kind === 'verification_approved' || kind === 'verification_rejected') return '/verification';
+  if (kind === 'account_data_request_answered') return '/data-requests';
   return '/notifications';
 }

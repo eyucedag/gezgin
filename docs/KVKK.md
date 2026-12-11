@@ -1,6 +1,6 @@
 # KVKK — Kişisel Veri Envanteri
 
-> **Durum:** Taslak, 2026-12-11. Kaynak: veritabanı şeması (migration 0001–0066), erişim kuralları (RLS), mobil uygulama ve Edge Function kodu.
+> **Durum:** Taslak, 2026-12-11 (B adımı sonrası güncellendi). Kaynak: veritabanı şeması (migration 0001–0066), erişim kuralları (RLS), mobil uygulama ve Edge Function kodu.
 > Bu belge hukuki görüş değildir. Hukuki sebep ve saklama süresi sütunları **öneridir**. KVKK alanında uzman bir hukukçu kontrol etmelidir.
 > Kod ya da şema değiştikçe bu belge güncellenir (yeni tablo eklenince §3'e satır eklenir).
 
@@ -38,8 +38,8 @@
 | E-posta | Kayıt ekranı | `auth.users` (Supabase Auth) | Sahip, yönetici | Giriş, doğrulama, şifre sıfırlama | S | Hesap silinene kadar | Aynı | ✅ |
 | Şifre özeti | Kayıt / şifre sıfırlama | `auth.users` (bcrypt) | Kimse | Giriş | S | Hesap silinene kadar | Aynı | — |
 | Oturum anahtarları | Giriş | Cihaz: SecureStore (`secureSessionStorage`) | Cihaz | Oturumu açık tutmak | S | Çıkışa kadar | Aynı | — |
-| Onaylar (koşullar, aydınlatma, yurt dışı aktarım; sürüm ve tarih) | Kayıt ekranı | `consents` | Sahip | Onayların ispatı | Y / H | Hesap silinince siliniyor | **Hukukçuya sor:** ispat için silmeden sonra da bir süre saklanmalı mı? | ✅ |
-| Rol (gezgin, moderatör, yönetici) | Sunucu | `user_roles` | Sahip, yönetici | Yetkilendirme | S / M | Hesap silinene kadar | Aynı | ❌ |
+| Onaylar ve beyanlar (koşullar, aydınlatma metninin gösterildiği, 18 yaş beyanı, yurt dışı aktarım; sürüm ve tarih) | Kayıt ekranı; Ayarlar → Onaylarım | `consents` | Sahip | Onayların ispatı | Y / H | Hesap silinince siliniyor | **Hukukçuya sor:** ispat için silmeden sonra da bir süre saklanmalı mı? | ✅ |
+| Rol (gezgin, moderatör, yönetici) | Sunucu | `user_roles` | Sahip, yönetici | Yetkilendirme | S / M | Hesap silinene kadar | Aynı | ✅ |
 | IP adresi, istek kayıtları | Her istek | Supabase platform kayıtları | Proje sahibi (Supabase paneli) | Güvenlik, hata ayıklama | M | Supabase planına bağlı (**doğrulanmalı**) | Plan süresi; metinde belirtilmeli | — |
 
 ### 3.2 Profil
@@ -47,24 +47,24 @@
 | Veri | Toplandığı yer | Saklandığı yer | Kim görür | Amaç | Hukuki sebep (öneri) | Şu anki saklama | Önerilen saklama | İndir |
 |---|---|---|---|---|---|---|---|---|
 | Kullanıcı adı, görünen ad | Profil oluştur / düzenle | `profiles` | Herkes (gizli profilde de) | Topluluk kimliği | S / A | Hesap silinene kadar | Aynı | ✅ |
-| Ad, soyad | Ad ekranı (`name-setup`) | `profile_names` | Yalnızca sahip ve yönetici | Hesap sahibini tanıma | S | Hesap silinene kadar | Aynı | ❌ **eksik** |
+| Ad, soyad | Ad ekranı (`name-setup`) | `profile_names` | Yalnızca sahip ve yönetici | Hesap sahibini tanıma | S | Hesap silinene kadar | Aynı | ✅ |
 | Profil ve kapak fotoğrafı | Profil düzenle | `avatars` bucket (**herkese açık bağlantı**), `profiles.avatar_path` / `cover_path` | Herkes | Profil | S / A | Hesap silinene kadar; yetim dosyalar gece temizleniyor | Aynı | ✅ (yol) |
 | Doğum tarihi (isteğe bağlı) | Profil düzenle | `profiles.birth_date` | Sahip. Başkaları yalnızca yaşı görür, `show_age` açıksa ve profil görünürse | 18+ kontrolü, yaş gösterimi | S / R | Hesap silinene kadar | Aynı. **Öneri:** doğum tarihi yerine kayıtta "18 yaşından büyüğüm" beyanı | ✅ |
 | Şehir, hakkımda, diller, seyahat biçimleri, ilgi alanları, beceriler, profil bağlantıları | Profil düzenle | `profiles` | Herkes; gizli profilde şehir yalnızca onaylı takipçiler | Topluluk profili | S / A | Hesap silinene kadar | Aynı | ✅ |
 | Gizlilik ayarları (gizli profil, çevrimiçi, yaş, okundu, mesaj izni, istatistik görünürlüğü) | Ayarlar | `profiles` | Sahip | Tercihleri uygulamak | S | Hesap silinene kadar | Aynı | ✅ |
 | Son görülme zamanı | Otomatik | `profiles.last_seen_at` | `show_online` açıksa başkaları "çevrimiçi" bilgisini görür | Çevrimiçi göstergesi | S | Sürekli üzerine yazılıyor | Aynı | ✅ |
 | Güven puanı, kısıtlama ve askı tarihleri | Sunucu (moderasyon) | `profiles` | Sahip (yalnızca kısıt uyarısı), yönetici | Topluluk güvenliği | M | Hesap silinene kadar | Aynı | ✅ |
-| Doğrulama başvurusu (not, istatistik özeti) | Doğrulama ekranı | `verification_requests` (yalnızca RPC) | Sahip, yönetici | Rozet vermek | S | Hesap silinene kadar | Karardan 1 yıl sonra | ❌ |
+| Doğrulama başvurusu (not, istatistik özeti) | Doğrulama ekranı | `verification_requests` (yalnızca RPC) | Sahip, yönetici | Rozet vermek | S | Hesap silinene kadar | Karardan 1 yıl sonra | ✅ |
 
 ### 3.3 Sosyal
 
 | Veri | Toplandığı yer | Saklandığı yer | Kim görür | Amaç | Hukuki sebep (öneri) | Şu anki saklama | Önerilen saklama | İndir |
 |---|---|---|---|---|---|---|---|---|
 | Takip ilişkileri, istekler | Profil | `follows` | İki taraf; listeler profil görünürlüğüne göre | Sosyal ağ | S | İlişki ya da hesap silinene kadar | Aynı | ✅ |
-| Engellemeler | Profil menüsü | `blocks` | Yalnızca engelleyen | Kullanıcı güvenliği | S / M | Kaldırılana kadar | Aynı | ❌ |
+| Engellemeler | Profil menüsü | `blocks` | Yalnızca engelleyen | Kullanıcı güvenliği | S / M | Kaldırılana kadar | Aynı | ✅ |
 | Paylaşımlar (metin, etiket, rota kartı) | Paylaşım oluştur | `posts`, `post_tags` (yalnızca RPC) | Profil görünürlüğüne göre | Topluluk içeriği | S / A | Silinene kadar | Aynı | ✅ |
-| Paylaşım fotoğraf ve videoları | Paylaşım oluştur | `post-media`, `post-videos` bucket (özel, süreli bağlantı), `post_media` | Profil görünürlüğüne göre; videolar yönetici onayından sonra | Topluluk içeriği | S / A | Silinene kadar; yetim dosyalar gece temizleniyor | Aynı | ❌ (medya listesi) |
-| Yorumlar, beğeniler | Paylaşım | `post_comments`, `post_likes`, `comment_likes` | Paylaşımı görebilenler | Etkileşim | S | Silinene kadar | Aynı | ✅ (yorumlar) / ❌ (beğeniler) |
+| Paylaşım fotoğraf ve videoları | Paylaşım oluştur | `post-media`, `post-videos` bucket (özel, süreli bağlantı), `post_media` | Profil görünürlüğüne göre; videolar yönetici onayından sonra | Topluluk içeriği | S / A | Silinene kadar; yetim dosyalar gece temizleniyor | Aynı | ✅ |
+| Yorumlar, beğeniler | Paylaşım | `post_comments`, `post_likes`, `comment_likes` | Paylaşımı görebilenler | Etkileşim | S | Silinene kadar | Aynı | ✅ |
 
 ### 3.4 Konum ve yolculuk (en hassas grup)
 
@@ -72,10 +72,10 @@
 |---|---|---|---|---|---|---|---|---|
 | Anlık konum (haritada "konumum") | Harita (ön planda izin) | **Yalnızca cihaz**; sunucuya gönderilmez | Cihaz | Haritada göstermek, hava durumu, yakındaki yerler | S | Bellekte; son konum cihazda önbellekte | Aynı | — |
 | Hava durumu için konum | Hava durumu / bilgi şeridi | `weather` Edge Function → `weather_cache.cell` (~1 km'ye yuvarlanmış, **kullanıcıyla ilişkisiz**) | Sunucu | Hava durumu | S | Önbellek süresi | Aynı | — |
-| Konum paylaşımları (kime, ne zamana kadar, kesin/yaklaşık) | Konum paylaşımı ekranı | `location_shares` (yalnızca RPC) | Sahip ve izleyen | Karşılıklı takipçilerle süreli paylaşım | S. **Hukukçuya sor:** R gerekir mi? | Süre dolsa da satır kalıyor | Süre dolduktan 30 gün sonra sil | ❌ |
-| Son paylaşılan konum | Paylaşım açıkken / rotalı yolculukta | `last_locations` (yalnızca RPC). Yaklaşık paylaşımda sunucu ~1 km'ye yuvarlıyor | Paylaşım yapılan kişiler; rotalı yolculukta rota üyeleri | Canlı konum | S | Paylaşım ya da yolculuk bitince siliniyor | Ayrıca 24 saat güncellenmezse sil | ❌ |
+| Konum paylaşımları (kime, ne zamana kadar, kesin/yaklaşık) | Konum paylaşımı ekranı | `location_shares` (yalnızca RPC) | Sahip ve izleyen | Karşılıklı takipçilerle süreli paylaşım | S. **Hukukçuya sor:** R gerekir mi? | Süre dolsa da satır kalıyor | Süre dolduktan 30 gün sonra sil | ✅ |
+| Son paylaşılan konum | Paylaşım açıkken / rotalı yolculukta | `last_locations` (yalnızca RPC). Yaklaşık paylaşımda sunucu ~1 km'ye yuvarlıyor | Paylaşım yapılan kişiler; rotalı yolculukta rota üyeleri | Canlı konum | S | Paylaşım ya da yolculuk bitince siliniyor | Ayrıca 24 saat güncellenmezse sil | ✅ |
 | Yolculuk özeti (başlangıç, bitiş, mesafe, süre, rota) | Yolculuk | `journeys` | Yalnızca sahip. İstatistikler `show_travel_stats` ile özet olarak | Kişisel seyahat kaydı, istatistik | S | Kullanıcı silene kadar | Aynı | ✅ |
-| **Yolculuk konum noktaları** (enlem, boylam, zaman, doğruluk) | Yolculuk (yalnızca uygulama açıkken) | Önce cihaz (`journeys/store.ts`, AsyncStorage), sonra `journey_points` | Yalnızca sahip | Yolculuk izini çizmek, mesafe hesaplamak | S. **Hukukçuya sor:** ayrıntılı konum geçmişi için R gerekir mi? | **Süresiz** | **Karar gerekli.** Öneri: kullanıcıya "izi sakla / sakla­ma" seçeneği (`keep_track` alanı var) ve saklanmayan izler yolculuk bitince silinir | ❌ **eksik** |
+| **Yolculuk konum noktaları** (enlem, boylam, zaman, doğruluk) | Yolculuk (yalnızca uygulama açıkken) | Önce cihaz (`journeys/store.ts`, AsyncStorage), sonra `journey_points` | Yalnızca sahip | Yolculuk izini çizmek, mesafe hesaplamak | S. **Hukukçuya sor:** ayrıntılı konum geçmişi için R gerekir mi? | **Süresiz** | **Karar gerekli.** Öneri: kullanıcıya "izi sakla / sakla­ma" seçeneği (`keep_track` alanı var) ve saklanmayan izler yolculuk bitince silinir | ✅ |
 | Ziyaret edilen yerler (tarihiyle) | Yer kartı | `visited_places` | Sahip. İl haritası ve istatistik özeti `show_travel_stats` ile | Kişisel ziyaret kaydı | S | Kullanıcı kaldırana kadar | Aynı | ✅ |
 | Kaydedilen yerler | Yer kartı | `saved_places` | Sahip | Listem | S | Kaldırılana kadar | Aynı | ✅ |
 | Çevrimdışı harita paketleri (bölge) | Rota sayfası | Yalnızca cihaz | Cihaz | Çevrimdışı kullanım | S | Kullanıcı silene kadar | Aynı | — |
@@ -85,18 +85,18 @@
 | Veri | Toplandığı yer | Saklandığı yer | Kim görür | Amaç | Hukuki sebep (öneri) | Şu anki saklama | Önerilen saklama | İndir |
 |---|---|---|---|---|---|---|---|---|
 | Rota (başlık, tarihler, seyahat türü, notlar) ve duraklar (konum, tarih, not) | Rota düzenle | `routes`, `route_stops` | Sahip ve rota üyeleri | Seyahat planı | S | Silinene kadar | Aynı | ✅ |
-| Rota üyelikleri, davetler | Rota kişileri | `route_members` (yalnızca RPC) | Rota üyeleri | Ortak planlama | S | Silinene kadar | Aynı | ❌ |
+| Rota üyelikleri, davetler | Rota kişileri | `route_members` (yalnızca RPC) | Rota üyeleri | Ortak planlama | S | Silinene kadar | Aynı | ✅ |
 | Kontrol listesi, bütçe | Rota sayfası | `route_checklists`, `route_checklist_items`, `route_budget_items` | Sahip ve rota üyeleri | Planlama | S | Silinene kadar | Aynı | ✅ |
-| Ekipman ve bakım kayıtları | Ekipman ekranı | `equipment`, `equipment_maintenance` | Yalnızca sahip | Bakım hatırlatıcısı | S | Silinene kadar | Aynı | ❌ **eksik** |
+| Ekipman ve bakım kayıtları | Ekipman ekranı | `equipment`, `equipment_maintenance` | Yalnızca sahip | Bakım hatırlatıcısı | S | Silinene kadar | Aynı | ✅ |
 
 ### 3.6 Mesajlaşma
 
 | Veri | Toplandığı yer | Saklandığı yer | Kim görür | Amaç | Hukuki sebep (öneri) | Şu anki saklama | Önerilen saklama | İndir |
 |---|---|---|---|---|---|---|---|---|
-| Sohbetler, istekler, okundu bilgisi | Mesajlar | `conversations`, `conversation_members` | İki taraf | İletişim | S | Hesap silinene kadar | Aynı | ❌ |
+| Sohbetler, istekler, okundu bilgisi | Mesajlar | `conversations`, `conversation_members` | İki taraf | İletişim | S | Hesap silinene kadar | Aynı | ✅ |
 | Mesaj metni | Sohbet | `messages` | Sohbet üyeleri; şikâyet edilirse yönetici (şikâyet anındaki kopya) | İletişim | S | Silinen mesajın metni boşaltılıyor; diğerleri süresiz | **Karar gerekli** (ör. hesap süresince) | ✅ (gönderilenler) |
-| Mesajdaki fotoğraf | Sohbet | `message-photos` bucket (özel), EXIF temizlenmiş | Sohbet üyeleri | İletişim | S | Mesaj ya da hesap silinene kadar | Aynı | ❌ |
-| Mesajdaki konum | Sohbet → "konum gönder" | `messages.lat/lng` | Sohbet üyeleri | Kullanıcının bilerek gönderdiği konum | S | Süresiz | Mesajla birlikte | ❌ |
+| Mesajdaki fotoğraf | Sohbet | `message-photos` bucket (özel), EXIF temizlenmiş | Sohbet üyeleri | İletişim | S | Mesaj ya da hesap silinene kadar | Aynı | ✅ |
+| Mesajdaki konum | Sohbet → "konum gönder" | `messages.lat/lng` | Sohbet üyeleri | Kullanıcının bilerek gönderdiği konum | S | Süresiz | Mesajla birlikte | ✅ |
 
 ### 3.7 Yerler ve katkılar
 
@@ -106,14 +106,14 @@
 | Onaylanan yerler (`created_by`) | Moderasyon | `places` | Herkes (yer). Ekleyenin kimliği gösterilmiyor | Harita içeriği | S / M | Hesap silinince ekleyen bağlantısı kopuyor (anonim) | Aynı | ✅ |
 | Yer fotoğrafları | Yer kartı / yer ekle | `place-photos` bucket (özel), EXIF temizlenmiş | Onaydan sonra herkes | Harita içeriği | S / A | Silinene kadar | Aynı | ✅ |
 | Değerlendirmeler (puan, metin, anonim seçeneği) | Yer kartı | `place_reviews` | Yayınlanınca herkes; anonimse ad gizli | Topluluk bilgisi | S / A | Silinene kadar | Aynı | ✅ |
-| "Açık mı?" bildirimleri | Yer kartı | `place_status_checks` (yalnızca RPC) | Toplu sonuç herkese | Güncel bilgi | M | Süresiz | 90 gün | ❌ |
-| Yer bildirimleri (hata ya da kapanma) | Yer kartı | `place_reports` | Sahip, yönetici | Bilgi doğruluğu | M | Süresiz | Çözümden 1 yıl sonra | ❌ |
+| "Açık mı?" bildirimleri | Yer kartı | `place_status_checks` (yalnızca RPC) | Toplu sonuç herkese | Güncel bilgi | M | Süresiz | 90 gün | ✅ |
+| Yer bildirimleri (hata ya da kapanma) | Yer kartı | `place_reports` | Sahip, yönetici | Bilgi doğruluğu | M | Süresiz | Çözümden 1 yıl sonra | ✅ |
 
 ### 3.8 Bildirimler
 
 | Veri | Toplandığı yer | Saklandığı yer | Kim görür | Amaç | Hukuki sebep (öneri) | Şu anki saklama | Önerilen saklama | İndir |
 |---|---|---|---|---|---|---|---|---|
-| Uygulama içi bildirimler | Sunucu | `notifications` | Sahip | Bilgilendirme | S | **Süresiz** | 90 gün | ❌ |
+| Uygulama içi bildirimler | Sunucu | `notifications` | Sahip | Bilgilendirme | S | **Süresiz** | 90 gün | ✅ |
 | Telefon bildirim anahtarı (push token), platform | İzin verilince | `push_tokens` (yalnızca RPC) | Sunucu | Telefona bildirim | S / R (işletim sistemi izni) | Çıkış ya da hesap silinene kadar | Aynı; geçersiz anahtar silinir | — |
 | Gönderilecek bildirim kuyruğu | Sunucu | `push_outbox` | Sunucu | Gönderim | S | **Süresiz** | Gönderimden 7 gün sonra | — |
 | Bildirim tercihleri, önizleme gizleme | Ayarlar | `profiles.push_prefs`, `push_show_preview` | Sahip | Tercihler | S | Hesap süresince | Aynı | ✅ |
@@ -122,10 +122,11 @@
 
 | Veri | Toplandığı yer | Saklandığı yer | Kim görür | Amaç | Hukuki sebep (öneri) | Şu anki saklama | Önerilen saklama | İndir |
 |---|---|---|---|---|---|---|---|---|
-| İçerik ve kullanıcı şikâyetleri (içerik kopyası dahil) | Şikâyet ekranı | `content_reports` (yalnızca RPC) | Şikâyet eden (durum), yönetici | Moderasyon | M / Y | Süresiz | Çözümden 1 yıl sonra (**hukukçuya sor**) | ❌ |
+| İçerik ve kullanıcı şikâyetleri (içerik kopyası dahil) | Şikâyet ekranı | `content_reports` (yalnızca RPC) | Şikâyet eden (durum), yönetici | Moderasyon | M / Y | Süresiz | Çözümden 1 yıl sonra (**hukukçuya sor**) | ✅ |
 | Moderasyon kayıtları | Sunucu | `moderation_logs` (yalnızca ekleme) | Yönetici ve moderatör | Denetim izi | M / H | Süresiz | 2 yıl (**hukukçuya sor**) | — |
+| KVKK başvuruları (tür, açıklama, yanıt, son tarih = 30 gün) | Ayarlar → KVKK başvurusu | `data_requests` (yalnızca RPC ile yazılır) | Sahip, yönetici | KVKK m.11 başvurularını yanıtlamak | Y | Hesap silinene kadar | **Hukukçuya sor:** ispat için silmeden sonra da saklanmalı mı? | ✅ |
 | Hız sınırı olayları | Sunucu | `rate_limit_events` | Sunucu | Kötüye kullanımı önleme | M | **Süresiz** | 30 gün | — |
-| Hata bildirimi (açıklama, cihaz modeli, işletim sistemi, uygulama sürümü, ekran görüntüsü) | Geri bildirim ekranı | `feedback_reports`, `feedback` bucket (özel) | Sahip, yönetici | Destek | M / S | Süresiz | Çözümden 1 yıl sonra | ❌ |
+| Hata bildirimi (açıklama, cihaz modeli, işletim sistemi, uygulama sürümü, ekran görüntüsü) | Geri bildirim ekranı | `feedback_reports`, `feedback` bucket (özel) | Sahip, yönetici | Destek | M / S | Süresiz | Çözümden 1 yıl sonra | ✅ |
 
 ### 3.10 Yalnızca cihazda tutulanlar (sunucuya gitmez)
 
@@ -173,11 +174,11 @@ Uygulamada **analitik, reklam ya da hata izleme SDK'sı yok** (bağımlılık li
 | # | Eksik | İş | Kim |
 |---|---|---|---|
 | 1 | Aydınlatma metni yalnızca hesap ve profil verisini sayıyor; konum, yolculuk, mesaj, bildirim ve üçüncü taraflar eksik | Bu envanterden metin taslağı çıkarılır, hukukçu onaylar | Claude taslak, hukukçu son hâl |
-| 2 | Aydınlatma "okudum" kutusu rıza gibi kaydediliyor; yurt dışı aktarım rızası üyelik şartı | Aydınlatma bağlantıya dönüşür; aktarım yöntemi hukukçuyla belirlenir | B + hukukçu |
-| 3 | Rıza geri çekme ekranı yok (`revoke_consent` hazır) | Ayarlar'a rıza yönetimi | B |
-| 4 | "Verilerimi indir" eksik: ad-soyad, yolculuk noktaları, ekipman, konum paylaşımları, rota üyelikleri, engellemeler, şikâyetler, geri bildirimler, bildirimler, mesaj fotoğrafları | `export_my_data` yeni migration ile tamamlanır | B |
-| 5 | 18+ yalnızca doğum tarihi girilirse kontrol ediliyor | Kayıtta "18 yaşından büyüğüm" beyanı | B |
-| 6 | KVKK başvuru yolu yok | Ayarlar → "KVKK başvurusu" (talep türü + açıklama; 30 gün takibi yönetim sitesinde) | B |
+| 2 | Aydınlatma "okudum" kutusu rıza gibi kaydediliyor; yurt dışı aktarım rızası üyelik şartı | ✅ Aydınlatma metni artık bir bağlantı (gösterildiği sürümle "bilgilendirildi" olarak kaydediliyor). ⏳ Aktarım yöntemi hukukçuyla belirlenecek | B + hukukçu |
+| 3 | Rıza geri çekme ekranı yok | ✅ Ayarlar → Onaylarım: tarih ve sürüm görünür; aktarım rızası geri çekilince hesap silme akışı açılır | B |
+| 4 | "Verilerimi indir" eksik | ✅ `export_my_data` tamamlandı (migration 0068): ad-soyad, yolculuk noktaları, ekipman, konum paylaşımları, rota üyelikleri, sohbetler, bildirimler, şikâyetler, geri bildirimler, KVKK başvuruları vb. | B |
+| 5 | 18+ yalnızca doğum tarihi girilirse kontrol ediliyor | ✅ Kayıtta zorunlu "18 yaşını doldurdum" beyanı (`age_confirmation`). Eski hesaplar Onaylarım'dan ekleyebilir | B |
+| 6 | KVKK başvuru yolu yok | ✅ Ayarlar → KVKK başvurusu. Son tarih 30 gün; yönetim sitesinde "KVKK başvuruları"; yanıt uygulamada görünür ve bildirim olarak gider | B |
 | 7 | Saklama süreleri yok (`journey_points`, `notifications`, `push_outbox`, `rate_limit_events`, `location_shares` vb.) | Gece çalışan temizlik görevi; süreler proje sahibinin onayıyla (veri silen işlem) | C |
 | 8 | Yönetici hesaplarında iki adımlı doğrulama yok | Supabase TOTP MFA + yönetici RPC'lerinde `aal2` şartı | D |
 | 9 | İhlal müdahale prosedürü yok (Kurul'a 72 saat içinde bildirim) | `SECURITY.md`'ye prosedür | Claude taslak |

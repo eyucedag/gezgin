@@ -812,3 +812,11 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Proje sahibinin KVKK metnine göre uygulama değerlendirildi; ilk adım (A) olarak `docs/KVKK.md` veri envanteri yazıldı.
 - Sıradaki öneriler (onay bekliyor): B uygulama düzeltmeleri (18+ beyanı, aydınlatma bağlantısı, rıza yönetimi, veri indirmeyi tamamlama, KVKK başvuru yolu), C saklama süreleri (veri silen işlem; onay gerekli), D yönetici iki adımlı doğrulama.
 - Açık kararlar: veri sorumlusu, yurt dışı aktarım yöntemi, VERBİS, hukuki metinlerin son hâli (hukukçu).
+- 2026-12-11 KVKK B adımı kodlandı:
+  - 18+ beyanı ve aydınlatma bağlantısı
+  - Onaylarım ekranı
+  - KVKK başvurusu (mobil + yönetim sitesi)
+  - Tam veri indirme
+  - Migration 0067–0068 uzak veritabanına uygulandı; pgTAP 51 eklendi. `push` fonksiyonu yeni bildirim metinleriyle yeniden yayınlandı.
+  - Cihaz testi bekliyor.
+  - Sırada: C (saklama süreleri, onay gerekli), D (yönetici iki adımlı doğrulama).

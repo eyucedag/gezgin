@@ -450,6 +450,46 @@ export type Database = {
           },
         ]
       }
+      data_requests: {
+        Row: {
+          answer: string | null
+          answered_at: string | null
+          answered_by: string | null
+          created_at: string
+          details: string
+          due_at: string
+          id: string
+          kind: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: string | null
+          answered_at?: string | null
+          answered_by?: string | null
+          created_at?: string
+          details: string
+          due_at?: string
+          id?: string
+          kind: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          answer?: string | null
+          answered_at?: string | null
+          answered_by?: string | null
+          created_at?: string
+          details?: string
+          due_at?: string
+          id?: string
+          kind?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       equipment: {
         Row: {
           created_at: string
@@ -2335,6 +2375,10 @@ export type Database = {
         }
         Returns: string
       }
+      admin_answer_data_request: {
+        Args: { p_answer: string; p_id: string }
+        Returns: undefined
+      }
       admin_archive_place: { Args: { place_id: string }; Returns: undefined }
       admin_claim_submission: {
         Args: { p_submission_id: string }
@@ -3317,6 +3361,10 @@ export type Database = {
         Returns: number
       }
       stop_location_share: { Args: { p_viewer?: string }; Returns: undefined }
+      submit_data_request: {
+        Args: { p_details: string; p_kind: string }
+        Returns: string
+      }
       submit_feedback: {
         Args: {
           p_app_version?: string
@@ -3439,6 +3487,7 @@ export type Database = {
         | "location"
         | "cross_border_transfer"
         | "marketing"
+        | "age_confirmation"
       content_report_reason: "spam" | "inappropriate" | "harassment" | "other"
       feedback_kind: "bug" | "wrong_info" | "suggestion"
       feedback_status: "open" | "resolved" | "dismissed"
@@ -3480,6 +3529,8 @@ export type Database = {
         | "route_starts_soon"
         | "equipment_maintenance_due"
         | "route_journey_ended"
+        | "account_data_request_answered"
+        | "admin_new_data_request"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_price_kind: "free" | "paid" | "donation"
@@ -3680,6 +3731,7 @@ export const Constants = {
         "location",
         "cross_border_transfer",
         "marketing",
+        "age_confirmation",
       ],
       content_report_reason: ["spam", "inappropriate", "harassment", "other"],
       feedback_kind: ["bug", "wrong_info", "suggestion"],
@@ -3722,6 +3774,8 @@ export const Constants = {
         "route_starts_soon",
         "equipment_maintenance_due",
         "route_journey_ended",
+        "account_data_request_answered",
+        "admin_new_data_request",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

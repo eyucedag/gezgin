@@ -71,11 +71,18 @@ export type LanguageCode = (typeof LANGUAGE_CODES)[number];
 export const APP_ROLES = ['traveler', 'verified_traveler', 'moderator', 'admin', 'business_owner'] as const;
 
 /** Consent types (KVKK). Must match DB enum `consent_type`. */
-export const CONSENT_TYPES = ['terms', 'privacy_notice', 'location', 'cross_border_transfer', 'marketing'] as const;
+export const CONSENT_TYPES = ['terms', 'privacy_notice', 'location', 'cross_border_transfer', 'marketing', 'age_confirmation'] as const;
 export type ConsentType = (typeof CONSENT_TYPES)[number];
 
-/** Consents required to create an account. */
-export const REQUIRED_CONSENTS: readonly ConsentType[] = ['terms', 'privacy_notice', 'cross_border_transfer'];
+/**
+ * Consents required to create an account. `privacy_notice` is not a checkbox: the notice is shown as a link and
+ * recorded (with its version) as "informed"; `age_confirmation` is the "I am 18 or older" statement.
+ */
+export const REQUIRED_CONSENTS: readonly ConsentType[] = ['terms', 'privacy_notice', 'age_confirmation', 'cross_border_transfer'];
+
+/** KVKK m.11 data-subject request kinds. Must match the `data_requests.kind` check. */
+export const DATA_REQUEST_KINDS = ['access', 'rectify', 'erase', 'object', 'withdraw', 'other'] as const;
+export type DataRequestKind = (typeof DATA_REQUEST_KINDS)[number];
 
 /** Current legal document version. Bump when texts change; users re-consent. */
 export const LEGAL_DOCS_VERSION = '2026-11-draft';

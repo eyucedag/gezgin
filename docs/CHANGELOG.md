@@ -4,6 +4,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- KVKK (B):
+  - Kayıtta zorunlu "18 yaşını doldurdum" beyanı (`consent_type` `age_confirmation`). Aydınlatma metni onay kutusu yerine bağlantı; "bilgilendirildi" olarak sürümüyle kaydediliyor.
+  - Ayarlar → Onaylarım: onay tarihleri ve metin sürümleri. Eski hesaplar 18+ beyanını ekleyebilir. Yurt dışı aktarım rızası geri çekilince hesap silme akışı açılıyor.
+  - Ayarlar → KVKK başvurusu (`data_requests`, `submit_data_request`, `admin_answer_data_request`): başvuru türü ve açıklama, 30 gün son tarih. Yanıt uygulamada görünüyor ve `account_data_request_answered` bildirimi gidiyor. Yöneticilere `admin_new_data_request` bildirimi gidiyor. Yönetim sitesinde "KVKK başvuruları" sayfası var.
+  - "Verilerimi indir" tamamlandı (migration 0068): ad-soyad, yolculuk noktaları, ekipman, konum paylaşımları, rota üyelikleri, sohbetler, bildirimler, şikâyetler, geri bildirimler, KVKK başvuruları ve beğeniler eklendi.
+
 - `docs/KVKK.md`: kişisel veri envanteri (tüm tablolar, cihazda kalan veriler, üçüncü taraflar ve yurt dışı aktarım, hesap silme davranışı, eksikler listesi, hukukçuya sorular). Kod değişikliği yok.
 
 - Profil üst kısmı kompakt, yan yana düzen (proje sahibi seçimi): ince kapak bandı (72), solda fotoğraf, sağda ad + rozetler + çevrimiçi noktası, "@kullanıcı · şehir · yaş" ve "12 takipçi · 8 takip" satırı. Büyük sayı kutuları kalktı; seyahat biçimleri üstten kalktı (profil sekmesinde duruyor). Biyografi, bağlantılar ve ortak arkadaşlar sola hizalı.

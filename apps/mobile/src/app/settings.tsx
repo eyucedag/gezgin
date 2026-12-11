@@ -134,6 +134,8 @@ export default function Settings() {
           onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc } })}
         />
       ))}
+      <Button variant="ghost" fullWidth={false} label={t('kvkk.consents.title')} onPress={() => router.push('/consents')} />
+      <Button variant="ghost" fullWidth={false} label={t('kvkk.requests.title')} onPress={() => router.push('/data-requests')} />
 
       </SectionCard>
 

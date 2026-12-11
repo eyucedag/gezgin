@@ -11,9 +11,10 @@ import { useAuthStore } from '../../features/auth/authStore';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
 
+// The privacy notice is information, not consent: it is shown as a link and recorded as "informed" (KVKK).
 const CONSENT_ROWS = [
   { key: 'terms', label: 'auth.signUp.consentTerms', doc: 'terms' },
-  { key: 'privacy_notice', label: 'auth.signUp.consentPrivacy', doc: 'privacy_notice' },
+  { key: 'age_confirmation', label: 'auth.signUp.consentAge', doc: null },
   { key: 'cross_border_transfer', label: 'auth.signUp.consentTransfer', doc: 'cross_border_transfer' },
 ] as const;
 
@@ -23,7 +24,7 @@ export default function SignUp() {
   const [error, setError] = useState<string | null>(null);
   const { control, handleSubmit, formState } = useForm<SignUpInput>({
     resolver: zodResolver(signUpSchema),
-    defaultValues: { email: '', password: '', passwordConfirm: '', consents: {} },
+    defaultValues: { email: '', password: '', passwordConfirm: '', consents: { privacy_notice: true } },
   });
 
   const onSubmit = handleSubmit(async (values) => {
@@ -93,6 +94,15 @@ export default function SignUp() {
       <Text variant="heading" accessibilityRole="header">
         {t('auth.signUp.consentsTitle')}
       </Text>
+      <View>
+        <Text tone="secondary">{t('auth.signUp.privacyInfo')}</Text>
+        <Button
+          variant="ghost"
+          fullWidth={false}
+          label={t('auth.signUp.readPrivacy')}
+          onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'privacy_notice' } })}
+        />
+      </View>
       <Controller
         control={control}
         name="consents"
@@ -105,12 +115,14 @@ export default function SignUp() {
                   checked={field.value[row.key] === true}
                   onChange={(checked) => field.onChange({ ...field.value, [row.key]: checked })}
                 />
-                <Button
-                  variant="ghost"
-                  fullWidth={false}
-                  label={t('auth.signUp.readDocument')}
-                  onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: row.doc } })}
-                />
+                {row.doc ? (
+                  <Button
+                    variant="ghost"
+                    fullWidth={false}
+                    label={t('auth.signUp.readDocument')}
+                    onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: row.doc } })}
+                  />
+                ) : null}
               </View>
             ))}
             {fieldState.error?.message ? (

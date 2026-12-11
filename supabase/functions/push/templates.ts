@@ -36,7 +36,9 @@ export const TEMPLATES = {
     "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",
     "verification_rejected": "Doğrulama başvurun şimdilik kabul edilmedi. {{feedback}}",
     "admin_new_verification": "Yeni doğrulama başvurusu (@{{username}}) — web yönetim sitesinden incelenir.",
-    "admin_place_maybe_closed": "\"{{name}}\" kapanmış olabilir: son 30 günde {{closed}} kişi kapanmış dedi."
+    "admin_place_maybe_closed": "\"{{name}}\" kapanmış olabilir: son 30 günde {{closed}} kişi kapanmış dedi.",
+    "account_data_request_answered": "KVKK başvurun yanıtlandı.",
+    "admin_new_data_request": "Yeni bir KVKK başvurusu var (30 gün içinde yanıtlanmalı)."
   },
   "feedbackKinds": {
     "bug": "Uygulama hatası",

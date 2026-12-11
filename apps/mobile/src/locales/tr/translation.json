@@ -136,7 +136,9 @@
       "passwordConfirm": "Şifre (tekrar)",
       "consentsTitle": "Onaylar",
       "consentTerms": "Kullanım Koşulları'nı okudum ve kabul ediyorum.",
-      "consentPrivacy": "KVKK Aydınlatma Metni'ni okudum.",
+      "consentAge": "18 yaşını doldurdum.",
+      "privacyInfo": "Kişisel verilerinin hangi amaçla işlendiğini ve haklarını KVKK Aydınlatma Metni'nde anlatıyoruz.",
+      "readPrivacy": "Aydınlatma Metni'ni oku",
       "consentTransfer": "Kişisel verilerimin, hizmetin barındırıldığı yurt dışındaki sunucularda (AB) işlenmesine açık rıza veriyorum.",
       "readDocument": "Metni oku",
       "submit": "Hesap oluştur",
@@ -554,7 +556,9 @@
       "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",
       "verification_rejected": "Doğrulama başvurun şimdilik kabul edilmedi. {{feedback}}",
       "admin_new_verification": "Yeni doğrulama başvurusu (@{{username}}) — web yönetim sitesinden incelenir.",
-      "admin_place_maybe_closed": "\"{{name}}\" kapanmış olabilir: son 30 günde {{closed}} kişi kapanmış dedi."
+      "admin_place_maybe_closed": "\"{{name}}\" kapanmış olabilir: son 30 günde {{closed}} kişi kapanmış dedi.",
+      "account_data_request_answered": "KVKK başvurun yanıtlandı.",
+      "admin_new_data_request": "Yeni bir KVKK başvurusu var (30 gün içinde yanıtlanmalı)."
     }
   },
   "settings": {
@@ -1890,5 +1894,58 @@
     "noPoint": "Henüz konum seçilmedi.",
     "badPoint": "Konum okunamadı. Örnek: 36.2018, 29.6377 ya da Google Haritalar'daki yerin bağlantısı.",
     "next": "Kart bilgilerini doldur"
+  },
+  "kvkk": {
+    "consents": {
+      "title": "Onaylarım",
+      "intro": "Kayıt olurken verdiğin onaylar ve beyanlar. Her birinin hangi tarihte ve metnin hangi sürümüyle verildiği burada görünür.",
+      "given": "Verildi: {{date}} · metin sürümü {{version}}",
+      "missing": "Kayıt yok",
+      "kinds": {
+        "terms": "Kullanım Koşulları",
+        "privacy_notice": "KVKK Aydınlatma Metni",
+        "age_confirmation": "18 yaş beyanı",
+        "cross_border_transfer": "Yurt dışına aktarım rızası"
+      },
+      "about": {
+        "terms": "Hizmeti kullanma sözleşmesi. Kabul etmeyi bırakmak için hesabını silebilirsin.",
+        "privacy_notice": "Bu bir onay değil, bilgilendirmedir: metni gördüğün tarih kaydedilir.",
+        "age_confirmation": "Gezgin 18 yaşını doldurmuş kişiler içindir. Doğum tarihi istemeden yalnızca beyanını kaydederiz.",
+        "cross_border_transfer": "Verilerin Avrupa Birliği'ndeki sunucularda saklanır. Rızanı istediğin zaman geri çekebilirsin; ancak bu sunucular olmadan hizmet sunulamadığı için hesabının silinmesi gerekir."
+      },
+      "withdraw": "Rızamı geri çek",
+      "withdrawTitle": "Rızanı geri çekmek istiyor musun?",
+      "withdrawBody": "Gezgin'in bütün verileri bu sunucularda tutulduğu için rızan olmadan hesabını kullanmaya devam edemezsin. Rızanı geri çekmek hesabının ve verilerinin kalıcı olarak silinmesi demektir. İstersen önce verilerini indirebilirsin."
+    },
+    "requests": {
+      "title": "KVKK başvurusu",
+      "intro": "Kişisel verilerinle ilgili haklarını (KVKK madde 11) buradan kullanabilirsin. Başvurun en geç 30 gün içinde yanıtlanır; yanıt geldiğinde bildirim alırsın ve burada görürsün.",
+      "kind": "Başvuru türü",
+      "kinds": {
+        "access": "Bilgi talebi",
+        "rectify": "Düzeltme",
+        "erase": "Silme",
+        "object": "İtiraz",
+        "withdraw": "Rızayı geri çekme",
+        "other": "Diğer"
+      },
+      "hints": {
+        "access": "Hangi verilerinin işlendiğini, amacını ya da kimlere aktarıldığını sorabilirsin. Verilerinin bir kopyasını Ayarlar → Verilerimi indir ile hemen alabilirsin.",
+        "rectify": "Yanlış ya da eksik olduğunu düşündüğün veriyi ve doğrusunu yaz. Profil bilgilerini Profili düzenle ekranından kendin de değiştirebilirsin.",
+        "erase": "Silinmesini istediğin veriyi yaz. Hesabının tamamını Ayarlar → Hesabımı sil ile hemen silebilirsin.",
+        "object": "Verilerinin işlenmesine ya da otomatik bir sonuca itirazını yaz.",
+        "withdraw": "Hangi rızanı geri çekmek istediğini yaz. Onaylarım ekranından da yönetebilirsin.",
+        "other": "Kişisel verilerinle ilgili başka bir talebin varsa yaz."
+      },
+      "details": "Açıklama",
+      "detailsHint": "En az 10 karakter.",
+      "submit": "Başvuruyu gönder",
+      "sent": "Başvurun alındı. En geç 30 gün içinde yanıtlanacak.",
+      "mine": "Başvurularım",
+      "none": "Henüz başvurun yok.",
+      "openUntil": "Gönderildi: {{sent}} · son yanıt tarihi {{due}}",
+      "answeredOn": "Yanıtlandı: {{date}}",
+      "answer": "Yanıt"
+    }
   }
 }
