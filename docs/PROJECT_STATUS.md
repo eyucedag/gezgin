@@ -807,3 +807,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
 - Cihaz testi bekliyor.
 - 2026-12-11: Profil seyahat biçiminden "Karma" kaldırıldı (enum değeri silinmedi; yıkıcı işlem yok). Cihaz testi bekliyor.
 - 2026-12-11: Profil üst kısmı "Yan yana, kompakt" düzene geçti (ProfileHeader; kendi profilim ve başkalarının profili). Cihaz testi bekliyor.
+
+### 2026-12-11 — KVKK değerlendirmesi
+- Proje sahibinin KVKK metnine göre uygulama değerlendirildi; ilk adım (A) olarak `docs/KVKK.md` veri envanteri yazıldı.
+- Sıradaki öneriler (onay bekliyor): B uygulama düzeltmeleri (18+ beyanı, aydınlatma bağlantısı, rıza yönetimi, veri indirmeyi tamamlama, KVKK başvuru yolu), C saklama süreleri (veri silen işlem; onay gerekli), D yönetici iki adımlı doğrulama.
+- Açık kararlar: veri sorumlusu, yurt dışı aktarım yöntemi, VERBİS, hukuki metinlerin son hâli (hukukçu).

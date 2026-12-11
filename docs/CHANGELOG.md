@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- `docs/KVKK.md`: kişisel veri envanteri (tüm tablolar, cihazda kalan veriler, üçüncü taraflar ve yurt dışı aktarım, hesap silme davranışı, eksikler listesi, hukukçuya sorular). Kod değişikliği yok.
+
 - Profil üst kısmı kompakt, yan yana düzen (proje sahibi seçimi): ince kapak bandı (72), solda fotoğraf, sağda ad + rozetler + çevrimiçi noktası, "@kullanıcı · şehir · yaş" ve "12 takipçi · 8 takip" satırı. Büyük sayı kutuları kalktı; seyahat biçimleri üstten kalktı (profil sekmesinde duruyor). Biyografi, bağlantılar ve ortak arkadaşlar sola hizalı.
 
 - Profildeki seyahat biçimlerinden "Karma" çıkarıldı (`TRAVEL_STYLE_CHOICES`). Veritabanı enum değeri eski kayıtlar için kalıyor; profillerde gösterilmiyor, düzenlemede kaydedilince düşüyor.
