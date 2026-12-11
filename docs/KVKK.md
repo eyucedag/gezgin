@@ -190,7 +190,7 @@ Uygulamada **analitik, reklam ya da hata izleme SDK'sı yok** (bağımlılık li
 
 | # | Eksik | İş | Kim |
 |---|---|---|---|
-| 1 | Aydınlatma metni yalnızca hesap ve profil verisini sayıyor; konum, yolculuk, mesaj, bildirim ve üçüncü taraflar eksik | Bu envanterden metin taslağı çıkarılır, hukukçu onaylar | Claude taslak, hukukçu son hâl |
+| 1 | Aydınlatma metni yalnızca hesap ve profil verisini sayıyor; konum, yolculuk, mesaj, bildirim ve üçüncü taraflar eksik | ✅ Taslak hazır: `docs/legal/aydinlatma-metni.md` (sürüm `2026-12-draft`, uygulamada da gösteriliyor). ⏳ Köşeli parantezli yerler ve hukukçu notları bekliyor | Claude taslak, hukukçu son hâl |
 | 2 | Aydınlatma "okudum" kutusu rıza gibi kaydediliyor; yurt dışı aktarım rızası üyelik şartı | ✅ Aydınlatma metni artık bir bağlantı (gösterildiği sürümle "bilgilendirildi" olarak kaydediliyor). ⏳ Aktarım yöntemi hukukçuyla belirlenecek | B + hukukçu |
 | 3 | Rıza geri çekme ekranı yok | ✅ Ayarlar → Onaylarım: tarih ve sürüm görünür; aktarım rızası geri çekilince hesap silme akışı açılır | B |
 | 4 | "Verilerimi indir" eksik | ✅ `export_my_data` tamamlandı (migration 0068): ad-soyad, yolculuk noktaları, ekipman, konum paylaşımları, rota üyelikleri, sohbetler, bildirimler, şikâyetler, geri bildirimler, KVKK başvuruları vb. | B |

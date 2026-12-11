@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- KVKK aydınlatma metni taslağı: `docs/legal/aydinlatma-metni.md`. Envantere dayanıyor ve 9 bölümden oluşuyor. Sonunda hukukçuya 8 not var. Uygulamadaki "KVKK Aydınlatma Metni" aynı içerikle güncellendi ve "TASLAK" uyarısı sürüyor. `LEGAL_DOCS_VERSION` `2026-12-draft` oldu.
+
 - KVKK (D): yönetici iki adımlı doğrulama (TOTP).
   - `private.has_role` artık `admin` ve `moderator` için aal2 oturum istiyor (migration 0070).
   - Web yönetim sitesine ilk girişte QR ile kurulum, sonraki girişlerde 6 haneli kod.

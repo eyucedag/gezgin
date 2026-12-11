@@ -831,3 +831,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Yönetici ve moderatör için iki adımlı doğrulama (TOTP, aal2). Migration 0070, pgTAP 53, mobil ve web kod ekranları.
   - Proje sahibi ilk girişte web sitesinden kurulum yapmalı.
   - KVKK teknik adımları (A–D) tamamlandı. Kalanlar hukukçu ve proje sahibi işleri: veri sorumlusu, aktarım yöntemi, VERBİS, metinler (`docs/KVKK.md` §6–7).
+- 2026-12-11 Aydınlatma metni taslağı hazırlandı (`docs/legal/aydinlatma-metni.md`) ve uygulamaya da kondu.
+  - Proje sahibinin dolduracakları: veri sorumlusu ve iletişim bilgileri, e-posta servisi.
+  - Hukukçunun belirleyecekleri: aktarım dayanağı, kalan saklama süreleri.
+  - "Yurt Dışına Aktarım" metni henüz güncellenmedi (aktarım yöntemi kararına bağlı).
+  - Metin değişince markdown ana kaynaktır ve uygulama metni ondan üretilir.

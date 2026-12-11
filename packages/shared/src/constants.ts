@@ -85,7 +85,7 @@ export const DATA_REQUEST_KINDS = ['access', 'rectify', 'erase', 'object', 'with
 export type DataRequestKind = (typeof DATA_REQUEST_KINDS)[number];
 
 /** Current legal document version. Bump when texts change; users re-consent. */
-export const LEGAL_DOCS_VERSION = '2026-11-draft';
+export const LEGAL_DOCS_VERSION = '2026-12-draft';
 
 export const RESERVED_USERNAMES = [
   'admin', 'administrator', 'moderator', 'mod', 'gezgin', 'support', 'destek', 'system', 'sistem',
