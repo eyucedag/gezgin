@@ -36,6 +36,8 @@
 
 | No | Yap | Beklenen |
 |---|---|---|
+| K0 ⭐ | İlk açılış rehberi: oturum açıkken çıkış yap (bu sürümle rehber hiç görülmediği için açılır). 4 sayfayı kaydırarak ve "İleri" ile gez, sonra "Başla" | Rehber karşılama ekranından önce açılır. Sayfa noktaları ve "Geç" doğru çalışır. "Başla"dan sonra karşılama ekranı gelir. Uygulama kapatılıp açılınca rehber bir daha çıkmaz |
+| K0b | Giriş yap → Ayarlar → Yardım → "Tanıtımı yeniden göster", sonunda "Başla" ya da "Geç" | Rehber tam ekran açılır, bitince Ayarlar'a dönülür |
 | K1 ⭐ | Yeni hesap aç (B). Üç kutuyu işaretle, "KVKK Aydınlatma Metni" bağlantısına dokun | Bağlantı metni açar. Üç kutu işaretlenmeden kayıt düğmesi çalışmaz |
 | K2 ⭐ | Kayıt e-postasındaki bağlantıyı **aynı telefonda** aç | Uygulama açılır, profil oluşturma ekranı gelir |
 | K3 | Profil oluştur: kullanıcı adı, ad soyad, seyahat biçimi | Kaydedilince harita açılır |

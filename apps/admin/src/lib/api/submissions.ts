@@ -1,0 +1,101 @@
+/** Place suggestions waiting for review. */
+import type { Database } from '@gezgin/shared/src/database.types';
+import { parseLocation } from '@gezgin/shared';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { supabase } from '../supabase';
+import { raise, type Tables } from './common';
+
+export type SubmissionStatus = Database['public']['Enums']['submission_status'];
+export type SubmissionRow = Tables['place_submissions']['Row'] & { lng: number; lat: number };
+
+const withCoords = (rows: Tables['place_submissions']['Row'][]): SubmissionRow[] =>
+  rows.flatMap((r) => {
+    const loc = parseLocation(r.location);
+    return loc ? [{ ...r, ...loc }] : [];
+  });
+
+export function useSubmissions(statuses: SubmissionStatus[]) {
+  return useQuery({
+    queryKey: ['submissions', statuses.join(',')],
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('place_submissions')
+        .select('*')
+        .in('status', statuses)
+        .order('created_at', { ascending: true })
+        .limit(500);
+      if (error) raise(error);
+      return withCoords(data ?? []);
+    },
+  });
+}
+
+export function useSubmission(id: string) {
+  return useQuery({
+    queryKey: ['submission', id],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('place_submissions').select('*').eq('id', id).maybeSingle();
+      if (error) raise(error);
+      return data ? (withCoords([data])[0] ?? null) : null;
+    },
+  });
+}
+
+export function useDuplicates(s: SubmissionRow | null | undefined) {
+  return useQuery({
+    queryKey: ['duplicates', s?.id],
+    enabled: !!s,
+    queryFn: async () => {
+      if (!s) return [];
+      const { data, error } = await supabase.rpc('find_duplicate_candidates', {
+        p_lng: s.lng,
+        p_lat: s.lat,
+        p_subcategory: s.subcategory,
+        p_name: s.name,
+      });
+      if (error) raise(error);
+      return data ?? [];
+    },
+  });
+}
+
+export function useClaim() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.rpc('admin_claim_submission', { p_submission_id: id });
+      if (error) raise(error);
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['submission'] }),
+  });
+}
+
+export function useReview() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { id: string; action: 'approve' | 'request_changes' | 'reject'; feedback?: string }) => {
+      const { error } = await supabase.rpc('admin_review_submission', {
+        p_submission_id: v.id,
+        p_action: v.action,
+        p_feedback: v.feedback || undefined,
+      });
+      if (error) raise(error);
+    },
+    onSuccess: () => qc.invalidateQueries(),
+  });
+}
+
+export function useUsernames(ids: (string | null | undefined)[]) {
+  const unique = [...new Set(ids.filter((x): x is string => !!x))].sort();
+  return useQuery({
+    queryKey: ['usernames', unique.join(',')],
+    enabled: unique.length > 0,
+    staleTime: 10 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('admin_usernames', { p_ids: unique });
+      if (error) raise(error);
+      return Object.fromEntries((data ?? []).map((r) => [r.id, r.username])) as Record<string, string>;
+    },
+  });
+}

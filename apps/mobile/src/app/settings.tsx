@@ -121,6 +121,7 @@ export default function Settings() {
 
       <SectionCard dense icon={LifeBuoy} tint={2} title={t('settings.help')}>
       <Button label={t('settings.feedback')} variant="secondary" fullWidth={false} onPress={() => router.push('/feedback')} />
+      <Button label={t('settings.tour')} variant="ghost" fullWidth={false} onPress={() => router.push('/tour')} />
 
       </SectionCard>
 

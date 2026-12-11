@@ -421,6 +421,28 @@
     "restrictedBanner": "Hesabın {{date}} tarihine kadar kısıtlı: paylaşım, yorum ve mesaj gönderemezsin.",
     "suspendedBanner": "Hesabın askıya alındı: paylaşım, yorum ve mesaj gönderemezsin."
   },
+  "intro": {
+    "skip": "Geç",
+    "next": "İleri",
+    "start": "Başla",
+    "page": "Sayfa {{current}} / {{total}}",
+    "map": {
+      "title": "Haritada keşfet",
+      "body": "Kamp alanları, su kaynakları ve mola yerleri tek haritada. Bildiğin bir yeri sen de öner; incelendikten sonra herkes görsün."
+    },
+    "routes": {
+      "title": "Rotanı planla",
+      "body": "Gideceğin yerleri bir rotada topla, arkadaşlarını davet et. Yola çıkınca yolculuğunu kaydet, sonra istatistiklerine bak."
+    },
+    "safety": {
+      "title": "Güvende kal",
+      "body": "112 düğmesi, acil kişilerin, pusula, rakım ve SOS ışığı hep elinin altında. İndirdiğin haritalar internet yokken de çalışır."
+    },
+    "community": {
+      "title": "Gezginlerle tanış",
+      "body": "Anılarını paylaş, gezginleri takip et, mesajlaş. Konumunu yalnızca seçtiğin kişilerle, istediğin süre boyunca paylaş."
+    }
+  },
   "guest": {
     "browse": "Kayıt olmadan göz at",
     "title": "Bunun için giriş yap",
@@ -577,6 +599,7 @@
     "open": "Ayarları aç",
     "feedback": "Hata bildir / geri bildirim gönder",
     "help": "Yardım",
+    "tour": "Tanıtımı yeniden göster",
     "privacy": "Gizlilik",
     "profilePublic": "Herkese açık profil",
     "profilePrivate": "Gizli profil",

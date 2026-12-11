@@ -11,6 +11,7 @@ import { AppTabBar, useTabBarVisible } from '../features/app/AppTabBar';
 import { ActionMenuHost, Button, KeyboardDismissButton, ErrorState, LoadingState, Text } from '../components/ui';
 import { ConfigMissing } from '../features/app/ConfigMissing';
 import { useAuthStore } from '../features/auth/authStore';
+import { useIntroStore } from '../features/intro/introStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
 import { flushErrorQueue, installErrorReporting, reportError, setCurrentScreen } from '../features/errors/reporter';
 import { useMyName, useMyProfile } from '../features/profile/api';
@@ -81,6 +82,8 @@ function RootNavigator() {
   const session = useAuthStore((s) => s.session);
   const recovery = useAuthStore((s) => s.recovery);
   const guestFlag = useAuthStore((s) => s.guest);
+  const introHydrated = useIntroStore((s) => s.hydrated);
+  const introSeen = useIntroStore((s) => s.seen);
   const profile = useMyProfile();
   const name = useMyName();
   usePresenceHeartbeat(!!session && !!profile.data);
@@ -99,7 +102,7 @@ function RootNavigator() {
   const tabBarShown = useTabBarVisible(session ? !recovery && !!profile.data && !!name.data : guestFlag);
 
   if (!env) return <ConfigMissing />;
-  if (!initialized || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
+  if (!initialized || !introHydrated || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
   // With a saved copy (offline start) a failed refresh keeps the app usable; only block when there is no data at all.
   if (session && profile.isError && profile.data === undefined) return <ErrorState messageKey={errorKey(profile.error)} onRetry={() => void profile.refetch()} />;
   if (session && profile.data && name.isError && name.data === undefined) return <ErrorState messageKey={errorKey(name.error)} onRetry={() => void name.refetch()} />;
@@ -112,11 +115,15 @@ function RootNavigator() {
   const ready = !!session && !recovery && !!profile.data && !needsName;
   // Guest: no session, chose "browse without an account" on the welcome screen.
   const guest = signedOut && guestFlag;
+  // First launch on this device: a short intro before the welcome screen.
+  const needsIntro = signedOut && !guest && !introSeen;
   // Where a blocked route sends the user. Explicit, so it never depends on route ordering.
   const home: Href = signedOut
     ? guest
       ? '/'
-      : '/welcome'
+      : needsIntro
+        ? '/intro'
+        : '/welcome'
     : inRecovery
       ? '/reset-password'
       : needsProfile
@@ -197,6 +204,7 @@ function RootNavigator() {
           <Stack.Screen name="send-place" options={{ title: tr('chat.sendPlaceTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="send-route" options={{ title: tr('chat.sendRouteTitle'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="admin" options={{ headerShown: false }} />
+          <Stack.Screen name="tour" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
         </Stack.Protected>
         <Stack.Protected guard={needsProfile} redirectTo={home}>
           <Stack.Screen
@@ -225,7 +233,10 @@ function RootNavigator() {
             }}
           />
         </Stack.Protected>
-        <Stack.Protected guard={signedOut && !guest} redirectTo={home}>
+        <Stack.Protected guard={needsIntro} redirectTo={home}>
+          <Stack.Screen name="intro" options={{ headerShown: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={signedOut && !guest && !needsIntro} redirectTo={home}>
           <Stack.Screen name="(auth)" options={{ headerShown: false }} />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" options={{ headerShown: false }} />

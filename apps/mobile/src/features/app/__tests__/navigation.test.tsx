@@ -8,6 +8,7 @@ import { renderRouter } from 'expo-router/testing-library';
 import { Pressable, Text } from 'react-native';
 import { create } from 'zustand';
 import { useAuthStore } from '../../auth/authStore';
+import { useIntroStore } from '../../intro/introStore';
 
 type ProfileState = { isPending: boolean; isError: boolean; error: null; data: { id: string } | null; refetch: () => void };
 const mockProfileStore = create<{ state: ProfileState }>(() => ({
@@ -100,6 +101,15 @@ function NameSetupStub() {
   );
 }
 
+function IntroStub() {
+  // Mirrors the real screen: finishing only marks the intro as seen; the guards move on.
+  return (
+    <Pressable accessibilityRole="button" onPress={() => useIntroStore.getState().markSeen()}>
+      <Text>intro</Text>
+    </Pressable>
+  );
+}
+
 let ROUTE_AFTER_SAVE: (() => void) | undefined;
 
 const routes = {
@@ -157,6 +167,8 @@ const routes = {
   'auth/callback': CallbackStub,
   'legal/[doc]': stub('legal'),
   search: stub('search'),
+  intro: IntroStub,
+  tour: stub('tour'),
 };
 
 const fakeSession = { user: { id: 'u1', email: 'a@test.invalid' } } as never;
@@ -167,6 +179,7 @@ beforeEach(() => {
   mockProfileStore.setState({ state: { isPending: false, isError: false, error: null, data: null, refetch: () => undefined } });
   mockNameStore.setState({ state: { isPending: false, isError: false, error: null, data: { firstName: 'Ece', lastName: 'Y' }, refetch: () => undefined } });
   useAuthStore.setState({ initialized: true, session: null, recovery: false, pendingEmail: null, guest: false });
+  useIntroStore.setState({ hydrated: true, seen: true });
 });
 
 describe('auth deep link flow', () => {
@@ -177,6 +190,36 @@ describe('auth deep link flow', () => {
     expect(await screen.findByText('profile-setup')).toBeTruthy();
     await fireEvent.press(screen.getByText('profile-setup'));
     expect(await screen.findByText('map')).toBeTruthy();
+  });
+});
+
+describe('first-launch intro', () => {
+  it('waits for the saved flag, shows the intro once, then the welcome screen', async () => {
+    useIntroStore.setState({ hydrated: false, seen: false });
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen.queryByText('intro')).toBeNull();
+    expect(screen.queryByText('welcome')).toBeNull();
+    await act(async () => useIntroStore.setState({ hydrated: true }));
+    expect(await screen.findByText('intro')).toBeTruthy();
+    await fireEvent.press(screen.getByText('intro'));
+    expect(await screen.findByText('welcome')).toBeTruthy();
+    expect(screen).toHavePathname('/welcome');
+  });
+
+  it('is not shown to signed-in users, and cannot be opened again once seen', async () => {
+    useIntroStore.setState({ seen: false });
+    useAuthStore.setState({ session: fakeSession });
+    mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+    await renderRouter(routes, { initialUrl: '/intro' });
+    expect(await screen.findByText('map')).toBeTruthy();
+  });
+
+  it('signed-in users can replay it from settings', async () => {
+    useAuthStore.setState({ session: fakeSession });
+    mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+    await renderRouter(routes, { initialUrl: '/' });
+    await act(async () => router.push('/tour'));
+    expect(await screen.findByText('tour')).toBeTruthy();
   });
 });
 

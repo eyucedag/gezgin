@@ -4,6 +4,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- İlk açılış rehberi: uygulama telefonda ilk kez açıldığında karşılama ekranından önce 4 kısa tanıtım sayfası (harita ve yerler, rotalar ve yolculuk, acil durum ve araçlar, topluluk). "Geç" ile atlanabiliyor, bir kez gösteriliyor (cihazda saklanan işaret). Ayarlar → Yardım → "Tanıtımı yeniden göster" ile yeniden açılabiliyor. Yeni bağımlılık yok.
+- Kod bakımı (davranış değişmedi):
+  - Web yönetim sitesinin `lib/api.ts` dosyası (791 satır) konu başına 15 dosyaya bölündü (`lib/api/`). Sayfalar aynı yoldan içe aktarıyor.
+  - Yer önerme ekranı (`app/place-new.tsx`, 481 → 71 satır): form `features/places/form/` altına taşındı; kategori seçimi, özellikler ve fotoğraflar ayrı bileşenler.
+  - Sohbet ekranı (`app/chat/[id].tsx`, 428 → 19 satır): `features/messages/ChatView.tsx`, mesaj satırı, mesaj isteği kutusu ve satır hazırlama yardımcıları (`chatRows.ts`, testli) ayrıldı.
+
 - Otomatik hata takibi (proje sahibi kararı: dış servis yerine kendi veritabanımız). Yeni bağımlılık yok.
   - Uygulama; ekran çökmelerini, genel JavaScript hatalarını ve hataya işaret eden veri/sunucu yanıtlarını (beklenmeyen veri biçimi, kod hatası, 5xx) kaydediyor. İnternet yokken ya da oturum kapalıyken telefonda bekletiyor (en çok 20 kayıt, 7 gün).
   - Kayıtlar kullanıcıyla ilişkilendirilmiyor: tabloda kullanıcı sütunu yok. E-posta, anahtar, koordinat ve kayıt kimlikleri telefonda siliniyor. Aynı hata bir oturumda bir kez gönderiliyor; kullanıcı başına saatte en çok 30 kayıt.
