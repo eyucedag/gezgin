@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Kullanım koşulları taslağı: `docs/legal/kullanim-kosullari.md`. 14 bölümden oluşuyor: hesap, bilgilerin doğruluğu ve güvenlik, kullanıcı içeriği ve lisansı, topluluk kuralları, yaptırımlar ve itiraz, fikri mülkiyet, sorumluluk, uygulanacak hukuk. Sonunda hukukçuya 8 not var. Uygulamadaki "Kullanım Koşulları" metni bu belgeden üretildi.
+
 - Yurt dışına aktarım metni taslağı: `docs/legal/yurt-disi-aktarim.md`. Metin artık Supabase (AB) ile birlikte Expo, Apple ve Google'ı (ABD), e-posta servisini ve doğrudan bağlanılan harita ve arama servislerini sayıyor. Uygulamadaki metin, kayıt ekranındaki onay kutusu ve Onaylarım açıklaması da güncellendi.
 
 - KVKK aydınlatma metni taslağı: `docs/legal/aydinlatma-metni.md`. Envantere dayanıyor ve 9 bölümden oluşuyor. Sonunda hukukçuya 8 not var. Uygulamadaki "KVKK Aydınlatma Metni" aynı içerikle güncellendi ve "TASLAK" uyarısı sürüyor. `LEGAL_DOCS_VERSION` `2026-12-draft` oldu.

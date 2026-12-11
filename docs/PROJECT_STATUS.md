@@ -840,3 +840,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Kayıttaki açık rıza kutusu artık ABD'yi de anıyor (bildirimler, uygulama güncellemeleri).
   - Sürüm aynı kaldı (`2026-12-draft`).
   - Hukukçunun belirlemesi gereken: aktarım dayanağı (standart sözleşme mi, açık rıza mı). Sonuca göre metin bilgilendirmeye dönüşebilir ve kayıttaki kutu kaldırılabilir.
+- 2026-12-11 Kullanım koşulları taslağı hazırlandı (`docs/legal/kullanim-kosullari.md`) ve uygulamaya da kondu.
+  - Proje sahibinin dolduracakları: hizmet sağlayıcı, iletişim bilgileri, itiraz yolu.
+  - Hukukçunun belirleyecekleri: yetkili mahkeme, sorumluluk sınırı, 5651 yükümlülükleri.
+  - Açık konu: Metin sürümü değişince kullanıcıdan yeniden onay istenmiyor. Gerekirse yeniden onay ekranı eklenecek (hukukçu notu 6).
+  - Üç yasal metnin taslağı da hazır (aydınlatma, yurt dışına aktarım, kullanım koşulları). Markdown ana kaynaktır; uygulama metni ondan üretilir.
