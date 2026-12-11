@@ -845,3 +845,4 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Hukukçunun belirleyecekleri: yetkili mahkeme, sorumluluk sınırı, 5651 yükümlülükleri.
   - Açık konu: Metin sürümü değişince kullanıcıdan yeniden onay istenmiyor. Gerekirse yeniden onay ekranı eklenecek (hukukçu notu 6).
   - Üç yasal metnin taslağı da hazır (aydınlatma, yurt dışına aktarım, kullanım koşulları). Markdown ana kaynaktır; uygulama metni ondan üretilir.
+- 2026-12-11 Karar (proje sahibi): Metin sürümü değişince yeniden onay ekranı şimdilik eklenmeyecek. Güncel metinler uygulamada yayımlanır. Hukukçu gerekli görürse yeniden ele alınır.

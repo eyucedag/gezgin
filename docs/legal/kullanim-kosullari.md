@@ -120,6 +120,6 @@ Son güncelleme: [TARİH]
 3. **Sorumluluk sınırı (10. bölüm):** Tüketiciye karşı sorumsuzluk kayıtlarının geçerlilik sınırları (TBK m.115, haksız şart denetimi) kontrol edilmeli.
 4. **Yer sağlayıcı sıfatı:** 5651 sayılı Kanun kapsamında yer sağlayıcı yükümlülükleri, içerik kaldırma süreci ve 6. bölüm birlikte değerlendirilmeli.
 5. **İtiraz yolu (6. bölüm):** Uygulamada yaptırımlara ayrı bir itiraz ekranı yok. Bugün itiraz yalnızca e-posta ya da genel geri bildirim formuyla yapılabiliyor. Yeterli mi?
-6. **Değişikliklerin kabulü (12. bölüm):** Uygulama, metin sürümü değiştiğinde kullanıcıdan yeniden onay istemiyor. Onay kayıtlarında sürüm tutuluyor (`consents.doc_version`). Gerekirse yeniden onay ekranı eklenebilir.
+6. **Değişikliklerin kabulü (12. bölüm):** Uygulama, metin sürümü değiştiğinde kullanıcıdan yeniden onay istemiyor. Onay kayıtlarında sürüm tutuluyor (`consents.doc_version`). Proje sahibi kararı (2026-12-11): şimdilik yeniden onay ekranı eklenmeyecek; güncel metin uygulamada yayımlanır.
 7. **Kullanıcı içeriği lisansı (4. bölüm):** Onaylı yerlerin hesap silindikten sonra adsız kalması için verilen iznin kapsamı ve süresi yeterince açık mı?
 8. **Lisans atıfları (8. bölüm):** OpenStreetMap (ODbL) atfı haritada da görünür. OpenFreeMap koşulları 2026-12-01'de kontrol edildi. MET Norway koşulları (CC BY 4.0 atfı) uygulamada ayrıca gösterilmeli mi, değerlendirilmeli.
