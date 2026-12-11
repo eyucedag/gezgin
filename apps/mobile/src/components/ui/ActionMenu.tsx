@@ -44,6 +44,7 @@ export function ActionMenuHost() {
     <Modal visible={menu !== null} transparent animationType="fade" onRequestClose={close} statusBarTranslucent>
       <Pressable accessibilityRole="button" accessibilityLabel={tr('common.cancel')} onPress={close} style={{ flex: 1, backgroundColor: t.colors.scrim, justifyContent: 'flex-end' }}>
         <Pressable
+          accessible={false}
           onPress={() => undefined}
           style={{ backgroundColor: t.colors.surface, borderTopLeftRadius: t.radius.card, borderTopRightRadius: t.radius.card, paddingTop: t.spacing.sm, paddingBottom: insets.bottom + t.spacing.sm }}
         >

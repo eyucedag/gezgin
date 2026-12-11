@@ -131,7 +131,7 @@ function AmenityPicker({ visible, onClose }: { visible: boolean; onClose: () => 
   const { amenities, toggleAmenity, clearAmenities } = usePlaceFilters();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable accessibilityLabel={tr('common.close')} style={{ flex: 1, backgroundColor: t.colors.scrim }} onPress={onClose} />
+      <Pressable accessibilityRole="button" accessibilityLabel={tr('common.close')} style={{ flex: 1, backgroundColor: t.colors.scrim }} onPress={onClose} />
       <View
         accessibilityViewIsModal
         style={{

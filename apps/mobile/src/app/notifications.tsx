@@ -5,72 +5,14 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, Text, cardShadow, useRefreshControl, READABLE } from '../components/ui';
-import { notificationParams, useMarkAllRead, useNotifications, type NotificationRow } from '../features/notifications/api';
+import { notificationParams, useMarkAllRead, useNotifications } from '../features/notifications/api';
+import { notificationTarget } from '../features/notifications/target';
 import { PLACE_FOCUS_ZOOM, useMapFocus, usePendingPhoto } from '../features/map/focusStore';
 import { placeDetailSchema, placeKeys } from '../features/places/api';
 import { errorKey } from '../lib/errors';
 import { requireSupabase } from '../lib/supabase';
 import { useTheme } from '../theme';
 
-function target(n: NotificationRow): Parameters<typeof router.push>[0] | null {
-  const p = notificationParams(n);
-  switch (n.type) {
-    case 'admin_new_submission':
-      return p.submissionId ? { pathname: '/admin/submission/[id]', params: { id: p.submissionId } } : '/admin/submissions';
-    case 'admin_new_photo':
-      return p.photoId ? { pathname: '/admin/photo/[id]', params: { id: p.photoId } } : '/admin/photos';
-    case 'photo_approved': // opened on the map by `openPlace`, photo shown full-screen
-    case 'photo_rejected':
-      return null;
-    case 'admin_new_place_report':
-      return p.reportId ? { pathname: '/admin/place-reports/[id]', params: { id: p.reportId } } : '/admin/place-reports';
-    case 'new_follower':
-    case 'follow_accepted':
-      return p.username ? { pathname: '/u/[username]', params: { username: p.username } } : null;
-    case 'mentioned':
-    case 'comment_reply':
-    case 'new_comment':
-      return p.postId ? { pathname: '/post/[id]', params: { id: p.postId } } : null;
-    case 'admin_new_video':
-      return '/admin/videos';
-    case 'video_approved':
-    case 'video_rejected':
-      return p.postId ? { pathname: '/post/[id]', params: { id: p.postId } } : null;
-    case 'location_shared':
-      return '/location-sharing';
-    case 'follow_request':
-      return '/follow-requests';
-    case 'message_request':
-      return '/message-requests';
-    case 'route_invite':
-      return '/routes';
-    case 'route_journey_started':
-      return p.routeId ? { pathname: '/journey-start', params: { routeId: p.routeId } } : '/routes';
-    case 'equipment_maintenance_due':
-      return p.equipmentId ? { pathname: '/equipment/[id]', params: { id: p.equipmentId } } : '/equipment';
-    case 'route_journey_ended':
-    case 'route_owner_transferred':
-    case 'route_starts_soon':
-    case 'route_invite_accepted':
-      return p.routeId ? { pathname: '/route/[id]', params: { id: p.routeId } } : '/routes';
-    case 'admin_new_content_report':
-      return '/admin/content-reports';
-    case 'verification_approved':
-    case 'verification_rejected':
-      return '/verification';
-    case 'account_data_request_answered':
-      return '/data-requests';
-    case 'admin_new_verification':
-      return null;
-    case 'admin_place_maybe_closed':
-      // Opened on the map by `openPlace` (needs the place's position first).
-      return null;
-    case 'admin_new_feedback':
-      return p.feedbackId ? { pathname: '/admin/feedback/[id]', params: { id: p.feedbackId } } : '/admin/feedback';
-    default:
-      return '/submissions';
-  }
-}
 
 export default function Notifications() {
   const t = useTheme();
@@ -128,7 +70,7 @@ export default function Notifications() {
       renderItem={({ item }) => {
         const p = notificationParams(item);
         const unread = !item.read_at;
-        const to = target(item);
+        const to = notificationTarget(item);
         const placeId = item.type === 'admin_place_maybe_closed' || item.type === 'photo_approved' ? p.placeId : '';
         const photoId = item.type === 'photo_approved' ? p.photoId : '';
         return (

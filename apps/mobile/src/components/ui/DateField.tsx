@@ -165,6 +165,7 @@ function IosDateWindow({
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel={tr('common.close')} onPress={onClose} style={{ flex: 1, backgroundColor: t.colors.scrim, justifyContent: 'center', padding: t.spacing.md }}>
         <Pressable
+          accessible={false}
           onPress={() => undefined}
           style={{ alignSelf: 'center', width: '100%', maxWidth: 420, padding: t.spacing.md, gap: t.spacing.sm, borderRadius: t.radius.sheet, backgroundColor: t.colors.surfaceRaised, ...sheetShadow }}
         >

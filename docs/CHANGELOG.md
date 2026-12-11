@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Bildirim listesi: uyarı, kısıtlama, askı ve hesabın yeniden açılması bildirimlerine dokununca ilgisiz "Önerilerim" ekranı açılıyordu; artık açılmıyor (metin bildirimin kendisinde). Yönlendirme `features/notifications/target.ts`'e taşındı; yeni bir bildirim türü yönlendirilmeden eklenirse derleme hatası verir.
+- Erişilebilirlik: menü ve pencere arka planlarına ekran okuyucu için "düğme" rolü eklendi; dokunmayı engelleyen iç katmanlar ekran okuyucuda ayrı bir öğe olarak okunmuyor. Tarama sonucu: adı olmayan simge düğmesi yok.
+- Testi olmayan bölümlere testler: fotoğraf hazırlama (boyut küçültme, JPEG ile konum bilgisinin silinmesi, izin reddi, boyut sınırı, kendi klasörüne yükleme), hesap silme ve veri indirme, bildirim yönlendirme, bölge uyarıları, hata bildirimi.
+
 - İnternetsiz açılış düzeltildi. Önceden uygulama internet yokken açılırsa ya bekleme ve hata ekranında kalıyor ya da (oturum anahtarının süresi dolmuşsa) giriş ekranına düşüyordu. Bu yüzden acil durum ekranına, araçlara ve çevrimdışı haritalara ulaşılamıyordu.
   - Oturum artık telefondan, internet beklemeden okunuyor. Sunucu oturumu gerçekten reddederse çıkış yapılıyor.
   - Kendi profil, ad ve rotaların telefonda saklanıyor (`features/app/offlineCache.ts`). Yalnızca aynı kullanıcıya geri yükleniyor, 30 günden eskisi kullanılmıyor, çıkışta siliniyor.

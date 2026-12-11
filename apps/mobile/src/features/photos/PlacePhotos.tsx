@@ -125,7 +125,7 @@ function AddPhotoModal({ visible, placeId, placeName, onClose }: { visible: bool
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={close}>
-      <Pressable accessibilityLabel={tr('common.close')} style={{ flex: 1, backgroundColor: t.colors.scrim }} onPress={close} />
+      <Pressable accessibilityRole="button" accessibilityLabel={tr('common.close')} style={{ flex: 1, backgroundColor: t.colors.scrim }} onPress={close} />
       <View
         accessibilityViewIsModal
         style={{

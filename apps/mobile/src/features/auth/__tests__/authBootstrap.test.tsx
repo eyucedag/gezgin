@@ -33,7 +33,7 @@ describe('auth bootstrap', () => {
   it('opens with the saved session when the device is offline', async () => {
     mockReadStored.mockResolvedValue(stored);
     mockGetSession.mockResolvedValue({ data: { session: null }, error: new AuthRetryableFetchError('Network request failed', 0) });
-    renderHook(() => useAuthBootstrap());
+    await renderHook(() => useAuthBootstrap());
     await waitFor(() => expect(mockGetSession).toHaveBeenCalled());
     await waitFor(() => expect(useAuthStore.getState().initialized).toBe(true));
     expect(useAuthStore.getState().session?.user.id).toBe('u1');
@@ -43,7 +43,7 @@ describe('auth bootstrap', () => {
   it('signs out when the server rejects the saved session', async () => {
     mockReadStored.mockResolvedValue(stored);
     mockGetSession.mockResolvedValue({ data: { session: null }, error: new AuthApiError('Invalid Refresh Token', 400, 'refresh_token_not_found') });
-    renderHook(() => useAuthBootstrap());
+    await renderHook(() => useAuthBootstrap());
     await waitFor(() => expect(mockGetSession).toHaveBeenCalled());
     await waitFor(() => expect(useAuthStore.getState().session).toBeNull());
     expect(useAuthStore.getState().initialized).toBe(true);
@@ -53,14 +53,14 @@ describe('auth bootstrap', () => {
     mockReadStored.mockResolvedValue(stored);
     const fresh = { ...stored, access_token: 'new' };
     mockGetSession.mockResolvedValue({ data: { session: fresh }, error: null });
-    renderHook(() => useAuthBootstrap());
+    await renderHook(() => useAuthBootstrap());
     await waitFor(() => expect(useAuthStore.getState().session?.access_token).toBe('new'));
   });
 
   it('stays signed out when nothing is saved', async () => {
     mockReadStored.mockResolvedValue(null);
     mockGetSession.mockResolvedValue({ data: { session: null }, error: null });
-    renderHook(() => useAuthBootstrap());
+    await renderHook(() => useAuthBootstrap());
     await waitFor(() => expect(useAuthStore.getState().initialized).toBe(true));
     expect(useAuthStore.getState().session).toBeNull();
     expect(mockRestore).not.toHaveBeenCalled();

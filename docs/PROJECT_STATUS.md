@@ -852,3 +852,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Çözüm: kayıtlı oturum doğrudan okunuyor (`features/auth/storedSession.ts`); oturum anahtarı adı açıkça yazıldı, kütüphane varsayılanıyla aynı olduğu test ediliyor. Profil, ad, rota listesi ve rota ayrıntısı TanStack Query `dehydrate/hydrate` ile telefonda saklanıyor; yeni bağımlılık yok.
   - Yapılan testler: 9 yeni birim testi (kopyanın kaydı ve yalnızca aynı kullanıcıya geri yüklenmesi, 30 gün sınırı, çıkışta yazılmaması; internetsiz açılışta oturumun korunması, sunucu reddinde çıkış, depolama anahtarının varsayılanla eşleşmesi); `pnpm check`.
   - Yapılmayan testler: telefonda uçak modunda soğuk açılış (cihaz listesi G6). Not: Uygulama güncellendikten sonra kopya, internetli ilk kullanımda oluşur; ondan önce internetsiz açılışta eski davranış görülür.
+- 2026-12-11 Erişilebilirlik taraması ve eksik testler (proje sahibi: "devam").
+  - Erişilebilirlik: adı olmayan simge düğmesi bulunmadı (önceki "etiket sayısı az" yorumu kaba bir sayıma dayanıyordu). 5 küçük düzeltme: arka plan düğmelerine rol, iç katmanlar ekran okuyucudan gizlendi.
+  - Bulunan hata: hesapla ilgili 4 bildirim türü ve `admin_new_data_request`, listede dokununca "Önerilerim"e gidiyordu. Düzeltildi; yönlendirme artık her türü açıkça ele alıyor (derleme denetimi).
+  - Yapılan testler: 19 yeni birim testi (medya 6, hesap 4, bildirim 4, uyarılar 3, hata bildirimi 2); `pnpm check`.
+  - Yapılmayan testler: ekran okuyucu ve büyük yazıyla cihazda gezinme (cihaz listesi G2–G3), bildirim listesinde dokunma (B7).
