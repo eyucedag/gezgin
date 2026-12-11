@@ -847,3 +847,8 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Üç yasal metnin taslağı da hazır (aydınlatma, yurt dışına aktarım, kullanım koşulları). Markdown ana kaynaktır; uygulama metni ondan üretilir.
 - 2026-12-11 Karar (proje sahibi): Metin sürümü değişince yeniden onay ekranı şimdilik eklenmeyecek. Güncel metinler uygulamada yayımlanır. Hukukçu gerekli görürse yeniden ele alınır.
 - 2026-12-11 Aşama 6 kapsamı açıklandı; proje sahibi ilk iş olarak cihaz testlerini seçti. Tek liste: `docs/DEVICE_TEST_CHECKLIST.md` (12 bölüm, ⭐ öncelikli testler). Sonuçlar geldikçe buraya işlenecek.
+- 2026-12-11 İnternetsiz açılış düzeltildi (proje sahibi isteği).
+  - Bulgular: (1) Profil sorgusu internetsiz açılışta ~7 sn bekleyip tam ekran hata veriyordu. (2) Oturum anahtarı (1 saat) dolmuşsa Supabase oturumu ~25 sn denedikten sonra "yok" sayıyor, uygulama giriş ekranına düşüyordu.
+  - Çözüm: kayıtlı oturum doğrudan okunuyor (`features/auth/storedSession.ts`); oturum anahtarı adı açıkça yazıldı, kütüphane varsayılanıyla aynı olduğu test ediliyor. Profil, ad, rota listesi ve rota ayrıntısı TanStack Query `dehydrate/hydrate` ile telefonda saklanıyor; yeni bağımlılık yok.
+  - Yapılan testler: 9 yeni birim testi (kopyanın kaydı ve yalnızca aynı kullanıcıya geri yüklenmesi, 30 gün sınırı, çıkışta yazılmaması; internetsiz açılışta oturumun korunması, sunucu reddinde çıkış, depolama anahtarının varsayılanla eşleşmesi); `pnpm check`.
+  - Yapılmayan testler: telefonda uçak modunda soğuk açılış (cihaz listesi G6). Not: Uygulama güncellendikten sonra kopya, internetli ilk kullanımda oluşur; ondan önce internetsiz açılışta eski davranış görülür.

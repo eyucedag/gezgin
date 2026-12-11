@@ -136,6 +136,7 @@
 | Yolculuk taslağı ve gönderilmeyi bekleyen noktalar | AsyncStorage (`journeys/store.ts`) | Senkronizasyondan sonra sunucuya gider (§3.4) |
 | Tema, son konum önbelleği, günlük zirve verisi | AsyncStorage | Kişisel veri sayılabilir (son konum); cihazda kalır |
 | Çevrimdışı haritalar | Dosya sistemi | Hangi bölgelerin indirildiği seyahat planını ele verebilir; cihazda kalır |
+| Çevrimdışı açılış kopyası: kendi profil satırı, ad-soyad, kendi rotaları (duraklar, notlar, bütçe dahil) | Dosya sistemi (`offline-query-cache.json`, `features/app/offlineCache.ts`) | Sunucudaki verinin kopyası; internetsiz açılış için. Yalnızca aynı kullanıcıya geri yüklenir, 30 günden eskisi kullanılmaz, çıkışta ve hesap silmede silinir |
 
 ## 3.11 Onaylanan saklama süreleri (C, 2026-12-11)
 

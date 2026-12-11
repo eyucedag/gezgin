@@ -200,6 +200,7 @@
 | G3 | Ekran okuyucu (VoiceOver ya da TalkBack) ile alt sekmeler ve ana düğmeler | Düğmeler anlamlı adlarla okunur |
 | G4 | Alt sekme çubuğu | Her ekranda doğru yerde. Altında boş şerit yok |
 | G5 | Zayıf internet ya da internetsiz açılış | Hata ekranında "Tekrar dene" çalışır. Uygulama donmaz |
+| G6 ⭐ | Uygulamayı internetle bir kez aç, Rotalarım'a gir. Sonra uygulamayı tamamen kapat, uçak moduna al, 1 saatten uzun bekle ve yeniden aç | Giriş ekranına düşmeden açılır. Acil durum, pusula ve Rotalarım çalışır. Rotalarım'da "İnternete bağlanılamadı" notu çıkar. Çevrimdışı haritası indirilmiş rota haritasıyla açılır |
 
 ---
 

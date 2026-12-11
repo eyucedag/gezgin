@@ -89,8 +89,9 @@ function RootNavigator() {
 
   if (!env) return <ConfigMissing />;
   if (!initialized || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
-  if (session && profile.isError) return <ErrorState messageKey={errorKey(profile.error)} onRetry={() => void profile.refetch()} />;
-  if (session && profile.data && name.isError) return <ErrorState messageKey={errorKey(name.error)} onRetry={() => void name.refetch()} />;
+  // With a saved copy (offline start) a failed refresh keeps the app usable; only block when there is no data at all.
+  if (session && profile.isError && profile.data === undefined) return <ErrorState messageKey={errorKey(profile.error)} onRetry={() => void profile.refetch()} />;
+  if (session && profile.data && name.isError && name.data === undefined) return <ErrorState messageKey={errorKey(name.error)} onRetry={() => void name.refetch()} />;
 
   const signedOut = !session;
   const inRecovery = !!session && recovery;

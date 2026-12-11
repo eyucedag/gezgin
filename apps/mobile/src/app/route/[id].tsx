@@ -43,7 +43,7 @@ export default function RouteDetail() {
   const fmtDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
 
   if (route.isPending) return <LoadingState />;
-  if (route.isError) return <ErrorState messageKey={errorKey(route.error)} onRetry={() => void route.refetch()} />;
+  if (route.isError && route.data === undefined) return <ErrorState messageKey={errorKey(route.error)} onRetry={() => void route.refetch()} />;
   const r = route.data;
   if (!r)
     return (
@@ -83,6 +83,7 @@ export default function RouteDetail() {
           ),
         }}
       />
+      {route.isError && errorKey(route.error) === 'errors.network' ? <InlineMessage tone="secondary" text={tr('common.offlineSaved')} /> : null}
       <View style={{ height: 260, borderRadius: t.radius.card, overflow: 'hidden', borderWidth: 1, borderColor: t.colors.border }}>
         <MapView
           key={offline ? 'offline' : 'online'}

@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- İnternetsiz açılış düzeltildi. Önceden uygulama internet yokken açılırsa ya bekleme ve hata ekranında kalıyor ya da (oturum anahtarının süresi dolmuşsa) giriş ekranına düşüyordu. Bu yüzden acil durum ekranına, araçlara ve çevrimdışı haritalara ulaşılamıyordu.
+  - Oturum artık telefondan, internet beklemeden okunuyor. Sunucu oturumu gerçekten reddederse çıkış yapılıyor.
+  - Kendi profil, ad ve rotaların telefonda saklanıyor (`features/app/offlineCache.ts`). Yalnızca aynı kullanıcıya geri yükleniyor, 30 günden eskisi kullanılmıyor, çıkışta siliniyor.
+  - Rotalarım ve rota ekranı eldeki bilgiyle açılıyor; "İnternete bağlanılamadı" notu gösteriyor.
+
 - Kullanım koşulları taslağı: `docs/legal/kullanim-kosullari.md`. 14 bölümden oluşuyor: hesap, bilgilerin doğruluğu ve güvenlik, kullanıcı içeriği ve lisansı, topluluk kuralları, yaptırımlar ve itiraz, fikri mülkiyet, sorumluluk, uygulanacak hukuk. Sonunda hukukçuya 8 not var. Uygulamadaki "Kullanım Koşulları" metni bu belgeden üretildi.
 
 - Yurt dışına aktarım metni taslağı: `docs/legal/yurt-disi-aktarim.md`. Metin artık Supabase (AB) ile birlikte Expo, Apple ve Google'ı (ABD), e-posta servisini ve doğrudan bağlanılan harita ve arama servislerini sayıyor. Uygulamadaki metin, kayıt ekranındaki onay kutusu ve Onaylarım açıklaması da güncellendi.
