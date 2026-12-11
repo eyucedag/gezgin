@@ -836,3 +836,7 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Hukukçunun belirleyecekleri: aktarım dayanağı, kalan saklama süreleri.
   - "Yurt Dışına Aktarım" metni henüz güncellenmedi (aktarım yöntemi kararına bağlı).
   - Metin değişince markdown ana kaynaktır ve uygulama metni ondan üretilir.
+- 2026-12-11 Yurt dışına aktarım metni taslağı hazırlandı (`docs/legal/yurt-disi-aktarim.md`) ve uygulamaya da kondu.
+  - Kayıttaki açık rıza kutusu artık ABD'yi de anıyor (bildirimler, uygulama güncellemeleri).
+  - Sürüm aynı kaldı (`2026-12-draft`).
+  - Hukukçunun belirlemesi gereken: aktarım dayanağı (standart sözleşme mi, açık rıza mı). Sonuca göre metin bilgilendirmeye dönüşebilir ve kayıttaki kutu kaldırılabilir.

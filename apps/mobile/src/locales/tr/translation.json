@@ -139,7 +139,7 @@
       "consentAge": "18 yaşını doldurdum.",
       "privacyInfo": "Kişisel verilerinin hangi amaçla işlendiğini ve haklarını KVKK Aydınlatma Metni'nde anlatıyoruz.",
       "readPrivacy": "Aydınlatma Metni'ni oku",
-      "consentTransfer": "Kişisel verilerimin, hizmetin barındırıldığı yurt dışındaki sunucularda (AB) işlenmesine açık rıza veriyorum.",
+      "consentTransfer": "Kişisel verilerimin, hizmetin sunulması için yurt dışındaki sunucularda (AB) ve hizmet sağlayıcılarda (ABD: bildirimler ve uygulama güncellemeleri) işlenmesine açık rıza veriyorum.",
       "readDocument": "Metni oku",
       "submit": "Hesap oluştur",
       "haveAccount": "Zaten hesabın var mı? Giriş yap"
@@ -183,7 +183,7 @@
     },
     "cross_border_transfer": {
       "title": "Yurt Dışına Aktarım",
-      "body": "Gezgin'in sunucuları Avrupa Birliği'nde (Frankfurt) bulunan bir bulut sağlayıcısında barındırılmaktadır. Hesap ve profil verilerin bu sunucularda saklanır ve işlenir. Bu aktarım için açık rızan gereklidir. Rızanı geri çekmen hâlinde hesabını kullanmaya devam edemezsin; hesabını silebilirsin."
+      "body": "Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (\"KVKK\") 9. maddesi kapsamında, kişisel verilerinin yurt dışına aktarılması hakkında seni bilgilendirmek ve bu aktarım için açık rızanı almak amacıyla hazırlanmıştır. Kişisel verilerinin nasıl işlendiğinin tamamı KVKK Aydınlatma Metni'nde anlatılır.\n\nNeden yurt dışına aktarım gerekiyor?\n\nGezgin'in sunucuları Türkiye dışındadır. Hesabının, profilinin, paylaşımlarının, mesajlarının ve uygulamada kaydettiğin diğer bilgilerin saklanabilmesi ve hizmetin çalışabilmesi için bu verilerin yurt dışındaki hizmet sağlayıcılarda işlenmesi gerekir.\n\nHangi veriler, kime, hangi ülkeye aktarılıyor?\n\nSupabase Inc. (barındırma, veritabanı, kimlik doğrulama, dosya depolama)\n• Ülke: Avrupa Birliği, Frankfurt (Almanya) veri merkezi. Sağlayıcı ABD merkezli bir şirkettir.\n• Veriler: Sunucularımızda tutulan tüm kişisel verilerin:\n   – hesap ve profil bilgileri, onay kayıtları\n   – paylaşımlar, yorumlar, fotoğraf ve videolar\n   – mesajlar\n   – rotalar, yolculuklar ve konum paylaşımları\n   – ziyaret ve kayıtlı yerler\n   – bildirimler, şikâyet ve destek kayıtları\n• Amaç: Hizmetin sunulması ve verilerin güvenli biçimde saklanması.\n\n650 Industries, Inc. (Expo)\n• Ülke: ABD.\n• Veriler:\n   – telefon bildirimleri için cihazının bildirim anahtarı\n   – bildirimin başlığı ve metni (gönderen adı; Ayarlar'dan kapatmadıysan mesaj önizlemesi)\n   – uygulama güncellemesi indirirken cihazının IP adresi ve uygulama sürümü\n• Amaç: Telefon bildirimlerini göndermek ve uygulama güncellemelerini sunmak.\n\nApple Inc. / Google LLC\n• Ülke: ABD.\n• Veriler: Bildirim anahtarı ve bildirim içeriği.\n• Amaç: Bildirimi cihazına ulaştırmak (Apple ve Google bildirim altyapısı).\n\n[E-POSTA SERVİSİ — seçilecek]\n• Ülke: [ÜLKE].\n• Veriler: E-posta adresin.\n• Amaç: Hesap doğrulama ve şifre sıfırlama e-postaları.\n\nAyrıca uygulamayı kullanırken cihazın bazı hizmetlere doğrudan bağlanır. Bu hizmetler cihazının IP adresini ve isteğin içeriğini görür:\n• Harita görselleri (OpenFreeMap): Haritada baktığın bölge\n• Yer ve adres arama (Photon, komoot GmbH, Almanya): Arama metnin\n• Harita yazılımı (jsDelivr): Teknik bağlantı bilgisi\n\nHangi önlemler alınıyor?\n\n• Verilerin aktarım sırasında şifrelenir (HTTPS/TLS). Sunucuda diskte şifreli saklanır.\n• Veritabanında her tabloda erişim kuralları vardır. Her kullanıcı yalnızca görmeye yetkili olduğu verilere erişebilir.\n• Yönetici erişimi iki adımlı doğrulama gerektirir.\n• Hizmet sağlayıcılarla [VERİ İŞLEME SÖZLEŞMESİ / STANDART SÖZLEŞME — hukukçu belirleyecek] yapılır.\n\nRızanı vermezsen ya da geri çekersen ne olur?\n\nGezgin'in bütün verileri yurt dışındaki sunucularda tutulduğu için bu aktarım olmadan hesap oluşturulamaz ve hizmet sunulamaz.\n\nRızanı istediğin zaman Ayarlar → Onaylarım bölümünden geri çekebilirsin. Rızanı geri çekmek, hesabının ve kişisel verilerinin silinmesi anlamına gelir. Silmeden önce verilerinin bir kopyasını Ayarlar → Verilerimi indir ile alabilirsin. Geri çekme, o tarihe kadar yapılmış aktarımları etkilemez.\n\nKVKK kapsamındaki diğer hakların ve başvuru yolların için KVKK Aydınlatma Metni'ne bakabilirsin."
     }
   },
   "profile": {
@@ -1920,7 +1920,7 @@
         "terms": "Hizmeti kullanma sözleşmesi. Kabul etmeyi bırakmak için hesabını silebilirsin.",
         "privacy_notice": "Bu bir onay değil, bilgilendirmedir: metni gördüğün tarih kaydedilir.",
         "age_confirmation": "Gezgin 18 yaşını doldurmuş kişiler içindir. Doğum tarihi istemeden yalnızca beyanını kaydederiz.",
-        "cross_border_transfer": "Verilerin Avrupa Birliği'ndeki sunucularda saklanır. Rızanı istediğin zaman geri çekebilirsin; ancak bu sunucular olmadan hizmet sunulamadığı için hesabının silinmesi gerekir."
+        "cross_border_transfer": "Verilerin Avrupa Birliği'ndeki sunucularda saklanır; telefon bildirimleri ve uygulama güncellemeleri ABD'deki hizmet sağlayıcılar üzerinden iletilir. Rızanı istediğin zaman geri çekebilirsin; ancak bu aktarım olmadan hizmet sunulamadığı için hesabının silinmesi gerekir."
       },
       "withdraw": "Rızamı geri çek",
       "withdrawTitle": "Rızanı geri çekmek istiyor musun?",

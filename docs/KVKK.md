@@ -159,12 +159,12 @@ Her gece 02:41'de `private.purge_expired_data()` süresi dolan kayıtları kalı
 | Servis | Rolü | Giden veri | Konum | KVKK m.9 | Durum |
 |---|---|---|---|---|---|
 | Supabase (veritabanı, Auth, dosya, Edge Function) | Veri işleyen | §3'teki sunucu verilerinin tamamı | AB (Frankfurt) | Yurt dışı aktarım | Kayıtta açık rıza alınıyor. **Öneri:** standart sözleşme (Supabase DPA) ve Kurul'a bildirim; hukukçu |
-| Expo push servisi (650 Industries) | Veri işleyen | Push token, bildirim başlığı ve metni (gönderen adı, açıksa mesaj önizlemesi) | ABD | Yurt dışı aktarım | **Metinlerde yok** |
-| Apple APNs / Google FCM | Bildirim altyapısı | Bildirim içeriği, cihaz anahtarı | ABD | Yurt dışı aktarım | **Metinlerde yok** |
-| Expo EAS Update | Uygulama güncellemesi | Cihaz IP'si, uygulama sürümü | ABD | Yurt dışı aktarım (yalnızca teknik veri) | **Metinlerde yok**. Mağaza sürümünde de kullanılacaksa değerlendirilmeli |
-| OpenFreeMap (harita görselleri) | Bağımsız hizmet | Cihaz IP'si, görüntülenen harita bölgesi (dolaylı olarak kullanıcının bulunduğu ya da baktığı yer) | AB (**doğrulanmalı**) | Yurt dışı aktarım olabilir | **Metinlerde yok** |
-| Photon / komoot (yer ve adres arama) | Bağımsız hizmet | Arama metni, cihaz IP'si | Almanya | Yurt dışı aktarım | **Metinlerde yok** |
-| jsDelivr (harita kütüphanesi) | CDN | Cihaz IP'si | Küresel | Yalnızca teknik veri | **Metinlerde yok** |
+| Expo push servisi (650 Industries) | Veri işleyen | Push token, bildirim başlığı ve metni (gönderen adı, açıksa mesaj önizlemesi) | ABD | Yurt dışı aktarım | Aydınlatma ve aktarım metni taslaklarında |
+| Apple APNs / Google FCM | Bildirim altyapısı | Bildirim içeriği, cihaz anahtarı | ABD | Yurt dışı aktarım | Aydınlatma ve aktarım metni taslaklarında |
+| Expo EAS Update | Uygulama güncellemesi | Cihaz IP'si, uygulama sürümü | ABD | Yurt dışı aktarım (yalnızca teknik veri) | Taslak metinlerde. Mağaza sürümünde de kullanılacaksa değerlendirilmeli |
+| OpenFreeMap (harita görselleri) | Bağımsız hizmet | Cihaz IP'si, görüntülenen harita bölgesi (dolaylı olarak kullanıcının bulunduğu ya da baktığı yer) | AB (**doğrulanmalı**) | Yurt dışı aktarım olabilir | Taslak metinlerde (`docs/legal/`) |
+| Photon / komoot (yer ve adres arama) | Bağımsız hizmet | Arama metni, cihaz IP'si | Almanya | Yurt dışı aktarım | Taslak metinlerde (`docs/legal/`) |
+| jsDelivr (harita kütüphanesi) | CDN | Cihaz IP'si | Küresel | Yalnızca teknik veri | Taslak metinlerde (`docs/legal/`) |
 | MET Norway (hava durumu) | Bağımsız hizmet | ~1 km'ye yuvarlanmış koordinat; istek Supabase sunucusundan gider, kullanıcı IP'si gitmez | Norveç | Kişisel veri sayılmayabilir (ilişkisiz hücre) | Metinde kısaca belirtilmeli |
 | Google Haritalar / Apple Haritalar | Kullanıcının açtığı harici uygulama | Yol tarifindeki durak koordinatları | ABD | Kullanıcının kendi eylemi | Metinde belirtilmeli |
 | GitHub Pages (web yönetim sitesi) | Barındırma | Yöneticilerin IP'si | ABD | Yalnızca yöneticiler | Düşük öncelik |
