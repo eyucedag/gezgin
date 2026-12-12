@@ -24,6 +24,7 @@ Aşamalar 2–5 kodlandı (harita, yerler, rotalar, yolculuk, çevrimdışı har
 8. **Yıkıcı veritabanı işlemlerinden önce onay al** (DROP, veri silen migration, reset).
 9. Kararları ve değişiklikleri `docs/` altında belgele: PROJECT_STATUS ve CHANGELOG her oturumda güncellenir.
 10. Alt ajan ve paralel oturumları idareli kullan: yalnızca proje sahibi isterse ya da iş gerçekten gerektirirse. Normalde işi doğrudan yap. Komut çıktılarını kısalt (`| tail`), `node_modules`/`dist`/log klasörlerini tarama.
+11. Döngüleri sınırla: aynı komutu veya düzeltmeyi en fazla 3 kez dene; olmazsa dur, nedenini açıkla ve proje sahibine sor. Bekleme/yoklama döngüsü kurma; `/loop` ve zamanlanmış görevleri yalnızca proje sahibi isterse kullan.
 
 ## Teknik ilkeler
 - TypeScript `strict`. `any` kullanma. Supabase tipleri üretilir.
