@@ -153,8 +153,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
   forest: {
     light: build(
       {
-        background: palette.offWhite, surface: '#EDF3EE', surfaceRaised: palette.white, surfaceMuted: palette.sand,
-        textPrimary: '#24302B', textSecondary: '#55625C', border: '#DED8C9',
+        background: '#EFECE1', surface: '#EDF3EE', surfaceRaised: palette.white, surfaceMuted: '#E4DDCD',
+        textPrimary: '#24302B', textSecondary: '#55625C', border: '#E2DDCF',
         primary: '#2F6650', textOnPrimary: palette.white, accent: '#B4613F', primarySoft: '#DCEADF', selectedChip: '#E3EFE5',
         header: '#2F6650', onHeader: '#F7F5EE', onHeaderMuted: '#D3E2D8', tabActive: '#3D705A',
         tint: { bg: '#DCEADF', fg: '#2C5C47' },
@@ -163,8 +163,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
     ),
     dark: build(
       {
-        background: '#141A17', surface: '#1B2420', surfaceRaised: '#1F2824', surfaceMuted: '#27302C',
-        textPrimary: '#E8E5DD', textSecondary: '#A9B3AD', border: '#33403A',
+        background: '#0E1311', surface: '#1B2420', surfaceRaised: '#293530', surfaceMuted: '#303B36',
+        textPrimary: '#E8E5DD', textSecondary: '#A9B3AD', border: '#3E4E47',
         primary: '#9CC7B0', textOnPrimary: '#122019', accent: '#E0946F', primarySoft: '#263A30', selectedChip: '#263A30',
         header: '#18261F', onHeader: '#E8E5DD', onHeaderMuted: '#A2B5AA', tabActive: '#28402F',
         tint: { bg: '#263A30', fg: '#9CC7B0' },
@@ -175,8 +175,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
   sea: {
     light: build(
       {
-        background: '#F1F4F4', surface: '#E8F0F2', surfaceRaised: palette.white, surfaceMuted: '#DCE6E8',
-        textPrimary: '#1F2C33', textSecondary: '#4F616A', border: '#D4DEE0',
+        background: '#E8EDED', surface: '#E8F0F2', surfaceRaised: palette.white, surfaceMuted: '#D9E4E6',
+        textPrimary: '#1F2C33', textSecondary: '#4F616A', border: '#DAE3E4',
         primary: '#1D5A70', textOnPrimary: palette.white, accent: '#C2553A', primarySoft: '#D7E8EE', selectedChip: '#DDEDF2',
         header: '#1D5A70', onHeader: '#F4F8F9', onHeaderMuted: '#CFE1E8', tabActive: '#34748B',
         tint: { bg: '#D7E8EE', fg: '#1D5A70' },
@@ -185,8 +185,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
     ),
     dark: build(
       {
-        background: '#11181B', surface: '#172126', surfaceRaised: '#1B252A', surfaceMuted: '#243138',
-        textPrimary: '#E3E9EB', textSecondary: '#A3B2B8', border: '#2E3D44',
+        background: '#0C1113', surface: '#172126', surfaceRaised: '#243138', surfaceMuted: '#2C3C44',
+        textPrimary: '#E3E9EB', textSecondary: '#A3B2B8', border: '#384B53',
         primary: '#8CC5DA', textOnPrimary: '#0F1E25', accent: '#EE9378', primarySoft: '#1F3640', selectedChip: '#1F3640',
         header: '#14232A', onHeader: '#E3E9EB', onHeaderMuted: '#9FB5BE', tabActive: '#21404C',
         tint: { bg: '#1F3640', fg: '#8CC5DA' },
@@ -198,8 +198,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
     // Orange dusk (owner feedback 2026-12-05: "turuncumsu olmalı").
     light: build(
       {
-        background: '#F7F1EB', surface: palette.white, surfaceRaised: palette.white, surfaceMuted: '#EDE0D5',
-        textPrimary: '#2F2520', textSecondary: '#64554D', border: '#E6D7CB',
+        background: '#F3E9E0', surface: palette.white, surfaceRaised: palette.white, surfaceMuted: '#EBDDD1',
+        textPrimary: '#2F2520', textSecondary: '#64554D', border: '#E9DCD2',
         primary: '#9E4224', textOnPrimary: palette.white, accent: '#7A3E5D', primarySoft: '#F7E2D7', selectedChip: '#F9E7DD',
         header: '#A4482A', onHeader: '#FFF8F2', onHeaderMuted: '#FBE3D6', tabActive: '#8A381D',
         tint: { bg: '#F7E2D7', fg: '#8E3A1F' },
@@ -208,8 +208,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
     ),
     dark: build(
       {
-        background: '#1A1411', surface: '#251C17', surfaceRaised: '#251C17', surfaceMuted: '#30241D',
-        textPrimary: '#F0E7E1', textSecondary: '#BBA99E', border: '#43342B',
+        background: '#120E0C', surface: '#251C17', surfaceRaised: '#332720', surfaceMuted: '#3D2E25',
+        textPrimary: '#F0E7E1', textSecondary: '#BBA99E', border: '#534035',
         primary: '#F2A97E', textOnPrimary: '#2A140A', accent: '#E2A8C4', primarySoft: '#3D261B', selectedChip: '#3D261B',
         header: '#2C1A12', onHeader: '#F0E7E1', onHeaderMuted: '#CDB1A2', tabActive: '#4A2C1E',
         tint: { bg: '#3D261B', fg: '#F2A97E' },
@@ -220,8 +220,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
   olive: {
     light: build(
       {
-        background: '#F5F3EA', surface: '#EEF0E2', surfaceRaised: palette.white, surfaceMuted: '#E4E1CF',
-        textPrimary: '#2B2C22', textSecondary: '#5C5D4E', border: '#DFDBC8',
+        background: '#F0EDE0', surface: '#EEF0E2', surfaceRaised: palette.white, surfaceMuted: '#E2DFCC',
+        textPrimary: '#2B2C22', textSecondary: '#5C5D4E', border: '#E3DFCE',
         primary: '#4F5B24', textOnPrimary: palette.white, accent: '#9A5F0E', primarySoft: '#E6E9D2', selectedChip: '#ECEFD9',
         header: '#4F5B24', onHeader: '#F8F7EE', onHeaderMuted: '#E0E4CB', tabActive: '#5F6C30',
         tint: { bg: '#E6E9D2', fg: '#4F5B24' },
@@ -230,8 +230,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
     ),
     dark: build(
       {
-        background: '#16170F', surface: '#1D1F15', surfaceRaised: '#222419', surfaceMuted: '#2C2F20',
-        textPrimary: '#ECEADF', textSecondary: '#B1B19F', border: '#3A3C2C',
+        background: '#0F0F0A', surface: '#1D1F15', surfaceRaised: '#2F3222', surfaceMuted: '#373B28',
+        textPrimary: '#ECEADF', textSecondary: '#B1B19F', border: '#484B37',
         primary: '#C4CF8E', textOnPrimary: '#1C2009', accent: '#E9B866', primarySoft: '#303520', selectedChip: '#303520',
         header: '#1E2113', onHeader: '#ECEADF', onHeaderMuted: '#B9BEA0', tabActive: '#343A21',
         tint: { bg: '#303520', fg: '#C4CF8E' },
@@ -242,8 +242,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
   glacier: {
     light: build(
       {
-        background: '#F2F4F6', surface: '#E9EEF3', surfaceRaised: palette.white, surfaceMuted: '#DDE3E9',
-        textPrimary: '#1F262D', textSecondary: '#4E5964', border: '#D6DCE2',
+        background: '#E9ECF0', surface: '#E9EEF3', surfaceRaised: palette.white, surfaceMuted: '#DAE0E7',
+        textPrimary: '#1F262D', textSecondary: '#4E5964', border: '#DCE1E6',
         primary: '#3A5068', textOnPrimary: palette.white, accent: '#0F7470', primarySoft: '#DCE4EC', selectedChip: '#E2E9F0',
         header: '#3A5068', onHeader: '#F5F7F9', onHeaderMuted: '#D5DEE7', tabActive: '#4D6680',
         tint: { bg: '#DCE4EC', fg: '#3A5068' },
@@ -252,8 +252,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
     ),
     dark: build(
       {
-        background: '#12161A', surface: '#181E23', surfaceRaised: '#1C2228', surfaceMuted: '#262E36',
-        textPrimary: '#E4E8EC', textSecondary: '#A6B0BA', border: '#303943',
+        background: '#0D1012', surface: '#181E23', surfaceRaised: '#252D36', surfaceMuted: '#2E3842',
+        textPrimary: '#E4E8EC', textSecondary: '#A6B0BA', border: '#3B4652',
         primary: '#A9C1DA', textOnPrimary: '#14202C', accent: '#6FD0C8', primarySoft: '#233140', selectedChip: '#233140',
         header: '#17202A', onHeader: '#E4E8EC', onHeaderMuted: '#A5B4C3', tabActive: '#26384A',
         tint: { bg: '#233140', fg: '#A9C1DA' },
@@ -264,8 +264,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
   lavender: {
     light: build(
       {
-        background: '#F5F3F7', surface: '#EFEBF4', surfaceRaised: palette.white, surfaceMuted: '#E4DFEB',
-        textPrimary: '#28242E', textSecondary: '#5B5563', border: '#DFD9E5',
+        background: '#EDEAF1', surface: '#EFEBF4', surfaceRaised: palette.white, surfaceMuted: '#E1DCE9',
+        textPrimary: '#28242E', textSecondary: '#5B5563', border: '#E4DFE9',
         primary: '#5B4A85', textOnPrimary: palette.white, accent: '#3F6B4E', primarySoft: '#E6E0F0', selectedChip: '#ECE6F4',
         header: '#5B4A85', onHeader: '#F8F6FB', onHeaderMuted: '#E0D9EC', tabActive: '#6E5C99',
         tint: { bg: '#E6E0F0', fg: '#5B4A85' },
@@ -274,8 +274,8 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
     ),
     dark: build(
       {
-        background: '#16141B', surface: '#1C1922', surfaceRaised: '#211E28', surfaceMuted: '#2B2733',
-        textPrimary: '#EAE6EF', textSecondary: '#AFA8B9', border: '#37323F',
+        background: '#100F14', surface: '#1C1922', surfaceRaised: '#2C2835', surfaceMuted: '#35303F',
+        textPrimary: '#EAE6EF', textSecondary: '#AFA8B9', border: '#433D4D',
         primary: '#C7B8EC', textOnPrimary: '#1F1830', accent: '#9CC7B0', primarySoft: '#2F2840', selectedChip: '#2F2840',
         header: '#1D1926', onHeader: '#EAE6EF', onHeaderMuted: '#B3AAC4', tabActive: '#342B47',
         tint: { bg: '#2F2840', fg: '#C7B8EC' },

@@ -43,6 +43,8 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
           paddingHorizontal: t.spacing.lg,
           opacity: isDisabled ? 0.5 : pressed ? 0.85 : 1,
           alignSelf: fullWidth ? 'stretch' : 'flex-start',
+          transform: [{ scale: pressed && !isDisabled ? 0.98 : 1 }],
+          ...(variant === 'primary' && !isDisabled ? primaryShadow(t.colors.primary) : null),
         },
       ]}
       {...rest}
@@ -56,6 +58,15 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
     </Pressable>
   );
 }
+
+/** Soft glow in the theme colour under the main button. */
+const primaryShadow = (color: string) => ({
+  shadowColor: color,
+  shadowOpacity: 0.33,
+  shadowRadius: 14,
+  shadowOffset: { width: 0, height: 6 },
+  elevation: 3,
+});
 
 const styles = StyleSheet.create({
   base: { justifyContent: 'center', alignItems: 'center', borderWidth: 1 },

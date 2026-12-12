@@ -40,9 +40,9 @@ export interface TextProps extends RNTextProps {
 export function Text({ variant = 'body', tone = 'primary', align, style, children, ...rest }: TextProps) {
   const t = useTheme();
   const v: Record<TextVariant, TextStyle> = {
-    display: { fontSize: t.fontSize.xxl, fontFamily: t.fontFamily.bold, lineHeight: t.lineHeight(t.fontSize.xxl) },
-    title: { fontSize: t.fontSize.xl, fontFamily: t.fontFamily.semibold, lineHeight: t.lineHeight(t.fontSize.xl) },
-    heading: { fontSize: t.fontSize.lg, fontFamily: t.fontFamily.semibold, lineHeight: t.lineHeight(t.fontSize.lg) },
+    display: { fontSize: t.fontSize.xxl, fontFamily: t.fontFamily.bold, lineHeight: t.lineHeight(t.fontSize.xxl), letterSpacing: -0.5 },
+    title: { fontSize: t.fontSize.xl, fontFamily: t.fontFamily.bold, lineHeight: t.lineHeight(t.fontSize.xl), letterSpacing: -0.4 },
+    heading: { fontSize: t.fontSize.lg, fontFamily: t.fontFamily.bold, lineHeight: t.lineHeight(t.fontSize.lg), letterSpacing: -0.25 },
     body: { fontSize: t.fontSize.md, fontFamily: t.fontFamily.regular, lineHeight: t.lineHeight(t.fontSize.md) },
     bodyStrong: { fontSize: t.fontSize.md, fontFamily: t.fontFamily.semibold, lineHeight: t.lineHeight(t.fontSize.md) },
     caption: { fontSize: t.fontSize.sm, fontFamily: t.fontFamily.regular, lineHeight: t.lineHeight(t.fontSize.sm) },

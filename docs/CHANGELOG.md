@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Temalar cilalandı (proje sahibi onayı; boyutlar değişmedi)
+- Altı temanın hepsinde zemin–kart katman farkı arttı (açık modda daha koyu zemin, koyu modda daha açık kart ve çizgi). Marka, vurgu ve metin renkleri aynı; okunabilirlik testleri geçiyor.
+- Kart gölgeleri daha derin; başlıklar (`display`, `title`, `heading`) kalın ve harf aralığı biraz sıkı; ana düğmenin altında temanın renginde gölge, basınca %2 küçülme.
+- Köşe yuvarlaklığı, boşluk, simge ve yazı punto boyutları değişmedi (proje sahibi kararı). Önizleme: `docs/design/theme-polish-preview.html`.
+
 - Ekran okuyucu denetimi (proje sahibi isteği): sesli okunan tüm etiketler tarandı (eksik ya da çevrilmemiş metin yok, rolü olmayan dokunulabilir alan yok, adsız yazı kutusu/anahtar yok; ~100 sesli metin elle okundu). Tek düzeltme: gönderi yorumlarındaki yazar fotoğrafı artık "Ad, düğme, Profile git" diye okunuyor.
 
 - Kod taraması (proje sahibi isteği): kullanılmayan dosya ve paket yok. Kullanılmayan 5 arayüz metni (tr + en) ve 2 tip tanımı silindi. Verimlilik incelemesi: harita sorguları (yuvarlanmış alan, önbellek), listeler (FlatList) ve arka planda duran yenilemeler zaten verimli; ölçülmüş bir yavaşlık olmadan değişiklik yapılmadı.

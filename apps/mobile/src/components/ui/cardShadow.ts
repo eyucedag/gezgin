@@ -3,10 +3,10 @@ import type { ViewStyle } from 'react-native';
 /** Soft elevation for cards (stronger in dark mode, where light shadows are invisible). */
 export const cardShadow = (scheme: 'light' | 'dark'): ViewStyle => ({
   shadowColor: '#000000',
-  shadowOpacity: scheme === 'dark' ? 0.45 : 0.1,
-  shadowRadius: 14,
-  shadowOffset: { width: 0, height: 6 },
-  elevation: 4,
+  shadowOpacity: scheme === 'dark' ? 0.55 : 0.14,
+  shadowRadius: 20,
+  shadowOffset: { width: 0, height: 10 },
+  elevation: 6,
 });
 
 /** Buttons floating over the map (rail buttons, round map buttons). */

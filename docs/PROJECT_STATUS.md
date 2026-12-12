@@ -206,3 +206,8 @@
 - 2026-12-12 CAPTCHA: Turnstile + yalnızca kayıtta seçildi, plan açıklandı, ardından proje sahibi vazgeçti. Kod yazılmadı.
 - 2026-12-12 Kod taraması + verimlilik incelemesi (proje sahibi onayı). Silinen: 5 metin, 2 tip. Davranış değişmedi; `pnpm check` geçti. Telefonda yavaş bir ekran görülürse ölçülerek ele alınacak.
 - 2026-12-12 Erişilebilirlik: proje sahibi etiketleri kaldırmaktan vazgeçti; bunun yerine tüm sesli etiketler denetlendi (1 düzeltme, CHANGELOG). Yapılmayan: VoiceOver/TalkBack ile telefonda gezinme (cihaz listesi G2–G3).
+
+### 2026-12-12 — Tema cilası
+- Proje sahibi istedi: mevcut altı tema daha kaliteli olsun; önizlemeyi onayladı, boyutlar değişmesin dedi.
+- Yapıldı: renk katmanları, gölgeler, başlık kalınlığı/harf aralığı, ana düğme gölgesi ve basma efekti (`packages/design-tokens`, `components/ui`). Yapılmadı (bilinçli): köşe yuvarlaklığı, boşluk, boyut değişikliği; koyu modda kart kenarına ince ışık çizgisi (boyutu etkilememesi için).
+- Test: otomatik testler geçti (kontrast dahil). Telefonda görsel kontrol yapılmadı.
