@@ -57,13 +57,13 @@ export default function Settings() {
   return (
     <Screen>
       <SectionCard dense icon={Palette} tint={3} title={t('settings.appearance')}>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+      <View style={{ flexDirection: 'row', gap: th.spacing.xxs }} accessibilityRole="radiogroup">
         {THEMES.map((o) => (
           <Chip key={o.value} label={t(o.key)} selected={preference === o.value} onToggle={() => setPreference(o.value)} />
         ))}
       </View>
       <Text variant="label">{t('settings.colorTheme')}</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+      <View style={{ flexDirection: 'row', gap: th.spacing.xxs }} accessibilityRole="radiogroup">
         {THEME_NAMES.map((n) => {
           const on = palette === n;
           return (
@@ -74,10 +74,14 @@ export default function Settings() {
               accessibilityLabel={t(`settings.themes.${n}`)}
               onPress={() => setPalette(n)}
               hitSlop={6}
-              style={{ padding: 3, borderRadius: 999, borderWidth: 2, borderColor: on ? th.colors.primary : 'transparent' }}
+              style={{ flex: 1, alignItems: 'center' }}
             >
-              {/* Swatch: the theme's header colour. */}
-              <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: themes[n][th.scheme].header }} />
+              {/* Swatch: the theme's header colour. All eight share one row and shrink on narrow phones. */}
+              <View
+                style={{ width: '100%', maxWidth: 38, aspectRatio: 1, padding: 2, borderRadius: 999, borderWidth: 2, borderColor: on ? th.colors.primary : 'transparent' }}
+              >
+                <View style={{ flex: 1, borderRadius: 999, backgroundColor: themes[n][th.scheme].header }} />
+              </View>
             </Pressable>
           );
         })}
@@ -88,7 +92,7 @@ export default function Settings() {
       {p ? (
         <View style={{ gap: th.spacing.xxs }}>
           <InfoRow info={t(p.visibility === 'private' ? 'settings.profilePrivateHint' : 'settings.profilePublicHint')}>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+            <View style={{ flexDirection: 'row', gap: th.spacing.xxs }} accessibilityRole="radiogroup">
               <Chip label={t('settings.profilePublic')} selected={p.visibility !== 'private'} onToggle={() => privacy.mutate({ visibility: 'public' })} />
               <Chip label={t('settings.profilePrivate')} selected={p.visibility === 'private'} onToggle={() => privacy.mutate({ visibility: 'private' })} />
             </View>
@@ -121,7 +125,7 @@ export default function Settings() {
 
 
       <SectionCard dense icon={Languages} tint={0} title={t('settings.language')}>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
+      <View style={{ flexDirection: 'row', gap: th.spacing.xxs }} accessibilityRole="radiogroup">
         {LANGUAGES.map((l) => (
           <Chip key={l} label={t(`settings.languages.${l}`)} selected={language === l} onToggle={() => setLanguage(l)} />
         ))}

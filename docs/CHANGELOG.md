@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Düzeltildi — Ayarlar'da sekiz tema düğmesi tek satırda
+- Tema düğmeleri alt satıra taşmıyor; dar telefonlarda küçülerek aynı satırda kalıyor.
+
 ### Değişti — renk temaları: sekiz yeni tema (proje sahibi kararı)
 - Önceki altı tema (Orman, Deniz, Gün batımı, Zeytin, Buzul, Lavanta) yerine sekiz tema: Kırmızı, Sarı, Yeşil (varsayılan), Mavi, Turuncu, Pembe, Mor, Gri. Hepsi koyu ve soğuk tonlu; açık ve koyu modda okunabilirlik testinden geçiyor.
 - Eski seçim en yakın yeni renge taşınır (Orman/Zeytin→Yeşil, Deniz/Buzul→Mavi, Gün batımı→Turuncu, Lavanta→Mor). Ayarlar'daki tema düğmeleri sekiz tane olduğu için alt satıra sarılıyor.
