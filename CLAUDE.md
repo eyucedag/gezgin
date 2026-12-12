@@ -28,6 +28,7 @@ Aşamalar 2–5 kodlandı (harita, yerler, rotalar, yolculuk, çevrimdışı har
 12. Değişikliği görmek için dosyayı baştan okuma; `git diff` (gerekirse `--stat`) kullan. Tek seferlik küçük işleri (yorum ekleme, format düzeltme, kısa dönüşüm) uzun oturum açmadan `claude -p "..." --max-turns 5` ile çalıştır; tur sayısını hep sınırla.
 13. Küçük değişiklikte yalnızca ilgili testi çalıştır (tek jest/vitest dosyası); tam `pnpm check` commit öncesi bir kez.
 14. EAS yayınını biriktir: her küçük push'ta değil, bir iş bitince veya proje sahibi isteyince yayınla (yalnızca belge değişikliğinde yayın yok).
+15. `docs/PROJECT_STATUS.md` veya `docs/CHANGELOG.md` yaklaşık 40 KB'ı geçerse, bitmiş işlerin eski kayıtlarını `docs/archive/` altına taşı (metni değiştirme, açık karar taşıma) ve proje sahibine bildir.
 
 ## Teknik ilkeler
 - TypeScript `strict`. `any` kullanma. Supabase tipleri üretilir.

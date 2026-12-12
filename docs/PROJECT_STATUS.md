@@ -97,6 +97,8 @@
 ## Bir sonraki adım
 Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (harita) planının sunulması.
 
+## Son kayıtlar (yeni kayıt en alta eklenir)
+
 ### 2026-12-11 — Rota sayfası ve oluşturma ekranı sadeleştirme
 - Kararlar (proje sahibi): rota sayfasında açılır bölümler; oluşturmada tek sayfa kompakt düzen. Menüye taşıma sorusu yanıtlanmadı, bir şey taşınmadı.
 - Yapılan testler: `pnpm check` (228 mobil test; düzenleyicide satırların açılması için yeni test).
