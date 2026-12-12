@@ -1,7 +1,7 @@
 import { localeTag } from '../../lib/i18n';
 import { GuestPrompt } from '../../features/auth/GuestPrompt';
 import { useIsGuest } from '../../features/auth/authStore';
-import { Backpack, Footprints, Lightbulb, MapPinned, Pencil, ShieldCheck, type LucideIcon } from 'lucide-react-native';
+import { Backpack, BookOpen, Footprints, Lightbulb, MapPinned, Pencil, ShieldCheck, type LucideIcon } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -46,6 +46,7 @@ function ProfileTabSigned() {
         <QuickAction icon={Pencil} tint={0} label={tr('profile.quick.edit')} onPress={() => router.push('/profile-edit')} />
         <QuickAction icon={Footprints} tint={1} label={tr('profile.quick.journeys')} onPress={() => router.push('/journeys')} />
         <QuickAction icon={Backpack} tint={5} label={tr('profile.quick.equipment')} onPress={() => router.push('/equipment')} />
+        <QuickAction icon={BookOpen} tint={6} label={tr('profile.quick.guides')} onPress={() => router.push('/guides')} />
         <QuickAction icon={MapPinned} tint={2} label={tr('profile.quick.sharing')} onPress={() => router.push('/location-sharing')} />
         <QuickAction icon={Lightbulb} tint={3} label={tr('profile.quick.submissions')} onPress={() => router.push('/submissions')} />
         {isAdmin ? <QuickAction icon={ShieldCheck} tint={4} label={tr('profile.quick.admin')} onPress={() => router.push('/admin')} /> : null}

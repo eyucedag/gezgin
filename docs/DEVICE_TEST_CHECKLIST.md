@@ -118,6 +118,7 @@
 | Y9 | Paylaşımı durdur | B'de hemen kaybolur |
 | Y10 | Kısa bir hareket ettikten hemen sonra dur | Son konum yine de gönderilir |
 | Y11 | Biten bir yolculuğun ayrıntısında "Özet kartını paylaş" | Kart görsele dönüşür, paylaşım sayfası açılır (iPhone ve Android). Kartta harita, başlangıç/bitiş işareti yok; yalnızca iz çizgisi ve sayılar |
+| Y12 | Profil → Rehber: bir konuyu aç; uçak modunda tekrar aç | Sekiz konu listelenir, metinler internetsiz de okunur, uyarı görünür |
 
 ## 6. Çevrimdışı harita (Ç)
 

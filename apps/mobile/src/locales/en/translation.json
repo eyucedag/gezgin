@@ -232,6 +232,7 @@
       "edit": "Edit",
       "journeys": "Journeys",
       "equipment": "Gear",
+      "guides": "Guides",
       "sharing": "Location",
       "submissions": "Suggestions",
       "admin": "Admin"
@@ -1334,6 +1335,7 @@
     "locationHint": "You can read these coordinates to the operator. They are shown even without internet.",
     "noLocation": "No location permission, or the location couldn't be obtained.",
     "sosLight": "Torch and SOS light",
+    "notFound": "Guide not found.",
     "disclaimer": "Gezgin is not an official emergency service. In an emergency, call 112 directly."
   },
   "emergencyContacts": {
@@ -1647,6 +1649,109 @@
     "note": "Note",
     "share": "Share on profile",
     "lineLabel": "The route's line through its stops"
+  },
+  "guides": {
+    "title": "Guides and tips",
+    "intro": "Short notes that help when you are out in nature. They can be read without internet.",
+    "disclaimer": "This content is general information. It is not medical, legal or official advice and does not replace first aid training. In an emergency, call 112 immediately.",
+    "items": {
+      "before_you_go": {
+        "title": "Before you go",
+        "intro": "A good trip starts before you leave home.",
+        "h1": "Tell someone",
+        "p1": "Tell someone you trust where you are going, which route you will take and when you will be back. If you do not return, they know where to start looking.",
+        "h2": "Check weather and daylight",
+        "p2": "Look at the forecast along the route and the sunset time. Plan so you do not walk in the dark, and leave extra time for the way back.",
+        "h3": "Prepare your phone",
+        "p3": "Charge it, download the offline map and bring a backup charger. Batteries drain faster in the cold, so keep the phone in an inner pocket.",
+        "h4": "Water, food and gear",
+        "p4": "Carry a bit more water and food than planned. Keep a spare warm layer, a whistle, first aid supplies and a small light in your bag."
+      },
+      "weather": {
+        "title": "Reading the weather",
+        "intro": "Weather changes quickly in the mountains and in the open.",
+        "h1": "It gets colder as you climb",
+        "p1": "Temperature drops about six degrees for every thousand metres you climb. A mild day below can be very cold above, and wind makes it feel colder still.",
+        "h2": "Thunderstorms",
+        "p2": "When a storm approaches, come down from ridges, peaks and open ground. Stay away from lone trees, metal objects and the water's edge.",
+        "h3": "Signs of sudden change",
+        "p3": "A shifting wind, fast darkening clouds and falling pressure can mean the weather is turning. Check the pressure and wind in the app.",
+        "h4": "Fog and visibility",
+        "p4": "In fog it is easier to leave the route. Stop, check your position on the map and go back the way you know."
+      },
+      "water": {
+        "title": "Water and drinking water",
+        "intro": "Water that looks clean may not be safe.",
+        "h1": "Treat water from nature",
+        "p1": "Boil, filter or use purification tablets for stream, lake and spring water before drinking it. Clear water can still carry germs.",
+        "h2": "Boiling time",
+        "p2": "Boil water for at least one minute. At high altitude (above about two thousand metres) boil it for three minutes.",
+        "h3": "Choose the source",
+        "p3": "Avoid water where animals graze or below settlements. If you can, take flowing water from higher up.",
+        "h4": "Markers in the app",
+        "p4": "Gezgin only shows water as \"drinkable\" when an official source has reported it. Other water points are user information; treat the water anyway for your own safety."
+      },
+      "camp": {
+        "title": "Camping and fire",
+        "intro": "Leaving nature as you found it is everyone's job.",
+        "h1": "Choose a spot",
+        "p1": "Pick flat, dry ground sheltered from the wind. Stay away from stream beds and flood paths, lone trees and trees that may drop dead branches.",
+        "h2": "Before lighting a fire",
+        "p2": "Fires are banned in many areas, especially in summer. Learn the local rules first. A fire in a forest can start a wildfire.",
+        "h3": "Put the fire out",
+        "p3": "Douse the fire with plenty of water, stir the ashes and make sure they are cool enough to touch. Never throw cigarette butts into nature.",
+        "h4": "Leave no trace",
+        "p4": "Take all your rubbish back. Keep food in a closed bag away from the tent so it does not attract animals."
+      },
+      "lost": {
+        "title": "If you get lost",
+        "intro": "First, stop and calm down.",
+        "h1": "Stop and think",
+        "p1": "Walking on in a panic makes things worse. Stop, take a sip of water and think about where you last knew the way.",
+        "h2": "Find your position",
+        "p2": "Check your position on the phone map. An offline map works without internet. Go back to a path you know only if you can do it safely.",
+        "h3": "Make yourself noticeable",
+        "p3": "Move to an open, visible spot and lay out something brightly coloured. If you have a whistle, three short blasts are a call for help. Keep the phone on for incoming calls.",
+        "h4": "Call for help",
+        "p4": "If you have signal, call 112 and give your position. Save battery: lower the screen brightness and close unneeded apps. Staying in place usually makes you easier to find."
+      },
+      "wildlife": {
+        "title": "Wildlife",
+        "intro": "Animals usually avoid people; give them space.",
+        "h1": "Keep your distance",
+        "p1": "Do not approach young or injured animals and do not feed wildlife. Making some noise as you walk lets animals notice you early.",
+        "h2": "Sheepdogs",
+        "p2": "Do not run or turn your back. Move away slowly and calmly without looking them in the eye, and keep away from the flock.",
+        "h3": "Snakes",
+        "p3": "Do not disturb a snake, back away slowly. If bitten, stay calm, keep the bitten limb still and call 112 right away. Do not cut the wound, suck it or apply a tight tourniquet.",
+        "h4": "Ticks",
+        "p4": "Check your body after bushes and tall grass. If you find a tick, remove it with tweezers, holding it close to the head and pulling straight out, then wash the area. See a doctor if fever or redness follows."
+      },
+      "first_aid": {
+        "title": "Basic first aid",
+        "intro": "Treat small problems before they grow. For anything serious, call 112.",
+        "h1": "Cuts and bleeding",
+        "p1": "Press directly on the wound with a clean cloth. If bleeding does not stop or is severe, keep pressing and call 112.",
+        "h2": "Sprains",
+        "p2": "Rest it, apply cold, wrap it and keep it raised if you can. If the person cannot put weight on it or it looks misshapen, call 112.",
+        "h3": "Hypothermia (severe cold)",
+        "p3": "Remove wet clothes and wrap the person in dry warm clothes or a blanket. If conscious, give a warm sweet drink. If shivering stops and drowsiness grows, call 112 immediately.",
+        "h4": "Heat stroke",
+        "p4": "Move to shade, loosen clothing, cool the person down and, if conscious, give water slowly. If they are confused or the skin is hot and dry, call 112 immediately."
+      },
+      "emergency": {
+        "title": "What to do in an emergency",
+        "intro": "If you are in danger, make yourself safe first and call for help.",
+        "h1": "Call 112",
+        "p1": "112 is the single emergency number in Türkiye. Speak calmly and say what happened and how many people are affected.",
+        "h2": "Give your location",
+        "p2": "Read your position (latitude and longitude) from the app or describe a nearby landmark. If you have no signal, try to reach higher, open ground.",
+        "h3": "Helping an injured person",
+        "p3": "Make sure you are safe first. If they are unconscious or not breathing, follow the instructions from 112. Do not move the person unless you must.",
+        "h4": "Tools in Gezgin",
+        "p4": "From the emergency screen you can call 112, share your location and use the SOS light. Remember to add emergency contacts beforehand."
+      }
+    }
   },
   "journeys": {
     "card": {

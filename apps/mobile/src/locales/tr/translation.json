@@ -232,6 +232,7 @@
       "edit": "Düzenle",
       "journeys": "Yolculuklar",
       "equipment": "Ekipman",
+      "guides": "Rehber",
       "sharing": "Konum",
       "submissions": "Öneriler",
       "admin": "Yönetim"
@@ -1306,6 +1307,7 @@
     "locationHint": "Görevliye bu koordinatları okuyabilirsin. İnternet olmadan da gösterilir.",
     "noLocation": "Konum izni yok ya da konum alınamadı.",
     "sosLight": "Fener ve SOS ışığı",
+    "notFound": "Rehber bulunamadı.",
     "disclaimer": "Gezgin resmî bir acil yardım hizmeti değildir. Acil durumda doğrudan 112'yi ara."
   },
   "emergencyContacts": {
@@ -1614,6 +1616,109 @@
     "note": "Not",
     "share": "Profilde paylaş",
     "lineLabel": "Rotanın duraklardan geçen çizgisi"
+  },
+  "guides": {
+    "title": "Rehber ve ipuçları",
+    "intro": "Doğada gezerken işine yarayacak kısa notlar. İnternet olmadan da okunur.",
+    "disclaimer": "Bu içerikler genel bilgidir; tıbbi, hukuki ya da resmî tavsiye yerine geçmez ve ilk yardım eğitiminin yerini tutmaz. Acil durumda hemen 112'yi ara.",
+    "items": {
+      "before_you_go": {
+        "title": "Çıkmadan önce",
+        "intro": "İyi bir gezi, evden çıkmadan başlar.",
+        "h1": "Birine haber ver",
+        "p1": "Nereye gittiğini, hangi rotayı izleyeceğini ve ne zaman döneceğini güvendiğin birine söyle. Dönmezsen aramaya nereden başlayacağını bilsin.",
+        "h2": "Havayı ve gün ışığını kontrol et",
+        "p2": "Rota boyunca hava tahminine ve gün batımı saatine bak. Karanlıkta yürümeyecek şekilde plan yap, dönüş için fazladan süre bırak.",
+        "h3": "Telefonu hazırla",
+        "p3": "Pili doldur, çevrimdışı haritayı indir ve yedek şarj aleti al. Soğukta pil daha hızlı biter; telefonu iç cebinde sıcak tut.",
+        "h4": "Su, yiyecek ve ekipman",
+        "p4": "Planladığından biraz fazla su ve yiyecek al. Yedek bir kat sıcak giysi, düdük, ilk yardım malzemesi ve küçük bir ışık kaynağı çantada bulunsun."
+      },
+      "weather": {
+        "title": "Havayı okumak",
+        "intro": "Dağda ve açıkta hava çabuk değişir.",
+        "h1": "Yükseldikçe soğur",
+        "p1": "Her bin metre yükseldikçe sıcaklık ortalama altı derece kadar düşer. Aşağıda ılık olan hava yukarıda çok soğuk olabilir; rüzgâr hissedilen soğukluğu daha da artırır.",
+        "h2": "Gök gürültüsü",
+        "p2": "Fırtına yaklaşırken sırt, tepe ve açık alanlardan in. Tek başına duran ağaçlardan, metal nesnelerden ve su kenarından uzak dur.",
+        "h3": "Ani değişim işaretleri",
+        "p3": "Rüzgârın yön değiştirmesi, hızla kararan bulutlar ve basıncın düşmesi havanın bozulacağını gösterebilir. Uygulamadaki basınç ve rüzgâr bilgisine bak.",
+        "h4": "Sis ve görüş",
+        "p4": "Sis çökerse rotadan çıkma riski artar. Dur, konumunu haritada kontrol et ve izini kaybetmemek için bildiğin yoldan geri dön."
+      },
+      "water": {
+        "title": "Su ve içme suyu",
+        "intro": "Temiz görünen su da güvenli olmayabilir.",
+        "h1": "Doğadaki suyu arıt",
+        "p1": "Dere, göl ve kaynak suyunu içmeden önce kaynat, filtreden geçir ya da arıtma tableti kullan. Berrak su mikrop taşıyabilir.",
+        "h2": "Kaynatma süresi",
+        "p2": "Suyu en az bir dakika kaynat. Yüksek rakımda (yaklaşık iki bin metre üstü) üç dakika kaynat.",
+        "h3": "Kaynağı seç",
+        "p3": "Hayvan otlatılan ya da yerleşim yerinin altındaki sulardan uzak dur. Mümkünse akan ve yüksekteki kaynaktan al.",
+        "h4": "Uygulamadaki işaretler",
+        "p4": "Gezgin bir suyu yalnızca resmî bir kaynak bildirmişse \"içilebilir\" olarak gösterir. Diğer su noktaları kullanıcı bilgisidir; kendi güvenliğin için yine de arıt."
+      },
+      "camp": {
+        "title": "Kamp ve ateş",
+        "intro": "Doğayı olduğu gibi bırakmak herkesin işidir.",
+        "h1": "Yer seç",
+        "p1": "Düz, kuru ve rüzgârdan korunaklı bir yer seç. Dere yatağı ve sel yolu, tek başına duran ağaç ve kuru dalı düşebilecek ağaç altından uzak dur.",
+        "h2": "Ateş yakmadan önce",
+        "p2": "Birçok bölgede ateş yasaktır, özellikle yaz aylarında. Yakmadan önce yerel kuralları öğren. Ormanlık alanda ateş yangına yol açabilir.",
+        "h3": "Ateşi söndür",
+        "p3": "Ateşi bol suyla söndür, külü karıştır ve eline gelene kadar soğuduğundan emin ol. Sigara izmaritini asla doğaya atma.",
+        "h4": "Arkanda iz bırakma",
+        "p4": "Tüm çöpünü geri götür. Hayvanları çekmemesi için yiyecekleri çadırdan uzakta, kapalı bir torbada sakla."
+      },
+      "lost": {
+        "title": "Kaybolursan",
+        "intro": "Önce dur ve sakinleş.",
+        "h1": "Dur ve düşün",
+        "p1": "Panikle yürümeye devam etmek durumu kötüleştirir. Dur, bir yudum su iç ve en son nerede yolu bildiğini düşün.",
+        "h2": "Konumunu öğren",
+        "p2": "Telefonun haritasından kendi konumuna bak. Çevrimdışı harita indirdiysen internet olmadan da çalışır. Bildiğin bir yola ancak güvenle dönebiliyorsan dön.",
+        "h3": "Fark edilmeni sağla",
+        "p3": "Açık ve görünür bir yere çık, parlak renkli bir şey ser. Düdük çalıyorsan üç kısa ses yardım işaretidir. Çağrı gelince telefonu açık tut.",
+        "h4": "Yardım çağır",
+        "p4": "Telefonun çekiyorsa 112'yi ara ve konumunu söyle. Pili koru: ekran parlaklığını kıs, gereksiz uygulamaları kapat. Yerinde kalmak çoğu zaman aranmanı kolaylaştırır."
+      },
+      "wildlife": {
+        "title": "Yaban hayatı",
+        "intro": "Hayvanlar genelde insandan kaçar; onlara yer bırak.",
+        "h1": "Mesafeni koru",
+        "p1": "Yavruların ya da yaralı hayvanların yanına gitme, yabani hayvanı besleme. Gürültü yaparak yürümek hayvanların seni önceden fark etmesini sağlar.",
+        "h2": "Çoban köpekleri",
+        "p2": "Koşma ve sırtını dönme. Yavaşça ve sakin biçimde, gözlerine bakmadan uzaklaş; sürüye yaklaşma.",
+        "h3": "Yılan",
+        "p3": "Yılanı rahatsız etme, yavaşça geri çekil. Isırılırsan sakin kal, ısırılan uzvu hareket ettirme ve hemen 112'yi ara. Yarayı kesme, emme ya da sıkı turnike bağlama.",
+        "h4": "Kene",
+        "p4": "Çalılık ve otlu yerlerden sonra vücudunu kontrol et. Kene görürsen cımbızla, başına yakın tutup düz çekerek çıkar; sonrasında bölgeyi yıka. Ateş ya da kızarıklık olursa doktora git."
+      },
+      "first_aid": {
+        "title": "Temel ilk yardım",
+        "intro": "Küçük sorunlar büyümeden müdahale et. Ciddi durumda 112.",
+        "h1": "Kesik ve kanama",
+        "p1": "Temiz bir bezle yara üzerine doğrudan bastır. Kanama durmuyorsa ya da çok şiddetliyse basıyı bırakmadan 112'yi ara.",
+        "h2": "Burkulma",
+        "p2": "Dinlendir, soğuk uygula, sar ve mümkünse yukarıda tut. Ayağa basılamıyorsa ya da şekil bozukluğu varsa 112'yi ara.",
+        "h3": "Hipotermi (aşırı üşüme)",
+        "p3": "Islak giysileri çıkar, kuru ve sıcak giysiyle ya da battaniyeyle sar. Kişi bilinçliyse sıcak ve şekerli bir içecek ver. Titreme durur ve uyuşukluk artarsa hemen 112'yi ara.",
+        "h4": "Sıcak çarpması",
+        "p4": "Gölgeye al, fazla giysileri çıkar, serinlet ve bilinci yerindeyse yavaş yavaş su ver. Bilinci bulanıksa ya da sıcak ve kuru cilt varsa hemen 112'yi ara."
+      },
+      "emergency": {
+        "title": "Acil durumda ne yapmalı",
+        "intro": "Tehlikedeysen önce kendini güvene al ve yardım çağır.",
+        "h1": "112'yi ara",
+        "p1": "Türkiye'de tek acil durum numarası 112'dir. Sakin konuş, ne olduğunu ve kaç kişinin etkilendiğini söyle.",
+        "h2": "Konumunu ver",
+        "p2": "Uygulamadan konumunu (enlem ve boylam) oku ya da yakındaki belirgin bir yeri tarif et. Telefon çekmiyorsa daha yüksek ve açık bir noktaya çıkmayı dene.",
+        "h3": "Yaralıya yardım",
+        "p3": "Önce kendi güvenliğini sağla. Bilinci yoksa ya da nefes almıyorsa 112'nin yönlendirmesini izle. Yaralıyı gerekmedikçe hareket ettirme.",
+        "h4": "Gezgin'deki araçlar",
+        "p4": "Acil durum ekranından 112'yi arayabilir, konumunu paylaşabilir ve SOS ışığını kullanabilirsin. Önceden acil durum kişilerini eklemeyi unutma."
+      }
+    }
   },
   "journeys": {
     "card": {

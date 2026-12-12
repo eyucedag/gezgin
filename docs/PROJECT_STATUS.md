@@ -225,3 +225,5 @@
 - 2026-12-12: Basınç sensörü yoksa yükseklik notuna "GPS tahminidir, onlarca metre sapabilir" eklendi (proje sahibi isteği; Android farkı barometre eksikliğinden).
 
 - 2026-12-12: Yolculuk özeti kartı eklendi (Yeni özellikler 1/5). Test: iz projeksiyonu, ortalama hız, kart bileşeni (jest). Yapılmadı: telefonda paylaşım denemesi (görsel üretimi ve paylaşım sayfası yalnızca cihazda denenebilir), Android paylaşım davranışı.
+
+- 2026-12-12: Rehber ve ipuçları eklendi (Yeni özellikler 2/5; sekiz konu, tr+en). Test: içerik tamlığı (her konuda >=4 bölüm, iki dil), liste ve ayrıntı ekranı. ÖNEMLİ, yapılmadı: ilk yardım, yaban hayatı ve acil durum metinleri genel bilgiye dayanarak yazıldı, bir uzman (doktor/ilk yardım eğitmeni, dağ rehberi) tarafından denetlenmedi; yayın öncesi denetlenmeli. Resmî kaynak (AFAD, Sağlık Bakanlığı) karşılaştırması yapılmadı.
