@@ -898,3 +898,4 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Yapılan testler: `slim.test.mjs` canlı MET örneğiyle, `pnpm check` (mobil 352). Yapılmayan: telefonda hava ekranı.
 - 2026-12-12 CAPTCHA: Turnstile + yalnızca kayıtta seçildi, plan açıklandı, ardından proje sahibi vazgeçti. Kod yazılmadı.
 - 2026-12-12 Kod taraması + verimlilik incelemesi (proje sahibi onayı). Silinen: 5 metin, 2 tip. Davranış değişmedi; `pnpm check` geçti. Telefonda yavaş bir ekran görülürse ölçülerek ele alınacak.
+- 2026-12-12 Erişilebilirlik: proje sahibi etiketleri kaldırmaktan vazgeçti; bunun yerine tüm sesli etiketler denetlendi (1 düzeltme, CHANGELOG). Yapılmayan: VoiceOver/TalkBack ile telefonda gezinme (cihaz listesi G2–G3).

@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Ekran okuyucu denetimi (proje sahibi isteği): sesli okunan tüm etiketler tarandı (eksik ya da çevrilmemiş metin yok, rolü olmayan dokunulabilir alan yok, adsız yazı kutusu/anahtar yok; ~100 sesli metin elle okundu). Tek düzeltme: gönderi yorumlarındaki yazar fotoğrafı artık "Ad, düğme, Profile git" diye okunuyor.
+
 - Kod taraması (proje sahibi isteği): kullanılmayan dosya ve paket yok. Kullanılmayan 5 arayüz metni (tr + en) ve 2 tip tanımı silindi. Verimlilik incelemesi: harita sorguları (yuvarlanmış alan, önbellek), listeler (FlatList) ve arka planda duran yenilemeler zaten verimli; ölçülmüş bir yavaşlık olmadan değişiklik yapılmadı.
 
 - Hava durumundan görüş mesafesi ve Open-Meteo kaldırıldı (proje sahibi kararı). Tek kaynak yine MET Norway. `weather` fonksiyonu yeniden yayınlandı; önbellekteki eski görüş değerleri uygulamada yok sayılıyor.

@@ -113,7 +113,12 @@ function CommentRow({ comment: c, onReply }: { comment: Comment; onReply?: () =>
     ]);
   return (
     <View style={{ flexDirection: 'row', gap: t.spacing.sm, paddingVertical: t.spacing.xs, borderTopWidth: 1, borderTopColor: t.colors.border }}>
-      <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/u/[username]', params: { username: c.author_username } })}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={c.author_name}
+        accessibilityHint={tr('map.friendProfile')}
+        onPress={() => router.push({ pathname: '/u/[username]', params: { username: c.author_username } })}
+      >
         <Avatar uri={avatarPublicUrl(c.author_avatar)} name={c.author_name} size={32} />
       </Pressable>
       <View style={{ flex: 1, gap: t.spacing.xxs }}>
