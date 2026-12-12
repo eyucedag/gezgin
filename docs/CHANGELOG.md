@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti
+- Sarı tema hardal tonuna kaydırıldı (daha sarı ve doygun; okunabilirlik testleri geçiyor). Boyutlar değişmedi.
+
 ### Düzeltildi — Ayarlar'da sekiz tema düğmesi tek satırda
 - Tema düğmeleri alt satıra taşmıyor; dar telefonlarda küçülerek aynı satırda kalıyor.
 

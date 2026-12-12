@@ -215,3 +215,5 @@
 ### 2026-12-12 — Sekiz renk teması
 - Proje sahibi kararı: eski altı tema yerine kırmızı, sarı, yeşil, mavi, turuncu, pembe, mor, gri (koyu, soğuk tonlu). Varsayılan: Yeşil. Önizleme: `docs/design/theme-eight-preview.html`.
 - Test: otomatik testler geçti (82 tasarım değeri testi, kontrast dahil; mobil 353). Telefonda görsel kontrol yapılmadı; sarı tema koyu zeytin-hardal görünür (beyaz yazı okunsun diye).
+
+- 2026-12-12: Sarı tema hardala yaklaştırıldı (yalnızca renk değerleri; design-tokens testleri 82 geçti, tam pnpm check çalıştırılmadı, telefonda bakılmadı).
