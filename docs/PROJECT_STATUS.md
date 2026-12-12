@@ -217,3 +217,5 @@
 - Test: otomatik testler geçti (82 tasarım değeri testi, kontrast dahil; mobil 353). Telefonda görsel kontrol yapılmadı; sarı tema koyu zeytin-hardal görünür (beyaz yazı okunsun diye).
 
 - 2026-12-12: Sarı tema hardala yaklaştırıldı (yalnızca renk değerleri; design-tokens testleri 82 geçti, tam pnpm check çalıştırılmadı, telefonda bakılmadı).
+
+- 2026-12-12: Sarı/hardal tema proje sahibi kararıyla kaldırıldı (yedi tema). Eski sarı seçim Turuncu temaya eşlenir.

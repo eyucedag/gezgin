@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Kaldırıldı
+- Sarı tema kaldırıldı (proje sahibi kararı); yedi tema kaldı. Sarı seçmiş olanlar Turuncu'ya taşınır.
+
 ### Değişti
 - Sarı tema hardal tonuna kaydırıldı (daha sarı ve doygun; okunabilirlik testleri geçiyor). Boyutlar değişmedi.
 

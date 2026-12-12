@@ -145,7 +145,7 @@ const build = (spec: ThemeSpec, shared: typeof sharedLight | typeof sharedDark):
  * Colour themes the user can pick in Settings (owner decision 2026-12-12: eight deep, cool-toned colours replace the earlier six; green is the default).
  * Values are the approved previews in docs/design/theme-eight-preview.html; tests check WCAG AA for each.
  */
-export const THEME_NAMES = ['red', 'yellow', 'green', 'blue', 'orange', 'pink', 'purple', 'gray'] as const;
+export const THEME_NAMES = ['red', 'green', 'blue', 'orange', 'pink', 'purple', 'gray'] as const;
 export type ThemeName = (typeof THEME_NAMES)[number];
 export const DEFAULT_THEME: ThemeName = 'green';
 
@@ -168,28 +168,6 @@ export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
         primary: '#D799A1', textOnPrimary: '#0E1320', accent: '#74C2DC', primarySoft: '#462529', selectedChip: '#462529',
         header: '#121621', onHeader: '#E8E5DD', onHeaderMuted: '#A7AEBE', tabActive: '#222B3F',
         tint: { bg: '#462529', fg: '#D799A1' },
-      },
-      sharedDark,
-    ),
-  },
-  yellow: {
-    light: build(
-      {
-        background: '#ECEDF1', surface: '#FFFFFF', surfaceRaised: '#FFFFFF', surfaceMuted: '#DBDEE3',
-        textPrimary: '#1D2230', textSecondary: '#4A505E', border: '#D0D4DC',
-        primary: '#7A6000', textOnPrimary: '#FFFFFF', accent: '#2E509E', primarySoft: '#F5EDCB', selectedChip: '#F7F0D6',
-        header: '#6B5500', onHeader: '#F7F5EE', onHeaderMuted: '#D1D7E6', tabActive: '#826700',
-        tint: { bg: '#F5EDCB', fg: '#7A6000' },
-      },
-      sharedLight,
-    ),
-    dark: build(
-      {
-        background: '#0D0F14', surface: '#22262F', surfaceRaised: '#22262F', surfaceMuted: '#2C303A',
-        textPrimary: '#E8E5DD', textSecondary: '#ABAFBA', border: '#373C49',
-        primary: '#EBD25F', textOnPrimary: '#0E1320', accent: '#7493DC', primarySoft: '#4F4410', selectedChip: '#4F4410',
-        header: '#121621', onHeader: '#E8E5DD', onHeaderMuted: '#A7AEBE', tabActive: '#222B3F',
-        tint: { bg: '#4F4410', fg: '#EBD25F' },
       },
       sharedDark,
     ),

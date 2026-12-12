@@ -8,7 +8,7 @@ export type ThemePreference = 'system' | 'light' | 'dark';
 interface ThemeState {
   preference: ThemePreference;
   setPreference: (p: ThemePreference) => void;
-  /** Colour theme (red / yellow / green / blue / orange / pink / purple / gray). */
+  /** Colour theme (red / green / blue / orange / pink / purple / gray). */
   palette: ThemeName;
   setPalette: (p: ThemeName) => void;
 }
@@ -20,6 +20,7 @@ export const LEGACY_THEMES: Record<string, ThemeName> = {
   sea: 'blue',
   glacier: 'blue',
   sunset: 'orange',
+  yellow: 'orange',
   lavender: 'purple',
 };
 
