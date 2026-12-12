@@ -80,7 +80,7 @@ export default function Settings() {
               <View
                 style={{ width: '100%', maxWidth: 38, aspectRatio: 1, padding: 2, borderRadius: 999, borderWidth: 2, borderColor: on ? th.colors.primary : 'transparent' }}
               >
-                <View style={{ flex: 1, borderRadius: 999, backgroundColor: themes[n][th.scheme].header }} />
+                <View style={{ flex: 1, borderRadius: 999, backgroundColor: themes[n][th.scheme].primary }} />
               </View>
             </Pressable>
           );

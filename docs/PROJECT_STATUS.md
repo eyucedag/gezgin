@@ -219,3 +219,5 @@
 - 2026-12-12: Sarı tema hardala yaklaştırıldı (yalnızca renk değerleri; design-tokens testleri 82 geçti, tam pnpm check çalıştırılmadı, telefonda bakılmadı).
 
 - 2026-12-12: Sarı/hardal tema proje sahibi kararıyla kaldırıldı (yedi tema). Eski sarı seçim Turuncu temaya eşlenir.
+
+- 2026-12-12: Pastel tema seti uygulandı (7 tema, açık/koyu ayrı). Sınır: açık modda buton ve bağlantı rengi tek renk olduğundan orta tonda kaldı (önizlemedeki pastel buton yok). WCAG AA testleri geçti; telefonda bakılmadı.

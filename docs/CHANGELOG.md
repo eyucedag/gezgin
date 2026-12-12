@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti
+- Yedi renk teması pastel ve birbirinden uzak tonlarla yenilendi; açık ve koyu mod ayrı tasarlandı (açık modda pastel başlık + koyu yazı). Ayarlardaki renk daireleri ana renkle gösterilir. Boyutlar değişmedi.
+
 ### Kaldırıldı
 - Sarı tema kaldırıldı (proje sahibi kararı); yedi tema kaldı. Sarı seçmiş olanlar Turuncu'ya taşınır.
 

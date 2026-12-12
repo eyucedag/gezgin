@@ -23,8 +23,8 @@ Modern, minimalist, organik, premium, harita odaklı. Haritada arayüz "geri çe
 **Koyu tema (öneri):** zemin #141A18, yüzey #1D2522, yükseltilmiş yüzey #26302C, metin #ECE8DF, birincil #8FB3A3 (koyu zeminde forest yeşili okunmadığı için açık tonu kullanılır), vurgu #D08B6E. **Harita stili koyu temada da açık kalır** (proje sahibi kararı, 2026-12-01); yalnızca arayüz bileşenleri koyulaşır.
 
 ## 2a. Renk temaları (proje sahibi kararı, 2026-12-04)
-- Kullanıcı Ayarlar → Görünüm → Renk teması'ndan seçer: **Kırmızı, Yeşil (varsayılan), Mavi, Turuncu, Pembe, Mor, Gri** (2026-12-12'de önceki altı tema bu sekizle değiştirildi, aynı gün Sarı kaldırıldı: yedi tema; hepsi koyu, soğuk tonlu: derin başlık rengi, mavi-gri zemin). Eski seçimler en yakın renge taşınır (Orman/Zeytin→Yeşil, Deniz/Buzul→Mavi, Gün batımı→Turuncu, Lavanta→Mor, Sarı→Turuncu).
-- Değerler `packages/design-tokens/src/index.ts` → `themes`; önizleme `docs/design/theme-eight-preview.html`. Her tema ve her mod için WCAG AA testi var (`index.test.ts`).
+- Kullanıcı Ayarlar → Görünüm → Renk teması'ndan seçer: **Kırmızı, Turuncu, Yeşil (varsayılan), Mavi, Mor, Pembe, Gri** (2026-12-12: yedi pastel tema; açık ve koyu mod ayrı tasarlandı). Açık modda başlık şeridi ve seçili sekme pastel, üzerindeki yazı koyu; ana renk (buton, bağlantı) orta tonda, beyaz yazılı. Koyu modda ana renk parlak pastel. Eski seçimler en yakın renge taşınır (Orman/Zeytin→Yeşil, Deniz/Buzul→Mavi, Gün batımı/Sarı→Turuncu, Lavanta→Mor).
+- Değerler `packages/design-tokens/src/index.ts` → `themes`; önizleme `docs/design/theme-pastel-preview.html` (uygulamadaki açık mod, önizlemedeki "pastel başlık" seçeneği). Her tema ve her mod için WCAG AA testi var (`index.test.ts`).
 - Ortak: kartlar beyaz (`surfaceRaised`), başlık ve sekme çubuğu düz tema rengi, ilk simge dairesi tema rengini izler; diğer simge renkleri ve durum renkleri (başarı, uyarı, tehlike, bilgi) tüm temalarda aynıdır.
 - Harita kategori renkleri temadan bağımsızdır, değişmez.
 - Kart zemini tektir: `surface` = `surfaceRaised` (tutarlılık turu, 2026-12-04).
