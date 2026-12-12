@@ -44,11 +44,12 @@ export function ProfileHeader({ view }: { view: ProfileView }) {
           </Svg>
         </View>
       )}
-      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: t.spacing.sm, marginTop: -40, paddingHorizontal: t.spacing.xs }}>
+      {/* The avatar overlaps the cover by 28 px (-40 margin minus the 12 px gap); the text starts below the cover edge (xl = 32 px) so it never sits on the cover. */}
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: t.spacing.sm, marginTop: -40, paddingHorizontal: t.spacing.xs }}>
         <View style={{ borderRadius: 40, borderWidth: 3, borderColor: accent }}>
           <Avatar uri={avatarPublicUrl(view.avatar_path)} name={view.display_name} size={74} />
         </View>
-        <View style={{ flex: 1, gap: 2 }}>
+        <View style={{ flex: 1, gap: 2, paddingTop: t.spacing.xl }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.xxs }}>
             <Text variant="heading" accessibilityRole="header" numberOfLines={1} style={{ flexShrink: 1 }}>
               {view.display_name}

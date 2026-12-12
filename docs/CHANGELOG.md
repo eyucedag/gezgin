@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Düzeltildi — profil başlığında yazılar kapak resminin üstüne biniyordu
+- Ad, kullanıcı adı ve takipçi sayıları artık kapak resminin kenarının altından başlıyor; profil fotoğrafı kapağa binmeye devam ediyor. Boyutlar aynı.
+
 ### Temalar cilalandı (proje sahibi onayı; boyutlar değişmedi)
 - Altı temanın hepsinde zemin–kart katman farkı arttı (açık modda daha koyu zemin, koyu modda daha açık kart ve çizgi). Marka, vurgu ve metin renkleri aynı; okunabilirlik testleri geçiyor.
 - Kart gölgeleri daha derin; başlıklar (`display`, `title`, `heading`) kalın ve harf aralığı biraz sıkı; ana düğmenin altında temanın renginde gölge, basınca %2 küçülme.
