@@ -95,7 +95,11 @@
 | 25 | Uygulama adı ve alan adı | "Gezgin Ekosistemi" geçici | Görünen ad "Gezgin", bundle id `com.eyucedag.gezgin` (yayından önce değiştirilebilir, sonra değiştirilemez). Alan adı sonra |
 
 ## Bir sonraki adım
-Supabase bağlantısı + cihaz testi → Aşama 1 kapanışı → Aşama 2 (harita) planının sunulması.
+1. Cihaz testleri: `docs/DEVICE_TEST_CHECKLIST.md` (⭐ işaretliler önce).
+2. Proje sahibi: e-posta servisi (SMTP) kararı; yasal metinlerde denetleyici, iletişim ve itiraz yolu alanlarının doldurulması.
+3. Avukat: yurt dışı aktarım dayanağı, VERBİS, yetkili mahkeme, kalan saklama süreleri.
+4. Aşama 6 (yayına hazırlık): mağaza hesapları, gerçek derleme, e-posta bağlantıları için "uygulamada aç" sayfası, yayın öncesi `exp://**` yönlendirmesinin kaldırılması. Başlamadan kapsam açıklanır.
+5. Ertelenenler: takas/değişim ilanları (v2). İptal edilenler: SMS doğrulaması, CAPTCHA (proje sahibi kararı, 2026-12-12).
 
 ## Son kayıtlar (yeni kayıt en alta eklenir)
 
