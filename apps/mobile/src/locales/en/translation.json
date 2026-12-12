@@ -1222,7 +1222,7 @@
     "todayPeak": "Today's highest point",
     "todayPeakNote": "From GPS altitude measured while the app is open (altitude screen and during a journey). Kept only on this phone.",
     "baroUncalibrated": "The weather couldn't be fetched, so standard pressure (1013 hPa) was used; it may differ from the real altitude.",
-    "noBarometer": "This phone has no pressure sensor; only GPS altitude is shown.",
+    "noBarometer": "This phone has no pressure sensor; only GPS altitude is shown. GPS altitude is an estimate and can be off by tens of metres.",
     "compassTitle": "Compass",
     "noCompass": "The compass isn't available on this phone.",
     "calibrate": "Compass accuracy is low: move the phone in a figure 8 in the air.",

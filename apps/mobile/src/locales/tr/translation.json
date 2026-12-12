@@ -1203,7 +1203,7 @@
     "todayPeak": "Bugünün en yüksek noktası",
     "todayPeakNote": "Uygulama açıkken ölçülen GPS yüksekliğinden (yükseklik ekranı ve yolculuk sırasında). Yalnızca bu telefonda tutulur.",
     "baroUncalibrated": "Hava durumu alınamadığı için standart basınç (1013 hPa) kullanıldı; gerçek yükseklikten farklı olabilir.",
-    "noBarometer": "Bu telefonda basınç sensörü yok; yalnızca GPS yüksekliği gösteriliyor.",
+    "noBarometer": "Bu telefonda basınç sensörü yok; yalnızca GPS yüksekliği gösteriliyor. GPS yüksekliği tahminidir ve onlarca metre sapabilir.",
     "compassTitle": "Pusula",
     "noCompass": "Bu telefonda pusula kullanılamıyor.",
     "calibrate": "Pusula doğruluğu düşük: telefonu havada 8 çizerek hareket ettir.",

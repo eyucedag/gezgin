@@ -5,6 +5,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 ## [Yayınlanmadı]
 
 ### Değişti
+- Basınç sensörü olmayan telefonlarda yükseklik ekranındaki not, GPS yüksekliğinin tahmin olduğunu ve onlarca metre sapabileceğini de söylüyor (tr + en).
+
+### Değişti
 - Yedi renk teması pastel ve birbirinden uzak tonlarla yenilendi; açık ve koyu mod ayrı tasarlandı (açık modda pastel başlık + koyu yazı). Ayarlardaki renk daireleri ana renkle gösterilir. Boyutlar değişmedi.
 
 ### Kaldırıldı

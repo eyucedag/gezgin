@@ -221,3 +221,5 @@
 - 2026-12-12: Sarı/hardal tema proje sahibi kararıyla kaldırıldı (yedi tema). Eski sarı seçim Turuncu temaya eşlenir.
 
 - 2026-12-12: Pastel tema seti uygulandı (7 tema, açık/koyu ayrı). Sınır: açık modda buton ve bağlantı rengi tek renk olduğundan orta tonda kaldı (önizlemedeki pastel buton yok). WCAG AA testleri geçti; telefonda bakılmadı.
+
+- 2026-12-12: Basınç sensörü yoksa yükseklik notuna "GPS tahminidir, onlarca metre sapabilir" eklendi (proje sahibi isteği; Android farkı barometre eksikliğinden).
