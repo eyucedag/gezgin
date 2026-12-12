@@ -23,6 +23,7 @@ Aşamalar 2–5 kodlandı (harita, yerler, rotalar, yolculuk, çevrimdışı har
 7. **Ücretli servis ya da yeni bağımlılık eklemeden önce bilgi ver.**
 8. **Yıkıcı veritabanı işlemlerinden önce onay al** (DROP, veri silen migration, reset).
 9. Kararları ve değişiklikleri `docs/` altında belgele: PROJECT_STATUS ve CHANGELOG her oturumda güncellenir.
+10. Alt ajan ve paralel oturumları idareli kullan: yalnızca proje sahibi isterse ya da iş gerçekten gerektirirse. Normalde işi doğrudan yap. Komut çıktılarını kısalt (`| tail`), `node_modules`/`dist`/log klasörlerini tarama.
 
 ## Teknik ilkeler
 - TypeScript `strict`. `any` kullanma. Supabase tipleri üretilir.
