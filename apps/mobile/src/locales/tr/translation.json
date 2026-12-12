@@ -72,9 +72,6 @@
       "format": "Yalnızca İngilizce harf, rakam, alt çizgi ve nokta kullanılabilir. Nokta başta, sonda veya art arda olamaz.",
       "reserved": "Bu kullanıcı adı kullanılamaz."
     },
-    "displayName": {
-      "tooLong": "Görünen ad en fazla 60 karakter olabilir."
-    },
     "bio": {
       "tooLong": "Hakkımda en fazla 1000 karakter olabilir."
     },
@@ -1437,8 +1434,6 @@
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",
     "removeStop": "Durağı kaldır",
-    "addFromMap": "Haritadan durak ekle",
-    "addFromPlaceHint": "Haritadaki bir yerin kartında \"Rotaya ekle\" ile de durak ekleyebilirsin.",
     "straightLineNote": "Mesafeler duraklar arası kuş uçuşudur; yol mesafesi daha uzun olabilir.",
     "pickHint": "Haritayı kaydırıp artıyı istediğin noktaya getir ya da konum ara.",
     "pickConfirm": "Bu noktayı ekle",
@@ -1487,7 +1482,6 @@
       "stopName": "Her durağın bir adı olmalı."
     },
     "stopNote": "Durak notu",
-    "openInMaps": "Haritalarda yol tarifi al",
     "pickStart": "Haritada seç",
     "pickEnd": "Haritada seç",
     "middleStops": "Ara duraklar",
@@ -1634,7 +1628,6 @@
     "historyTitle": "Yolculuklarım",
     "free": "Serbest yolculuk",
     "startFree": "Serbest yolculuk başlat",
-    "startOnRoute": "Bu rotada yolculuğa başla",
     "start": "Başlat",
     "whatIsRecorded": "Yolculuk boyunca GPS ile gittiğin mesafe, hareket süresi ve (rotalıysa) geçtiğin duraklar kaydedilir. İnternet yokken telefonda tutulur, bağlantı gelince gönderilir.",
     "foregroundOnly": "Kayıt yalnızca uygulama açıkken yapılır. Telefon kilitlenirse ya da başka uygulamaya geçersen o aralık kaydedilmez.",

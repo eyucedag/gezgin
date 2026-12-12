@@ -13,7 +13,6 @@ export const equipmentSchema = z.object({
   equipment_maintenance: z.array(maintenanceSchema),
 });
 export type Equipment = z.infer<typeof equipmentSchema>;
-export type Maintenance = z.infer<typeof maintenanceSchema>;
 
 const KEY = ['equipment'] as const;
 const SELECT = 'id, name, notes, next_maintenance_on, equipment_maintenance(id, done_on, note)';

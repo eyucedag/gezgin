@@ -72,9 +72,6 @@
       "format": "Only English letters, digits, underscores and dots are allowed. A dot can't be first, last or repeated.",
       "reserved": "This username can't be used."
     },
-    "displayName": {
-      "tooLong": "Display name can be at most 60 characters."
-    },
     "bio": {
       "tooLong": "About me can be at most 1000 characters."
     },
@@ -1469,8 +1466,6 @@
     "moveUp": "Move up",
     "moveDown": "Move down",
     "removeStop": "Remove stop",
-    "addFromMap": "Add a stop from the map",
-    "addFromPlaceHint": "You can also add a stop with \"Add to route\" on a place card on the map.",
     "straightLineNote": "Distances between stops are straight-line; the road distance may be longer.",
     "pickHint": "Move the map to bring the crosshair to the point you want, or search for a location.",
     "pickConfirm": "Add this point",
@@ -1519,7 +1514,6 @@
       "stopName": "Every stop needs a name."
     },
     "stopNote": "Stop note",
-    "openInMaps": "Get directions in Maps",
     "pickStart": "Pick on map",
     "pickEnd": "Pick on map",
     "middleStops": "Stops in between",
@@ -1668,7 +1662,6 @@
     "historyTitle": "My journeys",
     "free": "Free journey",
     "startFree": "Start a free journey",
-    "startOnRoute": "Start a journey on this route",
     "start": "Start",
     "whatIsRecorded": "During the journey, GPS records the distance you travel, your moving time and (on a route) the stops you pass. Without internet it's kept on your phone and sent when you're back online.",
     "foregroundOnly": "Recording only happens while the app is open. If your phone locks or you switch to another app, that stretch isn't recorded.",

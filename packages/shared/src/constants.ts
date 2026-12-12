@@ -82,7 +82,6 @@ export const REQUIRED_CONSENTS: readonly ConsentType[] = ['terms', 'privacy_noti
 
 /** KVKK m.11 data-subject request kinds. Must match the `data_requests.kind` check. */
 export const DATA_REQUEST_KINDS = ['access', 'rectify', 'erase', 'object', 'withdraw', 'other'] as const;
-export type DataRequestKind = (typeof DATA_REQUEST_KINDS)[number];
 
 /**
  * Current version of each legal text (and of the 18+ statement). Bump only the text that changed:

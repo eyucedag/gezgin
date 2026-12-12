@@ -4,6 +4,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Kod taraması (proje sahibi isteği): kullanılmayan dosya ve paket yok. Kullanılmayan 5 arayüz metni (tr + en) ve 2 tip tanımı silindi. Verimlilik incelemesi: harita sorguları (yuvarlanmış alan, önbellek), listeler (FlatList) ve arka planda duran yenilemeler zaten verimli; ölçülmüş bir yavaşlık olmadan değişiklik yapılmadı.
+
 - Hava durumundan görüş mesafesi ve Open-Meteo kaldırıldı (proje sahibi kararı). Tek kaynak yine MET Norway. `weather` fonksiyonu yeniden yayınlandı; önbellekteki eski görüş değerleri uygulamada yok sayılıyor.
 
 - Yasal metinler değişince yeniden onay (proje sahibi kararları): Her metnin ayrı sürümü var (`LEGAL_VERSIONS`). Kullanım koşulları ya da yurt dışı aktarım rızası değişince uygulama açılışta "Koşullarımız güncellendi" ekranını gösteriyor: kabul et, çıkış yap ya da hesabını sil. Acil durum ekranı açık kalıyor, süren yolculuk kaydı durmuyor. Aydınlatma metni değişince yalnızca "güncellendi" bilgisi ve "Tamam". Eski onay silinmiyor, `replaced_at` ile tarihçe olarak kalıyor (migration 0074, `accept_legal_updates`, pgTAP 57). Canlıdaki iki hesabın onayı eski sürümde (`2026-11-draft`), bu hesaplar ekranı bir kez görecek.
