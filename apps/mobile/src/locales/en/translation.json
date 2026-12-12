@@ -233,6 +233,7 @@
       "journeys": "Journeys",
       "equipment": "Gear",
       "guides": "Guides",
+      "goals": "Goals",
       "sharing": "Location",
       "submissions": "Suggestions",
       "admin": "Admin"
@@ -1649,6 +1650,42 @@
     "note": "Note",
     "share": "Share on profile",
     "lineLabel": "The route's line through its stops"
+  },
+  "badges": {
+    "title": "Badges ({{count}}/{{total}})",
+    "earned": "earned",
+    "locked": "not earned yet",
+    "items": {
+      "first_journey": "First journey",
+      "journeys_10": "10 journeys",
+      "journeys_50": "50 journeys",
+      "km_50": "50 km",
+      "km_250": "250 km",
+      "km_1000": "1000 km",
+      "visited_5": "5 places",
+      "visited_25": "25 places",
+      "visited_100": "100 places",
+      "provinces_3": "3 provinces",
+      "provinces_10": "10 provinces",
+      "provinces_30": "30 provinces",
+      "reviews_5": "5 reviews",
+      "contrib_1": "First contribution",
+      "contrib_5": "5 contributions"
+    }
+  },
+  "goals": {
+    "title": "My goals",
+    "intro": "Set measurable goals for yourself. Goals are visible only to you; there are no streaks, races or pressure.",
+    "empty": "You have no goals yet.",
+    "new": "New goal",
+    "target": "Target number",
+    "save": "Save goal",
+    "delete": "Delete",
+    "deleteTitle": "Delete this goal?",
+    "reached": "You reached the goal!",
+    "progress": "{{value}} / {{target}}",
+    "metric": { "distance_km": "Distance (km)", "journeys": "Journeys", "places": "Places visited" },
+    "period": { "month": "This month", "year": "This year" }
   },
   "guides": {
     "title": "Guides and tips",

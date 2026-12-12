@@ -8,6 +8,7 @@ import { TURKEY_PROVINCES } from '../turkeyProvinces.generated';
 
 const mockStats = { data: null as unknown, isPending: false, isError: false, error: null };
 jest.mock('../../social/api', () => ({ useTravelStats: () => mockStats }));
+jest.mock('../../badges/api', () => ({ useBadgeMetrics: () => ({ data: null }) }));
 
 function Field() {
   const [v, setV] = useState<string[]>(['Arıcılık']);

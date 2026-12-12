@@ -2264,6 +2264,34 @@ export type Database = {
           },
         ]
       }
+      user_goals: {
+        Row: {
+          created_at: string
+          id: string
+          metric: string
+          period: string
+          target: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          metric: string
+          period: string
+          target: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          metric?: string
+          period?: string
+          target?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -2902,6 +2930,16 @@ export type Database = {
           username: string
         }[]
       }
+      my_goal_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          goal_id: string
+          metric: string
+          period: string
+          progress: number
+          target: number
+        }[]
+      }
       my_location_shares: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -3075,6 +3113,17 @@ export type Database = {
           route_card: Json
           status: string
           title: string
+        }[]
+      }
+      profile_badge_metrics: {
+        Args: { p_user: string }
+        Returns: {
+          contributions: number
+          distance_km: number
+          journeys: number
+          provinces: number
+          reviews: number
+          visited: number
         }[]
       }
       profile_extras: {

@@ -5,6 +5,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 ## [Yayınlanmadı]
 
 ### Eklendi
+- **Rozetler ve hedefler:** Profil → İstatistikler sekmesinde 15 rozet (yolculuk, mesafe, gezilen yer, il, yorum, katkı eşikleri); profil istatistikleri açıksa herkese görünür, kapalıysa gizlenir. Profil → Hedefler: aylık/yıllık kişisel hedef (mesafe, yolculuk, yer), yalnızca sahibine görünür; seri, yarış, günlük giriş baskısı yok. Yeni tablo `user_goals`, RPC `profile_badge_metrics` ve `my_goal_progress` (migration 0075), veri dışa aktarmaya eklendi.
 - Rehber ve ipuçları: Profil → Rehber. Sekiz kısa konu (çıkmadan önce, havayı okumak, su, kamp ve ateş, kaybolursan, yaban hayatı, temel ilk yardım, acil durum), tr + en, internetsiz okunur, sunucu gerekmez. Her sayfada "genel bilgidir, tıbbi tavsiye değildir, acil durumda 112" uyarısı vardır.
 - Yolculuk özeti kartı: biten yolculuğun mesafe, süre ve ortalama hızı ile iz çizgisi tek görsel olarak paylaşılır (Yolculuk ayrıntısı → "Özet kartını paylaş"). İz haritasız çizilir, başlangıç ve bitiş işareti yok; böylece görselden yer anlaşılmaz. Tırmanış bilgisi yolculuklarda saklanmadığı için kartta yok.
 - Yeni bağımlılıklar (ücretsiz, resmî Expo): `react-native-view-shot` (kartı görsele çevirir), `expo-sharing` (görseli paylaşır). Yeni bir mağaza yapısı derlemesinde yerel modül olarak girer; Expo Go'da hazır gelir.

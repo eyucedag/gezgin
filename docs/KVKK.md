@@ -62,6 +62,7 @@
 |---|---|---|---|---|---|---|---|---|
 | Takip ilişkileri, istekler | Profil | `follows` | İki taraf; listeler profil görünürlüğüne göre | Sosyal ağ | S | İlişki ya da hesap silinene kadar | Aynı | ✅ |
 | Engellemeler | Profil menüsü | `blocks` | Yalnızca engelleyen | Kullanıcı güvenliği | S / M | Kaldırılana kadar | Aynı | ✅ |
+| Kişisel hedefler (tür, dönem, hedef sayı) | Profil → Hedefler | `user_goals` | Yalnızca sahibi | Kişisel motivasyon | S | Hesap silinene kadar (hesapla birlikte silinir) | Aynı | ✅ |
 | Paylaşımlar (metin, etiket, rota kartı) | Paylaşım oluştur | `posts`, `post_tags` (yalnızca RPC) | Profil görünürlüğüne göre | Topluluk içeriği | S / A | Silinene kadar | Aynı | ✅ |
 | Paylaşım fotoğraf ve videoları | Paylaşım oluştur | `post-media`, `post-videos` bucket (özel, süreli bağlantı), `post_media` | Profil görünürlüğüne göre; videolar yönetici onayından sonra | Topluluk içeriği | S / A | Silinene kadar; yetim dosyalar gece temizleniyor | Aynı | ✅ |
 | Yorumlar, beğeniler | Paylaşım | `post_comments`, `post_likes`, `comment_likes` | Paylaşımı görebilenler | Etkileşim | S | Silinene kadar | Aynı | ✅ |

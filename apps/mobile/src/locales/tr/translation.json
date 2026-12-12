@@ -233,6 +233,7 @@
       "journeys": "Yolculuklar",
       "equipment": "Ekipman",
       "guides": "Rehber",
+      "goals": "Hedefler",
       "sharing": "Konum",
       "submissions": "Öneriler",
       "admin": "Yönetim"
@@ -1616,6 +1617,42 @@
     "note": "Not",
     "share": "Profilde paylaş",
     "lineLabel": "Rotanın duraklardan geçen çizgisi"
+  },
+  "badges": {
+    "title": "Rozetler ({{count}}/{{total}})",
+    "earned": "kazanıldı",
+    "locked": "henüz kazanılmadı",
+    "items": {
+      "first_journey": "İlk yolculuk",
+      "journeys_10": "10 yolculuk",
+      "journeys_50": "50 yolculuk",
+      "km_50": "50 km",
+      "km_250": "250 km",
+      "km_1000": "1000 km",
+      "visited_5": "5 yer",
+      "visited_25": "25 yer",
+      "visited_100": "100 yer",
+      "provinces_3": "3 il",
+      "provinces_10": "10 il",
+      "provinces_30": "30 il",
+      "reviews_5": "5 yorum",
+      "contrib_1": "İlk katkı",
+      "contrib_5": "5 katkı"
+    }
+  },
+  "goals": {
+    "title": "Hedeflerim",
+    "intro": "Kendine ölçülebilir hedefler koy. Hedefler yalnızca sana görünür; seri, yarış ya da baskı yoktur.",
+    "empty": "Henüz hedefin yok.",
+    "new": "Yeni hedef",
+    "target": "Hedef sayı",
+    "save": "Hedefi kaydet",
+    "delete": "Sil",
+    "deleteTitle": "Bu hedef silinsin mi?",
+    "reached": "Hedefe ulaştın!",
+    "progress": "{{value}} / {{target}}",
+    "metric": { "distance_km": "Mesafe (km)", "journeys": "Yolculuk", "places": "Gezilen yer" },
+    "period": { "month": "Bu ay", "year": "Bu yıl" }
   },
   "guides": {
     "title": "Rehber ve ipuçları",

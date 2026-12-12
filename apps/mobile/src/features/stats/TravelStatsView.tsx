@@ -4,6 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { InlineMessage, Text, cardShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
+import { BadgeGrid } from '../badges/BadgeGrid';
 import { useTravelStats } from '../social/api';
 import { TURKEY_MAP_SIZE, TURKEY_MAP_VIEWBOX, TURKEY_PROVINCES } from './turkeyProvinces.generated';
 
@@ -71,6 +72,7 @@ export function TravelStatsView({ userId, isMe, hiddenForOthers }: { userId: str
           ))}
         </Svg>
       </View>
+      <BadgeGrid userId={userId} />
       {s.place_count === 0 ? <Text tone="secondary">{tr('profile.stats.empty')}</Text> : null}
       <Names title={tr('profile.stats.countryList')} items={s.countries} />
       <Names title={tr('profile.stats.provinceList', { count: s.provinces.length })} items={s.provinces} />

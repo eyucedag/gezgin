@@ -181,3 +181,31 @@ export type BudgetCategory = (typeof BUDGET_CATEGORIES)[number];
 /** Place price (entered by admins; labels in i18n `place.info.price.<k>`). */
 export const PLACE_PRICE_KINDS = ['free', 'paid', 'donation'] as const;
 export type PlacePriceKind = (typeof PLACE_PRICE_KINDS)[number];
+
+/** Personal goals (labels in i18n `goals.metric.<k>` / `goals.period.<k>`). */
+export const GOAL_METRICS = ['distance_km', 'journeys', 'places'] as const;
+export type GoalMetric = (typeof GOAL_METRICS)[number];
+export const GOAL_PERIODS = ['month', 'year'] as const;
+export type GoalPeriod = (typeof GOAL_PERIODS)[number];
+export const GOAL_TARGET_MAX = 100000;
+
+/** Badges earned by reaching a threshold on one metric (labels in i18n `badges.<id>`). */
+export const BADGE_METRICS = ['journeys', 'distance_km', 'visited', 'provinces', 'reviews', 'contributions'] as const;
+export type BadgeMetric = (typeof BADGE_METRICS)[number];
+export const BADGES: readonly { id: string; metric: BadgeMetric; threshold: number }[] = [
+  { id: 'first_journey', metric: 'journeys', threshold: 1 },
+  { id: 'journeys_10', metric: 'journeys', threshold: 10 },
+  { id: 'journeys_50', metric: 'journeys', threshold: 50 },
+  { id: 'km_50', metric: 'distance_km', threshold: 50 },
+  { id: 'km_250', metric: 'distance_km', threshold: 250 },
+  { id: 'km_1000', metric: 'distance_km', threshold: 1000 },
+  { id: 'visited_5', metric: 'visited', threshold: 5 },
+  { id: 'visited_25', metric: 'visited', threshold: 25 },
+  { id: 'visited_100', metric: 'visited', threshold: 100 },
+  { id: 'provinces_3', metric: 'provinces', threshold: 3 },
+  { id: 'provinces_10', metric: 'provinces', threshold: 10 },
+  { id: 'provinces_30', metric: 'provinces', threshold: 30 },
+  { id: 'reviews_5', metric: 'reviews', threshold: 5 },
+  { id: 'contrib_1', metric: 'contributions', threshold: 1 },
+  { id: 'contrib_5', metric: 'contributions', threshold: 5 },
+];
