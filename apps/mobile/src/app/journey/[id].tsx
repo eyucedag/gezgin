@@ -1,14 +1,17 @@
 import { localeTag } from '../../lib/i18n';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { Alert, View, type HostInstance } from 'react-native';
+import * as Sharing from 'expo-sharing';
+import { captureRef } from 'react-native-view-shot';
 import { Button, ErrorState, InlineMessage, LoadingState, MoreMenu, Screen, Text } from '../../components/ui';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { MAP_STYLE_URL } from '../../features/map/config';
 import { formatDistance } from '../../features/places/geo';
 import { useDeleteJourney, useJourneyTrack, useMyJourneys } from '../../features/journeys/api';
 import { formatDuration } from '../../features/journeys/track';
+import { JourneySummaryCard } from '../../features/journeys/JourneySummaryCard';
 import { boundsOf } from '../../features/routes/routeGeo';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
@@ -21,6 +24,9 @@ export default function JourneyDetail() {
   const track = useJourneyTrack(id);
   const del = useDeleteJourney();
   const mapRef = useRef<MapViewHandle>(null);
+  const cardRef = useRef<HostInstance>(null);
+  const [cardBusy, setCardBusy] = useState(false);
+  const [cardFailed, setCardFailed] = useState(false);
   const j = list.data?.find((x) => x.id === id);
   const mapRoute = useMemo(() => ({ stops: [], track: track.data ?? [] }), [track.data]);
   const locale = localeTag(i18n.language);
@@ -30,6 +36,19 @@ export default function JourneyDetail() {
   const pts = (track.data ?? []).map(([lng, lat]) => ({ lng, lat }));
   const bounds = boundsOf(pts);
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
+  const shareCard = async () => {
+    setCardBusy(true);
+    setCardFailed(false);
+    try {
+      if (!(await Sharing.isAvailableAsync())) throw new Error('sharing_unavailable');
+      const uri = await captureRef(cardRef, { format: 'png', quality: 1, result: 'tmpfile' });
+      await Sharing.shareAsync(uri, { mimeType: 'image/png' });
+    } catch {
+      setCardFailed(true);
+    } finally {
+      setCardBusy(false);
+    }
+  };
   const confirm = (trackOnly: boolean) =>
     Alert.alert(tr(trackOnly ? 'journeys.deleteTrackConfirm' : 'journeys.deleteConfirm'), undefined, [
       { text: tr('common.cancel'), style: 'cancel' },
@@ -76,6 +95,13 @@ export default function JourneyDetail() {
         {j.route_id ? ` · ${tr('journeys.stopsPassed', { count: j.stops_passed })}` : ''}
       </Text>
       {j.route_id ? <Button label={tr('memory.create')} variant="secondary" onPress={() => router.push({ pathname: '/route-memory', params: { routeId: j.route_id ?? '' } })} /> : null}
+      {j.distance_m > 0 ? (
+        <View style={{ alignItems: 'center', gap: t.spacing.sm }}>
+          <JourneySummaryCard cardRef={cardRef} data={{ title: j.route_title ?? tr('journeys.free'), startedAt: j.started_at, distanceM: j.distance_m, movingS: j.moving_s, track: pts }} />
+          <Button label={tr('journeys.card.share')} variant="secondary" loading={cardBusy} onPress={() => void shareCard()} />
+          {cardFailed ? <InlineMessage tone="danger" text={tr('journeys.card.failed')} /> : null}
+        </View>
+      ) : null}
       {del.error ? <InlineMessage tone="danger" text={tr(errorKey(del.error))} /> : null}
 
     </Screen>

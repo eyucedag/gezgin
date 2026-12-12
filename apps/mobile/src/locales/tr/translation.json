@@ -1616,6 +1616,14 @@
     "lineLabel": "Rotanın duraklardan geçen çizgisi"
   },
   "journeys": {
+    "card": {
+      "distance": "Mesafe",
+      "time": "Süre",
+      "speed": "Hız",
+      "brand": "Gezgin ile kaydedildi",
+      "share": "Özet kartını paylaş",
+      "failed": "Kart paylaşılamadı. Tekrar dene."
+    },
     "startTitle": "Yolculuğa başla",
     "activeTitle": "Yolculuk",
     "historyTitle": "Yolculuklarım",

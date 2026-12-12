@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi
+- Yolculuk özeti kartı: biten yolculuğun mesafe, süre ve ortalama hızı ile iz çizgisi tek görsel olarak paylaşılır (Yolculuk ayrıntısı → "Özet kartını paylaş"). İz haritasız çizilir, başlangıç ve bitiş işareti yok; böylece görselden yer anlaşılmaz. Tırmanış bilgisi yolculuklarda saklanmadığı için kartta yok.
+- Yeni bağımlılıklar (ücretsiz, resmî Expo): `react-native-view-shot` (kartı görsele çevirir), `expo-sharing` (görseli paylaşır). Yeni bir mağaza yapısı derlemesinde yerel modül olarak girer; Expo Go'da hazır gelir.
+
 ### Değişti
 - Basınç sensörü olmayan telefonlarda yükseklik ekranındaki not, GPS yüksekliğinin tahmin olduğunu ve onlarca metre sapabileceğini de söylüyor (tr + en).
 

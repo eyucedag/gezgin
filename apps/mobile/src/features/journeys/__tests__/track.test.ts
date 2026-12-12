@@ -1,4 +1,4 @@
-import { acceptFix, formatDuration, passedStops, type TrackPoint } from '../track';
+import { acceptFix, averageSpeedKmh, formatDuration, passedStops, projectTrack, type TrackPoint } from '../track';
 
 const p = (seq: number, t: number, lat: number, acc: number | null = 5): TrackPoint => ({ seq, t, lng: 29, lat, acc });
 
@@ -37,5 +37,30 @@ describe('formatDuration', () => {
   it('formats hours and minutes', () => {
     expect(formatDuration(3900, { h: 'sa', m: 'dk' })).toBe('1 sa 05 dk');
     expect(formatDuration(420, { h: 'sa', m: 'dk' })).toBe('7 dk');
+  });
+});
+
+describe('summary card helpers', () => {
+  it('projects a track into the box and keeps it inside', () => {
+    const pts = Array.from({ length: 50 }, (_, i) => ({ lng: 29 + i * 0.001, lat: 41 + Math.sin(i / 5) * 0.002 }));
+    const out = projectTrack(pts, 280, 220, 16);
+    expect(out).not.toBeNull();
+    for (const xy of (out ?? '').split(' ')) {
+      const [x, y] = xy.split(',').map(Number);
+      expect(x).toBeGreaterThanOrEqual(15);
+      expect(x).toBeLessThanOrEqual(265);
+      expect(y).toBeGreaterThanOrEqual(15);
+      expect(y).toBeLessThanOrEqual(205);
+    }
+  });
+  it('thins very long tracks and returns null for no shape', () => {
+    const pts = Array.from({ length: 5000 }, (_, i) => ({ lng: 29 + i * 0.0001, lat: 41 }));
+    expect((projectTrack(pts, 280, 220, 16) ?? '').split(' ').length).toBeLessThanOrEqual(301);
+    expect(projectTrack([{ lng: 1, lat: 1 }], 280, 220, 16)).toBeNull();
+    expect(projectTrack([{ lng: 1, lat: 1 }, { lng: 1, lat: 1 }], 280, 220, 16)).toBeNull();
+  });
+  it('computes average speed only while moving', () => {
+    expect(averageSpeedKmh(5000, 3600)).toBeCloseTo(5, 5);
+    expect(averageSpeedKmh(5000, 0)).toBeNull();
   });
 });

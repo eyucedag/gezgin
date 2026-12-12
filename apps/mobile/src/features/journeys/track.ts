@@ -56,3 +56,38 @@ export function formatDuration(totalS: number, labels: { h: string; m: string })
   const m = Math.floor((totalS % 3600) / 60);
   return h > 0 ? `${h} ${labels.h} ${String(m).padStart(2, '0')} ${labels.m}` : `${m} ${labels.m}`;
 }
+
+/**
+ * Turns a track into SVG polyline points that fit a w × h box (padding `pad`), keeping the real shape
+ * (longitude is scaled by cos(latitude)). Long tracks are thinned to at most `maxPoints`.
+ * Used by the summary card, which draws the line without a map so the place stays unidentifiable.
+ */
+export function projectTrack(
+  pts: { lng: number; lat: number }[],
+  w: number,
+  h: number,
+  pad: number,
+  maxPoints = 300,
+): string | null {
+  if (pts.length < 2) return null;
+  const step = Math.max(1, Math.ceil(pts.length / maxPoints));
+  const thin = pts.filter((_, i) => i % step === 0 || i === pts.length - 1);
+  const midLat = thin.reduce((s, p) => s + p.lat, 0) / thin.length;
+  const kx = Math.cos((midLat * Math.PI) / 180);
+  const xs = thin.map((p) => p.lng * kx);
+  const ys = thin.map((p) => -p.lat);
+  const minX = Math.min(...xs);
+  const minY = Math.min(...ys);
+  const spanX = Math.max(...xs) - minX;
+  const spanY = Math.max(...ys) - minY;
+  if (spanX === 0 && spanY === 0) return null;
+  const scale = Math.min((w - 2 * pad) / (spanX || 1e-9), (h - 2 * pad) / (spanY || 1e-9));
+  const offX = (w - spanX * scale) / 2;
+  const offY = (h - spanY * scale) / 2;
+  return thin.map((_, i) => `${((xs[i] ?? 0) - minX) * scale + offX},${((ys[i] ?? 0) - minY) * scale + offY}`.replace(/(\d+\.\d{1})\d+/g, '$1')).join(' ');
+}
+
+/** Average moving speed in km/h, or null when nothing was moving. */
+export function averageSpeedKmh(distanceM: number, movingS: number): number | null {
+  return movingS > 0 && distanceM > 0 ? (distanceM / movingS) * 3.6 : null;
+}

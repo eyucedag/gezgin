@@ -1649,6 +1649,14 @@
     "lineLabel": "The route's line through its stops"
   },
   "journeys": {
+    "card": {
+      "distance": "Distance",
+      "time": "Time",
+      "speed": "Speed",
+      "brand": "Recorded with Gezgin",
+      "share": "Share summary card",
+      "failed": "Could not share the card. Please try again."
+    },
     "startTitle": "Start journey",
     "activeTitle": "Journey",
     "historyTitle": "My journeys",

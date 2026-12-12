@@ -223,3 +223,5 @@
 - 2026-12-12: Pastel tema seti uygulandı (7 tema, açık/koyu ayrı). Sınır: açık modda buton ve bağlantı rengi tek renk olduğundan orta tonda kaldı (önizlemedeki pastel buton yok). WCAG AA testleri geçti; telefonda bakılmadı.
 
 - 2026-12-12: Basınç sensörü yoksa yükseklik notuna "GPS tahminidir, onlarca metre sapabilir" eklendi (proje sahibi isteği; Android farkı barometre eksikliğinden).
+
+- 2026-12-12: Yolculuk özeti kartı eklendi (Yeni özellikler 1/5). Test: iz projeksiyonu, ortalama hız, kart bileşeni (jest). Yapılmadı: telefonda paylaşım denemesi (görsel üretimi ve paylaşım sayfası yalnızca cihazda denenebilir), Android paylaşım davranışı.
