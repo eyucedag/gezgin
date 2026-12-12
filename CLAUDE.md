@@ -25,6 +25,7 @@ Aşamalar 2–5 kodlandı (harita, yerler, rotalar, yolculuk, çevrimdışı har
 9. Kararları ve değişiklikleri `docs/` altında belgele: PROJECT_STATUS ve CHANGELOG her oturumda güncellenir.
 10. Alt ajan ve paralel oturumları idareli kullan: yalnızca proje sahibi isterse ya da iş gerçekten gerektirirse. Normalde işi doğrudan yap. Komut çıktılarını kısalt (`| tail`), `node_modules`/`dist`/log klasörlerini tarama.
 11. Döngüleri sınırla: aynı komutu veya düzeltmeyi en fazla 3 kez dene; olmazsa dur, nedenini açıkla ve proje sahibine sor. Bekleme/yoklama döngüsü kurma; `/loop` ve zamanlanmış görevleri yalnızca proje sahibi isterse kullan.
+12. Değişikliği görmek için dosyayı baştan okuma; `git diff` (gerekirse `--stat`) kullan. Tek seferlik küçük işleri (yorum ekleme, format düzeltme, kısa dönüşüm) uzun oturum açmadan `claude -p "..." --max-turns 5` ile çalıştır; tur sayısını hep sınırla.
 
 ## Teknik ilkeler
 - TypeScript `strict`. `any` kullanma. Supabase tipleri üretilir.
