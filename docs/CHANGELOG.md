@@ -4,6 +4,11 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti — renk temaları: sekiz yeni tema (proje sahibi kararı)
+- Önceki altı tema (Orman, Deniz, Gün batımı, Zeytin, Buzul, Lavanta) yerine sekiz tema: Kırmızı, Sarı, Yeşil (varsayılan), Mavi, Turuncu, Pembe, Mor, Gri. Hepsi koyu ve soğuk tonlu; açık ve koyu modda okunabilirlik testinden geçiyor.
+- Eski seçim en yakın yeni renge taşınır (Orman/Zeytin→Yeşil, Deniz/Buzul→Mavi, Gün batımı→Turuncu, Lavanta→Mor). Ayarlar'daki tema düğmeleri sekiz tane olduğu için alt satıra sarılıyor.
+- Profil vurgu renkleri ayrı bir listedir, değişmedi.
+
 ### Kaldırıldı — Rotalarım, Sosyal, Mesajlar sayfalarındaki yeşil başlık şeridi (proje sahibi isteği)
 - Dağ çizgisinin altındaki "Rotaların / Gezgin topluluğu / Sohbetlerin" şeridi ve özet yazısı kaldırıldı; içerik başlığın hemen altından başlıyor. Kullanılmayan `Hero` bileşeni ve `hero.*` metinleri silindi.
 

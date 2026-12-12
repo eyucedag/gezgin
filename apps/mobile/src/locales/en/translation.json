@@ -633,12 +633,14 @@
     "blocked": "Blocked",
     "colorTheme": "Colour theme",
     "themes": {
-      "forest": "Forest",
-      "sea": "Sea",
-      "sunset": "Sunset",
-      "olive": "Olive",
-      "glacier": "Glacier",
-      "lavender": "Lavender"
+      "red": "Red",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "orange": "Orange",
+      "pink": "Pink",
+      "purple": "Purple",
+      "gray": "Gray"
     }
   },
   "map": {

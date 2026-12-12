@@ -63,7 +63,7 @@ export default function Settings() {
         ))}
       </View>
       <Text variant="label">{t('settings.colorTheme')}</Text>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }} accessibilityRole="radiogroup">
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: th.spacing.xs }} accessibilityRole="radiogroup">
         {THEME_NAMES.map((n) => {
           const on = palette === n;
           return (

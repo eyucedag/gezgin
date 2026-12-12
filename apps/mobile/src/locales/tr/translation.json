@@ -628,12 +628,14 @@
     "blocked": "Engellenenler",
     "colorTheme": "Renk teması",
     "themes": {
-      "forest": "Orman",
-      "sea": "Deniz",
-      "sunset": "Gün batımı",
-      "olive": "Zeytin",
-      "glacier": "Buzul",
-      "lavender": "Lavanta"
+      "red": "Kırmızı",
+      "yellow": "Sarı",
+      "green": "Yeşil",
+      "blue": "Mavi",
+      "orange": "Turuncu",
+      "pink": "Pembe",
+      "purple": "Mor",
+      "gray": "Gri"
     }
   },
   "map": {

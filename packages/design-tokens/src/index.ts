@@ -142,150 +142,192 @@ const build = (spec: ThemeSpec, shared: typeof sharedLight | typeof sharedDark):
 };
 
 /**
- * Colour themes the user can pick in Settings (owner decision 2026-12-04; forest is the default).
- * Values are the approved previews in docs/design/theme-preview.html; tests check WCAG AA for each.
+ * Colour themes the user can pick in Settings (owner decision 2026-12-12: eight deep, cool-toned colours replace the earlier six; green is the default).
+ * Values are the approved previews in docs/design/theme-eight-preview.html; tests check WCAG AA for each.
  */
-export const THEME_NAMES = ['forest', 'sea', 'sunset', 'olive', 'glacier', 'lavender'] as const;
+export const THEME_NAMES = ['red', 'yellow', 'green', 'blue', 'orange', 'pink', 'purple', 'gray'] as const;
 export type ThemeName = (typeof THEME_NAMES)[number];
-export const DEFAULT_THEME: ThemeName = 'forest';
+export const DEFAULT_THEME: ThemeName = 'green';
 
 export const themes: Record<ThemeName, Record<ColorScheme, SemanticColors>> = {
-  forest: {
+  red: {
     light: build(
       {
-        background: '#EFECE1', surface: '#EDF3EE', surfaceRaised: palette.white, surfaceMuted: '#E4DDCD',
-        textPrimary: '#24302B', textSecondary: '#55625C', border: '#E2DDCF',
-        primary: '#2F6650', textOnPrimary: palette.white, accent: '#B4613F', primarySoft: '#DCEADF', selectedChip: '#E3EFE5',
-        header: '#2F6650', onHeader: '#F7F5EE', onHeaderMuted: '#D3E2D8', tabActive: '#3D705A',
-        tint: { bg: '#DCEADF', fg: '#2C5C47' },
+        background: '#ECEDF1', surface: '#FFFFFF', surfaceRaised: '#FFFFFF', surfaceMuted: '#DBDEE3',
+        textPrimary: '#1D2230', textSecondary: '#4A505E', border: '#D0D4DC',
+        primary: '#841F2C', textOnPrimary: '#FFFFFF', accent: '#2E829E', primarySoft: '#EFDCDF', selectedChip: '#F2E3E5',
+        header: '#841F2C', onHeader: '#F7F5EE', onHeaderMuted: '#D1D7E6', tabActive: '#A12636',
+        tint: { bg: '#EFDCDF', fg: '#741B27' },
       },
       sharedLight,
     ),
     dark: build(
       {
-        background: '#0E1311', surface: '#1B2420', surfaceRaised: '#293530', surfaceMuted: '#303B36',
-        textPrimary: '#E8E5DD', textSecondary: '#A9B3AD', border: '#3E4E47',
-        primary: '#9CC7B0', textOnPrimary: '#122019', accent: '#E0946F', primarySoft: '#263A30', selectedChip: '#263A30',
-        header: '#18261F', onHeader: '#E8E5DD', onHeaderMuted: '#A2B5AA', tabActive: '#28402F',
-        tint: { bg: '#263A30', fg: '#9CC7B0' },
+        background: '#0D0F14', surface: '#22262F', surfaceRaised: '#22262F', surfaceMuted: '#2C303A',
+        textPrimary: '#E8E5DD', textSecondary: '#ABAFBA', border: '#373C49',
+        primary: '#D799A1', textOnPrimary: '#0E1320', accent: '#74C2DC', primarySoft: '#462529', selectedChip: '#462529',
+        header: '#121621', onHeader: '#E8E5DD', onHeaderMuted: '#A7AEBE', tabActive: '#222B3F',
+        tint: { bg: '#462529', fg: '#D799A1' },
       },
       sharedDark,
     ),
   },
-  sea: {
+  yellow: {
     light: build(
       {
-        background: '#E8EDED', surface: '#E8F0F2', surfaceRaised: palette.white, surfaceMuted: '#D9E4E6',
-        textPrimary: '#1F2C33', textSecondary: '#4F616A', border: '#DAE3E4',
-        primary: '#1D5A70', textOnPrimary: palette.white, accent: '#C2553A', primarySoft: '#D7E8EE', selectedChip: '#DDEDF2',
-        header: '#1D5A70', onHeader: '#F4F8F9', onHeaderMuted: '#CFE1E8', tabActive: '#34748B',
-        tint: { bg: '#D7E8EE', fg: '#1D5A70' },
+        background: '#ECEDF1', surface: '#FFFFFF', surfaceRaised: '#FFFFFF', surfaceMuted: '#DBDEE3',
+        textPrimary: '#1D2230', textSecondary: '#4A505E', border: '#D0D4DC',
+        primary: '#816509', textOnPrimary: '#FFFFFF', accent: '#2E509E', primarySoft: '#F3EDD8', selectedChip: '#F5F0E0',
+        header: '#685109', onHeader: '#F7F5EE', onHeaderMuted: '#D1D7E6', tabActive: '#8A6B0B',
+        tint: { bg: '#F3EDD8', fg: '#816509' },
       },
       sharedLight,
     ),
     dark: build(
       {
-        background: '#0C1113', surface: '#172126', surfaceRaised: '#243138', surfaceMuted: '#2C3C44',
-        textPrimary: '#E3E9EB', textSecondary: '#A3B2B8', border: '#384B53',
-        primary: '#8CC5DA', textOnPrimary: '#0F1E25', accent: '#EE9378', primarySoft: '#1F3640', selectedChip: '#1F3640',
-        header: '#14232A', onHeader: '#E3E9EB', onHeaderMuted: '#9FB5BE', tabActive: '#21404C',
-        tint: { bg: '#1F3640', fg: '#8CC5DA' },
+        background: '#0D0F14', surface: '#22262F', surfaceRaised: '#22262F', surfaceMuted: '#2C303A',
+        textPrimary: '#E8E5DD', textSecondary: '#ABAFBA', border: '#373C49',
+        primary: '#E4CF8C', textOnPrimary: '#0E1320', accent: '#7493DC', primarySoft: '#4D421E', selectedChip: '#4D421E',
+        header: '#121621', onHeader: '#E8E5DD', onHeaderMuted: '#A7AEBE', tabActive: '#222B3F',
+        tint: { bg: '#4D421E', fg: '#E4CF8C' },
       },
       sharedDark,
     ),
   },
-  sunset: {
-    // Orange dusk (owner feedback 2026-12-05: "turuncumsu olmalı").
+  green: {
     light: build(
       {
-        background: '#F3E9E0', surface: palette.white, surfaceRaised: palette.white, surfaceMuted: '#EBDDD1',
-        textPrimary: '#2F2520', textSecondary: '#64554D', border: '#E9DCD2',
-        primary: '#9E4224', textOnPrimary: palette.white, accent: '#7A3E5D', primarySoft: '#F7E2D7', selectedChip: '#F9E7DD',
-        header: '#A4482A', onHeader: '#FFF8F2', onHeaderMuted: '#FBE3D6', tabActive: '#8A381D',
-        tint: { bg: '#F7E2D7', fg: '#8E3A1F' },
+        background: '#ECF1EF', surface: '#FFFFFF', surfaceRaised: '#FFFFFF', surfaceMuted: '#DBE3E0',
+        textPrimary: '#1D3028', textSecondary: '#4A5E55', border: '#D0DCD7',
+        primary: '#21694A', textOnPrimary: '#FFFFFF', accent: '#9E482E', primarySoft: '#DEEDE7', selectedChip: '#E4F1EB',
+        header: '#1F6144', onHeader: '#F7F5EE', onHeaderMuted: '#D1E6DD', tabActive: '#287C57',
+        tint: { bg: '#DEEDE7', fg: '#226D4C' },
       },
       sharedLight,
     ),
     dark: build(
       {
-        background: '#120E0C', surface: '#251C17', surfaceRaised: '#332720', surfaceMuted: '#3D2E25',
-        textPrimary: '#F0E7E1', textSecondary: '#BBA99E', border: '#534035',
-        primary: '#F2A97E', textOnPrimary: '#2A140A', accent: '#E2A8C4', primarySoft: '#3D261B', selectedChip: '#3D261B',
-        header: '#2C1A12', onHeader: '#F0E7E1', onHeaderMuted: '#CDB1A2', tabActive: '#4A2C1E',
-        tint: { bg: '#3D261B', fg: '#F2A97E' },
+        background: '#0D1411', surface: '#222F2A', surfaceRaised: '#222F2A', surfaceMuted: '#2C3A34',
+        textPrimary: '#E8E5DD', textSecondary: '#ABBAB4', border: '#374941',
+        primary: '#9ED2BB', textOnPrimary: '#0E2018', accent: '#DC8D74', primarySoft: '#284337', selectedChip: '#284337',
+        header: '#12211B', onHeader: '#E8E5DD', onHeaderMuted: '#A7BEB4', tabActive: '#223F32',
+        tint: { bg: '#284337', fg: '#9ED2BB' },
       },
       sharedDark,
     ),
   },
-  olive: {
+  blue: {
     light: build(
       {
-        background: '#F0EDE0', surface: '#EEF0E2', surfaceRaised: palette.white, surfaceMuted: '#E2DFCC',
-        textPrimary: '#2B2C22', textSecondary: '#5C5D4E', border: '#E3DFCE',
-        primary: '#4F5B24', textOnPrimary: palette.white, accent: '#9A5F0E', primarySoft: '#E6E9D2', selectedChip: '#ECEFD9',
-        header: '#4F5B24', onHeader: '#F8F7EE', onHeaderMuted: '#E0E4CB', tabActive: '#5F6C30',
-        tint: { bg: '#E6E9D2', fg: '#4F5B24' },
+        background: '#ECEEF1', surface: '#FFFFFF', surfaceRaised: '#FFFFFF', surfaceMuted: '#DBDEE3',
+        textPrimary: '#1D2530', textSecondary: '#4A525E', border: '#D0D5DC',
+        primary: '#1D457C', textOnPrimary: '#FFFFFF', accent: '#9E662E', primarySoft: '#DCE4EF', selectedChip: '#E3E9F2',
+        header: '#1D457C', onHeader: '#F7F5EE', onHeaderMuted: '#D1DAE6', tabActive: '#245599',
+        tint: { bg: '#DCE4EF', fg: '#1B4074' },
       },
       sharedLight,
     ),
     dark: build(
       {
-        background: '#0F0F0A', surface: '#1D1F15', surfaceRaised: '#2F3222', surfaceMuted: '#373B28',
-        textPrimary: '#ECEADF', textSecondary: '#B1B19F', border: '#484B37',
-        primary: '#C4CF8E', textOnPrimary: '#1C2009', accent: '#E9B866', primarySoft: '#303520', selectedChip: '#303520',
-        header: '#1E2113', onHeader: '#ECEADF', onHeaderMuted: '#B9BEA0', tabActive: '#343A21',
-        tint: { bg: '#303520', fg: '#C4CF8E' },
+        background: '#0D1014', surface: '#22282F', surfaceRaised: '#22282F', surfaceMuted: '#2C323A',
+        textPrimary: '#E8E5DD', textSecondary: '#ABB1BA', border: '#373E49',
+        primary: '#99B2D7', textOnPrimary: '#0E1520', accent: '#DCA874', primarySoft: '#253346', selectedChip: '#253346',
+        header: '#121821', onHeader: '#E8E5DD', onHeaderMuted: '#A7B1BE', tabActive: '#222E3F',
+        tint: { bg: '#253346', fg: '#99B2D7' },
       },
       sharedDark,
     ),
   },
-  glacier: {
+  orange: {
     light: build(
       {
-        background: '#E9ECF0', surface: '#E9EEF3', surfaceRaised: palette.white, surfaceMuted: '#DAE0E7',
-        textPrimary: '#1F262D', textSecondary: '#4E5964', border: '#DCE1E6',
-        primary: '#3A5068', textOnPrimary: palette.white, accent: '#0F7470', primarySoft: '#DCE4EC', selectedChip: '#E2E9F0',
-        header: '#3A5068', onHeader: '#F5F7F9', onHeaderMuted: '#D5DEE7', tabActive: '#4D6680',
-        tint: { bg: '#DCE4EC', fg: '#3A5068' },
+        background: '#ECEDF1', surface: '#FFFFFF', surfaceRaised: '#FFFFFF', surfaceMuted: '#DBDEE3',
+        textPrimary: '#1D2230', textSecondary: '#4A505E', border: '#D0D4DC',
+        primary: '#99420F', textOnPrimary: '#FFFFFF', accent: '#2E6F9E', primarySoft: '#F2E2D9', selectedChip: '#F5E8E1',
+        header: '#99420F', onHeader: '#F7F5EE', onHeaderMuted: '#D1D7E6', tabActive: '#BA5012',
+        tint: { bg: '#F2E2D9', fg: '#82380D' },
       },
       sharedLight,
     ),
     dark: build(
       {
-        background: '#0D1012', surface: '#181E23', surfaceRaised: '#252D36', surfaceMuted: '#2E3842',
-        textPrimary: '#E4E8EC', textSecondary: '#A6B0BA', border: '#3B4652',
-        primary: '#A9C1DA', textOnPrimary: '#14202C', accent: '#6FD0C8', primarySoft: '#233140', selectedChip: '#233140',
-        header: '#17202A', onHeader: '#E4E8EC', onHeaderMuted: '#A5B4C3', tabActive: '#26384A',
-        tint: { bg: '#233140', fg: '#A9C1DA' },
+        background: '#0D0F14', surface: '#22262F', surfaceRaised: '#22262F', surfaceMuted: '#2C303A',
+        textPrimary: '#E8E5DD', textSecondary: '#ABAFBA', border: '#373C49',
+        primary: '#E1AD8F', textOnPrimary: '#0E1320', accent: '#74B1DC', primarySoft: '#4C3020', selectedChip: '#4C3020',
+        header: '#121621', onHeader: '#E8E5DD', onHeaderMuted: '#A7AEBE', tabActive: '#222B3F',
+        tint: { bg: '#4C3020', fg: '#E1AD8F' },
       },
       sharedDark,
     ),
   },
-  lavender: {
+  pink: {
     light: build(
       {
-        background: '#EDEAF1', surface: '#EFEBF4', surfaceRaised: palette.white, surfaceMuted: '#E1DCE9',
-        textPrimary: '#28242E', textSecondary: '#5B5563', border: '#E4DFE9',
-        primary: '#5B4A85', textOnPrimary: palette.white, accent: '#3F6B4E', primarySoft: '#E6E0F0', selectedChip: '#ECE6F4',
-        header: '#5B4A85', onHeader: '#F8F6FB', onHeaderMuted: '#E0D9EC', tabActive: '#6E5C99',
-        tint: { bg: '#E6E0F0', fg: '#5B4A85' },
+        background: '#ECEDF1', surface: '#FFFFFF', surfaceRaised: '#FFFFFF', surfaceMuted: '#DBDEE3',
+        textPrimary: '#1D2230', textSecondary: '#4A505E', border: '#D0D4DC',
+        primary: '#8E2F61', textOnPrimary: '#FFFFFF', accent: '#2C9685', primarySoft: '#EDDEE6', selectedChip: '#F1E4EB',
+        header: '#8E2F61', onHeader: '#F7F5EE', onHeaderMuted: '#D1D7E6', tabActive: '#A83874',
+        tint: { bg: '#EDDEE6', fg: '#6B244A' },
       },
       sharedLight,
     ),
     dark: build(
       {
-        background: '#100F14', surface: '#1C1922', surfaceRaised: '#2C2835', surfaceMuted: '#35303F',
-        textPrimary: '#EAE6EF', textSecondary: '#AFA8B9', border: '#433D4D',
-        primary: '#C7B8EC', textOnPrimary: '#1F1830', accent: '#9CC7B0', primarySoft: '#2F2840', selectedChip: '#2F2840',
-        header: '#1D1926', onHeader: '#EAE6EF', onHeaderMuted: '#B3AAC4', tabActive: '#342B47',
-        tint: { bg: '#2F2840', fg: '#C7B8EC' },
+        background: '#0D0F14', surface: '#22262F', surfaceRaised: '#22262F', surfaceMuted: '#2C303A',
+        textPrimary: '#E8E5DD', textSecondary: '#ABAFBA', border: '#373C49',
+        primary: '#D19FB9', textOnPrimary: '#0E1320', accent: '#74DCCB', primarySoft: '#432836', selectedChip: '#432836',
+        header: '#121621', onHeader: '#E8E5DD', onHeaderMuted: '#A7AEBE', tabActive: '#222B3F',
+        tint: { bg: '#432836', fg: '#D19FB9' },
+      },
+      sharedDark,
+    ),
+  },
+  purple: {
+    light: build(
+      {
+        background: '#EEECF1', surface: '#FFFFFF', surfaceRaised: '#FFFFFF', surfaceMuted: '#DFDBE3',
+        textPrimary: '#261D30', textSecondary: '#534A5E', border: '#D6D0DC',
+        primary: '#54327B', textOnPrimary: '#FFFFFF', accent: '#9E842E', primarySoft: '#E5DFEC', selectedChip: '#EAE5F0',
+        header: '#54327B', onHeader: '#F7F5EE', onHeaderMuted: '#DBD1E6', tabActive: '#663D94',
+        tint: { bg: '#E5DFEC', fg: '#452965' },
+      },
+      sharedLight,
+    ),
+    dark: build(
+      {
+        background: '#100D14', surface: '#28222F', surfaceRaised: '#28222F', surfaceMuted: '#332C3A',
+        textPrimary: '#E8E5DD', textSecondary: '#B2ABBA', border: '#3F3749',
+        primary: '#B6A3CD', textOnPrimary: '#160E20', accent: '#DCC474', primarySoft: '#352A41', selectedChip: '#352A41',
+        header: '#191221', onHeader: '#E8E5DD', onHeaderMuted: '#B2A7BE', tabActive: '#2F223F',
+        tint: { bg: '#352A41', fg: '#B6A3CD' },
+      },
+      sharedDark,
+    ),
+  },
+  gray: {
+    light: build(
+      {
+        background: '#ECEEF1', surface: '#FFFFFF', surfaceRaised: '#FFFFFF', surfaceMuted: '#DBDEE3',
+        textPrimary: '#1D2530', textSecondary: '#4A525E', border: '#D0D5DC',
+        primary: '#40464F', textOnPrimary: '#FFFFFF', accent: '#9E532E', primarySoft: '#E4E5E7', selectedChip: '#E9EAEC',
+        header: '#40464F', onHeader: '#F7F5EE', onHeaderMuted: '#D1DAE6', tabActive: '#505862',
+        tint: { bg: '#E4E5E7', fg: '#40464F' },
+      },
+      sharedLight,
+    ),
+    dark: build(
+      {
+        background: '#0D1014', surface: '#22282F', surfaceRaised: '#22282F', surfaceMuted: '#2C323A',
+        textPrimary: '#E8E5DD', textSecondary: '#ABB1BA', border: '#373E49',
+        primary: '#B3B7BD', textOnPrimary: '#0E1520', accent: '#DC9774', primarySoft: '#333538', selectedChip: '#333538',
+        header: '#121821', onHeader: '#E8E5DD', onHeaderMuted: '#A7B1BE', tabActive: '#222E3F',
+        tint: { bg: '#333538', fg: '#B3B7BD' },
       },
       sharedDark,
     ),
   },
 };
 
-/** The default theme's colours (web admin and older imports). */
 export const colors: Record<ColorScheme, SemanticColors> = themes[DEFAULT_THEME];
 
 /**

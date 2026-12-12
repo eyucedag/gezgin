@@ -211,3 +211,7 @@
 - Proje sahibi istedi: mevcut altı tema daha kaliteli olsun; önizlemeyi onayladı, boyutlar değişmesin dedi.
 - Yapıldı: renk katmanları, gölgeler, başlık kalınlığı/harf aralığı, ana düğme gölgesi ve basma efekti (`packages/design-tokens`, `components/ui`). Yapılmadı (bilinçli): köşe yuvarlaklığı, boşluk, boyut değişikliği; koyu modda kart kenarına ince ışık çizgisi (boyutu etkilememesi için).
 - Test: otomatik testler geçti (kontrast dahil). Telefonda görsel kontrol yapılmadı.
+
+### 2026-12-12 — Sekiz renk teması
+- Proje sahibi kararı: eski altı tema yerine kırmızı, sarı, yeşil, mavi, turuncu, pembe, mor, gri (koyu, soğuk tonlu). Varsayılan: Yeşil. Önizleme: `docs/design/theme-eight-preview.html`.
+- Test: otomatik testler geçti (82 tasarım değeri testi, kontrast dahil; mobil 353). Telefonda görsel kontrol yapılmadı; sarı tema koyu zeytin-hardal görünür (beyaz yazı okunsun diye).
