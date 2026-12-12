@@ -27,7 +27,7 @@ Aşamalar 2–5 kodlandı (harita, yerler, rotalar, yolculuk, çevrimdışı har
 11. Döngüleri sınırla: aynı komutu veya düzeltmeyi en fazla 3 kez dene; olmazsa dur, nedenini açıkla ve proje sahibine sor. Bekleme/yoklama döngüsü kurma; `/loop` ve zamanlanmış görevleri yalnızca proje sahibi isterse kullan.
 12. Değişikliği görmek için dosyayı baştan okuma; `git diff` (gerekirse `--stat`) kullan. Tek seferlik küçük işleri (yorum ekleme, format düzeltme, kısa dönüşüm) uzun oturum açmadan `claude -p "..." --max-turns 5` ile çalıştır; tur sayısını hep sınırla.
 13. Küçük değişiklikte yalnızca ilgili testi çalıştır (tek jest/vitest dosyası); tam `pnpm check` commit öncesi bir kez.
-14. EAS yayınını biriktir: her küçük push'ta değil, bir iş bitince veya proje sahibi isteyince yayınla (yalnızca belge değişikliğinde yayın yok). Bu, yukarıdaki "Her push'tan sonra yayın" kuralının yerine geçer.
+14. EAS yayınını biriktir: her küçük push'ta değil, bir iş bitince veya proje sahibi isteyince yayınla (yalnızca belge değişikliğinde yayın yok).
 
 ## Teknik ilkeler
 - TypeScript `strict`. `any` kullanma. Supabase tipleri üretilir.
@@ -45,7 +45,7 @@ Aşamalar 2–5 kodlandı (harita, yerler, rotalar, yolculuk, çevrimdışı har
 - `pnpm check` — tüm paketlerde typecheck + lint + test
 - Katalog değişirse: `node --experimental-strip-types scripts/gen-catalog-sql.mjs` (yeni migration'a yapıştır) ve `node --experimental-strip-types scripts/gen-marker-icons.mjs`
 - Uzak veritabanı: `SUPABASE_PROJECT_REF=spbilqgtgtrvhyfdcdma SUPABASE_ACCESS_TOKEN=proxy-injected bash supabase/scripts/apply-remote.sh` ve `.../gen-types.sh`
-- **Her push'tan sonra yayın (proje sahibi onayı, 2026-12-02):** `EXPO_TOKEN=proxy-injected bash scripts/publish-update.sh "<mesaj>"` (EAS Update, dal ve kanal `main`). Proje sahibi uygulamayı bilgisayarsız, Expo Go'dan bu yayınla açıyor (iPhone + uzaktaki Android). Ayrıntılar: `docs/EXPO_GO_UPDATES.md`
+- **Yayın (iş bitince veya proje sahibi isteyince, kural 14):** `EXPO_TOKEN=proxy-injected bash scripts/publish-update.sh "<mesaj>"` (EAS Update, dal ve kanal `main`). Proje sahibi uygulamayı bilgisayarsız, Expo Go'dan bu yayınla açıyor (iPhone + uzaktaki Android). Ayrıntılar: `docs/EXPO_GO_UPDATES.md`
 - `pnpm mobile` — proje sahibinin bilgisayarında Expo Go + tünel; GitHub'dan otomatik `main` senkronu (`scripts/mobile-dev.mjs`). Proje sahibi yalnızca yeniden yükler: **commit + push her zaman Claude tarafından yapılır**
 - Test betiklerini her zaman scratchpad'deki ayrı bir klonda çalıştır; `cd` başarısız olursa sonraki komutlar asıl depoda çalışır (2026-12-01'de yaşandı)
 - Bildirim metinleri değişirse: `node scripts/gen-push-templates.mjs` (Edge Function `push` metinleri tr + en translation.json'dan üretilir; her telefon `push_tokens.locale` dilinde alır; test denetler), ardından `deploy-function.sh push`. Gizli anahtar: Vault `push_webhook_secret` + `push_function_url` ve fonksiyon sırrı `PUSH_WEBHOOK_SECRET` (aynı değer; koda yazılmaz)
