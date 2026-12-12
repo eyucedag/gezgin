@@ -469,7 +469,7 @@ Aşama 0 onaylandı (2026-11-29). Aşama 1 planı 2026-11-29'da onaylandı.
 - CI iş akışının GitHub'da ilk çalışması (gönderildikten sonra görülecek)
 
 ### Bilinen sınırlamalar / bilinçli ertelemeler
-- Kullanıcı adı oluşturulduktan sonra değiştirilemez (taklit riskine karşı; ileride kontrollü değişiklik eklenebilir)
+- Kullanıcı adı 10 günde bir değiştirilebilir; eski ad 30 gün korunur (2026-12-11)
 - Misafir modu (2026-12-03, proje sahibi kararıyla daraltıldı): misafir yalnızca pusula, rakım, acil durum ve SOS ışığını kullanır; haritada gezginlerin eklediği yerleri yalnızca simge olarak görür (dokununca giriş çağrısı). Yer ayrıntısı, puan, değerlendirme, arama, yakındaki yerler sunucuda da misafire kapalı (migration 0028). Misafir modu kalıcı değil. Cihaz testi bekleniyor.
 - ~~Hesap silme ve veri dışa aktarma~~ ✅ 2026-12-03 (Aşama 6)
 - CAPTCHA yayın öncesi eklenecek
@@ -888,3 +888,9 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Testlerin işe yaradığı denetlendi: kodu bilerek bozdum (birleştirme adaylarında yerin kendisi, hata olunca fotoğraf silme, durak adı zorunluluğu, "yine de kaydet"in sürüm denetimini atlaması, harita içi betik hatasının "harita yüklenemedi" sayılmaması); testler her birini yakaladı. Bozulan kod geri alındı.
   - Yapılan testler: `pnpm check` (mobil 341, web 44, ortak 42, tasarım 62).
   - Yapılmayan testler: Uygulama kodu değişmediği için telefonda deneme gerekmiyor. Haritanın kendi davranışı (işaretler, kümeler, dokunma) yalnızca telefonda ve tarayıcı testinde denenebiliyor.
+- 2026-12-11 Üç istek (proje sahibi: görüş mesafesi, kullanıcı adı değiştirme, yeniden onay).
+  - Görüş mesafesi zaten yapılmış ve yayındaymış (Open-Meteo). Karar: ücretsiz sürümle devam. **Yayın öncesi:** Open-Meteo ücretsiz sürümü yalnızca ticari olmayan kullanım için; uygulama ticari olursa ücretli plan gerekir. Kullanım koşullarındaki kaynak listesinde Open-Meteo yok (hukukçu listesine).
+  - Kullanıcı adı değiştirme zaten vardı (Profili düzenle, 10 günde bir). Eklenen: eski ad 30 gün korunuyor (migration 0073, canlıya uygulandı).
+  - Yeniden onay ekranı eklendi (migration 0074, canlıya uygulandı, tipler üretildi). Karar: koşullar + yurt dışı aktarım yeniden kabul; aydınlatma metni yalnızca bilgi; kabul etmeyen uygulamaya giremez (çıkış / hesap silme / acil durum açık). Metin değişince ilgili `LEGAL_VERSIONS` alanı artırılır.
+  - Yapılan testler: pgTAP 56 (10) + 57 (11), tüm pgTAP; 12 yeni mobil test (hesaplama, ekran, yönlendirme); kodu bilerek bozma denemesi yakalandı; `pnpm check` (mobil 353, web 44, ortak 42, tasarım 62).
+  - Yapılmayan testler: telefonda yeniden onay ekranı (iki mevcut hesapla açılışta görünmeli), eski adla yeni hesap açma denemesi.

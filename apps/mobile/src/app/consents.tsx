@@ -5,7 +5,7 @@ import { Alert, View } from 'react-native';
 import { Button, ErrorState, InlineMessage, LoadingState, Screen, SectionCard, Text } from '../components/ui';
 import { FileCheck } from 'lucide-react-native';
 import { useDeleteAccount, useExportMyData } from '../features/account/api';
-import { useMyConsents, useRecordConsent } from '../features/kvkk/api';
+import { activeConsent, useMyConsents, useRecordConsent } from '../features/kvkk/api';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 
@@ -51,7 +51,7 @@ export default function Consents() {
       {exportData.error ? <InlineMessage tone="danger" text={tr(errorKey(exportData.error))} /> : null}
       {deleteAccount.error ? <InlineMessage tone="danger" text={tr(errorKey(deleteAccount.error))} /> : null}
       {ROWS.map((row) => {
-        const active = consents.data.find((c) => c.consent_type === row.kind && !c.revoked_at);
+        const active = activeConsent(consents.data, row.kind);
         return (
           <SectionCard key={row.kind} dense icon={FileCheck} tint={active ? 1 : 3} title={tr(`kvkk.consents.kinds.${row.kind}`)}>
             <Text variant="caption" tone="secondary">

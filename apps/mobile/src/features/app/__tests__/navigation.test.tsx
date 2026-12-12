@@ -25,6 +25,9 @@ jest.mock('../../profile/api', () => ({
   useMyProfile: () => mockProfileStore((s) => s.state),
   useMyName: () => mockNameStore((s) => s.state),
 }));
+type LegalState = { accept: string[]; notice: string[] } | null;
+const mockLegalStore = create<{ state: LegalState }>(() => ({ state: { accept: [], notice: [] } }));
+jest.mock('../../kvkk/useLegalUpdates', () => ({ useLegalUpdates: () => mockLegalStore((s) => s.state) }));
 jest.mock('../../journeys/JourneyTracker', () => ({ JourneyTracker: () => null }));
 jest.mock('../../social/api', () => ({
   usePresenceHeartbeat: () => undefined,
@@ -111,6 +114,15 @@ function IntroStub() {
   );
 }
 
+function LegalUpdateStub() {
+  // Mirrors the real screen: accepting only refreshes the consent records; the guards move on.
+  return (
+    <Pressable accessibilityRole="button" onPress={() => mockLegalStore.setState({ state: { accept: [], notice: [] } })}>
+      <Text>legal-update</Text>
+    </Pressable>
+  );
+}
+
 let ROUTE_AFTER_SAVE: (() => void) | undefined;
 
 const routes = {
@@ -167,6 +179,7 @@ const routes = {
   'admin/index': stub('admin'),
   'auth/callback': CallbackStub,
   'legal/[doc]': stub('legal'),
+  'legal-update': LegalUpdateStub,
   search: stub('search'),
   intro: IntroStub,
   tour: stub('tour'),
@@ -182,6 +195,55 @@ beforeEach(() => {
   useAuthStore.setState({ initialized: true, session: null, recovery: false, pendingEmail: null, guest: false });
   useIntroStore.setState({ hydrated: true, seen: true });
   useLanguageStore.setState({ hydrated: true });
+  mockLegalStore.setState({ state: { accept: [], notice: [] } });
+});
+
+describe('updated legal texts', () => {
+  const signedIn = () => {
+    useAuthStore.setState({ session: fakeSession });
+    mockProfileStore.setState((s) => ({ state: { ...s.state, data: { id: 'u1' } } }));
+  };
+
+  it('a changed text is shown before the app; accepting opens the map', async () => {
+    signedIn();
+    mockLegalStore.setState({ state: { accept: ['terms'], notice: [] } });
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen).toHavePathname('/legal-update');
+    // Other screens stay closed, the texts and the emergency screen stay open.
+    await act(async () => router.push('/settings'));
+    expect(screen).not.toHavePathname('/settings');
+    await act(async () => router.push('/legal/terms'));
+    expect(await screen.findByText('legal')).toBeTruthy();
+    await act(async () => router.push('/emergency'));
+    expect(await screen.findByText('emergency')).toBeTruthy();
+    await act(async () => router.back());
+    await act(async () => router.back());
+    await fireEvent.press(await screen.findByText('legal-update'));
+    expect(await screen.findByText('map')).toBeTruthy();
+  });
+
+  it('a new privacy notice is shown too', async () => {
+    signedIn();
+    mockLegalStore.setState({ state: { accept: [], notice: ['privacy_notice'] } });
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen).toHavePathname('/legal-update');
+  });
+
+  it('when the records are not known yet (offline, no saved copy) the app is not blocked', async () => {
+    signedIn();
+    mockLegalStore.setState({ state: null });
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(screen.getByText('map')).toBeTruthy();
+  });
+
+  it('guests never see it, and the update screen is closed when nothing changed', async () => {
+    mockLegalStore.setState({ state: { accept: ['terms'], notice: [] } });
+    useAuthStore.setState({ guest: true });
+    await renderRouter(routes, { initialUrl: '/' });
+    expect(await screen.findByText('map')).toBeTruthy();
+    await act(async () => router.push('/legal-update'));
+    expect(screen).not.toHavePathname('/legal-update');
+  });
 });
 
 describe('auth deep link flow', () => {

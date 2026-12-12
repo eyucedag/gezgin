@@ -1781,10 +1781,22 @@
     "hint": "To tag someone, type @ followed by their username.",
     "pick": "Tag {{name}}"
   },
+  "legalUpdate": {
+    "screenTitle": "Updated texts",
+    "title": "Our terms have changed",
+    "body": "To keep using Gezgin, please read and accept the updated texts.",
+    "noticeTitle": "Privacy notice updated",
+    "noticeBody": "We updated the text that explains how your personal data is processed. Tap below to read it.",
+    "needsAcceptance": "You need to accept the new version.",
+    "forInformation": "For your information; no acceptance needed.",
+    "accept": "I have read and accept",
+    "ok": "OK",
+    "declineHint": "If you don't want to accept, you can sign out or delete your account. The emergency screen is always available."
+  },
   "usernameChange": {
     "title": "Change username",
     "current": "Your current username: @{{username}}",
-    "rule": "You can change your username once every {{days}} days. Old tags don't redirect to your new name.",
+    "rule": "You can change your username once every {{days}} days. Old tags don't redirect to your new name. Your old name is kept for you for 30 days: nobody else can take it, and you can switch back.",
     "waitUntil": "Next change possible: {{date}}",
     "new": "New username",
     "save": "Save"

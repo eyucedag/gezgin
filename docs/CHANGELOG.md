@@ -4,6 +4,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+- Yasal metinler değişince yeniden onay (proje sahibi kararları): Her metnin ayrı sürümü var (`LEGAL_VERSIONS`). Kullanım koşulları ya da yurt dışı aktarım rızası değişince uygulama açılışta "Koşullarımız güncellendi" ekranını gösteriyor: kabul et, çıkış yap ya da hesabını sil. Acil durum ekranı açık kalıyor, süren yolculuk kaydı durmuyor. Aydınlatma metni değişince yalnızca "güncellendi" bilgisi ve "Tamam". Eski onay silinmiyor, `replaced_at` ile tarihçe olarak kalıyor (migration 0074, `accept_legal_updates`, pgTAP 57). Canlıdaki iki hesabın onayı eski sürümde (`2026-11-draft`), bu hesaplar ekranı bir kez görecek.
+- Kullanıcı adı değişince eski ad 30 gün korunuyor: başkası alamıyor, sahibi geri dönebiliyor; sonra her gece silinir (migration 0073, pgTAP 56).
+- Hesap silme onay soruları ortak yardımcıya taşındı (`features/account/confirmDelete.ts`; davranış aynı).
+
 - Kalan bölümlere otomatik testler (proje sahibi isteği; davranış değişmedi, hata bulunmadı):
   - Web sitesi (34 → 44 test): yer ekleme (konum yazma, Google Haritalar bağlantısından ad alma, kısa bağlantı uyarısı, yakın yer uyarısı, fotoğrafların küçültülüp yüklenmesi, sunucu reddederse yüklenen fotoğrafların silinmesi), yer listesi (arama, birleştirme onayı, kimlikle birleştirmede geçersiz kimlik, arşivlenmiş yer, çalışma saati/sezon/ücret düzenleme).
   - Uygulama (327 → 341 test): rota düzenleme (kaydedilen bilgiler, başlangıç ve bitişin rota tarihlerini alması, ad/tarih hataları, başkası kaydettiyse "yine de kaydet" sorusu, nokta sıralama ve silme, haritadan ve aramadan nokta seçme), harita ekranı (yüklenme ve hata, arama, uzun basınca yer ekleme, misafir sınırları, aynı anda tek kart, başka yerden açılan yerin filtreyi açması, uyarı şeridi, konum izni ve mesajı).

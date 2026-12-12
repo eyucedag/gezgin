@@ -11,7 +11,7 @@ Aşama 2 kodlandı (harita, yerler, öneriler + moderasyon, bildirimler, fotoğr
 ## Dil kuralları
 - Kullanıcıyla iletişim ve dokümanlar: **Türkçe**
 - Kod, değişkenler, veritabanı alanları, dosya adları, commit mesajları: **İngilizce**
-- Arayüz metinleri yalnızca i18n dosyalarında yer alır (`locales/tr/*.json` ve `locales/en/*.json`; ikisi aynı anahtarlara sahip olmalı, test denetler). Bileşenlere metin gömülmez. Tarih/sayı biçimi için `localeTag()` (`lib/i18n.ts`). Yasal metin değişirse İngilizce çevirisi (`docs/legal/en/`) de güncellenir
+- Arayüz metinleri yalnızca i18n dosyalarında yer alır (`locales/tr/*.json` ve `locales/en/*.json`; ikisi aynı anahtarlara sahip olmalı, test denetler). Bileşenlere metin gömülmez. Tarih/sayı biçimi için `localeTag()` (`lib/i18n.ts`). Yasal metin değişirse İngilizce çevirisi (`docs/legal/en/`) de güncellenir ve `LEGAL_VERSIONS` içindeki o metnin sürümü artırılır (kullanıcıya yeniden onay ekranı çıkar)
 
 ## Çalışma kuralları (proje sahibinden)
 1. Her aşamadan önce yapılacakları açıkla. Mimari ve tasarım kararları için onay al.

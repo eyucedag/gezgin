@@ -153,6 +153,7 @@ Her gece 02:41'de `private.purge_expired_data()` süresi dolan kayıtları kalı
 | "Açık mı?" bildirimleri (`place_status_checks`) | 90 gün |
 | Kapanmış hata bildirimleri ve ekran görüntüleri, yer bildirimleri | Kapanıştan 1 yıl sonra |
 | Otomatik hata kayıtları | 90 gün |
+| Eski kullanıcı adı (`username_holds`; değişiklikten sonra başkası alamasın diye) | 30 gün (migration 0073) |
 | Karara bağlanmış doğrulama başvuruları | Karardan 1 yıl sonra |
 | Yolculuk izi (`journey_points`) | "İzimi sakla" artık **varsayılan kapalı**. Saklanan iz kullanıcı silene kadar kalır |
 | Şikâyetler, moderasyon kayıtları, KVKK başvuruları, onaylar | Hukukçu görüşüne kadar süresiz |

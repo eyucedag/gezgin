@@ -1,5 +1,5 @@
 import { unregisterThisDevice } from '../push/push';
-import { LEGAL_DOCS_VERSION, type SignUpInput } from '@gezgin/shared';
+import { LEGAL_VERSIONS, type SignUpInput } from '@gezgin/shared';
 import * as Linking from 'expo-linking';
 import { requireSupabase } from '../../lib/supabase';
 
@@ -18,7 +18,7 @@ export async function signUp(input: SignUpInput) {
     options: {
       emailRedirectTo: authCallbackUrl(),
       // Read by the DB trigger private.handle_new_auth_user() to store KVKK consents.
-      data: { consents: input.consents, consents_version: LEGAL_DOCS_VERSION },
+      data: { consents: input.consents, consents_version: LEGAL_VERSIONS.terms, consents_versions: LEGAL_VERSIONS },
     },
   });
   if (error) throw error;

@@ -84,8 +84,22 @@ export const REQUIRED_CONSENTS: readonly ConsentType[] = ['terms', 'privacy_noti
 export const DATA_REQUEST_KINDS = ['access', 'rectify', 'erase', 'object', 'withdraw', 'other'] as const;
 export type DataRequestKind = (typeof DATA_REQUEST_KINDS)[number];
 
-/** Current legal document version. Bump when texts change; users re-consent. */
-export const LEGAL_DOCS_VERSION = '2026-12-draft';
+/**
+ * Current version of each legal text (and of the 18+ statement). Bump only the text that changed:
+ * terms and the cross-border transfer consent are accepted again; a new privacy notice is shown as "updated".
+ */
+export const LEGAL_VERSIONS = {
+  terms: '2026-12-draft',
+  privacy_notice: '2026-12-draft',
+  cross_border_transfer: '2026-12-draft',
+  age_confirmation: '2026-12-draft',
+} as const satisfies Partial<Record<ConsentType, string>>;
+
+/** Texts whose new version must be accepted again before using the app. */
+export const RECONSENT_DOCS = ['terms', 'cross_border_transfer'] as const;
+/** Texts whose new version is only shown (acknowledged with one tap): the privacy notice informs, it is not a consent. */
+export const NOTICE_DOCS = ['privacy_notice'] as const;
+export type LegalUpdateDoc = (typeof RECONSENT_DOCS)[number] | (typeof NOTICE_DOCS)[number];
 
 export const RESERVED_USERNAMES = [
   'admin', 'administrator', 'moderator', 'mod', 'gezgin', 'support', 'destek', 'system', 'sistem',

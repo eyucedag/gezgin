@@ -17,6 +17,8 @@ const PERSISTED: readonly (readonly string[])[] = [
   ['profile', 'name'],
   ['routes', 'list'],
   ['routes', 'one'],
+  // Needed to decide on start whether updated legal texts must be accepted.
+  ['kvkk', 'consents'],
 ];
 
 export function isPersistedKey(key: QueryKey): boolean {

@@ -1,6 +1,6 @@
 # Gezgin — Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Açık Rıza Metni
 
-> **TASLAK — hukuki inceleme bekliyor.** Sürüm: `2026-12-draft` (uygulamadaki `LEGAL_DOCS_VERSION`).
+> **TASLAK — hukuki inceleme bekliyor.** Sürüm: `2026-12-draft` (uygulamadaki `LEGAL_VERSIONS.cross_border_transfer`; değişince artırılır).
 > Kaynaklar: `docs/KVKK.md` §4 ve `docs/legal/aydinlatma-metni.md` §5. Üçü birlikte güncellenir.
 > Uygulamadaki metin (`translation.json` → `legal.cross_border_transfer.body`) bu belgeden üretilir.
 > Bugün kayıtta bu metin için **zorunlu** açık rıza alınıyor. Aktarım dayanağı hukukçu tarafından belirlenecek; sondaki notlara bakın.

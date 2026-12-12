@@ -1,6 +1,6 @@
 # Gezgin — Kullanım Koşulları
 
-> **TASLAK — hukuki inceleme bekliyor.** Sürüm: `2026-12-draft` (uygulamadaki `LEGAL_DOCS_VERSION`).
+> **TASLAK — hukuki inceleme bekliyor.** Sürüm: `2026-12-draft` (uygulamadaki `LEGAL_VERSIONS.terms`; değişince artırılır).
 > Uygulamadaki metin (`translation.json` → `legal.terms.body`) bu belgeden üretilir.
 > Kayıtta "Kullanım Koşulları'nı okudum ve kabul ediyorum" onayı alınıyor (`consents.terms`).
 > Köşeli parantezli yerleri proje sahibi ya da hukukçu dolduracak. Sondaki notlara bakın.

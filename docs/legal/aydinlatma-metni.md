@@ -1,6 +1,6 @@
 # Gezgin — Kişisel Verilerin İşlenmesine İlişkin Aydınlatma Metni
 
-> **TASLAK — hukuki inceleme bekliyor.** Sürüm: `2026-12-draft` (uygulamadaki `LEGAL_DOCS_VERSION`).
+> **TASLAK — hukuki inceleme bekliyor.** Sürüm: `2026-12-draft` (uygulamadaki `LEGAL_VERSIONS.privacy_notice`; değişince artırılır).
 > Kaynak: `docs/KVKK.md` (kişisel veri envanteri, 2026-12-11).
 > `[KÖŞELİ PARANTEZ]` içindeki yerler proje sahibi ya da hukukçu tarafından doldurulacak.
 > Hukuki sebepler öneridir; hukukçu onaylamalıdır. Metnin sonunda hukukçuya notlar var; bu notlar kullanıcıya gösterilmez.

@@ -12,6 +12,7 @@ jest.mock('../../auth/api', () => ({ signUp: (v: unknown) => mockSignUp(v) }));
 const mockSubmit = jest.fn();
 const mockRecord = jest.fn();
 jest.mock('../api', () => ({
+  activeConsent: jest.requireActual('../api').activeConsent,
   useMyConsents: () => ({
     isPending: false,
     isError: false,

@@ -16,6 +16,8 @@ import { useLanguageStore } from '../features/app/languageStore';
 import { useAuthBootstrap } from '../features/auth/useAuthBootstrap';
 import { flushErrorQueue, installErrorReporting, reportError, setCurrentScreen } from '../features/errors/reporter';
 import { useMyName, useMyProfile } from '../features/profile/api';
+import { hasLegalUpdates } from '../features/kvkk/legalUpdate';
+import { useLegalUpdates } from '../features/kvkk/useLegalUpdates';
 import { usePresenceHeartbeat } from '../features/social/api';
 import { JourneyTracker } from '../features/journeys/JourneyTracker';
 import { useLocationSharer } from '../features/sharing/api';
@@ -89,6 +91,7 @@ function RootNavigator() {
   const languageHydrated = useLanguageStore((s) => s.hydrated);
   const profile = useMyProfile();
   const name = useMyName();
+  const legalUpdates = useLegalUpdates();
   usePresenceHeartbeat(!!session && !!profile.data);
   useLocationSharer(!!session && !!profile.data);
   useMessagesRealtime(!!session && !!profile.data);
@@ -102,7 +105,8 @@ function RootNavigator() {
   }, [userId]);
   const insets = useSafeAreaInsets();
   // Same condition as `ready || guest` below (hooks must run before the early returns).
-  const tabBarShown = useTabBarVisible(session ? !recovery && !!profile.data && !!name.data : guestFlag);
+  const legalPending = legalUpdates !== null && hasLegalUpdates(legalUpdates);
+  const tabBarShown = useTabBarVisible(session ? !recovery && !!profile.data && !!name.data && !legalPending : guestFlag);
 
   if (!env) return <ConfigMissing />;
   if (!initialized || !introHydrated || !languageHydrated || (session && (profile.isPending || (profile.data && name.isPending)))) return <LoadingState />;
@@ -115,7 +119,10 @@ function RootNavigator() {
   const needsProfile = !!session && !recovery && profile.data === null;
   // Accounts created before first/last name became mandatory complete it once.
   const needsName = !!session && !recovery && !!profile.data && name.data === null;
-  const ready = !!session && !recovery && !!profile.data && !needsName;
+  const signedIn = !!session && !recovery && !!profile.data && !needsName;
+  // A legal text changed since it was accepted: accept (or acknowledge) it first. Emergency stays open.
+  const needsLegal = signedIn && legalPending;
+  const ready = signedIn && !needsLegal;
   // Guest: no session, chose "browse without an account" on the welcome screen.
   const guest = signedOut && guestFlag;
   // First launch on this device: a short intro before the welcome screen.
@@ -133,11 +140,14 @@ function RootNavigator() {
         ? '/profile-setup'
         : needsName
           ? '/name-setup'
-          : '/';
+          : needsLegal
+            ? '/legal-update'
+            : '/';
 
   return (
     <>
-      <JourneyTracker enabled={ready} />
+      {/* A running journey keeps recording while updated legal texts are shown. */}
+      <JourneyTracker enabled={signedIn} />
       <View style={{ flex: 1 }}>
       {/* With the tab bar below, screens must not add their own bottom inset (it showed as an empty strip). */}
       <SafeAreaInsetsContext.Provider value={tabBarShown ? { ...insets, bottom: 0 } : insets}>
@@ -148,9 +158,15 @@ function RootNavigator() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="altitude" options={{ title: tr('tools.altitudeTitle') }} />
           <Stack.Screen name="compass" options={{ title: tr('tools.compassTitle') }} />
+        </Stack.Protected>
+        {/* Emergency is never behind the legal update screen. */}
+        <Stack.Protected guard={ready || guest || needsLegal} redirectTo={home}>
           <Stack.Screen name="emergency" options={{ title: tr('emergency.title'), presentation: 'modal', ...headerBack }} />
           <Stack.Screen name="emergency-contacts" options={{ title: tr('emergencyContacts.title'), ...headerBack }} />
           <Stack.Screen name="sos-light" options={{ title: tr('tools.sosTitle') }} />
+        </Stack.Protected>
+        <Stack.Protected guard={needsLegal} redirectTo={home}>
+          <Stack.Screen name="legal-update" options={{ title: tr('legalUpdate.screenTitle'), headerBackVisible: false }} />
         </Stack.Protected>
         <Stack.Protected guard={ready} redirectTo={home}>
           <Stack.Screen name="search" options={{ title: tr('search.title'), presentation: 'modal', ...headerBack }} />

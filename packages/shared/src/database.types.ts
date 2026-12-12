@@ -293,6 +293,7 @@ export type Database = {
           consent_type: Database["public"]["Enums"]["consent_type"]
           granted_at: string
           id: number
+          replaced_at: string | null
           revoked_at: string | null
           user_id: string
           version: string
@@ -302,6 +303,7 @@ export type Database = {
           consent_type: Database["public"]["Enums"]["consent_type"]
           granted_at?: string
           id?: never
+          replaced_at?: string | null
           revoked_at?: string | null
           user_id: string
           version: string
@@ -310,6 +312,7 @@ export type Database = {
           consent_type?: Database["public"]["Enums"]["consent_type"]
           granted_at?: string
           id?: never
+          replaced_at?: string | null
           revoked_at?: string | null
           user_id?: string
           version?: string
@@ -2283,6 +2286,25 @@ export type Database = {
         }
         Relationships: []
       }
+      username_holds: {
+        Row: {
+          released_at: string
+          user_id: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          released_at: string
+          user_id: string
+          username: string
+        }
+        Update: {
+          released_at?: string
+          user_id?: string
+          username?: string
+        }
+        Relationships: []
+      }
       verification_requests: {
         Row: {
           created_at: string
@@ -2388,6 +2410,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_legal_updates: { Args: { p_versions: Json }; Returns: undefined }
       add_comment: {
         Args: { p_body: string; p_parent?: string; p_post: string }
         Returns: string

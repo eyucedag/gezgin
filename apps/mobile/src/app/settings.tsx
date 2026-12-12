@@ -7,6 +7,7 @@ import { View, Alert, Pressable } from 'react-native';
 import { Button, Checkbox, Chip, InfoRow, InlineMessage, Screen, Text, SectionCard } from '../components/ui';
 import { useMyProfile, useUpdatePrivacy } from '../features/profile/api';
 import { signOut } from '../features/auth/api';
+import { confirmDeleteAccount } from '../features/account/confirmDelete';
 import { useAuthStore } from '../features/auth/authStore';
 import { useLanguageStore, type LanguagePreference } from '../features/app/languageStore';
 import { errorKey } from '../lib/errors';
@@ -179,22 +180,7 @@ export default function Settings() {
           label={t('account.delete')}
           variant="danger"
           loading={deleteAccount.isPending}
-          onPress={() =>
-            Alert.alert(t('account.deleteConfirmTitle'), t('account.deleteConfirmBody'), [
-              { text: t('common.cancel'), style: 'cancel' },
-              // A copy first: the user comes back here and taps "Hesabımı sil" again when ready.
-              { text: t('account.exportFirst'), onPress: () => exportData.mutate() },
-              {
-                text: t('account.deleteContinue'),
-                style: 'destructive',
-                onPress: () =>
-                  Alert.alert(t('account.deleteFinalTitle'), t('account.deleteFinalBody'), [
-                    { text: t('common.cancel'), style: 'cancel' },
-                    { text: t('account.deleteFinal'), style: 'destructive', onPress: () => deleteAccount.mutate() },
-                  ]),
-              },
-            ])
-          }
+          onPress={() => confirmDeleteAccount(t, { exportData: () => exportData.mutate(), deleteAccount: () => deleteAccount.mutate() })}
         />
         </InfoRow>
       </SectionCard>

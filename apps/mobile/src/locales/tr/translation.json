@@ -1745,10 +1745,22 @@
     "hint": "Birini etiketlemek için @ ile kullanıcı adını yaz.",
     "pick": "{{name}} kişisini etiketle"
   },
+  "legalUpdate": {
+    "screenTitle": "Güncellenen metinler",
+    "title": "Koşullarımız güncellendi",
+    "body": "Gezgin'i kullanmaya devam etmek için güncellenen metinleri okuyup kabul etmen gerekiyor.",
+    "noticeTitle": "Aydınlatma metni güncellendi",
+    "noticeBody": "Kişisel verilerinin nasıl işlendiğini anlatan metni güncelledik. Okumak için aşağıya dokunabilirsin.",
+    "needsAcceptance": "Yeni sürümü kabul etmen gerekiyor.",
+    "forInformation": "Bilgilendirme amaçlı; onay gerekmez.",
+    "accept": "Okudum, kabul ediyorum",
+    "ok": "Tamam",
+    "declineHint": "Kabul etmek istemezsen çıkış yapabilir ya da hesabını silebilirsin. Acil durum ekranı her zaman açık."
+  },
   "usernameChange": {
     "title": "Kullanıcı adını değiştir",
     "current": "Şu anki kullanıcı adın: @{{username}}",
-    "rule": "Kullanıcı adını {{days}} günde bir değiştirebilirsin. Eski etiketler yeni adına yönlenmez.",
+    "rule": "Kullanıcı adını {{days}} günde bir değiştirebilirsin. Eski etiketler yeni adına yönlenmez. Eski adın 30 gün boyunca senin için saklanır; bu sürede başkası alamaz, sen geri dönebilirsin.",
     "waitUntil": "Bir sonraki değişiklik: {{date}}",
     "new": "Yeni kullanıcı adı",
     "save": "Kaydet"
