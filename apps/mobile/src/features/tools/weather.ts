@@ -17,8 +17,6 @@ export const forecastEntrySchema = z.object({
   precip1h: n,
   symbol6h: symbol,
   precip6h: n,
-  /** Metres, from Open-Meteo; missing in older cached payloads. */
-  visibility: n.optional(),
 });
 export const forecastSchema = z.object({
   updatedAt: z.string().nullable(),
@@ -176,8 +174,3 @@ export function windCompass(deg: number): (typeof COMPASS)[number] {
   return COMPASS[Math.round((((deg % 360) + 360) % 360) / 45) % 8] ?? 'n';
 }
 
-/** Visibility label parts: metres under 1 km, else km (one decimal under 10 km). */
-export function visibilityParts(m: number): { unit: 'm' | 'km'; value: number; digits: 0 | 1 } {
-  if (m < 1000) return { unit: 'm', value: Math.round(m / 50) * 50, digits: 0 };
-  return m < 10_000 ? { unit: 'km', value: m / 1000, digits: 1 } : { unit: 'km', value: m / 1000, digits: 0 };
-}

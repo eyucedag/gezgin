@@ -894,3 +894,5 @@ Proje sahibinin isteğiyle bu oturumun işleri orta seviyede incelendi; bulunan 
   - Yeniden onay ekranı eklendi (migration 0074, canlıya uygulandı, tipler üretildi). Karar: koşullar + yurt dışı aktarım yeniden kabul; aydınlatma metni yalnızca bilgi; kabul etmeyen uygulamaya giremez (çıkış / hesap silme / acil durum açık). Metin değişince ilgili `LEGAL_VERSIONS` alanı artırılır.
   - Yapılan testler: pgTAP 56 (10) + 57 (11), tüm pgTAP; 12 yeni mobil test (hesaplama, ekran, yönlendirme); kodu bilerek bozma denemesi yakalandı; `pnpm check` (mobil 353, web 44, ortak 42, tasarım 62).
   - Yapılmayan testler: telefonda yeniden onay ekranı (iki mevcut hesapla açılışta görünmeli), eski adla yeni hesap açma denemesi.
+- 2026-12-12 Open-Meteo kaldırıldı (proje sahibi kararı); görüş mesafesi artık gösterilmiyor. Yayın öncesi Open-Meteo lisans notu geçersiz. SMS doğrulaması: proje sahibi vazgeçti, e-posta kalıyor.
+  - Yapılan testler: `slim.test.mjs` canlı MET örneğiyle, `pnpm check` (mobil 352). Yapılmayan: telefonda hava ekranı.

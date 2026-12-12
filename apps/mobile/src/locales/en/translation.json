@@ -1266,9 +1266,6 @@
     "noData": "No weather data.",
     "details": "Wind {{dir}}, {{wind}} km/h · Humidity {{humidity}}% · Pressure {{pressure}} hPa",
     "windShort": "{{value}} km/h",
-    "visibility": "Visibility {{value}}",
-    "metres": "{{value}} m",
-    "km": "{{value}} km",
     "dirs": {
       "n": "from the north",
       "ne": "from the north-east",
@@ -1292,7 +1289,7 @@
       "frost": "Frost (down to {{value}}°C) from {{time}}",
       "heat": "Extreme heat (up to {{value}}°C) from {{time}}"
     },
-    "attribution": "Data: MET Norway (CC BY 4.0); visibility: Open-Meteo.com (CC BY 4.0). Shown adapted.",
+    "attribution": "Data: MET Norway (CC BY 4.0). Shown adapted.",
     "fetched": "Last updated: {{time}}.",
     "symbols": {
       "unknown": "—",

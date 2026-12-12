@@ -1246,9 +1246,6 @@
     "noData": "Hava durumu verisi yok.",
     "details": "Rüzgâr {{dir}} {{wind}} km/sa · Nem %{{humidity}} · Basınç {{pressure}} hPa",
     "windShort": "{{value}} km/sa",
-    "visibility": "Görüş mesafesi {{value}}",
-    "metres": "{{value}} m",
-    "km": "{{value}} km",
     "dirs": { "n": "kuzeyden", "ne": "kuzeydoğudan", "e": "doğudan", "se": "güneydoğudan", "s": "güneyden", "sw": "güneybatıdan", "w": "batıdan", "nw": "kuzeybatıdan" },
     "hourly": "Önümüzdeki 24 saat",
     "daily": "Günlük",
@@ -1263,7 +1260,7 @@
       "frost": "Don ({{value}}°C'ye kadar), {{time}} itibarıyla",
       "heat": "Aşırı sıcak ({{value}}°C'ye kadar), {{time}} itibarıyla"
     },
-    "attribution": "Veriler: MET Norway (CC BY 4.0); görüş mesafesi: Open-Meteo.com (CC BY 4.0). Uyarlanarak gösteriliyor.",
+    "attribution": "Veriler: MET Norway (CC BY 4.0). Uyarlanarak gösteriliyor.",
     "fetched": "Son güncelleme: {{time}}.",
     "symbols": {
       "unknown": "—",

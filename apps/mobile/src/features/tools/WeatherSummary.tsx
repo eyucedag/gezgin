@@ -5,7 +5,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { InlineMessage, Text, cardShadow } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useTheme } from '../../theme';
-import { currentEntry, forecastWarnings, symbolBase, visibilityParts, windCompass, type Forecast } from './weather';
+import { currentEntry, forecastWarnings, symbolBase, windCompass, type Forecast } from './weather';
 import { WeatherIcon } from './WeatherIcon';
 
 export const useNumberFormat = (digits = 0) => {
@@ -14,22 +14,11 @@ export const useNumberFormat = (digits = 0) => {
 };
 
 /** Current conditions + forecast-based warnings (clearly marked as not official). */
-/** Formats visibility in metres for display ("800 m", "4,5 km", "24 km"). */
-export const useVisibilityFormat = () => {
-  const { t: tr } = useTranslation();
-  const n0 = useNumberFormat(0);
-  const n1 = useNumberFormat(1);
-  return (m: number) => {
-    const p = visibilityParts(m);
-    return tr(p.unit === 'm' ? 'weather.metres' : 'weather.km', { value: (p.digits ? n1 : n0).format(p.value) });
-  };
-};
 
 export function WeatherNow({ data, isPending, error }: { data: Forecast | undefined; isPending: boolean; error: unknown }) {
   const t = useTheme();
   const { t: tr, i18n } = useTranslation();
   const n0 = useNumberFormat(0);
-  const formatVisibility = useVisibilityFormat();
   if (isPending) return <ActivityIndicator color={t.colors.primary} style={{ alignSelf: 'flex-start' }} />;
   if (error || !data) return <InlineMessage tone="danger" text={tr(error ? errorKey(error) : 'errors.generic')} />;
   const now = new Date();
@@ -55,7 +44,6 @@ export function WeatherNow({ data, isPending, error }: { data: Forecast | undefi
           pressure: cur.pressure !== null ? n0.format(cur.pressure) : '—',
         })}
       </Text>
-      {cur.visibility != null ? <Text tone="secondary">{tr('weather.visibility', { value: formatVisibility(cur.visibility) })}</Text> : null}
       {warnings.length > 0 ? (
         <View style={{ gap: t.spacing.xxs, padding: t.spacing.sm, borderRadius: t.radius.card, backgroundColor: t.colors.surface, ...cardShadow(t.scheme) }}>
           {warnings.map((w) => (
