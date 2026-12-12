@@ -446,14 +446,6 @@
     "body": "Hesapsız olarak haritayı, pusula, rakım, acil durum ve SOS ışığını kullanabilirsin. Yerlerin ayrıntıları, arama, paylaşım ve mesajlar için giriş yapman ya da kayıt olman gerekiyor.",
     "signIn": "Giriş yap / Kayıt ol"
   },
-  "hero": {
-    "messagesTitle": "Sohbetlerin",
-    "messagesSub": "{{chats}} sohbet · {{requests}} mesaj isteği",
-    "routesTitle": "Rotaların",
-    "routesSub": "{{count}} rota planlandı",
-    "socialTitle": "Gezgin topluluğu",
-    "socialSub": "Takip ettiklerinin ve senin paylaşımların"
-  },
   "chat": {
     "pushCardTitle": "Mesajlardan haberdar ol",
     "pushCardBody": "Yeni bir mesaj ya da istek geldiğinde telefonuna bildirim gelsin mi? Hangi bildirimlerin geleceğini Ayarlar'dan seçebilirsin.",

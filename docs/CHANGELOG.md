@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Kaldırıldı — Rotalarım, Sosyal, Mesajlar sayfalarındaki yeşil başlık şeridi (proje sahibi isteği)
+- Dağ çizgisinin altındaki "Rotaların / Gezgin topluluğu / Sohbetlerin" şeridi ve özet yazısı kaldırıldı; içerik başlığın hemen altından başlıyor. Kullanılmayan `Hero` bileşeni ve `hero.*` metinleri silindi.
+
 ### Düzeltildi — profil başlığında yazılar kapak resminin üstüne biniyordu
 - Ad, kullanıcı adı ve takipçi sayıları artık kapak resminin kenarının altından başlıyor; profil fotoğrafı kapağa binmeye devam ediyor. Boyutlar aynı.
 

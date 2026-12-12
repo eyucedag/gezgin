@@ -7,7 +7,7 @@ import { Navigation, Route } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useMemo } from 'react';
 import { Alert, FlatList, Pressable, View } from 'react-native';
-import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, SectionTitle, Text, useRefreshControl, cardShadow, READABLE, Hero } from '../../components/ui';
+import { Button, EmptyState, ErrorState, InlineMessage, LoadingState, SectionTitle, Text, useRefreshControl, cardShadow, READABLE } from '../../components/ui';
 import { useActiveRouteIds } from '../../features/routes/live';
 import { requireSupabase } from '../../lib/supabase';
 import { useDeleteRoute, useMyRoutes } from '../../features/routes/api';
@@ -77,7 +77,6 @@ function RoutesTabSigned() {
   if (routes.isError && routes.data === undefined) return <ErrorState messageKey={errorKey(routes.error)} onRetry={() => void routes.refetch()} />;
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.background }}>
-      <Hero title={tr('hero.routesTitle')} subtitle={tr('hero.routesSub', { count: routes.data.length })} />
       <FlatList
         refreshControl={refreshControl}
         style={{ flex: 1 }}

@@ -448,15 +448,6 @@
     "body": "Without an account you can use the map, compass, altitude, emergency screen and SOS light. To see place details, search, post or message, you need to sign in or sign up.",
     "signIn": "Sign in / Sign up"
   },
-  "hero": {
-    "messagesTitle": "Your chats",
-    "messagesSub": "Chats: {{chats}} · Message requests: {{requests}}",
-    "routesTitle": "Your routes",
-    "routesSub_one": "{{count}} route planned",
-    "routesSub_other": "{{count}} routes planned",
-    "socialTitle": "Traveller community",
-    "socialSub": "Posts from you and the people you follow"
-  },
   "chat": {
     "pushCardTitle": "Stay on top of messages",
     "pushCardBody": "Get a notification on your phone when a new message or request arrives? You can choose which notifications you get in Settings.",
