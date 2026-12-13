@@ -199,8 +199,6 @@ function RootNavigator() {
           <Stack.Screen name="route-edit" options={{ title: tr('routes.editTitle') }} />
           <Stack.Screen name="route/[id]" options={{ title: '' }} />
           <Stack.Screen name="goals" options={{ title: tr('goals.title') }} />
-          <Stack.Screen name="guides/index" options={{ title: tr('guides.title') }} />
-          <Stack.Screen name="guides/[id]" options={{ title: '' }} />
           <Stack.Screen name="equipment/index" options={{ title: tr('equipment.title') }} />
           <Stack.Screen name="equipment/[id]" options={{ title: '' }} />
           <Stack.Screen name="chat-people" options={{ title: tr('chat.people') }} />
