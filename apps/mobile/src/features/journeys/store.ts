@@ -3,7 +3,7 @@ import { randomUUID } from 'expo-crypto';
 import { create } from 'zustand';
 import { queryClient } from '../../lib/queryClient';
 import { requireSupabase } from '../../lib/supabase';
-import { acceptFix, passedStops, type TrackPoint } from './track';
+import { acceptFix, elevationStep, passedStops, type TrackPoint } from './track';
 
 const STORAGE_KEY = 'gezgin.journeys.v1';
 const BATCH = 200;
@@ -24,6 +24,10 @@ export interface LocalJourney {
   nextSeq: number;
   distanceM: number;
   movingS: number;
+  /** elevation gain / loss (m) and the reference height of the filter; missing in journeys saved by older versions */
+  ascentM?: number;
+  descentM?: number;
+  altRef?: number | null;
   passed: number[];
   /** outbox state */
   serverStarted: boolean;
@@ -48,7 +52,7 @@ interface JourneyState {
   start: (opts: { routeId: string | null; routeTitle: string | null; stops: { lng: number; lat: number }[]; keepTrack: boolean }) => void;
   /** Adds a stop to the running journey (e.g. a saved place). */
   addStop: (stop: { lng: number; lat: number }) => void;
-  addFix: (fix: Omit<TrackPoint, 'seq'>) => void;
+  addFix: (fix: Omit<TrackPoint, 'seq'>, altitude?: { alt: number | null; acc: number | null }) => void;
   setStatus: (s: 'active' | 'paused') => void;
   finish: () => void;
   /** Stop without saving: nothing stays on the device; anything already uploaded is deleted. */
@@ -111,6 +115,10 @@ async function flushJourney(j: LocalJourney): Promise<LocalJourney> {
       p_finished_at: cur.finishedAt ? new Date(cur.finishedAt).toISOString() : undefined,
     });
     if (error) throw error;
+    if ((cur.ascentM ?? 0) > 0 || (cur.descentM ?? 0) > 0) {
+      const { error: elevError } = await sb.rpc('set_journey_elevation', { p_id: cur.id, p_ascent_m: Math.round(cur.ascentM ?? 0), p_descent_m: Math.round(cur.descentM ?? 0) });
+      if (elevError) throw elevError;
+    }
     cur = { ...cur, totalsDirty: false };
   }
   return cur;
@@ -153,6 +161,9 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
       nextSeq: 0,
       distanceM: 0,
       movingS: 0,
+      ascentM: 0,
+      descentM: 0,
+      altRef: null,
       passed: [],
       serverStarted: false,
       sentSeq: -1,
@@ -170,7 +181,7 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
     persist(get(), true);
   },
 
-  addFix: (fix) => {
+  addFix: (fix, altitude) => {
     const j0 = get().active;
     if (!j0 || j0.status !== 'active') return;
     const j = { ...j0, lastFix: { lng: fix.lng, lat: fix.lat, acc: fix.acc, t: fix.t } };
@@ -180,6 +191,7 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
       set({ active: j });
       return;
     }
+    const el = altitude ? elevationStep({ ref: j.altRef ?? null, up: j.ascentM ?? 0, down: j.descentM ?? 0 }, altitude.alt, altitude.acc) : null;
     const point: TrackPoint = { ...fix, seq: j.nextSeq };
     const points = [...j.points, point];
     const passed = j.stops.length > 0 ? passedStops([...points.slice(-1)], j.stops).filter((i) => !j.passed.includes(i)) : [];
@@ -190,6 +202,7 @@ export const useJourneys = create<JourneyState>()((set, get) => ({
         nextSeq: j.nextSeq + 1,
         distanceM: j.distanceM + r.addDistanceM,
         movingS: j.movingS + r.addMovingS,
+        ...(el ? { ascentM: el.up, descentM: el.down, altRef: el.ref } : {}),
         passed: passed.length > 0 ? [...j.passed, ...passed].sort((a, b) => a - b) : j.passed,
         totalsDirty: true,
         breakNext: false,

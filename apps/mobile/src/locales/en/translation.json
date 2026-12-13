@@ -1698,6 +1698,8 @@
     "card": {
       "distance": "Distance",
       "time": "Time",
+      "ascent": "Ascent",
+      "descent": "Descent",
       "speed": "Speed",
       "brand": "Recorded with Gezgin",
       "share": "Share summary card",

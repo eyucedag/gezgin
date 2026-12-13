@@ -41,6 +41,27 @@ export function acceptFix(last: TrackPoint | null, fix: Omit<TrackPoint, 'seq'>)
   return { keep: true, addDistanceM: d, addMovingS: moving ? dt : 0 };
 }
 
+/** GPS altitude is noisy (tens of metres on phones without a barometer): only moves of at least this much count. */
+export const ELEVATION_RULES = { minStepM: 15, maxAccuracyM: 30 } as const;
+
+/**
+ * Running elevation gain / loss with hysteresis: a new reference height is taken only after the altitude moved
+ * at least `minStepM` from the last one, so jitter does not add up. Fixes without altitude or a poor vertical
+ * accuracy are ignored. Pure; the store calls it for every kept fix.
+ */
+export function elevationStep(
+  state: { ref: number | null; up: number; down: number },
+  alt: number | null,
+  accuracy: number | null,
+): { ref: number | null; up: number; down: number } {
+  if (alt === null || !Number.isFinite(alt)) return state;
+  if (accuracy !== null && accuracy > ELEVATION_RULES.maxAccuracyM) return state;
+  if (state.ref === null) return { ...state, ref: alt };
+  const diff = alt - state.ref;
+  if (Math.abs(diff) < ELEVATION_RULES.minStepM) return state;
+  return diff > 0 ? { ref: alt, up: state.up + diff, down: state.down } : { ref: alt, up: state.up, down: state.down - diff };
+}
+
 /** Indexes of route stops the track has come within the stop radius of. */
 export function passedStops(track: { lng: number; lat: number }[], stops: { lng: number; lat: number }[]): number[] {
   const out: number[] = [];

@@ -1665,6 +1665,8 @@
     "card": {
       "distance": "Mesafe",
       "time": "Süre",
+      "ascent": "Tırmanış",
+      "descent": "Alçalış",
       "speed": "Hız",
       "brand": "Gezgin ile kaydedildi",
       "share": "Özet kartını paylaş",

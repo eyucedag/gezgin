@@ -14,6 +14,8 @@ export interface JourneyRow {
   finished_at: string | null;
   distance_m: number;
   moving_s: number;
+  ascent_m: number;
+  descent_m: number;
   stops_passed: number;
 }
 
@@ -26,7 +28,7 @@ export function useMyJourneys() {
     queryFn: async (): Promise<JourneyRow[]> => {
       const { data, error } = await requireSupabase()
         .from('journeys')
-        .select('id, route_id, status, keep_track, started_at, finished_at, distance_m, moving_s, stops_passed, routes(title)')
+        .select('id, route_id, status, keep_track, started_at, finished_at, distance_m, moving_s, ascent_m, descent_m, stops_passed, routes(title)')
         .order('started_at', { ascending: false })
         .limit(200);
       if (error) throw error;

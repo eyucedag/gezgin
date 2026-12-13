@@ -28,7 +28,7 @@ export function JourneyTracker({ enabled }: { enabled: boolean }) {
         if (!perm.granted || cancelled) return;
         const s = await Location.watchPositionAsync({ accuracy: Location.Accuracy.BestForNavigation, distanceInterval: 5, timeInterval: 3000 }, (l) =>
           {
-            useJourneys.getState().addFix({ t: l.timestamp, lng: l.coords.longitude, lat: l.coords.latitude, acc: l.coords.accuracy ?? null });
+            useJourneys.getState().addFix({ t: l.timestamp, lng: l.coords.longitude, lat: l.coords.latitude, acc: l.coords.accuracy ?? null }, { alt: l.coords.altitude, acc: l.coords.altitudeAccuracy });
             useDailyPeak.getState().record({ altitude: l.coords.altitude, accuracy: l.coords.altitudeAccuracy, at: l.timestamp, lng: l.coords.longitude, lat: l.coords.latitude });
           },
         );

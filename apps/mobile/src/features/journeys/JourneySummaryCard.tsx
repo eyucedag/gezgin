@@ -16,6 +16,8 @@ export interface SummaryData {
   startedAt: string;
   distanceM: number;
   movingS: number;
+  ascentM?: number;
+  descentM?: number;
   track: { lng: number; lat: number }[];
 }
 
@@ -55,6 +57,12 @@ export function JourneySummaryCard({ data, cardRef }: { data: SummaryData; cardR
         {stat(formatDuration(data.movingS, { h: tr('journeys.h'), m: tr('journeys.m') }), tr('journeys.card.time'))}
         {speed !== null ? stat(`${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(speed)} km/h`, tr('journeys.card.speed')) : null}
       </View>
+      {(data.ascentM ?? 0) > 0 || (data.descentM ?? 0) > 0 ? (
+        <View style={{ flexDirection: 'row' }}>
+          {stat(`↑ ${new Intl.NumberFormat(locale).format(data.ascentM ?? 0)} m`, tr('journeys.card.ascent'))}
+          {stat(`↓ ${new Intl.NumberFormat(locale).format(data.descentM ?? 0)} m`, tr('journeys.card.descent'))}
+        </View>
+      ) : null}
       <Text variant="caption" align="center" style={{ color: t.colors.onHeaderMuted }}>{tr('journeys.card.brand')}</Text>
     </View>
   );

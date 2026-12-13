@@ -1,4 +1,4 @@
-import { acceptFix, averageSpeedKmh, formatDuration, passedStops, projectTrack, type TrackPoint } from '../track';
+import { elevationStep, acceptFix, averageSpeedKmh, formatDuration, passedStops, projectTrack, type TrackPoint } from '../track';
 
 const p = (seq: number, t: number, lat: number, acc: number | null = 5): TrackPoint => ({ seq, t, lng: 29, lat, acc });
 
@@ -62,5 +62,18 @@ describe('summary card helpers', () => {
   it('computes average speed only while moving', () => {
     expect(averageSpeedKmh(5000, 3600)).toBeCloseTo(5, 5);
     expect(averageSpeedKmh(5000, 0)).toBeNull();
+  });
+});
+
+describe('elevationStep', () => {
+  const run = (alts: (number | null)[], acc: number | null = 5) =>
+    alts.reduce((s, a) => elevationStep(s, a, acc), { ref: null as number | null, up: 0, down: 0 });
+  it('ignores jitter below the step and counts real climbs and descents', () => {
+    expect(run([100, 104, 98, 103])).toEqual({ ref: 100, up: 0, down: 0 });
+    expect(run([100, 120, 150, 130])).toEqual({ ref: 130, up: 50, down: 20 });
+  });
+  it('skips fixes without altitude or with poor vertical accuracy', () => {
+    expect(run([100, null, 200])).toEqual({ ref: 200, up: 100, down: 0 });
+    expect(run([100, 200], 80)).toEqual({ ref: null, up: 0, down: 0 });
   });
 });

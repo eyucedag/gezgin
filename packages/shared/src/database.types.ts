@@ -745,7 +745,9 @@ export type Database = {
       }
       journeys: {
         Row: {
+          ascent_m: number
           created_at: string
+          descent_m: number
           distance_m: number
           finished_at: string | null
           id: string
@@ -759,7 +761,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          ascent_m?: number
           created_at?: string
+          descent_m?: number
           distance_m?: number
           finished_at?: string | null
           id: string
@@ -772,7 +776,9 @@ export type Database = {
           stops_passed?: number
         }
         Update: {
+          ascent_m?: number
           created_at?: string
+          descent_m?: number
           distance_m?: number
           finished_at?: string | null
           id?: string
@@ -3499,6 +3505,10 @@ export type Database = {
           p_to?: string
         }
         Returns: string
+      }
+      set_journey_elevation: {
+        Args: { p_ascent_m: number; p_descent_m: number; p_id: string }
+        Returns: undefined
       }
       set_my_name: {
         Args: { p_first: string; p_last: string }

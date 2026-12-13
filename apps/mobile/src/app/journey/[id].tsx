@@ -97,7 +97,7 @@ export default function JourneyDetail() {
       {j.route_id ? <Button label={tr('memory.create')} variant="secondary" onPress={() => router.push({ pathname: '/route-memory', params: { routeId: j.route_id ?? '' } })} /> : null}
       {j.distance_m > 0 ? (
         <View style={{ alignItems: 'center', gap: t.spacing.sm }}>
-          <JourneySummaryCard cardRef={cardRef} data={{ title: j.route_title ?? tr('journeys.free'), startedAt: j.started_at, distanceM: j.distance_m, movingS: j.moving_s, track: pts }} />
+          <JourneySummaryCard cardRef={cardRef} data={{ title: j.route_title ?? tr('journeys.free'), startedAt: j.started_at, distanceM: j.distance_m, movingS: j.moving_s, ascentM: j.ascent_m, descentM: j.descent_m, track: pts }} />
           <Button label={tr('journeys.card.share')} variant="secondary" loading={cardBusy} onPress={() => void shareCard()} />
           {cardFailed ? <InlineMessage tone="danger" text={tr('journeys.card.failed')} /> : null}
         </View>
