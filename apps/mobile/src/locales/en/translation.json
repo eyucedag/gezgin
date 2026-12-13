@@ -539,6 +539,13 @@
     "openWithCount": "Open notifications, {{count}} unread",
     "empty": "You have no notifications yet.",
     "markAllRead": "Mark all as read",
+    "weatherKinds": {
+      "storm": "thunderstorms expected",
+      "wind": "strong wind expected",
+      "rain": "heavy rain expected",
+      "heat": "extreme heat expected",
+      "cold": "extreme cold expected"
+    },
     "types": {
       "submission_approved": "Your suggestion \"{{name}}\" was approved and is live on the map.",
       "submission_rejected": "Your suggestion \"{{name}}\" was rejected. Reason: {{feedback}}",
@@ -571,6 +578,7 @@
       "route_owner_transferred": "@{{username}} transferred ownership of the route \"{{name}}\" to you.",
       "route_journey_ended": "@{{username}} ended the journey on the route \"{{name}}\" for everyone.",
       "equipment_maintenance_due": "Maintenance of \"{{name}}\" is due in {{days}} day(s).",
+      "route_weather_alert": "Weather alert for \"{{name}}\": {{weather}}.",
       "route_starts_soon": "The route \"{{name}}\" starts in {{days}} day(s).",
       "verification_approved": "Congratulations, the verified traveller badge is on your profile.",
       "verification_rejected": "Your verification request wasn't accepted for now. {{feedback}}",

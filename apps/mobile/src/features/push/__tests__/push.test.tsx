@@ -30,7 +30,7 @@ describe('push templates', () => {
   it('the Edge Function texts are generated from the current translations (node scripts/gen-push-templates.mjs)', () => {
     const src = readFileSync(join(__dirname, '../../../../../../supabase/functions/push/templates.ts'), 'utf8');
     const json = src.slice(src.indexOf('= ') + 2, src.lastIndexOf(' as const'));
-    const pick = (t: typeof tr | typeof en) => ({ types: t.notifications.types, feedbackKinds: t.feedback.kinds, push: t.push });
+    const pick = (t: typeof tr | typeof en) => ({ types: t.notifications.types, feedbackKinds: t.feedback.kinds, weatherKinds: t.notifications.weatherKinds, push: t.push });
     expect(JSON.parse(json)).toEqual({ tr: pick(tr), en: pick(en) });
   });
 });

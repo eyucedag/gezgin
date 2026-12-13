@@ -40,6 +40,7 @@ export function notificationTarget(n: NotificationRow): Parameters<typeof router
       return p.equipmentId ? { pathname: '/equipment/[id]', params: { id: p.equipmentId } } : '/equipment';
     case 'route_journey_ended':
     case 'route_owner_transferred':
+    case 'route_weather_alert':
     case 'route_starts_soon':
     case 'route_invite_accepted':
       return p.routeId ? { pathname: '/route/[id]', params: { id: p.routeId } } : '/routes';

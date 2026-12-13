@@ -534,6 +534,13 @@
     "openWithCount": "Bildirimleri aç, {{count}} okunmamış",
     "empty": "Henüz bildirimin yok.",
     "markAllRead": "Tümünü okundu say",
+    "weatherKinds": {
+      "storm": "gök gürültülü fırtına bekleniyor",
+      "wind": "güçlü rüzgâr bekleniyor",
+      "rain": "yoğun yağış bekleniyor",
+      "heat": "çok sıcak bekleniyor",
+      "cold": "çok soğuk bekleniyor"
+    },
     "types": {
       "submission_approved": "\"{{name}}\" önerin onaylandı ve haritada yayında.",
       "submission_rejected": "\"{{name}}\" önerin reddedildi. Sebep: {{feedback}}",
@@ -566,6 +573,7 @@
       "route_owner_transferred": "@{{username}} \"{{name}}\" rotasının sahipliğini sana devretti.",
       "route_journey_ended": "@{{username}} \"{{name}}\" rotasındaki yolculuğu herkes için bitirdi.",
       "equipment_maintenance_due": "\"{{name}}\" bakımına {{days}} gün kaldı.",
+      "route_weather_alert": "\"{{name}}\" rotası için hava uyarısı: {{weather}}.",
       "route_starts_soon": "\"{{name}}\" rotasının başlamasına {{days}} gün kaldı.",
       "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",
       "verification_rejected": "Doğrulama başvurun şimdilik kabul edilmedi. {{feedback}}",

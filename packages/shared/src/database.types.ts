@@ -2144,6 +2144,36 @@ export type Database = {
           },
         ]
       }
+      route_weather_alerts: {
+        Row: {
+          day: string
+          kind: string
+          route_id: string
+          sent_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          kind: string
+          route_id: string
+          sent_at?: string
+        }
+        Update: {
+          day?: string
+          kind?: string
+          route_id?: string
+          sent_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "route_weather_alerts_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       routes: {
         Row: {
           created_at: string
@@ -3234,6 +3264,15 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_weather_alert: {
+        Args: {
+          p_day: string
+          p_kind: string
+          p_route: string
+          p_today?: string
+        }
+        Returns: number
+      }
       register_push_token: {
         Args: { p_platform: string; p_token: string }
         Returns: undefined
@@ -3609,6 +3648,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      weather_alert_targets: {
+        Args: { p_today?: string }
+        Returns: {
+          day: string
+          lat: number
+          lng: number
+          route_id: string
+          title: string
+        }[]
+      }
     }
     Enums: {
       alert_severity: "info" | "warning" | "danger"
@@ -3675,6 +3724,7 @@ export type Database = {
         | "route_journey_ended"
         | "account_data_request_answered"
         | "admin_new_data_request"
+        | "route_weather_alert"
       photo_status: "pending" | "approved" | "rejected"
       place_origin: "official" | "open_data" | "business" | "traveler" | "staff"
       place_price_kind: "free" | "paid" | "donation"
@@ -3920,6 +3970,7 @@ export const Constants = {
         "route_journey_ended",
         "account_data_request_answered",
         "admin_new_data_request",
+        "route_weather_alert",
       ],
       photo_status: ["pending", "approved", "rejected"],
       place_origin: ["official", "open_data", "business", "traveler", "staff"],

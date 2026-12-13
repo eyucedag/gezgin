@@ -93,7 +93,7 @@ export default function Notifications() {
             <View style={{ flexDirection: 'row', gap: t.spacing.sm, alignItems: 'center' }}>
               <KindIcon type={item.type} />
               <Text variant={unread ? 'bodyStrong' : 'body'} style={{ flex: 1 }}>
-                {tr(`notifications.types.${item.type}`, { ...p, kind: p.kind ? tr(`feedback.kinds.${p.kind}`) : '' })}
+                {tr(`notifications.types.${item.type}`, { ...p, weather: p.weather ? tr(`notifications.weatherKinds.${p.weather}`) : '', kind: p.kind ? tr(`feedback.kinds.${p.kind}`) : '' })}
               </Text>
             </View>
             <Text variant="caption" tone="secondary">

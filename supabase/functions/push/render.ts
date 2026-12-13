@@ -46,6 +46,7 @@ export function renderNotification(kind: string, data: Record<string, unknown>, 
     username: str(data.username),
     closed: typeof data.closed === 'number' ? String(data.closed) : '',
     days: typeof data.days === 'number' ? String(data.days) : '',
+    weather: str(data.weather) ? ((T.weatherKinds as Record<string, string>)[str(data.weather)] ?? '') : '',
     kind: feedbackKind ? ((T.feedbackKinds as Record<string, string>)[feedbackKind] ?? '') : '',
   };
   return { title: T.push.title, body: interpolate(template, values) };
@@ -79,7 +80,7 @@ export function pathOf(kind: string, data: Record<string, unknown>): string {
   if (kind === 'route_invite') return '/routes';
   if (kind === 'route_journey_started') return `/journey-start?routeId=${str(data.route_id)}`;
   if (kind === 'equipment_maintenance_due') return `/equipment/${str(data.equipment_id)}`;
-  if (kind === 'route_owner_transferred' || kind === 'route_starts_soon' || kind === 'route_journey_ended') return `/route/${str(data.route_id)}`;
+  if (kind === 'route_owner_transferred' || kind === 'route_weather_alert' || kind === 'route_starts_soon' || kind === 'route_journey_ended') return `/route/${str(data.route_id)}`;
   if (kind === 'route_invite_accepted') return `/route/${str(data.route_id)}`;
   if (kind === 'verification_approved' || kind === 'verification_rejected') return '/verification';
   if (kind === 'account_data_request_answered') return '/data-requests';

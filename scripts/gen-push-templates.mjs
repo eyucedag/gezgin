@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pick = (lang) => {
   const t = JSON.parse(readFileSync(join(root, `apps/mobile/src/locales/${lang}/translation.json`), 'utf8'));
-  return { types: t.notifications.types, feedbackKinds: t.feedback.kinds, push: t.push };
+  return { types: t.notifications.types, feedbackKinds: t.feedback.kinds, weatherKinds: t.notifications.weatherKinds, push: t.push };
 };
 const templates = { tr: pick('tr'), en: pick('en') };
 writeFileSync(

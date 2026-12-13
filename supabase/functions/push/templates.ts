@@ -33,6 +33,7 @@ export const TEMPLATES = {
       "route_owner_transferred": "@{{username}} \"{{name}}\" rotasının sahipliğini sana devretti.",
       "route_journey_ended": "@{{username}} \"{{name}}\" rotasındaki yolculuğu herkes için bitirdi.",
       "equipment_maintenance_due": "\"{{name}}\" bakımına {{days}} gün kaldı.",
+      "route_weather_alert": "\"{{name}}\" rotası için hava uyarısı: {{weather}}.",
       "route_starts_soon": "\"{{name}}\" rotasının başlamasına {{days}} gün kaldı.",
       "verification_approved": "Tebrikler, doğrulanmış gezgin rozetin profilinde.",
       "verification_rejected": "Doğrulama başvurun şimdilik kabul edilmedi. {{feedback}}",
@@ -45,6 +46,13 @@ export const TEMPLATES = {
       "bug": "Uygulama hatası",
       "wrong_info": "Yanlış bilgi",
       "suggestion": "Öneri"
+    },
+    "weatherKinds": {
+      "storm": "gök gürültülü fırtına bekleniyor",
+      "wind": "güçlü rüzgâr bekleniyor",
+      "rain": "yoğun yağış bekleniyor",
+      "heat": "çok sıcak bekleniyor",
+      "cold": "çok soğuk bekleniyor"
     },
     "push": {
       "title": "Gezgin",
@@ -88,6 +96,7 @@ export const TEMPLATES = {
       "route_owner_transferred": "@{{username}} transferred ownership of the route \"{{name}}\" to you.",
       "route_journey_ended": "@{{username}} ended the journey on the route \"{{name}}\" for everyone.",
       "equipment_maintenance_due": "Maintenance of \"{{name}}\" is due in {{days}} day(s).",
+      "route_weather_alert": "Weather alert for \"{{name}}\": {{weather}}.",
       "route_starts_soon": "The route \"{{name}}\" starts in {{days}} day(s).",
       "verification_approved": "Congratulations, the verified traveller badge is on your profile.",
       "verification_rejected": "Your verification request wasn't accepted for now. {{feedback}}",
@@ -100,6 +109,13 @@ export const TEMPLATES = {
       "bug": "App bug",
       "wrong_info": "Wrong information",
       "suggestion": "Suggestion"
+    },
+    "weatherKinds": {
+      "storm": "thunderstorms expected",
+      "wind": "strong wind expected",
+      "rain": "heavy rain expected",
+      "heat": "extreme heat expected",
+      "cold": "extreme cold expected"
     },
     "push": {
       "title": "Gezgin",
