@@ -46,13 +46,14 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
                   <td>{dateTime.format(new Date(s.created_at))}</td>
                   <td><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></td>
                   {status === 'approved' ? (
-                    <td onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-                      <div className="row">
-                        <button type="button" className="btn secondary" onClick={() => go(`/submission/${s.id}?edit=1`)}>{t('web.edit.open')}</button>
+                    <td style={{ whiteSpace: 'nowrap', width: 1 }} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'nowrap' }}>
+                        <button type="button" className="btn secondary" style={{ padding: '2px 10px' }} onClick={() => go(`/submission/${s.id}?edit=1`)}>{t('web.edit.open')}</button>
                         {s.resulting_place_id ? (
                           <button
                             type="button"
                             className="btn danger"
+                            style={{ padding: '2px 10px' }}
                             disabled={archive.isPending}
                             onClick={() => {
                               if (window.confirm(t('web.edit.removeConfirm'))) archive.mutate(s.resulting_place_id as string);
