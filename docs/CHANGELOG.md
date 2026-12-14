@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Önerinin gönderen adı boşsa (OSM içe aktarımı) "silinmiş kullanıcı" yerine "Claude" yazılır (web + mobil yönetici liste/ayrıntı; diğer ekranlarda eski metin kalır). Mobil kısmı bir sonraki EAS yayınıyla gider.
 - İstanbul ilçe sınırları (39 ilçe, OSM) yüklendi.
 - Yönetim sitesinde öneri ayrıntısına **İlçe** satırı eklendi: `admin_districts` tablosu (OSM ilçe sınırları, ODbL) + `admin_district_of` (migration 84) + `scripts/osm_districts_import.py` + `docs/osm-ilce-sorgu.txt`. Sınır verisi henüz yüklenmedi (proje sahibinden GeoJSON bekleniyor).
 - Yönetim sitesinde öneri ayrıntısında konumun altına **Şehir** (il) satırı eklendi (`admin_province_of`, migration 83; il sınırları mevcut istatistik verisinden). İlçe sınır verisi projede yok, eklenmedi.

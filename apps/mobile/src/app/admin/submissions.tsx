@@ -61,7 +61,7 @@ export default function SubmissionQueue() {
                   <Text variant="caption" tone="secondary">
                     {tr(`subcategories.${item.subcategory}`)} ·{' '}
                     {tr('admin.submittedBy', {
-                      user: item.submitter_id ? (names.data?.[item.submitter_id] ?? '…') : tr('admin.unknownUser'),
+                      user: item.submitter_id ? (names.data?.[item.submitter_id] ?? '…') : tr('admin.systemSubmitter'),
                       date: fmt.format(new Date(item.created_at)),
                     })}
                   </Text>

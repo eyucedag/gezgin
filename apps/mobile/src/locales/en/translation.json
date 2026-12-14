@@ -1001,6 +1001,7 @@
     "queueEmpty": "No pending submissions.",
     "submittedBy": "{{user}} · {{date}}",
     "unknownUser": "deleted user",
+    "systemSubmitter": "Claude",
     "possibleDuplicates_one": "{{count}} possible duplicate",
     "possibleDuplicates_other": "{{count}} possible duplicates",
     "lockedByOther": "Another admin is reviewing this.",

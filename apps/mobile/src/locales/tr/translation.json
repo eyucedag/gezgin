@@ -993,6 +993,7 @@
     "queueEmpty": "Bekleyen başvuru yok.",
     "submittedBy": "{{user}} · {{date}}",
     "unknownUser": "silinmiş kullanıcı",
+    "systemSubmitter": "Claude",
     "possibleDuplicates": "{{count}} olası mükerrer",
     "lockedByOther": "Başka bir yönetici inceliyor.",
     "detail": {

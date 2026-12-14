@@ -114,7 +114,7 @@ export default function ReviewSubmission() {
       <StatusBadge status={s.status} />
       <Text tone="secondary">
         {tr('admin.submittedBy', {
-          user: s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : tr('admin.unknownUser'),
+          user: s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : tr('admin.systemSubmitter'),
           date: new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(s.created_at)),
         })}
       </Text>

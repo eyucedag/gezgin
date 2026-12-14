@@ -39,7 +39,7 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
                 <tr key={s.id} className="clickable" tabIndex={0} onClick={() => go(`/submission/${s.id}`)} onKeyDown={(e) => e.key === 'Enter' && go(`/submission/${s.id}`)}>
                   <td><CategoryDot subcategory={s.subcategory} />{s.name}{withPhotos?.has(s.id) ? <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}> 📷</span> : null}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
-                  <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.unknownUser')}</td>
+                  <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
                   <td>{dateTime.format(new Date(s.created_at))}</td>
                   <td><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></td>
                 </tr>
@@ -104,7 +104,7 @@ export function SubmissionDetail({ id }: { id: string }) {
         <div className="card kv">
           <span className="muted">{t('web.fields.category')}</span><span>{t(`subcategories.${s.subcategory}`)} · {t(`categories.${category}`)}</span>
           <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></span>
-          <span className="muted">{t('web.fields.submitter')}</span><span>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(s.created_at))}</span>
+          <span className="muted">{t('web.fields.submitter')}</span><span>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')} · {dateTime.format(new Date(s.created_at))}</span>
           <span className="muted">{t('web.fields.location')}</span><span><button type="button" className="link" title={t('web.fields.openInEarth')} onClick={() => downloadPlacemark(s.name, s.lat, s.lng)}>{coord.format(s.lat)} {coord.format(s.lng)}</button> {s.sensitivity === 'approximate' ? t('web.fields.approxShown') : ''}</span>
           <span className="muted">{t('web.fields.province')}</span><span><ProvinceName lat={s.lat} lng={s.lng} /></span>
           <span className="muted">{t('web.fields.district')}</span><span><DistrictName lat={s.lat} lng={s.lng} /></span>
