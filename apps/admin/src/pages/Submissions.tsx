@@ -1,7 +1,7 @@
 import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
-import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissionPhotos, useSubmissions, useUsernames } from '../lib/api';
+import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissionPhotos, useSubmissions, useSubmissionsWithPhotos, useUsernames } from '../lib/api';
 import { coord, dateTime, t } from '../lib/i18n';
 import { go } from '../lib/router';
 import { supabase } from '../lib/supabase';
@@ -12,6 +12,9 @@ const MiniMap = lazy(() => import('../components/MiniMap').then((m) => ({ defaul
 export function Submissions({ status }: { status: 'pending' | 'changes' }) {
   const list = useSubmissions(status === 'changes' ? ['changes_requested'] : ['pending_review', 'in_review']);
   const names = useUsernames((list.data ?? []).map((s) => s.submitter_id));
+  const withPhotos = useSubmissionsWithPhotos().data;
+  // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
+  const rows = [...(list.data ?? [])].sort((a, b) => Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false));
   return (
     <>
       <h1>{status === 'changes' ? t('admin.changes') : t('admin.pending')}</h1>
@@ -31,9 +34,9 @@ export function Submissions({ status }: { status: 'pending' | 'changes' }) {
               </tr>
             </thead>
             <tbody>
-              {list.data.map((s) => (
+              {rows.map((s) => (
                 <tr key={s.id} className="clickable" tabIndex={0} onClick={() => go(`/submission/${s.id}`)} onKeyDown={(e) => e.key === 'Enter' && go(`/submission/${s.id}`)}>
-                  <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
+                  <td><CategoryDot subcategory={s.subcategory} />{s.name}{withPhotos?.has(s.id) ? <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}> 📷</span> : null}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.unknownUser')}</td>
                   <td>{dateTime.format(new Date(s.created_at))}</td>

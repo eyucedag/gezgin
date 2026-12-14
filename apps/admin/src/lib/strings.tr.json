@@ -155,6 +155,7 @@
     "invalid": "0 ile 3650 arasında bir tam sayı gir."
   },
   "fields": {
+    "hasPhoto": "Fotoğraflı",
     "content": "İçerik",
     "details": "Açıklama",
     "result": "Sonuç",

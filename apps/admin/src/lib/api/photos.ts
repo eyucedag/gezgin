@@ -72,3 +72,27 @@ export function usePlaceNames(ids: (string | null | undefined)[]) {
     },
   });
 }
+
+/** Ids of suggestions that have at least one photo (for marking and sorting the queue). */
+export function useSubmissionsWithPhotos() {
+  return useQuery({
+    queryKey: ['photos', 'submission-ids'],
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const ids = new Set<string>();
+      const PAGE = 1000;
+      for (let from = 0; ; from += PAGE) {
+        const { data, error } = await supabase
+          .from('place_photos')
+          .select('submission_id')
+          .not('submission_id', 'is', null)
+          .order('id')
+          .range(from, from + PAGE - 1);
+        if (error) raise(error);
+        for (const r of data ?? []) if (r.submission_id) ids.add(r.submission_id);
+        if ((data?.length ?? 0) < PAGE) break;
+      }
+      return ids;
+    },
+  });
+}
