@@ -120,7 +120,7 @@
 | Y11 | Biten bir yolculuğun ayrıntısında "Özet kartını paylaş" | Kart görsele dönüşür, paylaşım sayfası açılır (iPhone ve Android). Kartta harita, başlangıç/bitiş işareti yok; yalnızca iz çizgisi ve sayılar |
 | Y13 | Profil → Hedefler: mesafe/yıl hedefi ekle, sil; İstatistikler sekmesinde rozetler | Hedef ilerlemesi doğru, rozetler yolculuk sonrası dolar; başka hesapta rozetler görünür, istatistikler kapalıyken gizli | | |
 | Y14 | Yarın başlayan, ilk durağı olan rota oluştur; saatlik kontrolü bekle (ya da sunucudan `weather-alerts` çağır) | Hava eşiği aşılırsa tek bildirim gelir; aynı rota için ikinci gelmez; sakin havada gelmez | | |
-| Y15 | Eğimli bir yolda yolculuk kaydet, bitir, özet kartına bak | Tırmanış ve alçalış gerçeğe yakın; düz yolda 0 ya da çok küçük (iPhone ve Android ayrı dene) | | |
+| Y15 | Eğimli bir yolda yolculuk kaydet, bitir, özet kartına ve yolculuk detay ekranına bak | Tırmanış ve alçalış gerçeğe yakın, iki yerde de aynı; düz yolda 0 ya da çok küçük (iPhone ve Android ayrı dene) | | |
 
 ## 6. Çevrimdışı harita (Ç)
 
