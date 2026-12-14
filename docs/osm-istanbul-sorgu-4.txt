@@ -1,0 +1,27 @@
+/* Gezgin — İstanbul DOĞA sorgusu: tepeler, çeşmeler/kaynaklar, şelale, göl, mağara, orman, milli park/koruma alanı, yürüyüş (overpass-turbo.eu)
+   Kullanım: siteyi aç, bu metni sol kutuya yapıştır, "Çalıştır"a bas (birkaç dakika sürebilir),
+   sonra Dışa Aktar > GeoJSON > "indir" ile dosyayı bana gönder.
+   Zaman aşımı olursa timeout değerini 300 yap ya da aşağıdaki bloğu ikiye böl (önce üstteki yarısı, sonra alttaki). */
+[out:json][timeout:300];
+area["name"="İstanbul"]["admin_level"="4"]->.ist;
+(
+  nw["natural"="peak"]["name"](area.ist);
+  nw["amenity"="drinking_water"](area.ist);
+  nw["amenity"="fountain"]["drinking_water"="yes"](area.ist);
+  nw["natural"="spring"](area.ist);
+  nw["waterway"="waterfall"](area.ist);
+  nw["natural"="waterfall"](area.ist);
+  nw["natural"="water"]["water"~"^(lake|reservoir|pond)$"]["name"](area.ist);
+  rel["natural"="water"]["water"~"^(lake|reservoir|pond)$"]["name"](area.ist);
+  nw["natural"="cave_entrance"](area.ist);
+  nw["natural"="wood"]["name"](area.ist);
+  nw["landuse"="forest"]["name"](area.ist);
+  rel["landuse"="forest"]["name"](area.ist);
+  rel["boundary"="national_park"](area.ist);
+  rel["boundary"="protected_area"]["name"](area.ist);
+  nw["leisure"="nature_reserve"]["name"](area.ist);
+  rel["leisure"="nature_reserve"]["name"](area.ist);
+  nw["highway"="trailhead"](area.ist);
+  rel["route"="hiking"]["name"](area.ist);
+);
+out center tags;
