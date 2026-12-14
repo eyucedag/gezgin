@@ -11,7 +11,7 @@ import { supabase } from '../lib/supabase';
 // MapLibre (~1 MB) is loaded only when a submission is opened.
 const MiniMap = lazy(() => import('../components/MiniMap').then((m) => ({ default: m.MiniMap })));
 
-type SortKey = 'name' | 'subcategory' | 'submitter' | 'date' | 'status';
+type SortKey = 'photo' | 'name' | 'subcategory' | 'submitter' | 'date' | 'status';
 
 export function Submissions({ status }: { status: 'pending' | 'changes' | 'approved' }) {
   const list = useSubmissions(status === 'changes' ? ['changes_requested'] : status === 'approved' ? ['approved'] : ['pending_review', 'in_review'], status === 'approved');
@@ -22,7 +22,7 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const submitterName = (id: string | null) => (id ? (names.data?.[id] ?? '') : t('admin.systemSubmitter'));
   const sortValue = (s: ReturnType<typeof useSubmissions>['data'] extends (infer R)[] | undefined ? R : never, key: SortKey) =>
-    key === 'name' ? s.name : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
+    key === 'photo' ? String(withPhotos?.has(s.id) ? 0 : 1) : key === 'name' ? s.name : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
   const rows = [...(list.data ?? [])].sort((a, b) =>
     sort ? sort.dir * sortValue(a, sort.key).localeCompare(sortValue(b, sort.key), 'tr-TR') : Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false),
   );
@@ -45,6 +45,7 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
             <thead>
               <tr>
                 {th('name', t('web.fields.name'))}
+                {th('photo', '📷')}
                 {th('subcategory', t('web.fields.subcategory'))}
                 {th('submitter', t('web.fields.submitter'))}
                 {th('date', t('web.fields.date'))}
@@ -55,7 +56,8 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
             <tbody>
               {rows.map((s) => (
                 <tr key={s.id} className="clickable" tabIndex={0} onClick={() => go(`/submission/${s.id}`)} onKeyDown={(e) => e.key === 'Enter' && go(`/submission/${s.id}`)}>
-                  <td><CategoryDot subcategory={s.subcategory} />{s.name}{withPhotos?.has(s.id) ? <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}> 📷</span> : null}</td>
+                  <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
+                  <td>{withPhotos?.has(s.id) ? <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{dateTime.format(new Date(s.created_at))}</td>
