@@ -21,7 +21,8 @@ import { errorKey } from '../../../lib/errors';
 import { useDebouncedValue } from '../../../lib/useDebouncedValue';
 import { useTheme } from '../../../theme';
 import { PhotoTooLargeError, type PickedAsset } from '../../media/pickImage';
-import { useDuplicateCandidates, useResubmitPlace, useSubmitPlace } from '../../submissions/api';
+import { useSubmissionPhotos } from '../../photos/api';
+import { useDuplicateCandidates, useResubmitPlace, useSubmitPlace, useUpdateSubmissionPhotos } from '../../submissions/api';
 import { useCreatePlace } from '../api';
 import { formatDistance } from '../geo';
 import { AttributeFields } from './AttributeFields';
@@ -54,7 +55,13 @@ export function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Pla
   ]);
   // Mandatory photos for new places (a fix keeps the photos already sent with the suggestion).
   const [photos, setPhotos] = useState<PickedAsset[]>([]);
-  const needsPhotos = mode !== 'fix';
+  const needsPhotos = true;
+  // A fix shows the photos already sent; the owner may remove some and add others.
+  const sentPhotos = useSubmissionPhotos(mode === 'fix' ? (submissionId ?? null) : null);
+  const [removedPhotoIds, setRemovedPhotoIds] = useState<string[]>([]);
+  const keptPhotos = (sentPhotos.data ?? []).filter((p) => !removedPhotoIds.includes(p.id));
+  const updatePhotos = useUpdateSubmissionPhotos();
+  const failure = active.error ?? (mode === 'fix' ? updatePhotos.error : null);
 
   const { control, handleSubmit, setValue, formState } = useForm<PlaceCreateInput, unknown, PlaceCreateOutput>({
     resolver: zodResolver(placeCreateSchema),
@@ -98,7 +105,10 @@ export function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Pla
     try {
       if (mode === 'admin') await create.mutateAsync({ values, photos });
       else if (mode === 'suggest') await suggest.mutateAsync({ values, photos });
-      else if (submissionId) await resubmit.mutateAsync({ id: submissionId, values });
+      else if (submissionId) {
+        if (photos.length > 0 || removedPhotoIds.length > 0) await updatePhotos.mutateAsync({ id: submissionId, add: photos, remove: removedPhotoIds });
+        await resubmit.mutateAsync({ id: submissionId, values });
+      }
       if (mode !== 'admin') Alert.alert(tr('place.new.moderationNote'));
       leave(() => router.back());
     } catch {
@@ -108,7 +118,7 @@ export function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Pla
 
   const title = mode === 'admin' ? tr('place.new.title') : mode === 'suggest' ? tr('place.new.titleSuggest') : tr('place.new.titleFix');
   const submitKey = mode === 'admin' ? 'place.new.submit' : mode === 'suggest' ? 'place.new.submitSuggest' : 'place.new.submitFix';
-  const leave = useUnsavedChanges({ dirty: formState.isDirty || photos.length > 0, onSave: () => void onSubmit(), saveLabelKey: submitKey });
+  const leave = useUnsavedChanges({ dirty: formState.isDirty || photos.length > 0 || removedPhotoIds.length > 0, onSave: () => void onSubmit(), saveLabelKey: submitKey });
   const submitLabel = tr(submitKey);
 
   return (
@@ -237,7 +247,12 @@ export function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Pla
         )}
       />
 
-      {needsPhotos ? <PhotoPicker photos={photos} onChange={setPhotos} /> : null}
+      {needsPhotos ? <PhotoPicker
+          photos={photos}
+          onChange={setPhotos}
+          existing={keptPhotos.map((p) => ({ id: p.id, uri: p.thumbUrl }))}
+          onRemoveExisting={(id) => setRemovedPhotoIds((r) => [...r, id])}
+        /> : null}
 
       {duplicates.data && duplicates.data.length > 0 ? (
         <View style={{ gap: t.spacing.xxs }}>
@@ -249,13 +264,13 @@ export function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Pla
           ))}
         </View>
       ) : null}
-      {active.error ? (
-        <InlineMessage tone="danger" text={tr(active.error instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(active.error))} />
+      {failure ? (
+        <InlineMessage tone="danger" text={tr(failure instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(failure))} />
       ) : null}
       <Button
         label={submitLabel}
-        loading={formState.isSubmitting || active.isPending}
-        disabled={!subcategoryBySlug(subcategory ?? '') || (needsPhotos && photos.length < PLACE_LIMITS.photosMin)}
+        loading={formState.isSubmitting || active.isPending || updatePhotos.isPending}
+        disabled={!subcategoryBySlug(subcategory ?? '') || (needsPhotos && photos.length + keptPhotos.length < PLACE_LIMITS.photosMin)}
         onPress={() => void onSubmit()}
       />
     </Screen>

@@ -160,6 +160,31 @@ export function useResubmitPlace() {
   });
 }
 
+/** After "changes requested": remove some photos and/or add new ones (1-5 must remain; the server checks). */
+export function useUpdateSubmissionPhotos() {
+  const qc = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.user.id);
+  return useMutation({
+    mutationFn: async ({ id, add, remove }: { id: string; add: PickedAsset[]; remove: string[] }) => {
+      if (!userId) throw new Error('not signed in');
+      const sb = requireSupabase();
+      const uploaded = add.length > 0 ? await uploadNewPlacePhotos(userId, add) : null;
+      const { data, error } = await sb.rpc('update_submission_photos', {
+        p_submission_id: id,
+        p_add: uploaded?.photos ?? [],
+        p_remove: remove,
+      });
+      if (error) {
+        await uploaded?.cleanup();
+        throw error;
+      }
+      // The rows are gone; remove their files too (best effort).
+      if (data && data.length > 0) await sb.storage.from('place-photos').remove(data);
+    },
+    onSuccess: (_d, v) => qc.invalidateQueries({ queryKey: ['photos', 'submission', v.id] }),
+  });
+}
+
 export function useClaimSubmission() {
   const qc = useQueryClient();
   return useMutation({

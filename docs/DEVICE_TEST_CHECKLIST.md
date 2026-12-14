@@ -121,6 +121,7 @@
 | Y13 | Profil → Hedefler: mesafe/yıl hedefi ekle, sil; İstatistikler sekmesinde rozetler | Hedef ilerlemesi doğru, rozetler yolculuk sonrası dolar; başka hesapta rozetler görünür, istatistikler kapalıyken gizli | | |
 | Y14 | Yarın başlayan, ilk durağı olan rota oluştur; saatlik kontrolü bekle (ya da sunucudan `weather-alerts` çağır) | Hava eşiği aşılırsa tek bildirim gelir; aynı rota için ikinci gelmez; sakin havada gelmez | | |
 | Y15 | Eğimli bir yolda yolculuk kaydet, bitir, özet kartına ve yolculuk detay ekranına bak | Tırmanış ve alçalış gerçeğe yakın, iki yerde de aynı; düz yolda 0 ya da çok küçük (iPhone ve Android ayrı dene) | | |
+| Y16 | Yönetici bir öneride "değişiklik iste" desin; öneren kişi düzeltme ekranında bir fotoğrafı silsin, yenisini eklesin, gönder | Eski fotoğraf kalkar, yenisi yönetici ekranında görünür; tek fotoğraf varken silinirse gönderilemez | | |
 
 ## 6. Çevrimdışı harita (Ç)
 

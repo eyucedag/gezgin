@@ -10,7 +10,18 @@ import { PhotoPermissionError, pickImageAsset, type PickedAsset } from '../../me
 import { ChipRow, Section } from './FormParts';
 
 /** Mandatory photos for a new place: thumbnails (tap to remove) and an add button. */
-export function PhotoPicker({ photos, onChange }: { photos: PickedAsset[]; onChange: (update: (all: PickedAsset[]) => PickedAsset[]) => void }) {
+export function PhotoPicker({
+  photos,
+  onChange,
+  existing = [],
+  onRemoveExisting,
+}: {
+  photos: PickedAsset[];
+  onChange: (update: (all: PickedAsset[]) => PickedAsset[]) => void;
+  /** Photos already sent with a suggestion that came back for changes (tap to remove). */
+  existing?: { id: string; uri: string | null }[];
+  onRemoveExisting?: (id: string) => void;
+}) {
   const t = useTheme();
   const { t: tr } = useTranslation();
   const [photoError, setPhotoError] = useState<string | null>(null);
@@ -18,7 +29,7 @@ export function PhotoPicker({ photos, onChange }: { photos: PickedAsset[]; onCha
     setPhotoError(null);
     try {
       const asset = await pickImageAsset();
-      if (asset) onChange((p) => [...p, asset].slice(0, PLACE_LIMITS.photosMax));
+      if (asset) onChange((p) => [...p, asset].slice(0, PLACE_LIMITS.photosMax - existing.length));
     } catch (e) {
       setPhotoError(e instanceof PhotoPermissionError ? 'errors.photoPermissionDenied' : 'errors.generic');
     }
@@ -29,6 +40,14 @@ export function PhotoPicker({ photos, onChange }: { photos: PickedAsset[]; onCha
         {tr('place.new.photosHint', { max: PLACE_LIMITS.photosMax })}
       </Text>
       <ChipRow>
+        {existing.map((p, i) => (
+          <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={tr('place.new.photoRemove', { n: i + 1 })} onPress={() => onRemoveExisting?.(p.id)}>
+            <Image source={p.uri ? { uri: p.uri } : undefined} style={{ width: 88, height: 88, borderRadius: t.radius.card, backgroundColor: t.colors.surfaceMuted }} contentFit="cover" />
+            <View style={{ position: 'absolute', top: 4, right: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: t.colors.mediaControl, alignItems: 'center', justifyContent: 'center' }}>
+              <X size={16} color={t.colors.onMedia} />
+            </View>
+          </Pressable>
+        ))}
         {photos.map((p, i) => (
           <Pressable
             key={`${p.uri}-${i}`}
@@ -43,7 +62,7 @@ export function PhotoPicker({ photos, onChange }: { photos: PickedAsset[]; onCha
           </Pressable>
         ))}
       </ChipRow>
-      {photos.length < PLACE_LIMITS.photosMax ? <Button label={tr('place.new.photoAdd')} variant="secondary" onPress={() => void pickPhoto()} /> : null}
+      {photos.length + existing.length < PLACE_LIMITS.photosMax ? <Button label={tr('place.new.photoAdd')} variant="secondary" onPress={() => void pickPhoto()} /> : null}
       {photoError ? <InlineMessage tone="danger" text={tr(photoError)} /> : null}
     </Section>
   );

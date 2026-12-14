@@ -3649,6 +3649,10 @@ export type Database = {
         Args: { p_accuracy?: number; p_lat: number; p_lng: number }
         Returns: boolean
       }
+      update_submission_photos: {
+        Args: { p_add?: Json; p_remove?: string[]; p_submission_id: string }
+        Returns: string[]
+      }
       upsert_review: {
         Args: {
           p_anonymous?: boolean
