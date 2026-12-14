@@ -240,3 +240,4 @@
 - **İki adımlı doğrulama kaldırıldı (2026-12-15):** Yönetici/moderatör yetkisi yalnızca rol kaydına bağlı (0080). Güvenlik azaldı: parolası ele geçirilen yönetici hesabı doğrudan yönetim verisine erişir; güçlü parola önerilir.
 - **İstanbul OSM yerleri (2026-12-15):** 20 kayıt (kültür 15, doğa 5; Açık veri / OpenStreetMap) `place_submissions` tablosuna yönetici onayı bekleyen olarak eklendi (`docs/istanbul-osm-yerler.xlsx`). Onaylanmadan haritada görünmez. Konaklama/yolculuk için ikinci sorgu hazır, sonuç bekleniyor.
 - **Yönetici atama (2026-12-15):** `atalayozturk` kullanıcısına proje sahibinin isteğiyle admin rolü verildi. OSM: 10 kayıt daha eklendi (toplam 30 yönetici onayı bekliyor).
+- 2026-12-14: 11 OSM önerisine Commons fotoğrafı yüklendi (Rüstem Paşa Camii hız sınırı nedeniyle eklenemedi; Galata Kulesi, Yerebatan, Alman Çeşmesi, Bozdoğan, Çemberlitaş, Sultanahmet yazar/çizim nedeniyle atlandı). Not: environment allowlist'e thumb.wikimedia.org eklendi.
