@@ -11,6 +11,15 @@ from openpyxl import load_workbook
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from places_xlsx import columns
 
+def closed(p):
+    """True for permanently closed / abandoned / demolished objects (OSM lifecycle tags)."""
+    for k, v in p.items():
+        if k.split(':')[0] in ('disused', 'abandoned', 'razed', 'demolished'): return True
+        if k in ('disused', 'abandoned', 'demolished') and v == 'yes': return True
+    if p.get('opening_hours') == 'off' or p.get('operational_status') in ('closed', 'abandoned'): return True
+    n = (p.get('name') or '').casefold()
+    return 'kalıcı olarak kapa' in n or 'permanently closed' in n or '(closed)' in n
+
 def rule(p):
     """-> (category, subcategory) or None."""
     t = lambda k: p.get(k)
@@ -78,6 +87,7 @@ def main():
     for f in feats:
         p = f['properties']; fid = f.get('id') or f"{p.get('@type', 'node')}/{p.get('@id', '')}"
         if fid in known: continue
+        if closed(p): continue
         r = rule(p)
         name = (p.get('name:tr') or p.get('name') or '').strip()
         FALLBACK = {'water': 'Çeşme', 'waterfall': 'Şelale', 'cave': 'Mağara'}  # the app says nothing about drinkability
