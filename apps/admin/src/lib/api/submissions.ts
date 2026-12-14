@@ -14,9 +14,9 @@ const withCoords = (rows: Tables['place_submissions']['Row'][]): SubmissionRow[]
     return loc ? [{ ...r, ...loc }] : [];
   });
 
-export function useSubmissions(statuses: SubmissionStatus[]) {
+export function useSubmissions(statuses: SubmissionStatus[], newestFirst = false) {
   return useQuery({
-    queryKey: ['submissions', statuses.join(',')],
+    queryKey: ['submissions', statuses.join(','), newestFirst],
     refetchInterval: 60_000,
     queryFn: async () => {
       // PostgREST caps one response; fetch every page so large imports are fully listed.
@@ -27,7 +27,7 @@ export function useSubmissions(statuses: SubmissionStatus[]) {
           .from('place_submissions')
           .select('*')
           .in('status', statuses)
-          .order('created_at', { ascending: true })
+          .order('created_at', { ascending: !newestFirst })
           .order('id', { ascending: true })
           .range(from, from + PAGE - 1);
         if (error) raise(error);

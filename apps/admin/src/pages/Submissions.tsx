@@ -9,15 +9,15 @@ import { supabase } from '../lib/supabase';
 // MapLibre (~1 MB) is loaded only when a submission is opened.
 const MiniMap = lazy(() => import('../components/MiniMap').then((m) => ({ default: m.MiniMap })));
 
-export function Submissions({ status }: { status: 'pending' | 'changes' }) {
-  const list = useSubmissions(status === 'changes' ? ['changes_requested'] : ['pending_review', 'in_review']);
+export function Submissions({ status }: { status: 'pending' | 'changes' | 'approved' }) {
+  const list = useSubmissions(status === 'changes' ? ['changes_requested'] : status === 'approved' ? ['approved'] : ['pending_review', 'in_review'], status === 'approved');
   const names = useUsernames((list.data ?? []).map((s) => s.submitter_id));
   const withPhotos = useSubmissionsWithPhotos().data;
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
   const rows = [...(list.data ?? [])].sort((a, b) => Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false));
   return (
     <>
-      <h1>{status === 'changes' ? t('admin.changes') : t('admin.pending')}</h1>
+      <h1>{status === 'changes' ? t('admin.changes') : status === 'approved' ? t('web.nav.approved') : t('admin.pending')}</h1>
       {list.isPending ? <Loading /> : null}
       {list.isError ? <ErrorBox message={errorMessage(list.error)} onRetry={() => void list.refetch()} /> : null}
       {list.data && list.data.length === 0 ? <Empty>{t('admin.queueEmpty')}</Empty> : null}
