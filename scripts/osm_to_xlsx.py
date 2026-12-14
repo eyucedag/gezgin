@@ -3,10 +3,10 @@
 
   python3 scripts/osm_to_xlsx.py <catalog.json> <template.xlsx> <export.geojson> <out.xlsx> [known_ids.txt]
 
-Then validate/import with scripts/places_xlsx.py (check / import). known_ids.txt: one OSM id per line (node/123) to skip.
+Then validate/import re, with scripts/places_xlsx.py (check / import). known_ids.txt: one OSM id per line (node/123) to skip.
 Only open data is used (OpenStreetMap, ODbL); the source name credits the contributors.
 """
-import json, math, sys
+import json, math, re, sys
 from openpyxl import load_workbook
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from places_xlsx import columns
@@ -93,6 +93,7 @@ def main():
         FALLBACK = {'water': 'Çeşme', 'waterfall': 'Şelale', 'cave': 'Mağara'}  # the app says nothing about drinkability
         if not name and r and r[1] in FALLBACK: name = FALLBACK[r[1]]
         if not r or not 2 <= len(name) <= 120: continue
+        if r[1] == 'lodging' and re.search(r'yurdu|yurt\b|dormitor|student', name, re.I): continue  # owner: no dormitories
         if r[1] == 'lodging' and any('\u0600' <= c <= '\u06ff' for c in name): continue  # owner: no Arabic-script hostels
         pt = point(f['geometry'])
         if any(n.casefold() == name.casefold() and dist(pt, q) < 150 for n, q in seen): continue
