@@ -36,6 +36,7 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
   return (
     <>
       <h1>{status === 'changes' ? t('admin.changes') : status === 'approved' ? t('web.nav.approved') : t('admin.pending')}</h1>
+      {list.data && withPhotos ? <p className="muted">{t('web.fields.photoCounts', { withCount: list.data.filter((x) => withPhotos.has(x.id)).length, withoutCount: list.data.filter((x) => !withPhotos.has(x.id)).length })}</p> : null}
       {list.isPending ? <Loading /> : null}
       {list.isError ? <ErrorBox message={errorMessage(list.error)} onRetry={() => void list.refetch()} /> : null}
       {list.data && list.data.length === 0 ? <Empty>{t('admin.queueEmpty')}</Empty> : null}

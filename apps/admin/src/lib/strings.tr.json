@@ -193,7 +193,8 @@
     "menu": "Menü",
     "name": "Ad",
     "province": "Şehir",
-    "district": "İlçe"
+    "district": "İlçe",
+    "photoCounts": "📷 Fotoğraflı: {{withCount}} · Fotoğrafsız: {{withoutCount}}"
   },
   "addPlace": {
     "title": "Yer ekle",
