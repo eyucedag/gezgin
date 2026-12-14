@@ -12,7 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
-- Yönetim sitesinde başvurular ayrıldı: "Kullanıcı başvuruları" (kişilerin gönderdikleri) ve "Toplu yükleme" (Claude/OSM aktarımı, gönderen yok). Düzeltme bekleyen ve Onaylananlar ikisini birlikte gösterir (yalnızca web).
+- Yönetim sitesinde başvurular ayrıldı: "Kullanıcı başvuruları" (kişilerin gönderdikleri) ve "Toplu yükleme" (Claude/OSM aktarımı, gönderen yok). "Düzeltme bekleyen" ve "Toplu düzeltme" da ayrıldı; Onaylananlar ikisini birlikte gösterir (yalnızca web).
 - Yönetim sitesi menüsüne "Yenile" düğmesi: önbelleği temizleyip sayfayı yeniden yükler (yalnızca web, EAS yayını yok).
 - Öneri listelerinin üstünde fotoğraflı / fotoğrafsız yer sayısı gösterilir.
 - Öneri listelerinde fotoğraf simgesi ayrı sütunda; başlığa (📷) tıklayınca fotoğraflılar üstte/altta sıralanır.

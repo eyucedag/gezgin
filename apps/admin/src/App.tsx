@@ -99,7 +99,8 @@ function Shell() {
     { to: '/', label: t('web.nav.dashboard'), active: route.path === '/' },
     { to: '/submissions', label: t('web.nav.submissions'), count: userCount, active: route.path.startsWith('/submission') && !route.query.get('status') },
     { to: '/submissions?status=bulk', label: t('web.nav.bulk'), count: bulkCount, active: route.query.get('status') === 'bulk' },
-    { to: '/submissions?status=changes', label: t('web.nav.changes'), count: changes.data?.length, active: route.query.get('status') === 'changes' },
+    { to: '/submissions?status=changes', label: t('web.nav.changes'), count: changes.data?.filter((x) => !!x.submitter_id).length, active: route.query.get('status') === 'changes' },
+    { to: '/submissions?status=bulkchanges', label: t('web.nav.bulkChanges'), count: changes.data?.filter((x) => !x.submitter_id).length, active: route.query.get('status') === 'bulkchanges' },
     { to: '/submissions?status=approved', label: t('web.nav.approved'), count: approved.data, active: route.query.get('status') === 'approved' },
     { to: '/photos', label: t('web.nav.photos'), count: photos.data?.length, active: route.path.startsWith('/photo') },
     { to: '/videos', label: t('web.nav.videos'), count: videos.data?.length, active: route.path === '/videos' },
@@ -120,7 +121,7 @@ function Shell() {
   let page;
   let p: Record<string, string> | null;
   if ((p = match('/submission/:id', route.path))) page = <SubmissionDetail id={p.id ?? ''} />;
-  else if (route.path === '/submissions') page = <Submissions status={route.query.get('status') === 'changes' ? 'changes' : route.query.get('status') === 'approved' ? 'approved' : route.query.get('status') === 'bulk' ? 'bulk' : 'pending'} />;
+  else if (route.path === '/submissions') page = <Submissions status={route.query.get('status') === 'changes' ? 'changes' : route.query.get('status') === 'approved' ? 'approved' : route.query.get('status') === 'bulk' ? 'bulk' : route.query.get('status') === 'bulkchanges' ? 'bulkchanges' : 'pending'} />;
   else if ((p = match('/photo/:id', route.path))) page = <PhotoDetail id={p.id ?? ''} />;
   else if (route.path === '/photos') page = <Photos />;
   else if ((p = match('/report/:id', route.path))) page = <PlaceReportDetail id={p.id ?? ''} />;
