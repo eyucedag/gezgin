@@ -2,150 +2,152 @@
 """Places Excel tool (script-only; openpyxl is NOT an app dependency).
 
   python3 scripts/places_xlsx.py template <catalog.json> <out.xlsx>
-  python3 scripts/places_xlsx.py check    <catalog.json> <filled.xlsx>          # validation + duplicate check
-  python3 scripts/places_xlsx.py import   <catalog.json> <filled.xlsx>          # inserts as pending_review
+  python3 scripts/places_xlsx.py check    <catalog.json> <filled.xlsx>   # validation (+ duplicate check with a token)
+  python3 scripts/places_xlsx.py import   <catalog.json> <filled.xlsx>   # inserts as pending_review
 
+Layout mirrors the app's place form: every choice is its own column, marked with X.
+Row 1 = group (form section), row 2 = choice, data from row 3.
 catalog.json: node --experimental-strip-types scripts/dump-catalog.mjs > catalog.json
-check/import need SUPABASE_PROJECT_REF and SUPABASE_ACCESS_TOKEN (same as supabase/scripts).
+check (duplicates) / import need SUPABASE_PROJECT_REF and SUPABASE_ACCESS_TOKEN.
 """
 import json, os, sys, urllib.request
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment
-from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.utils import get_column_letter as L
+from openpyxl.formatting.rule import FormulaRule
 
-BASE = ['Ad', 'Alt kategori', 'Enlem', 'Boylam', 'Açıklama', 'Kaynak türü', 'Kaynak adı', 'Kaynak bağlantısı (https)']
-ATTR_ORDER = ['fee', 'vehicle_access', 'internet', 'caravan_suitable', 'season', 'opening_hours', 'phone',
-              'amenity_electricity', 'amenity_water', 'amenity_toilet', 'amenity_shower', 'amenity_hot_water',
-              'amenity_laundry', 'amenity_kitchen', 'amenity_dump_station']
-YES = 'X'
-YES_WORDS = {'x', '✓', '✔', 'evet'}
+EXTRA_MAX = 4
+YES = {'x', '✓', '✔', 'evet'}
+SENS = [('public', 'Tam konum'), ('approximate', 'Yaklaşık (~1 km)')]
+G_NAME, G_COORD, G_SUB, G_SRC, G_SENS = 'Yer adı', 'Konum', 'Alt kategori', 'Bilgi kaynağı türü', 'Konum paylaşımı'
+G_DESC, G_SNAME, G_URL = 'Açıklama', 'Kaynak adı', 'Kaynak bağlantısı (https)'
 
-def load(cat_path):
-    c = json.load(open(cat_path, encoding='utf-8'))
-    attrs = {a['key']: a for a in c['attributes']}
-    cols = BASE + [attrs[k]['label'] if attrs[k]['type'] != 'boolean' or not k.startswith('amenity_') else attrs[k]['label'] for k in ATTR_ORDER]
-    return c, attrs, cols
-
-def template(cat_path, out):
-    c, attrs, cols = load(cat_path)
-    wb = Workbook(); ws = wb.active; ws.title = 'Yerler'
-    ls = wb.create_sheet('Listeler'); info = wb.create_sheet('Açıklama', 0)
-    for i, line in enumerate([
-        'Gezgin — yer içe aktarma şablonu',
-        'Her satır bir yerdir. Kayıtlar doğrudan yayınlanmaz; yönetici onayına düşer.',
-        'Zorunlu: Ad, Alt kategori, Enlem, Boylam, Kaynak türü, Kaynak adı.',
-        'Enlem/Boylam ondalık derece olsun (örn. 36.8541 ve 30.7654; virgül yerine nokta ya da virgül ikisi de kabul).',
-        'Alt kategori ve Kaynak türü listeden seçilir. Olanak sütunlarında (elektrik, su, tuvalet…) varsa X işareti koyun, yoksa/bilinmiyorsa boş bırakın.',
-        'Seçtiğiniz alt kategoriye uymayan özellik hücreleri otomatik griye döner; oraya bir şey yazmayın (uygulamadaki formla aynı kural).',
-        'Bir alt kategoriye uymayan özellik doldurulursa (örn. tuvalete "Karavana uygun") satır reddedilir.',
-        'Kaynak: kendi gözleminiz için "Yerinde ziyaret", internetten bulduysanız ilgili sitenin adını yazın. Başkasının metnini/fotoğrafını kopyalamayın.',
-        'Suyun içilebilirliği hakkında hiçbir bilgi girilmez.',
-        'Not: Gri satırlar örnektir; yüklemeden önce silin.'], 1):
-        info.cell(i, 1, line)
-    info['A1'].font = Font(bold=True, size=14); info.column_dimensions['A'].width = 120
-    for j, h in enumerate(cols, 1):
-        cell = ws.cell(1, j, h); cell.font = Font(bold=True, color='FFFFFF'); cell.fill = PatternFill('solid', fgColor='2F6B4F')
-        cell.alignment = Alignment(wrap_text=True, vertical='center'); ws.column_dimensions[cell.column_letter].width = 16
-    ws.column_dimensions['A'].width = 30; ws.column_dimensions['E'].width = 40; ws.freeze_panes = 'B2'
-    subs = [s['label'] for s in c['subcategories']]; kinds = [k['label'] for k in c['sourceKinds']]
-    ls.cell(1, 1, 'Alt kategoriler'); ls.cell(1, 2, 'Kaynak türleri'); ls.cell(1, 3, 'X')
-    for i, v in enumerate(subs, 2): ls.cell(i, 1, v)
-    for i, v in enumerate(kinds, 2): ls.cell(i, 2, v)
-    ls.cell(2, 3, YES); ls.column_dimensions['A'].width = 28; ls.column_dimensions['B'].width = 28
-    def dv(formula, col):
-        d = DataValidation(type='list', formula1=formula, allow_blank=True, showErrorMessage=True); ws.add_data_validation(d)
-        d.add(f'{col}2:{col}1000')
-    from openpyxl.utils import get_column_letter as L
-    dv(f"=Listeler!$A$2:$A${len(subs)+1}", 'B'); dv(f"=Listeler!$B$2:$B${len(kinds)+1}", 'F')
-    col_of = {k: L(len(BASE) + 1 + i) for i, k in enumerate(ATTR_ORDER)}
-    r = 1 + 0
-    row = 2 + 0
-    for k in ATTR_ORDER:
-        a = attrs[k]
+def columns(c):
+    """List of (group, label, kind, ref): kind in text|sub|opt|bool|src|sens."""
+    cols = [(G_NAME, 'Yer adı', 'text', 'name'), (G_COORD, 'Enlem', 'text', 'lat'), (G_COORD, 'Boylam', 'text', 'lng')]
+    cat_label = {x['slug']: x['label'] for x in c['categories']}
+    for s in c['subcategories']:
+        cols.append((f"{G_SUB} — {cat_label[s['category']]}", s['label'], 'sub', s['slug']))
+    for a in sorted(c['attributes'], key=lambda a: a['sort']):
         if a['type'] == 'enum':
-            opts = [a['optionLabels'][o] for o in a['options']]
-            dv('"' + ','.join(opts) + '"', col_of[k])
+            for o in a['options']:
+                cols.append((a['label'], a['optionLabels'][o], 'opt', (a['key'], o)))
         elif a['type'] == 'boolean':
-            dv('"X,Hayır"' if k == 'caravan_suitable' else '"X"', col_of[k])
-    from openpyxl.formatting.rule import FormulaRule
-    ap = wb.create_sheet('Uygunluk'); ap.sheet_state = 'hidden'
-    ap.cell(1, 1, 'Alt kategori')
-    for j, k in enumerate(ATTR_ORDER, 2): ap.cell(1, j, k)
-    for i, sc in enumerate(c['subcategories'], 2):
-        ap.cell(i, 1, sc['label'])
-        for j, k in enumerate(ATTR_ORDER, 2):
-            a = attrs[k]; ap.cell(i, j, 1 if (sc['slug'] in a['subcategories'] or sc['category'] in a['categories']) else 0)
-    n = len(c['subcategories']) + 1
+            if a['key'] == 'caravan_suitable':
+                cols += [(a['label'], 'Evet', 'bool', (a['key'], True)), (a['label'], 'Hayır', 'bool', (a['key'], False))]
+            else:
+                cols.append(('Olanaklar', a['label'], 'bool', (a['key'], True)))
+        else:
+            cols.append((a['label'], a['label'], 'text', a['key']))
+    cols.append((G_DESC, G_DESC, 'text', 'desc'))
+    for k in c['sourceKinds']: cols.append((G_SRC, k['label'], 'src', k['slug']))
+    cols += [(G_SNAME, G_SNAME, 'text', 'sname'), (G_URL, G_URL, 'text', 'url')]
+    for v, lb in SENS: cols.append((G_SENS, lb, 'sens', v))
+    return cols
+
+def template(cat, out):
+    c = json.load(open(cat, encoding='utf-8')); cols = columns(c)
+    attrs = {a['key']: a for a in c['attributes']}
+    wb = Workbook(); info = wb.active; info.title = 'Açıklama'; ws = wb.create_sheet('Yerler')
+    for i, line in enumerate([
+        'Gezgin — yer içe aktarma şablonu (uygulamadaki ekleme formuyla aynı sıra)',
+        'Her satır bir yerdir; kayıtlar yönetici onayına düşer. Fotoğraf gerekmez.',
+        'Seçenekler ayrı sütundur: seçtiğiniz kutuya X yazın (uygulamada dokunduğunuz seçenek gibi).',
+        'Alt kategori: en az 1 X. Birden fazla X varsa soldaki ana kategori, diğerleri ek kategori olur (en çok 1+4).',
+        'Ücret, araçla erişim, internet, karavan ve bilgi kaynağı türünde en fazla bir seçenek işaretlenir. Konum paylaşımı boşsa "Tam konum" sayılır.',
+        'Olanaklar (elektrik, su, tuvalet…) için varsa X; yoksa/bilinmiyorsa boş.',
+        'Seçili alt kategoriye uymayan özellik sütunları otomatik gri olur; oraya yazmayın (satır reddedilir).',
+        'Enlem/Boylam ondalık derece (36.8541 / 30.7654). Kaynak adı zorunlu: yerinde gördüyseniz "Yerinde ziyaret" işaretleyip kendi adınızı/notunuzu yazın; başkasının metnini kopyalamayın.',
+        'Suyun içilebilirliği hakkında hiçbir bilgi girilmez. "ÖRNEK" satırı yüklemede atlanır.'], 1):
+        info.cell(i, 1, line)
+    info['A1'].font = Font(bold=True, size=14); info.column_dimensions['A'].width = 140
+    palette = ['2F6B4F', '3C7F8C', '7A5C99', 'A66B2B']
+    seen = {}
+    for j, (g, lb, kind, ref) in enumerate(cols, 1):
+        seen.setdefault(g, len(seen))
+        fill = PatternFill('solid', fgColor=palette[seen[g] % 4])
+        for r, v in ((1, g if (j == 1 or cols[j - 2][0] != g) else None), (2, lb)):
+            cell = ws.cell(r, j, v); cell.font = Font(bold=True, color='FFFFFF'); cell.fill = fill
+            cell.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center', text_rotation=90 if (r == 2 and kind in ('sub', 'opt', 'bool', 'src', 'sens')) else 0)
+        ws.column_dimensions[L(j)].width = 5 if kind in ('sub', 'opt', 'bool', 'src', 'sens') else 16
+    ws.row_dimensions[2].height = 120
+    for k in ('name', 'desc', 'sname', 'url'): ws.column_dimensions[L([x[3] for x in cols].index(k) + 1)].width = 34
+    ws.freeze_panes = 'B3'
+    # grey out attribute columns that do not apply to any chosen subcategory
+    sub_cols = [(j, ref) for j, (g, lb, kind, ref) in enumerate(cols, 1) if kind == 'sub']
+    subcat = {s['slug']: s for s in c['subcategories']}
+    first, last = L(sub_cols[0][0]), L(sub_cols[-1][0])
     grey = PatternFill('solid', bgColor='D9D9D9', fgColor='D9D9D9')
-    for j, k in enumerate(ATTR_ORDER, 2):
-        col = col_of[k]
-        f = f'AND($B2<>"",INDEX(Uygunluk!${L(j)}$2:${L(j)}${n},MATCH($B2,Uygunluk!$A$2:$A${n},0))=0)'
-        ws.conditional_formatting.add(f'{col}2:{col}1000', FormulaRule(formula=[f], fill=grey))
-    ex = [
-        ['ÖRNEK Kamp alanı', 'Kamp alanı', 36.8541, 30.7654, 'Kısa, özgün bir açıklama.', 'Yerinde ziyaret', 'Kendi gözlemim', ''],
-        ['ÖRNEK Eczane', 'Eczane', 39.9208, 32.8541, '', 'Açık veri', 'Örnek kaynak', 'https://example.org'],
-    ]
-    for i, e in enumerate(ex, 2):
-        for j, v in enumerate(e, 1): ws.cell(i, j, v).font = Font(color='888888', italic=True)
+    for j, (g, lb, kind, ref) in enumerate(cols, 1):
+        key = ref[0] if kind in ('opt', 'bool') else (ref if kind == 'text' and ref in attrs else None)
+        if not key: continue
+        a = attrs[key]
+        ok = [L(sj) for sj, s in sub_cols if s in a['subcategories'] or subcat[s]['category'] in a['categories']]
+        terms = '+'.join(f'COUNTIF({x}3:{x}1000,"X")*0+({x}3="X")' for x in ok) if False else '+'.join(f'({x}3="X")' for x in ok)
+        f = f'AND(COUNTIF(${first}3:${last}3,"X")>0,({terms})=0)'
+        ws.conditional_formatting.add(f'{L(j)}3:{L(j)}1000', FormulaRule(formula=[f], fill=grey))
+    ex = {'name': 'ÖRNEK Kamp alanı', 'lat': 36.8541, 'lng': 30.7654, 'desc': 'Kısa, özgün bir açıklama.', 'sname': 'Kendi ziyaretim'}
+    for j, (g, lb, kind, ref) in enumerate(cols, 1):
+        v = ex.get(ref) if kind == 'text' else ('X' if (kind, ref) in (('sub', 'campsite'), ('src', 'site_visit'), ('sens', 'public'), ('opt', ('fee', 'free'))) or (kind == 'bool' and ref in (('amenity_toilet', True), ('amenity_water', True))) else None)
+        if v is not None: ws.cell(3, j, v).font = Font(color='888888', italic=True)
+    wb.active = 1
     wb.save(out); print('yazıldı', out)
 
-def num(v):
-    return float(str(v).strip().replace(',', '.'))
-
-def read(cat_path, path):
-    c, attrs, cols = load(cat_path)
-    sub = {s['label'].casefold(): s for s in c['subcategories']}
-    kind = {k['label'].casefold(): k for k in c['sourceKinds']}
+def read(cat, path):
+    c = json.load(open(cat, encoding='utf-8')); cols = columns(c)
+    attrs = {a['key']: a for a in c['attributes']}
+    subcat = {s['slug']: s for s in c['subcategories']}
+    kinds = {k['slug']: k for k in c['sourceKinds']}
     ws = load_workbook(path, data_only=True)['Yerler']
-    head = [str(x.value or '').strip() for x in ws[1]]
-    idx = {h: i for i, h in enumerate(head)}
     rows, errs = [], []
-    for n, r in enumerate(ws.iter_rows(min_row=2, values_only=True), 2):
+    for n, r in enumerate(ws.iter_rows(min_row=3, values_only=True), 3):
         if not any(v not in (None, '') for v in r): continue
-        g = lambda h: (str(r[idx[h]]).strip() if h in idx and r[idx[h]] not in (None, '') else '')
-        name = g('Ad')
-        if name.startswith('ÖRNEK'): continue
+        cell = lambda j: (str(r[j]).strip() if j < len(r) and r[j] not in (None, '') else '')
+        txt, subs, srcs, sens, groups = {}, [], [], [], {}
         e = []
+        for j, (g, lb, kind, ref) in enumerate(cols):
+            v = cell(j)
+            if not v: continue
+            if kind == 'text': txt[ref] = v; continue
+            if v.casefold() not in YES: e.append(f'"{lb}" sütununda X dışında değer var'); continue
+            if kind == 'sub': subs.append(ref)
+            elif kind == 'src': srcs.append(ref)
+            elif kind == 'sens': sens.append(ref)
+            else: groups.setdefault(ref[0], []).append(ref[1])
+        name = txt.get('name', '')
+        if name.startswith('ÖRNEK'): continue
         if not 2 <= len(name) <= 120: e.append('Ad 2-120 karakter olmalı')
-        s = sub.get(g('Alt kategori').casefold())
-        if not s: e.append('Alt kategori geçersiz')
-        k = kind.get(g('Kaynak türü').casefold())
-        if not k: e.append('Kaynak türü geçersiz')
+        if not subs: e.append('Alt kategori için X işareti yok')
+        if len(subs) > 1 + EXTRA_MAX: e.append(f'En çok {1 + EXTRA_MAX} alt kategori işaretlenebilir')
+        if len(srcs) != 1: e.append('Bilgi kaynağı türü için tam bir X gerekli')
+        if len(sens) > 1: e.append('Konum paylaşımında tek seçenek işaretlenmeli')
         try:
-            lat, lng = num(g('Enlem')), num(g('Boylam'))
-            if not (-90 <= lat <= 90 and -180 <= lng <= 180): e.append('Koordinat aralık dışı')
-            elif not (35 <= lat <= 43 and 25 <= lng <= 45): e.append('Koordinat Türkiye dışında görünüyor (enlem/boylam ters mi?)')
+            lat, lng = [float(txt.get(k, '').replace(',', '.')) for k in ('lat', 'lng')]
+            if not (35 <= lat <= 43 and 25 <= lng <= 45): e.append('Koordinat Türkiye dışında görünüyor (enlem/boylam ters mi?)')
         except ValueError:
             e.append('Enlem/Boylam sayı değil'); lat = lng = 0
-        sn = g('Kaynak adı')
+        sn = txt.get('sname', '')
         if not 2 <= len(sn) <= 160: e.append('Kaynak adı 2-160 karakter olmalı')
-        url = g('Kaynak bağlantısı (https)')
+        url = txt.get('url', '')
         if url and (not url.startswith('https://') or len(url) > 500): e.append('Bağlantı https:// ile başlamalı')
-        desc = g('Açıklama')
-        if len(desc) > 2000: e.append('Açıklama çok uzun')
+        if len(txt.get('desc', '')) > 2000: e.append('Açıklama çok uzun')
         at = {}
-        if s:
-            allowed = {a['key'] for a in c['attributes'] if s['slug'] in a['subcategories'] or s['category'] in a['categories']}
-            for key in ATTR_ORDER:
-                a = attrs[key]; v = g(a['label'])
-                if not v: continue
-                if key not in allowed: e.append(f'"{a["label"]}" bu alt kategoride kullanılamaz'); continue
-                if a['type'] == 'enum':
-                    inv = {lb.casefold(): o for o, lb in a['optionLabels'].items()}
-                    if v.casefold() in inv: at[key] = inv[v.casefold()]
-                    else: e.append(f'"{a["label"]}" değeri geçersiz: {v}')
-                elif a['type'] == 'boolean':
-                    if v.casefold() in YES_WORDS: at[key] = True
-                    elif v.casefold() == 'hayır' and key == 'caravan_suitable': at[key] = False
-                    else: e.append(f'"{a["label"]}" için X işareti kullanın')
-                else:
-                    if len(v) > a.get('maxLength', 120): e.append(f'"{a["label"]}" çok uzun')
-                    else: at[key] = v
-            if k and k['official'] is False:
-                for key, val in at.items():
-                    if val in (attrs[key].get('officialOnlyValues') or []): e.append(f'"{attrs[key]["label"]}" değeri resmî kaynak ister')
-        if e: errs.append((n, name, e))
-        else: rows.append(dict(row=n, name=name, sub=s['slug'], lat=lat, lng=lng, desc=desc, kind=k['slug'], sname=sn, url=url, attrs=at))
+        allowed = {a['key'] for a in c['attributes'] if any(s in a['subcategories'] or subcat[s]['category'] in a['categories'] for s in subs if s in subcat)}
+        for key, vals in groups.items():
+            if len(vals) > 1: e.append(f'"{attrs[key]["label"]}" için tek seçenek işaretlenmeli'); continue
+            if key not in allowed: e.append(f'"{attrs[key]["label"]}" bu alt kategoride kullanılamaz'); continue
+            at[key] = vals[0]
+        for key in ('season', 'opening_hours', 'phone'):
+            if key in txt:
+                if key not in allowed: e.append(f'"{attrs[key]["label"]}" bu alt kategoride kullanılamaz')
+                elif len(txt[key]) > attrs[key].get('maxLength', 120): e.append(f'"{attrs[key]["label"]}" çok uzun')
+                else: at[key] = txt[key]
+        if srcs and not kinds[srcs[0]]['official']:
+            for key, val in at.items():
+                if str(val) in (attrs[key].get('officialOnlyValues') or []): e.append(f'"{attrs[key]["label"]}" değeri resmî kaynak ister')
+        if e: errs.append((n, name, e)); continue
+        rows.append(dict(row=n, name=name, sub=subs[0], extra=subs[1:], lat=lat, lng=lng, desc=txt.get('desc', ''), kind=srcs[0], sname=sn, url=url,
+                         sens=sens[0] if sens else 'public', attrs=at))
     return rows, errs
 
 def q(s): return "'" + s.replace("'", "''") + "'"
@@ -156,13 +158,6 @@ def sql_api(query):
                                  {'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json', 'User-Agent': 'gezgin-import'})
     return json.load(urllib.request.urlopen(req))
 
-def dups(rows):
-    out = {}
-    for r in rows:
-        res = sql_api(f"select name, distance_m from public.find_duplicate_candidates({r['lng']}, {r['lat']}, {q(r['sub'])}, {q(r['name'])})")
-        if res: out[r['row']] = res
-    return out
-
 def main():
     cmd, cat, path = sys.argv[1:4]
     if cmd == 'template': return template(cat, path)
@@ -170,14 +165,16 @@ def main():
     print(f'{len(rows)} geçerli satır, {len(errs)} hatalı satır')
     for n, name, e in errs: print(f'  satır {n} ({name}): ' + '; '.join(e))
     if os.environ.get('SUPABASE_ACCESS_TOKEN'):
-        d = dups(rows)
-        for n, v in d.items(): print(f'  satır {n}: olası mükerrer -> ' + ', '.join(f"{x['name']} ({x['distance_m']} m)" for x in v))
+        for r in rows:
+            d = sql_api(f"select name, distance_m from public.find_duplicate_candidates({r['lng']}, {r['lat']}, {q(r['sub'])}, {q(r['name'])})")
+            if d: print(f"  satır {r['row']}: olası mükerrer -> " + ', '.join(f"{x['name']} ({x['distance_m']} m)" for x in d))
     if cmd == 'import':
         if errs: sys.exit('Hatalı satırlar var; önce düzeltin.')
         vals = ',\n'.join(
             f"({q(r['name'])}, {q(r['sub'])}, {q(r['desc'])}, extensions.st_setsrid(extensions.st_makepoint({r['lng']}, {r['lat']}), 4326)::extensions.geography, "
-            f"{q(json.dumps(r['attrs'], ensure_ascii=False))}::jsonb, {q(r['kind'])}::public.source_kind, {q(r['sname'])}, {q(r['url']) if r['url'] else 'null'})" for r in rows)
-        sql_api("insert into public.place_submissions (name, subcategory, description, location, attributes, source_kind, source_name, source_url) values\n" + vals)
+            f"{q(json.dumps(r['attrs'], ensure_ascii=False))}::jsonb, {q(r['kind'])}::public.source_kind, {q(r['sname'])}, {q(r['url']) if r['url'] else 'null'}, "
+            f"{q(r['sens'])}::public.place_sensitivity, array[{','.join(q(x) for x in r['extra'])}]::text[])" for r in rows)
+        sql_api("insert into public.place_submissions (name, subcategory, description, location, attributes, source_kind, source_name, source_url, sensitivity, extra_subcategories) values\n" + vals)
         print(f'{len(rows)} kayıt yönetici onayına eklendi.')
 
 if __name__ == '__main__': main()
