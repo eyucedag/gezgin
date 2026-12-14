@@ -1,0 +1,14 @@
+/* Gezgin — İstanbul, Konaklama/Kamp ve Yolculuk İhtiyaçları (overpass-turbo.eu)
+   Kullanım: metni sol kutuya yapıştır, "Çalıştır"a bas, Dışa Aktar > GeoJSON > indir, dosyayı bana gönder.
+   Bu yerlerde Vikipedi etiketi nadir olduğundan ada sahip (name) olanları alıyoruz. */
+[out:json][timeout:120];
+area["name"="İstanbul"]["admin_level"="4"]->.ist;
+(
+  nw["tourism"~"^(camp_site|caravan_site)$"](area.ist);
+  nw["tourism"~"^(hotel|hostel|guest_house|apartment|chalet)$"]["name"]["website"](area.ist);
+  nw["amenity"="fuel"]["name"]["opening_hours"](area.ist);
+  nw["amenity"~"^(toilets|shower|drinking_water|charging_station|waste_disposal|sanitary_dump_station)$"](area.ist);
+  nw["amenity"~"^(internet_cafe)$"]["name"](area.ist);
+  nw["shop"="laundry"]["name"](area.ist);
+);
+out center tags 400;
