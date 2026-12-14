@@ -242,5 +242,10 @@
       "global": "Genel hata",
       "query": "Veri / sunucu"
     }
+  },
+  "edit": {
+    "open": "Düzenle",
+    "save": "Kaydet",
+    "cancel": "Vazgeç"
   }
 }

@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Yönetim sitesinde bekleyen önerilerde **Düzenle**: ad, açıklama, kategori/alt kategoriler, işaretlemeler ve gizlilik düzeltilebilir (`admin_update_submission`, migration 85, test 62). Konum, gönderen, kaynak ve fotoğraflar değişmez. Yalnızca web; EAS gerekmez.
 - Yönetim sitesi menüsünde "Onaylananlar" yanında onaylı öneri sayısı gösterilir.
 - Önerinin gönderen adı boşsa (OSM içe aktarımı) "silinmiş kullanıcı" yerine "Claude" yazılır (web + mobil yönetici liste/ayrıntı; diğer ekranlarda eski metin kalır). Mobil kısmı bir sonraki EAS yayınıyla gider.
 - İstanbul ilçe sınırları (39 ilçe, OSM) yüklendi.

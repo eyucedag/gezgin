@@ -146,3 +146,33 @@ export function useApprovedCount() {
     },
   });
 }
+
+export type SubmissionEdit = {
+  id: string;
+  name: string;
+  subcategory: string;
+  extraSubcategories: string[];
+  description: string;
+  attributes: Record<string, string | boolean>;
+  sensitivity: 'public' | 'approximate';
+};
+
+/** Admin correction of a suggestion that still awaits a decision. */
+export function useUpdateSubmission() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: SubmissionEdit) => {
+      const { error } = await supabase.rpc('admin_update_submission', {
+        p_submission_id: v.id,
+        p_name: v.name,
+        p_subcategory: v.subcategory,
+        p_description: v.description,
+        p_attributes: v.attributes,
+        p_sensitivity: v.sensitivity,
+        p_extra_subcategories: v.extraSubcategories,
+      });
+      if (error) raise(error);
+    },
+    onSuccess: () => qc.invalidateQueries(),
+  });
+}

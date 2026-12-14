@@ -246,3 +246,4 @@
 - 2026-12-14: İnceleme kilidi sadece bildirim oldu (web yönetim sitesi, migration 82 uzağa uygulandı). Mobil yönetici ekranı hâlâ düğmeleri gizliyor; istenirse değiştirilir (EAS gerekir). Gerçek sitede denenmedi.
 - 2026-12-14: Öneri ayrıntısında il adı gösteriliyor (web). İlçe için sınır verisi gerekir; karar bekliyor. Gerçek sitede denenmedi.
 - 2026-12-14: İlçe altyapısı hazır, sınır verisi yüklenmedi (Overpass GeoJSON bekleniyor). Veride OSM katkıcıları kredisi gerekir.
+- 2026-12-14: Yönetici öneri düzenleme (web) eklendi; gerçek sitede denenmedi. Konum düzenleme kapsam dışı.

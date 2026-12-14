@@ -91,6 +91,15 @@ describe('suggestion review', () => {
     expect(screen.getByText(t('admin.detail.approve'))).toBeTruthy();
   });
 
+  it('lets an admin edit a waiting suggestion', async () => {
+    tables.place_submissions = [row({ status: 'in_review', locked_by: 'me', name: 'Eski ad' })];
+    renderPage(<SubmissionDetail id="s1" />);
+    fireEvent.click(await screen.findByText(t('web.edit.open')));
+    fireEvent.change(screen.getByLabelText(t('place.new.name')), { target: { value: 'Yeni ad' } });
+    fireEvent.click(screen.getByText(t('web.edit.save')));
+    await waitFor(() => expect(rpcCalls().some(([n, a]) => n === 'admin_update_submission' && (a as { p_name: string }).p_name === 'Yeni ad')).toBe(true));
+  });
+
   it('shows a decided suggestion without decision buttons', async () => {
     tables.place_submissions = [row({ status: 'approved' })];
     renderPage(<SubmissionDetail id="s1" />);

@@ -2723,6 +2723,18 @@ export type Database = {
           objects: number
         }[]
       }
+      admin_update_submission: {
+        Args: {
+          p_attributes: Json
+          p_description: string
+          p_extra_subcategories?: string[]
+          p_name: string
+          p_sensitivity: Database["public"]["Enums"]["place_sensitivity"]
+          p_subcategory: string
+          p_submission_id: string
+        }
+        Returns: undefined
+      }
       admin_usernames: {
         Args: { p_ids: string[] }
         Returns: {

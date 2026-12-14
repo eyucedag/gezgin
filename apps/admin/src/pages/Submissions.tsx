@@ -2,6 +2,7 @@ import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
 import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissionPhotos, useSubmissions, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUsernames } from '../lib/api';
+import { SubmissionEditForm } from '../components/SubmissionEditForm';
 import { coord, dateTime, t } from '../lib/i18n';
 import { downloadPlacemark } from '../lib/kml';
 import { go } from '../lib/router';
@@ -61,6 +62,7 @@ export function SubmissionDetail({ id }: { id: string }) {
   const claim = useClaim();
   const review = useReview();
   const [feedback, setFeedback] = useState('');
+  const [editing, setEditing] = useState(false);
   const [local, setLocal] = useState<string | null>(null);
   const [me, setMe] = useState<string | null>(null);
   const claimed = useRef(false);
@@ -101,6 +103,13 @@ export function SubmissionDetail({ id }: { id: string }) {
         <Suspense fallback={<div className="map" />}>
           <MiniMap lng={s.lng} lat={s.lat} subcategory={s.subcategory} />
         </Suspense>
+        {editing && s ? (
+          <SubmissionEditForm
+            initial={{ id: s.id, name: s.name, subcategory: s.subcategory, extraSubcategories: s.extra_subcategories ?? [], description: s.description, attributes: s.attributes as Record<string, string | boolean>, sensitivity: s.sensitivity === 'approximate' ? 'approximate' : 'public' }}
+            onDone={() => setEditing(false)}
+          />
+        ) : null}
+        {awaiting && !editing ? <div><button type="button" className="btn secondary" onClick={() => setEditing(true)}>{t('web.edit.open')}</button></div> : null}
         <div className="card kv">
           <span className="muted">{t('web.fields.category')}</span><span>{t(`subcategories.${s.subcategory}`)} · {t(`categories.${category}`)}</span>
           <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></span>
