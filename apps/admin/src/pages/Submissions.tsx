@@ -15,7 +15,7 @@ type SortKey = 'name' | 'subcategory' | 'submitter' | 'date' | 'status';
 
 export function Submissions({ status }: { status: 'pending' | 'changes' | 'approved' }) {
   const list = useSubmissions(status === 'changes' ? ['changes_requested'] : status === 'approved' ? ['approved'] : ['pending_review', 'in_review'], status === 'approved');
-  const names = useUsernames((list.data ?? []).map((s) => s.submitter_id));
+  const names = useUsernames((list.data ?? []).flatMap((s) => [s.submitter_id, status === 'approved' ? s.reviewer_id : null]));
   const withPhotos = useSubmissionsWithPhotos().data;
   const archive = useArchivePlace();
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
@@ -59,7 +59,10 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
                   <td>{dateTime.format(new Date(s.created_at))}</td>
-                  <td><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></td>
+                  <td style={{ whiteSpace: 'nowrap' }}>
+                    <StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} />
+                    {status === 'approved' && s.reviewer_id ? <span className="muted"> · {names.data?.[s.reviewer_id] ?? '…'}</span> : null}
+                  </td>
                   {status === 'approved' ? (
                     <td style={{ whiteSpace: 'nowrap', width: 1 }} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'nowrap' }}>
@@ -95,7 +98,7 @@ export function SubmissionDetail({ id }: { id: string }) {
   const s = sub.data;
   const dup = useDuplicates(s);
   const photos = useSubmissionPhotos(s?.id);
-  const names = useUsernames([s?.submitter_id]);
+  const names = useUsernames([s?.submitter_id, s?.reviewer_id]);
   const claim = useClaim();
   const review = useReview();
   const [feedback, setFeedback] = useState('');
@@ -169,7 +172,7 @@ export function SubmissionDetail({ id }: { id: string }) {
         {archive.error ? <div className="alert bad">{errorMessage(archive.error)}</div> : null}
         <div className="card kv">
           <span className="muted">{t('web.fields.category')}</span><span>{t(`subcategories.${s.subcategory}`)} · {t(`categories.${category}`)}</span>
-          <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></span>
+          <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} />{s.status === 'approved' && s.reviewer_id ? <span className="muted"> · {names.data?.[s.reviewer_id] ?? '…'}</span> : null}</span>
           <span className="muted">{t('web.fields.submitter')}</span><span>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')} · {dateTime.format(new Date(s.created_at))}</span>
           <span className="muted">{t('web.fields.location')}</span><span><button type="button" className="link" title={t('web.fields.openInEarth')} onClick={() => downloadPlacemark(s.name, s.lat, s.lng)}>{coord.format(s.lat)} {coord.format(s.lng)}</button> {s.sensitivity === 'approximate' ? t('web.fields.approxShown') : ''}</span>
           <span className="muted">{t('web.fields.province')}</span><span><ProvinceName lat={s.lat} lng={s.lng} /></span>
