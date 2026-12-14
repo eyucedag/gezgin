@@ -1,0 +1,15 @@
+/* Gezgin — İstanbul için OpenStreetMap sorgusu (overpass-turbo.eu)
+   Kullanım: siteyi aç, bu metni sol kutuya yapıştır, "Çalıştır"a bas,
+   sonra Dışa Aktar > GeoJSON > "indir" ile dosyayı bana gönder.
+   Not: OSM'de ziyaretçi sayısı yok; "ünlü" yerleri vikipedi/vikiveri etiketi olanlarla seçiyoruz. */
+[out:json][timeout:90];
+area["name"="İstanbul"]["admin_level"="4"]->.ist;
+(
+  nw["tourism"="museum"]["wikidata"](area.ist);
+  nw["historic"~"^(castle|monument|building|ruins|fort|archaeological_site|city_gate|tower)$"]["wikidata"](area.ist);
+  nw["tourism"~"^(viewpoint|attraction)$"]["wikidata"](area.ist);
+  nw["natural"~"^(beach|cave_entrance)$"]["wikidata"](area.ist);
+  nw["leisure"~"^(park|nature_reserve)$"]["wikidata"](area.ist);
+  nw["boundary"="national_park"]["wikidata"](area.ist);
+);
+out center tags 400;
