@@ -11,13 +11,28 @@ import { supabase } from '../lib/supabase';
 // MapLibre (~1 MB) is loaded only when a submission is opened.
 const MiniMap = lazy(() => import('../components/MiniMap').then((m) => ({ default: m.MiniMap })));
 
+type SortKey = 'name' | 'subcategory' | 'submitter' | 'date' | 'status';
+
 export function Submissions({ status }: { status: 'pending' | 'changes' | 'approved' }) {
   const list = useSubmissions(status === 'changes' ? ['changes_requested'] : status === 'approved' ? ['approved'] : ['pending_review', 'in_review'], status === 'approved');
   const names = useUsernames((list.data ?? []).map((s) => s.submitter_id));
   const withPhotos = useSubmissionsWithPhotos().data;
   const archive = useArchivePlace();
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
-  const rows = [...(list.data ?? [])].sort((a, b) => Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false));
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
+  const submitterName = (id: string | null) => (id ? (names.data?.[id] ?? '') : t('admin.systemSubmitter'));
+  const sortValue = (s: ReturnType<typeof useSubmissions>['data'] extends (infer R)[] | undefined ? R : never, key: SortKey) =>
+    key === 'name' ? s.name : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
+  const rows = [...(list.data ?? [])].sort((a, b) =>
+    sort ? sort.dir * sortValue(a, sort.key).localeCompare(sortValue(b, sort.key), 'tr-TR') : Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false),
+  );
+  const th = (key: SortKey, label: string) => (
+    <th>
+      <button type="button" className="link" onClick={() => setSort((cur) => (cur?.key === key ? { key, dir: cur.dir === 1 ? -1 : 1 } : { key, dir: 1 }))}>
+        {label}{sort?.key === key ? (sort.dir === 1 ? ' ▲' : ' ▼') : ''}
+      </button>
+    </th>
+  );
   return (
     <>
       <h1>{status === 'changes' ? t('admin.changes') : status === 'approved' ? t('web.nav.approved') : t('admin.pending')}</h1>
@@ -29,11 +44,11 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
           <table>
             <thead>
               <tr>
-                <th>{t('web.fields.name')}</th>
-                <th>{t('web.fields.subcategory')}</th>
-                <th>{t('web.fields.submitter')}</th>
-                <th>{t('web.fields.date')}</th>
-                <th>{t('web.fields.status')}</th>
+                {th('name', t('web.fields.name'))}
+                {th('subcategory', t('web.fields.subcategory'))}
+                {th('submitter', t('web.fields.submitter'))}
+                {th('date', t('web.fields.date'))}
+                {th('status', t('web.fields.status'))}
                 {status === 'approved' ? <th /> : null}
               </tr>
             </thead>

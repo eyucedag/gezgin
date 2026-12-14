@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Öneri listelerinde sütun başlıklarına tıklayınca sıralama (A→Z / Z→A, Türkçe harf sırası): ad, alt kategori, gönderen, tarih, durum.
 - Onaylananlar listesinde sağda **Düzenle** ve **Sil** (haritadan kaldır/arşiv) sütunu eklendi.
 - Yönetim sitesi: onaylanan öneriler de düzenlenebilir (yayındaki yer + kayıt birlikte güncellenir, `admin_update_approved_submission`, migration 86, test 63) ve "Haritadan kaldır" ile arşivlenebilir (silinmez, `admin_archive_place`). Düzeltme bekleyenlerde de Düzenle açıktır. Özet sayfasına Onaylananlar sayısı eklendi.
 - Yönetim sitesinde bekleyen önerilerde **Düzenle**: ad, açıklama, kategori/alt kategoriler, işaretlemeler ve gizlilik düzeltilebilir (`admin_update_submission`, migration 85, test 62). Konum, gönderen, kaynak ve fotoğraflar değişmez. Yalnızca web; EAS gerekmez.
