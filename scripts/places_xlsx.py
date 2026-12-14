@@ -176,17 +176,19 @@ def main():
     rows, errs = read(cat, path)
     print(f'{len(rows)} geçerli satır, {len(errs)} hatalı satır')
     for n, name, e in errs: print(f'  satır {n} ({name}): ' + '; '.join(e))
-    if os.environ.get('SUPABASE_ACCESS_TOKEN'):
+    if os.environ.get('SUPABASE_ACCESS_TOKEN') and not os.environ.get('SKIP_DUP_CHECK'):
         for r in rows:
             d = sql_api(f"select name, distance_m from public.find_duplicate_candidates({r['lng']}, {r['lat']}, {q(r['sub'])}, {q(r['name'])})")
             if d: print(f"  satır {r['row']}: olası mükerrer -> " + ', '.join(f"{x['name']} ({x['distance_m']} m)" for x in d))
     if cmd == 'import':
         if errs: sys.exit('Hatalı satırlar var; önce düzeltin.')
-        vals = ',\n'.join(
-            f"({q(r['name'])}, {q(r['sub'])}, {q(r['desc'])}, extensions.st_setsrid(extensions.st_makepoint({r['lng']}, {r['lat']}), 4326)::extensions.geography, "
-            f"{q(json.dumps(r['attrs'], ensure_ascii=False))}::jsonb, {q(r['kind'])}::public.source_kind, {q(r['sname'])}, {q(r['url']) if r['url'] else 'null'}, "
-            f"{q(r['sens'])}::public.place_sensitivity, array[{','.join(q(x) for x in r['extra'])}]::text[])" for r in rows)
-        sql_api("insert into public.place_submissions (name, subcategory, description, location, attributes, source_kind, source_name, source_url, sensitivity, extra_subcategories) values\n" + vals)
+        for i in range(0, len(rows), 200):
+            batch = rows[i:i + 200]
+            vals = ',\n'.join(
+                f"({q(r['name'])}, {q(r['sub'])}, {q(r['desc'])}, extensions.st_setsrid(extensions.st_makepoint({r['lng']}, {r['lat']}), 4326)::extensions.geography, "
+                f"{q(json.dumps(r['attrs'], ensure_ascii=False))}::jsonb, {q(r['kind'])}::public.source_kind, {q(r['sname'])}, {q(r['url']) if r['url'] else 'null'}, "
+                f"{q(r['sens'])}::public.place_sensitivity, array[{','.join(q(x) for x in r['extra'])}]::text[])" for r in batch)
+            sql_api("insert into public.place_submissions (name, subcategory, description, location, attributes, source_kind, source_name, source_url, sensitivity, extra_subcategories) values\n" + vals)
         print(f'{len(rows)} kayıt yönetici onayına eklendi.')
 
 if __name__ == '__main__': main()
