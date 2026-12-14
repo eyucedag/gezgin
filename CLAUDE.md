@@ -37,7 +37,7 @@ Aşamalar 2–5 kodlandı (harita, yerler, rotalar, yolculuk, çevrimdışı har
 - `public.users` oluşturulmaz. `profiles.id = auth.users.id`.
 - Kategori renkleri ile arayüz renkleri ayrı token aileleridir (`docs/DESIGN_SYSTEM.md`).
 - "Gezgin Keşifleri" bir kategori değil, `places.origin = 'traveler'` kaynağıdır. Mükerrer kayıt oluşturulmaz. Haritadaki rozet ve ✨ filtresi proje sahibi kararıyla kaldırıldı (2026-12-03).
-- Su içilebilirliği yalnızca resmî kaynakla "içilebilir" gösterilir.
+- Uygulama suyun içilebilir olup olmadığı hakkında hiçbir şey söylemez (içilebilirlik alanı 2026-12-14'te proje sahibi kararıyla kaldırıldı). Geri eklenmez.
 - Kesin konum istemciye yalnızca yetkiliyse gönderilir. Yaklaşık konum sunucuda üretilir.
 - Türkçe büyük/küçük harf için `tr-TR` yerel ayarı kullanılır.
 - `tile.openstreetmap.org` kullanılmaz (kullanım politikası).

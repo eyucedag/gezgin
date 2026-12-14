@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Kaldırıldı
+- **Su 'içilebilirlik' alanı:** Yer ekleme formundan, yer kartından ve katalogdan kaldırıldı (proje sahibi kararı). Migration 0078 yalnızca alan tanımını siler; hiçbir yerde bu değer kayıtlı değildi (0 kayıt, kontrol edildi), veri silinmedi.
+
 ### Düzeltildi
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 

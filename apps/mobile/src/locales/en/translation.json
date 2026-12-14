@@ -88,7 +88,7 @@
       "descriptionTooLong": "Description can be at most 2000 characters.",
       "attributeUnknown": "This detail doesn't apply to this category.",
       "attributeInvalid": "Invalid value.",
-      "officialSourceRequired": "\"Drinkable\" can only be chosen with an official source.",
+      "officialSourceRequired": "This value can only be chosen with an official source.",
       "tooManySubcategories": "You can choose at most 5 subcategories."
     },
     "feedback": {
@@ -750,14 +750,6 @@
         "unknown": "Unknown"
       }
     },
-    "potability": {
-      "label": "Drinkability",
-      "options": {
-        "potable": "Drinkable (official source)",
-        "not_potable": "Not drinkable",
-        "unknown": "Unknown"
-      }
-    },
     "caravan_suitable": {
       "label": "Suitable for campervans",
       "options": {
@@ -904,7 +896,7 @@
       "sensitivityPublic": "Exact location",
       "sensitivityApproximate": "Approximate (~1 km)",
       "submit": "Add to map",
-      "officialHint": "\"Drinkable\" can only be chosen with an official source.",
+      "officialHint": "This value can only be chosen with an official source.",
       "titleSuggest": "Suggest a place",
       "titleFix": "Fix suggestion",
       "submitSuggest": "Send suggestion",

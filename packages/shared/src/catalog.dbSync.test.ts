@@ -62,7 +62,7 @@ describe('catalog integrity', () => {
     expect(SUBCATEGORY_DEFS.every((s) => cats.has(s.category))).toBe(true);
   });
   it('resolves attributes per subcategory', () => {
-    expect(attributesFor('water').map((a) => a.key)).toEqual(['potability']);
+    expect(attributesFor('water').map((a) => a.key)).toEqual([]);
     expect(attributesFor('campsite').map((a) => a.key)).toEqual(['fee', 'caravan_suitable', 'vehicle_access', 'internet', 'season', ...AMENITY_KEYS]);
   });
 });
@@ -72,10 +72,8 @@ describe('placeCreateSchema', () => {
   it('accepts a minimal place', () => {
     expect(placeCreateSchema.safeParse(base).success).toBe(true);
   });
-  it('requires an official source for potable water', () => {
-    const bad = placeCreateSchema.safeParse({ ...base, attributes: { potability: 'potable' } });
-    expect(bad.success ? null : bad.error.issues[0]?.message).toBe('validation.place.officialSourceRequired');
-    expect(placeCreateSchema.safeParse({ ...base, sourceKind: 'municipality', attributes: { potability: 'potable' } }).success).toBe(true);
+  it('has no drinkability attribute (removed 2026-12-14)', () => {
+    expect(placeCreateSchema.safeParse({ ...base, sourceKind: 'municipality', attributes: { potability: 'potable' } }).success).toBe(false);
   });
   it('rejects unknown attributes, inactive subcategories and non-https links', () => {
     expect(placeCreateSchema.safeParse({ ...base, attributes: { fee: 'free' } }).success).toBe(false);

@@ -140,7 +140,6 @@ export interface AttributeDef {
 
 export const ATTRIBUTE_DEFS: readonly AttributeDef[] = [
   { key: 'fee', type: 'enum', options: ['free', 'low', 'paid', 'unknown'], categories: ['accommodation'], subcategories: ['shower', 'toilet'], sort: 1 },
-  { key: 'potability', type: 'enum', options: ['potable', 'not_potable', 'unknown'], categories: [], subcategories: ['water'], officialOnlyValues: ['potable'], sort: 2 },
   { key: 'caravan_suitable', type: 'boolean', categories: ['accommodation'], subcategories: [], sort: 3 },
   { key: 'vehicle_access', type: 'enum', options: ['car', 'four_by_four', 'foot_only', 'unknown'], categories: ['accommodation', 'nature'], subcategories: [], sort: 4 },
   { key: 'internet', type: 'enum', options: ['none', 'weak', 'good', 'unknown'], categories: ['accommodation'], subcategories: [], sort: 5 },
@@ -148,7 +147,7 @@ export const ATTRIBUTE_DEFS: readonly AttributeDef[] = [
   { key: 'opening_hours', type: 'text', categories: ['culture'], subcategories: ['shower', 'toilet', 'pharmacy', 'health_center'], maxLength: 120, sort: 7 },
   { key: 'phone', type: 'text', categories: ['emergency'], subcategories: [], maxLength: 24, sort: 8 },
   // Amenities (owner decision 2026-12-03): yes/no, shown as icons on the card and usable as map filters.
-  // "Water" means a tap is there; drinkability stays the official-only `potability` attribute.
+  // "Water" means a tap is there. The app says nothing about drinkability (owner decision 2026-12-14).
   ...AMENITY_KEYS.map((key, i) => ({ key, type: 'boolean' as const, categories: ['accommodation'], subcategories: [], sort: 20 + i })),
 ];
 

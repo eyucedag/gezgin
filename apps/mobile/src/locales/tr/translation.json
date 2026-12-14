@@ -88,7 +88,7 @@
       "descriptionTooLong": "Açıklama en fazla 2000 karakter olabilir.",
       "attributeUnknown": "Bu bilgi bu kategori için geçerli değil.",
       "attributeInvalid": "Geçersiz değer.",
-      "officialSourceRequired": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir.",
+      "officialSourceRequired": "Bu değer yalnızca resmî bir kaynakla seçilebilir.",
       "tooManySubcategories": "En fazla 5 alt kategori seçebilirsin."
     },
     "feedback": {
@@ -745,14 +745,6 @@
         "unknown": "Bilinmiyor"
       }
     },
-    "potability": {
-      "label": "İçilebilirlik",
-      "options": {
-        "potable": "İçilebilir (resmî kaynak)",
-        "not_potable": "İçilemez",
-        "unknown": "Bilinmiyor"
-      }
-    },
     "caravan_suitable": {
       "label": "Karavana uygun",
       "options": {
@@ -899,7 +891,7 @@
       "sensitivityPublic": "Tam konum",
       "sensitivityApproximate": "Yaklaşık (~1 km)",
       "submit": "Haritaya ekle",
-      "officialHint": "\"İçilebilir\" yalnızca resmî bir kaynakla seçilebilir.",
+      "officialHint": "Bu değer yalnızca resmî bir kaynakla seçilebilir.",
       "titleSuggest": "Yer öner",
       "titleFix": "Öneriyi düzelt",
       "submitSuggest": "Öneriyi gönder",

@@ -14,7 +14,7 @@ select lives_ok($$ select public.suggest_place('Göl kenarı kamp', 'wild_campin
 select is((select status::text from public.place_submissions where name = 'Göl kenarı kamp'), 'pending_review', 'submission waits for review');
 select is((select count(*)::int from public.places_in_view(25, 35, 45, 43)), 0, 'pending submission is not on the map');
 select throws_ok($$ select public.suggest_place('Çeşme', 'water', 30.2, 37.2, jsonb_build_array(jsonb_build_object('storage_path', '00000000-0000-4000-8000-00000000000a/cesme.jpg', 'thumb_path', '00000000-0000-4000-8000-00000000000a/cesme_t.jpg', 'width', 1600, 'height', 1200)), 'traveler', '', '{"potability":"potable"}'::jsonb) $$,
-  '23514', null, 'traveler cannot claim potable water without an official link');
+  '23514', null, 'potability is not an attribute any more');
 select throws_ok($$ select public.admin_review_submission((select id from public.place_submissions limit 1), 'approve') $$,
   '42501', null, 'traveler cannot approve');
 

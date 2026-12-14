@@ -39,14 +39,12 @@ select throws_ok($$ select public.admin_create_place('X Yer', 'campsite', 30.5, 
 select throws_ok($$ select public.admin_create_place('X Yer', 'agriculture', 30.5, 36.5, 'site_visit', 'Ziyaret') $$,
   '23514', null, 'inactive (v2) subcategory is rejected');
 
--- Potable water needs an official source. The check is deferred to commit; SET CONSTRAINTS ... IMMEDIATE
--- runs pending checks right after the call, inside throws_ok/lives_ok's subtransaction.
-select throws_ok($$ select public.admin_create_place('Köy Çeşmesi', 'water', 29.0, 41.0, 'site_visit', 'Ziyaret', '', '{"potability":"potable"}'::jsonb);
-                   set constraints all immediate $$,
-  '23514', null, 'potable water without an official source is rejected');
-select lives_ok($$ select public.admin_create_place('Belediye Çeşmesi', 'water', 29.01, 41.01, 'municipality', 'X Belediyesi', '', '{"potability":"potable"}'::jsonb, 'public', 'https://example.gov.tr');
+-- Drinkability is not an attribute any more (migration 0078): it is rejected even with an official source.
+select throws_ok($$ select public.admin_create_place('Köy Çeşmesi', 'water', 29.0, 41.0, 'site_visit', 'Ziyaret', '', '{"potability":"potable"}'::jsonb) $$,
+  '23514', null, 'potability attribute no longer exists');
+select lives_ok($$ select public.admin_create_place('Belediye Çeşmesi', 'water', 29.01, 41.01, 'municipality', 'X Belediyesi', '', '{}'::jsonb, 'public', 'https://example.gov.tr');
                   set constraints all immediate; set constraints all deferred $$,
-  'potable water with an official source is accepted');
+  'water place with an official source is accepted');
 select is((select verification_level::text from public.places where name = 'Belediye Çeşmesi'), 'official', 'official source → official verification');
 
 -- Visibility rules
