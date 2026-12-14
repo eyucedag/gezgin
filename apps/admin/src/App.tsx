@@ -148,6 +148,24 @@ function Shell() {
           </a>
         ))}
         <div className="spacer" />
+        <button
+          className="btn ghost"
+          onClick={() => {
+            void (async () => {
+              try {
+                const keys = await caches.keys();
+                await Promise.all(keys.map((k) => caches.delete(k)));
+              } catch {
+                /* cache API unavailable */
+              }
+              const u = new URL(window.location.href);
+              u.searchParams.set('r', String(Date.now()));
+              window.location.replace(u.toString());
+            })();
+          }}
+        >
+          {t('web.nav.refresh')}
+        </button>
         <button className="btn ghost" onClick={() => void supabase.auth.signOut()}>{t('web.nav.signOut')}</button>
       </nav>
       <main className="main">{page}</main>
