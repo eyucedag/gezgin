@@ -23,6 +23,15 @@ def rule(p):
     if t('amenity') == 'toilets': return 'travel_needs', 'toilet'
     if t('amenity') == 'charging_station': return 'travel_needs', 'power'
     wd = bool(p.get('wikidata') or p.get('wikimedia_commons'))
+    if t('natural') == 'peak': return 'nature', 'summit'
+    if t('natural') == 'hill': return 'nature', 'other_nature'
+    if t('amenity') in ('fountain',) and t('drinking_water') == 'yes': return 'travel_needs', 'water'
+    if t('natural') == 'spring': return 'travel_needs', 'water'
+    if t('natural') == 'water' and t('water') in ('lake', 'reservoir', 'pond'): return 'nature', 'lake'
+    if t('waterway') == 'waterfall': return 'nature', 'waterfall'
+    if t('route') == 'hiking': return 'nature', 'hiking_trail'
+    if t('natural') == 'wood' or t('landuse') == 'forest': return 'nature', 'other_nature'
+    if t('boundary') == 'protected_area' or t('leisure') == 'nature_reserve': return 'nature', 'national_park'
     if t('tourism') == 'museum': return 'culture', 'museum'
     if t('tourism') == 'viewpoint': return 'nature', 'viewpoint'
     if t('tourism') in ('gallery', 'attraction'): return 'culture', 'cultural_site'
@@ -41,7 +50,7 @@ def rule(p):
     if n == 'beach': return 'nature', 'beach'
     if n == 'cave_entrance': return 'nature', 'cave'
     if n == 'waterfall': return 'nature', 'waterfall'
-    if n in ('spring', 'bay', 'cape'): return 'nature', 'other_nature'
+    if n in ('bay', 'cape'): return 'nature', 'other_nature'
     if t('boundary') == 'national_park': return 'nature', 'national_park'
     if t('leisure') == 'nature_reserve' and wd: return 'nature', 'national_park'
     if t('leisure') in ('park', 'garden') and wd: return 'nature', 'other_nature'
@@ -71,6 +80,8 @@ def main():
         if fid in known: continue
         r = rule(p)
         name = (p.get('name:tr') or p.get('name') or '').strip()
+        FALLBACK = {'water': 'Çeşme', 'waterfall': 'Şelale', 'cave': 'Mağara'}  # the app says nothing about drinkability
+        if not name and r and r[1] in FALLBACK: name = FALLBACK[r[1]]
         if not r or not 2 <= len(name) <= 120: continue
         pt = point(f['geometry'])
         if any(n.casefold() == name.casefold() and dist(pt, q) < 150 for n, q in seen): continue

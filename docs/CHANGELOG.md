@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- `osm_to_xlsx.py`: tepe, çeşme/kaynak, göl, orman, koruma alanı, şelale, mağara ve yürüyüş rotası kuralları eklendi (isimsiz çeşme "Çeşme" adıyla; içilebilirlik belirtilmez).
 - Yönetim sitesinde "Onaylananlar" sayfası: onaylanmış başvurular en yeniden eskiye listelenir.
 - Yönetim sitesi onay listesinde fotoğrafı olan öneriler 📷 ile işaretlenir ve listenin üstünde gösterilir.
 - Yönetim sitesi onay listesi artık 500 ile sınırlı değil: tüm bekleyen öneriler sayfa sayfa çekilip gösterilir.
