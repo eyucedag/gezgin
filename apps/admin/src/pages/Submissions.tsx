@@ -13,8 +13,9 @@ const MiniMap = lazy(() => import('../components/MiniMap').then((m) => ({ defaul
 
 type SortKey = 'photo' | 'name' | 'subcategory' | 'submitter' | 'date' | 'status';
 
-export function Submissions({ status }: { status: 'pending' | 'changes' | 'approved' }) {
-  const list = useSubmissions(status === 'changes' ? ['changes_requested'] : status === 'approved' ? ['approved'] : ['pending_review', 'in_review'], status === 'approved');
+export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes' | 'approved' }) {
+  const raw = useSubmissions(status === 'changes' ? ['changes_requested'] : status === 'approved' ? ['approved'] : ['pending_review', 'in_review'], status === 'approved');
+  const list = { ...raw, data: raw.data?.filter((s) => (status === 'bulk' ? !s.submitter_id : status === 'pending' ? !!s.submitter_id : true)) };
   const names = useUsernames((list.data ?? []).flatMap((s) => [s.submitter_id, status === 'approved' ? s.reviewer_id : null]));
   const withPhotos = useSubmissionsWithPhotos().data;
   const archive = useArchivePlace();
@@ -35,7 +36,7 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
   );
   return (
     <>
-      <h1>{status === 'changes' ? t('admin.changes') : status === 'approved' ? t('web.nav.approved') : t('admin.pending')}</h1>
+      <h1>{status === 'bulk' ? t('web.nav.bulk') : status === 'changes' ? t('admin.changes') : status === 'approved' ? t('web.nav.approved') : t('admin.pending')}</h1>
       {list.data && withPhotos ? <p className="muted">{t('web.fields.photoCounts', { withCount: list.data.filter((x) => withPhotos.has(x.id)).length, withoutCount: list.data.filter((x) => !withPhotos.has(x.id)).length })}</p> : null}
       {list.isPending ? <Loading /> : null}
       {list.isError ? <ErrorBox message={errorMessage(list.error)} onRetry={() => void list.refetch()} /> : null}
@@ -136,7 +137,7 @@ export function SubmissionDetail({ id }: { id: string }) {
     setLocal(null);
     if (action !== 'approve' && feedback.trim().length < 3) return setLocal(t('admin.detail.feedbackRequired'));
     if (action === 'approve' && !window.confirm(`${t('admin.detail.approve')}: ${s.name}?`)) return;
-    review.mutate({ id: s.id, action, feedback: feedback.trim() }, { onSuccess: () => go('/submissions') });
+    review.mutate({ id: s.id, action, feedback: feedback.trim() }, { onSuccess: () => go(s.submitter_id ? '/submissions' : '/submissions?status=bulk') });
   };
 
   return (

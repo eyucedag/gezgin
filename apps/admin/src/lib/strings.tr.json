@@ -11,7 +11,8 @@
   },
   "nav": {
     "dashboard": "Özet",
-    "submissions": "Başvurular",
+    "submissions": "Kullanıcı başvuruları",
+    "bulk": "Toplu yükleme",
     "changes": "Düzeltme bekleyen",
     "approved": "Onaylananlar",
     "photos": "Fotoğraflar",
