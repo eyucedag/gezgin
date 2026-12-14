@@ -233,3 +233,4 @@
 - **Rehber ve ipuçları kaldırıldı (2026-12-13):** Proje sahibi vazgeçti; ekranlar, metinler ve testler silindi, uzman denetimi listesi de gereksiz kaldı. İlk açılış tanıtımı (`features/intro`) etkilenmedi.
 - **Yükseklik (2026-12-13):** `journeys.ascent_m/descent_m` (0077, pgTAP 5), cihazda `elevationStep` süzgeci (15 m eşik, dikey doğruluk ≤ 30 m). Gerçek yürüyüşte denenmedi (Y15); doğruluk telefona göre değişir.
 - Yolculuk detay ekranında da tırmanış/alçalış görünür (2026-12-14, Y15 ile denenecek).
+- **Düzeltme (2026-12-14):** Yer eklerken kaynak türü 'Açık veri' gibi resmî olmayan bir kaynağa değiştirilince üstteki tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler (ör. 'içilebilir') temizleniyor. Otomatik test yok (form testi bulunmuyor); telefonda denenecek.

@@ -186,8 +186,14 @@ export function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Pla
                   selected={field.value === k}
                   onToggle={() => {
                     field.onChange(k);
-                    // Official-only values (e.g. potable) must not survive a switch to a non-official source.
-                    if (!OFFICIAL_SOURCE_KINDS.includes(k)) setValue('attributes', {});
+                    // Only official-only values (e.g. potable) must not survive a switch to a non-official source;
+                    // everything else the user already marked stays.
+                    if (!OFFICIAL_SOURCE_KINDS.includes(k)) {
+                      const kept = Object.fromEntries(
+                        Object.entries(attributes ?? {}).filter(([key, v]) => !attrDefs.find((d) => d.key === key)?.officialOnlyValues?.includes(String(v))),
+                      );
+                      setValue('attributes', kept, { shouldDirty: true });
+                    }
                   }}
                 />
               ))}

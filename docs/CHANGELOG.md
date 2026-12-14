@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Düzeltildi
+- Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
+
 ### Eklendi
 - **Yolculuk özetinde yükseklik:** Yolculuk boyunca toplam tırmanış ve alçalış hesaplanır (GPS yüksekliği, 15 m altı oynamalar sayılmaz) ve özet kartında görünür. Yalnızca iki toplam saklanır, noktalara yükseklik yazılmaz. Eski yolculuklarda yükseklik yoktur. Migration 0077. GPS tahmini olduğu için onlarca metre sapabilir (barometresiz Android'de daha çok).
 - **Yaklaşan yolculuk için hava uyarısı:** Başlangıcına en çok 2 gün kalan rotalarda, ilk durağın (yaklaşık 1 km hücre) tahmini eşik aşarsa sahibine ve katılımcılara rota başına en fazla BİR bildirim gider. Eşikler: gök gürültülü fırtına, rüzgâr ≥ 14 m/s (~50 km/sa), gün içi yağış ≥ 10 mm, en yüksek sıcaklık ≥ 35 °C, en düşük ≤ −5 °C (06–22 arası). Saatlik kontrol: pg_cron + Edge Function `weather-alerts`. Migration 0076, yeni bildirim türü `route_weather_alert`.
