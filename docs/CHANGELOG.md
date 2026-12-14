@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Yer fotoğrafları için proje becerisi (`.claude/skills/place-photos`) + betikler: `commons-photos.mjs` (indir), `photo_candidates.py`, `upload_commons_photos.py` (yükle).
 - Onaylananlarda durumun yanında onaylayan yöneticinin adı gösterilir (liste + ayrıntı).
 - Öneri listelerinde sütun başlıklarına tıklayınca sıralama (A→Z / Z→A, Türkçe harf sırası): ad, alt kategori, gönderen, tarih, durum.
 - Onaylananlar listesinde sağda **Düzenle** ve **Sil** (haritadan kaldır/arşiv) sütunu eklendi.
