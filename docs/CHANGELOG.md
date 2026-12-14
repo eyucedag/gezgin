@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- **Excel şablonu kategori sayfalarına bölündü:** her kategori için ayrı sayfa, yalnızca o kategoriye uyan sütunlarla.
 - **Excel şablonu uygulama formu düzeninde:** her seçenek ayrı sütun, X ile işaretlenir (alt kategoriler, ücret, internet, olanaklar, kaynak türü, konum paylaşımı); ilk X ana, diğerleri ek alt kategori; uymayan sütunlar gri.
 - **İki adımlı doğrulama kaldırıldı (2026-12-15, proje sahibi kararı):** Yönetim paneline (web ve uygulama) girişte kod istenmiyor. `private.has_role` eski haline döndü (migration 0080); `aal2` kapısı, QR kurulum ekranı ve testleri silindi.
 - **Yer içe aktarma şablonu (Excel):** `docs/yer-sablonu.xlsx` doldurulur; `scripts/places_xlsx.py check` doğrular ve mükerrer arar, `import` kayıtları yönetici onayına (`pending_review`, fotoğrafsız) ekler. Betik yalnızca `openpyxl` kullanır (uygulama bağımlılığı değil). Kataloğu `scripts/dump-catalog.mjs` üretir.
