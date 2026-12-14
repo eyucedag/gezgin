@@ -1,0 +1,29 @@
+// Finds Wikimedia Commons photos near photoless OSM suggestions (by coordinates) and keeps only files whose
+// title shares a distinctive word with the place name. Writes docs/photo-candidates.json (field `file`) for
+// commons-photos.mjs. Usage: node scripts/commons-geo.mjs <places.json>   (places.json: [{sid,name,lat,lng}])
+import { readFileSync, writeFileSync } from 'node:fs';
+const UA = { 'User-Agent': 'GezginImport/1.0 (place photo import)' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const norm = (s) => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+const STOP = new Set(['park', 'parki', 'camii', 'cami', 'mescidi', 'muzesi', 'cesmesi', 'cesme', 'hamami', 'kalesi', 'koyu', 'plaji', 'turkiye', 'istanbul', 'ankara', 'izmir']);
+const words = (s) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP.has(w));
+async function get(url) {
+  for (let i = 0; i < 5; i++) {
+    let r; try { r = await fetch(url, { headers: UA }); } catch { return null; }
+    if (r.status === 429 || r.status === 503) { await sleep(20000 * (i + 1)); continue; }
+    return r.ok ? r.json() : null;
+  }
+  return null;
+}
+const places = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const out = [];
+for (const [n, p] of places.entries()) {
+  const w = words(p.name ?? '');
+  if (!w.length) continue;
+  const g = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gslimit=30&gsradius=150&gscoord=${p.lat}|${p.lng}`);
+  const hit = (g?.query?.geosearch ?? []).find((f) => /\.jpe?g$/i.test(f.title) && words(f.title).some((x) => w.includes(x)));
+  if (hit) { out.push({ sid: p.sid, name: p.name, file: hit.title }); console.log(`${n + 1}/${places.length} ${p.name} <- ${hit.title}`); }
+  await sleep(600);
+}
+writeFileSync(new URL('../docs/photo-candidates.json', import.meta.url), JSON.stringify(out, null, 0));
+console.log(`Done geo: ${out.length} matches`);

@@ -15,7 +15,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url, binary = false) {
   for (let i = 0; i < 5; i++) {
-    const r = await fetch(url, { headers: UA });
+    let r;
+    try { r = await fetch(url, { headers: UA }); } catch { return null; }
     if (r.status === 429 || r.status === 503) { await sleep(20000 * (i + 1)); continue; }
     if (!r.ok) return null;
     return binary ? Buffer.from(await r.arrayBuffer()) : r.json();
