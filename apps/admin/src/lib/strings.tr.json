@@ -246,6 +246,9 @@
   "edit": {
     "open": "Düzenle",
     "save": "Kaydet",
-    "cancel": "Vazgeç"
+    "cancel": "Vazgeç",
+    "remove": "Haritadan kaldır",
+    "removeConfirm": "Bu yer haritadan kaldırılacak (arşivlenir). Devam edilsin mi?",
+    "removed": "Yer haritadan kaldırıldı."
   }
 }

@@ -247,3 +247,4 @@
 - 2026-12-14: Öneri ayrıntısında il adı gösteriliyor (web). İlçe için sınır verisi gerekir; karar bekliyor. Gerçek sitede denenmedi.
 - 2026-12-14: İlçe altyapısı hazır, sınır verisi yüklenmedi (Overpass GeoJSON bekleniyor). Veride OSM katkıcıları kredisi gerekir.
 - 2026-12-14: Yönetici öneri düzenleme (web) eklendi; gerçek sitede denenmedi. Konum düzenleme kapsam dışı.
+- 2026-12-14: Onaylanan/düzeltme bekleyen önerilerde düzenleme + haritadan kaldır (arşiv), özette onaylananlar (web). Gerçek sitede denenmedi.

@@ -6,8 +6,8 @@ import { t } from '../lib/i18n';
 type AttrValue = string | boolean;
 
 /** Edit form for a suggestion awaiting a decision (same fields and marks as "add place"). */
-export function SubmissionEditForm({ initial, onDone }: { initial: SubmissionEdit; onDone: () => void }) {
-  const update = useUpdateSubmission();
+export function SubmissionEditForm({ initial, onDone, approved = false }: { initial: SubmissionEdit; onDone: () => void; approved?: boolean }) {
+  const update = useUpdateSubmission(approved);
   const [name, setName] = useState(initial.name);
   const [category, setCategory] = useState<string>(subcategoryBySlug(initial.subcategory)?.category ?? '');
   const [subcategory, setSubcategory] = useState(initial.subcategory);

@@ -1,4 +1,4 @@
-import { useFeedbackList, usePendingPhotos, usePendingVideos, usePlaceReports, useStorageUsage, useSubmissions } from '../lib/api';
+import { useApprovedCount, useFeedbackList, usePendingPhotos, usePendingVideos, usePlaceReports, useStorageUsage, useSubmissions } from '../lib/api';
 import { t } from '../lib/i18n';
 
 function Stat({ label, value, to }: { label: string; value: number | undefined; to: string }) {
@@ -13,6 +13,7 @@ function Stat({ label, value, to }: { label: string; value: number | undefined; 
 export function Dashboard() {
   const pending = useSubmissions(['pending_review', 'in_review']);
   const changes = useSubmissions(['changes_requested']);
+  const approved = useApprovedCount();
   const photos = usePendingPhotos();
   const feedback = useFeedbackList('open');
   const reports = usePlaceReports('open');
@@ -25,6 +26,7 @@ export function Dashboard() {
       <div className="grid stats">
         <Stat label={t('admin.pending')} value={pending.data?.length} to="/submissions" />
         <Stat label={t('admin.changes')} value={changes.data?.length} to="/submissions?status=changes" />
+        <Stat label={t('web.nav.approved')} value={approved.data} to="/submissions?status=approved" />
         <Stat label={t('admin.photosPending')} value={photos.data?.length} to="/photos" />
         <Stat label={t('admin.videos.title')} value={videos.data?.length} to="/videos" />
         <Stat label={t('admin.placeReports.open')} value={reports.data?.length} to="/reports" />

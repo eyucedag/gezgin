@@ -100,6 +100,17 @@ describe('suggestion review', () => {
     await waitFor(() => expect(rpcCalls().some(([n, a]) => n === 'admin_update_submission' && (a as { p_name: string }).p_name === 'Yeni ad')).toBe(true));
   });
 
+  it('lets an admin edit approved and changes-requested suggestions', async () => {
+    tables.place_submissions = [row({ status: 'changes_requested' })];
+    const first = renderPage(<SubmissionDetail id="s1" />);
+    expect(await screen.findByText(t('web.edit.open'))).toBeTruthy();
+    first.unmount();
+    tables.place_submissions = [row({ status: 'approved', resulting_place_id: 'p1' })];
+    renderPage(<SubmissionDetail id="s1" />);
+    expect(await screen.findByText(t('web.edit.open'))).toBeTruthy();
+    expect(screen.getByText(t('web.edit.remove'))).toBeTruthy();
+  });
+
   it('shows a decided suggestion without decision buttons', async () => {
     tables.place_submissions = [row({ status: 'approved' })];
     renderPage(<SubmissionDetail id="s1" />);

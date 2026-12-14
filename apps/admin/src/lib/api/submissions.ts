@@ -158,11 +158,11 @@ export type SubmissionEdit = {
 };
 
 /** Admin correction of a suggestion that still awaits a decision. */
-export function useUpdateSubmission() {
+export function useUpdateSubmission(approved = false) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (v: SubmissionEdit) => {
-      const { error } = await supabase.rpc('admin_update_submission', {
+      const { error } = await supabase.rpc(approved ? 'admin_update_approved_submission' : 'admin_update_submission', {
         p_submission_id: v.id,
         p_name: v.name,
         p_subcategory: v.subcategory,
@@ -171,6 +171,18 @@ export function useUpdateSubmission() {
         p_sensitivity: v.sensitivity,
         p_extra_subcategories: v.extraSubcategories,
       });
+      if (error) raise(error);
+    },
+    onSuccess: () => qc.invalidateQueries(),
+  });
+}
+
+/** Takes the published place of an approved suggestion off the map (archived, can be restored in the database). */
+export function useArchivePlace() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (placeId: string) => {
+      const { error } = await supabase.rpc('admin_archive_place', { place_id: placeId });
       if (error) raise(error);
     },
     onSuccess: () => qc.invalidateQueries(),
