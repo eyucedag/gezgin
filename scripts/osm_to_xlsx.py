@@ -83,6 +83,7 @@ def main():
         FALLBACK = {'water': 'Çeşme', 'waterfall': 'Şelale', 'cave': 'Mağara'}  # the app says nothing about drinkability
         if not name and r and r[1] in FALLBACK: name = FALLBACK[r[1]]
         if not r or not 2 <= len(name) <= 120: continue
+        if r[1] == 'lodging' and any('\u0600' <= c <= '\u06ff' for c in name): continue  # owner: no Arabic-script hostels
         pt = point(f['geometry'])
         if any(n.casefold() == name.casefold() and dist(pt, q) < 150 for n, q in seen): continue
         seen.append((name, pt))
