@@ -84,11 +84,11 @@ describe('suggestion review', () => {
     );
   });
 
-  it('hides the decision buttons while another admin holds the suggestion', async () => {
+  it('warns that another admin is reviewing but still allows a decision', async () => {
     tables.place_submissions = [row({ status: 'in_review', locked_by: 'other', locked_until: new Date(Date.now() + 600_000).toISOString() })];
     renderPage(<SubmissionDetail id="s1" />);
     expect(await screen.findByText(t('admin.lockedByOther'))).toBeTruthy();
-    expect(screen.queryByText(t('admin.detail.approve'))).toBeNull();
+    expect(screen.getByText(t('admin.detail.approve'))).toBeTruthy();
   });
 
   it('shows a decided suggestion without decision buttons', async () => {

@@ -138,8 +138,8 @@ export function SubmissionDetail({ id }: { id: string }) {
         ) : null}
 
         {!awaiting ? <div className="alert">{t('admin.detail.notAwaiting')}</div> : null}
-        {awaiting && lockedByOther ? <div className="alert bad">{t('admin.lockedByOther')}</div> : null}
-        {awaiting && !lockedByOther ? (
+        {awaiting && lockedByOther ? <div className="alert">{t('admin.lockedByOther')}</div> : null}
+        {awaiting ? (
           <div className="card grid">
             <div className="field">
               <label htmlFor="fb">{t('admin.detail.feedbackLabel')}</label>

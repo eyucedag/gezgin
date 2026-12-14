@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Başka bir yönetici bir öneriyi incelerken artık yalnızca uyarı gösterilir; karar düğmeleri açık kalır ve onay verilebilir (web yönetim sitesi + `20261215000082_review_lock_is_notice.sql`). Mobil yönetici ekranı henüz aynı değil.
 - Yönetim sitesinde başvuru detayındaki koordinata tıklanınca yerin `.kml` dosyası iner; Google Earth Pro masaüstü uygulaması bu dosyayı açar (tarayıcı doğrudan uygulamayı açamaz).
 - İstanbul doğa verisinden 728 OSM yeri (tepe, çeşme/kaynak, göl, orman, koruma alanı, şelale, mağara, yürüyüş rotası) yönetici onayına yüklendi (fotoğrafsız).
 - Yönetim sitesinde koordinatlar "enlem boylam" biçiminde, virgülsüz ve tek boşlukla gösterilir (nokta ondalık; harita uygulamasına yapıştırılabilir).
