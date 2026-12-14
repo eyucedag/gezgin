@@ -17,7 +17,8 @@ BASE = ['Ad', 'Alt kategori', 'Enlem', 'Boylam', 'Açıklama', 'Kaynak türü', 
 ATTR_ORDER = ['fee', 'vehicle_access', 'internet', 'caravan_suitable', 'season', 'opening_hours', 'phone',
               'amenity_electricity', 'amenity_water', 'amenity_toilet', 'amenity_shower', 'amenity_hot_water',
               'amenity_laundry', 'amenity_kitchen', 'amenity_dump_station']
-YES = 'Evet'
+YES = 'X'
+YES_WORDS = {'x', '✓', '✔', 'evet'}
 
 def load(cat_path):
     c = json.load(open(cat_path, encoding='utf-8'))
@@ -34,7 +35,8 @@ def template(cat_path, out):
         'Her satır bir yerdir. Kayıtlar doğrudan yayınlanmaz; yönetici onayına düşer.',
         'Zorunlu: Ad, Alt kategori, Enlem, Boylam, Kaynak türü, Kaynak adı.',
         'Enlem/Boylam ondalık derece olsun (örn. 36.8541 ve 30.7654; virgül yerine nokta ya da virgül ikisi de kabul).',
-        'Alt kategori ve Kaynak türü listeden seçilir. Evet/boş sütunlar: bilgi yoksa boş bırakın.',
+        'Alt kategori ve Kaynak türü listeden seçilir. Olanak sütunlarında (elektrik, su, tuvalet…) varsa X işareti koyun, yoksa/bilinmiyorsa boş bırakın.',
+        'Seçtiğiniz alt kategoriye uymayan özellik hücreleri otomatik griye döner; oraya bir şey yazmayın (uygulamadaki formla aynı kural).',
         'Bir alt kategoriye uymayan özellik doldurulursa (örn. tuvalete "Karavana uygun") satır reddedilir.',
         'Kaynak: kendi gözleminiz için "Yerinde ziyaret", internetten bulduysanız ilgili sitenin adını yazın. Başkasının metnini/fotoğrafını kopyalamayın.',
         'Suyun içilebilirliği hakkında hiçbir bilgi girilmez.',
@@ -46,7 +48,7 @@ def template(cat_path, out):
         cell.alignment = Alignment(wrap_text=True, vertical='center'); ws.column_dimensions[cell.column_letter].width = 16
     ws.column_dimensions['A'].width = 30; ws.column_dimensions['E'].width = 40; ws.freeze_panes = 'B2'
     subs = [s['label'] for s in c['subcategories']]; kinds = [k['label'] for k in c['sourceKinds']]
-    ls.cell(1, 1, 'Alt kategoriler'); ls.cell(1, 2, 'Kaynak türleri'); ls.cell(1, 3, 'Evet')
+    ls.cell(1, 1, 'Alt kategoriler'); ls.cell(1, 2, 'Kaynak türleri'); ls.cell(1, 3, 'X')
     for i, v in enumerate(subs, 2): ls.cell(i, 1, v)
     for i, v in enumerate(kinds, 2): ls.cell(i, 2, v)
     ls.cell(2, 3, YES); ls.column_dimensions['A'].width = 28; ls.column_dimensions['B'].width = 28
@@ -64,7 +66,21 @@ def template(cat_path, out):
             opts = [a['optionLabels'][o] for o in a['options']]
             dv('"' + ','.join(opts) + '"', col_of[k])
         elif a['type'] == 'boolean':
-            dv('"Evet,Hayır"' if k == 'caravan_suitable' else '"Evet"', col_of[k])
+            dv('"X,Hayır"' if k == 'caravan_suitable' else '"X"', col_of[k])
+    from openpyxl.formatting.rule import FormulaRule
+    ap = wb.create_sheet('Uygunluk'); ap.sheet_state = 'hidden'
+    ap.cell(1, 1, 'Alt kategori')
+    for j, k in enumerate(ATTR_ORDER, 2): ap.cell(1, j, k)
+    for i, sc in enumerate(c['subcategories'], 2):
+        ap.cell(i, 1, sc['label'])
+        for j, k in enumerate(ATTR_ORDER, 2):
+            a = attrs[k]; ap.cell(i, j, 1 if (sc['slug'] in a['subcategories'] or sc['category'] in a['categories']) else 0)
+    n = len(c['subcategories']) + 1
+    grey = PatternFill('solid', bgColor='D9D9D9', fgColor='D9D9D9')
+    for j, k in enumerate(ATTR_ORDER, 2):
+        col = col_of[k]
+        f = f'AND($B2<>"",INDEX(Uygunluk!${L(j)}$2:${L(j)}${n},MATCH($B2,Uygunluk!$A$2:$A${n},0))=0)'
+        ws.conditional_formatting.add(f'{col}2:{col}1000', FormulaRule(formula=[f], fill=grey))
     ex = [
         ['ÖRNEK Kamp alanı', 'Kamp alanı', 36.8541, 30.7654, 'Kısa, özgün bir açıklama.', 'Yerinde ziyaret', 'Kendi gözlemim', ''],
         ['ÖRNEK Eczane', 'Eczane', 39.9208, 32.8541, '', 'Açık veri', 'Örnek kaynak', 'https://example.org'],
@@ -119,9 +135,9 @@ def read(cat_path, path):
                     if v.casefold() in inv: at[key] = inv[v.casefold()]
                     else: e.append(f'"{a["label"]}" değeri geçersiz: {v}')
                 elif a['type'] == 'boolean':
-                    if v.casefold() == 'evet': at[key] = True
+                    if v.casefold() in YES_WORDS: at[key] = True
                     elif v.casefold() == 'hayır' and key == 'caravan_suitable': at[key] = False
-                    else: e.append(f'"{a["label"]}" için Evet kullanın')
+                    else: e.append(f'"{a["label"]}" için X işareti kullanın')
                 else:
                     if len(v) > a.get('maxLength', 120): e.append(f'"{a["label"]}" çok uzun')
                     else: at[key] = v
