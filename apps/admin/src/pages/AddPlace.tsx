@@ -132,7 +132,7 @@ export function AddPlace() {
         <PickMap point={point} onPick={setPoint} />
         {point ? (
           <p className="small">
-            {t('place.new.coords', { lat: coord.format(point.lat), lng: coord.format(point.lng) })}
+            {t('web.fields.coordsLine', { lat: coord.format(point.lat), lng: coord.format(point.lng) })}
           </p>
         ) : null}
         {dups.data && dups.data.length > 0 ? (

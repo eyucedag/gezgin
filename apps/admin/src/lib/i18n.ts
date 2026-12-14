@@ -15,4 +15,5 @@ export function t(key: string, vars: Record<string, string | number> = {}): stri
 }
 
 export const dateTime = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
-export const coord = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 5 });
+// Dot decimals, no grouping: coordinates are copied into map apps as "lat lng" separated by one space.
+export const coord = new Intl.NumberFormat('en-US', { maximumFractionDigits: 5, useGrouping: false });

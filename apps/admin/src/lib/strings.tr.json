@@ -157,6 +157,7 @@
   },
   "fields": {
     "hasPhoto": "Fotoğraflı",
+    "coordsLine": "Konum: {{lat}} {{lng}}",
     "content": "İçerik",
     "details": "Açıklama",
     "result": "Sonuç",

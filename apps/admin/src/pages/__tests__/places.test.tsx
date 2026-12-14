@@ -52,7 +52,7 @@ describe('add place (admin)', () => {
     rpcData.find_duplicate_candidates = [{ id: 'd1', name: 'Eski kamp', distance_m: 42.4, subcategory: 'campsite' }];
     rpcData.admin_add_place = 'new-id';
     await fillForm();
-    expect(screen.getByText(/36,2018/)).toBeTruthy();
+    expect(screen.getByText(/36.2018/)).toBeTruthy();
     expect(await screen.findByText(/Eski kamp · 42 m/)).toBeTruthy();
     submit();
     expect(await screen.findByText(t('web.addPlace.done'))).toBeTruthy();
