@@ -1,0 +1,6 @@
+// Overpass Turbo: İstanbul ilçe sınırları. Çalıştır → Dışa aktar → GeoJSON indir.
+// Tüm Türkiye için ilk satırdaki area satırını şununla değiştir: area["ISO3166-1"="TR"]->.a;
+[out:json][timeout:180];
+area["ISO3166-2"="TR-34"]->.a;
+rel(area.a)["boundary"="administrative"]["admin_level"="6"];
+out geom;

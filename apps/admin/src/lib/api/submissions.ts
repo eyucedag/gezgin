@@ -120,3 +120,16 @@ export function useProvinceOf(lat: number, lng: number) {
     },
   });
 }
+
+/** District name of a point (staff only). Null where no boundary was imported. */
+export function useDistrictOf(lat: number, lng: number) {
+  return useQuery({
+    queryKey: ['district-of', lat, lng],
+    staleTime: Infinity,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('admin_district_of', { p_lat: lat, p_lng: lng });
+      if (error) raise(error);
+      return data;
+    },
+  });
+}

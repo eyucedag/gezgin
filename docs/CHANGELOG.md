@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Yönetim sitesinde öneri ayrıntısına **İlçe** satırı eklendi: `admin_districts` tablosu (OSM ilçe sınırları, ODbL) + `admin_district_of` (migration 84) + `scripts/osm_districts_import.py` + `docs/osm-ilce-sorgu.txt`. Sınır verisi henüz yüklenmedi (proje sahibinden GeoJSON bekleniyor).
 - Yönetim sitesinde öneri ayrıntısında konumun altına **Şehir** (il) satırı eklendi (`admin_province_of`, migration 83; il sınırları mevcut istatistik verisinden). İlçe sınır verisi projede yok, eklenmedi.
 - Başka bir yönetici bir öneriyi incelerken artık yalnızca uyarı gösterilir; karar düğmeleri açık kalır ve onay verilebilir (web yönetim sitesi + `20261215000082_review_lock_is_notice.sql`). Mobil yönetici ekranı henüz aynı değil.
 - Yönetim sitesinde başvuru detayındaki koordinata tıklanınca yerin `.kml` dosyası iner; Google Earth Pro masaüstü uygulaması bu dosyayı açar (tarayıcı doğrudan uygulamayı açamaz).

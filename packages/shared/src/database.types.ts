@@ -41,6 +41,25 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_districts: {
+        Row: {
+          geom: unknown
+          name_tr: string
+          osm_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          geom: unknown
+          name_tr: string
+          osm_id: number
+        }
+        Update: {
+          geom?: unknown
+          name_tr?: string
+          osm_id?: number
+        }
+        Relationships: []
+      }
       app_settings: {
         Row: {
           key: string
@@ -2556,6 +2575,10 @@ export type Database = {
           p_source_url?: string
           p_subcategory: string
         }
+        Returns: string
+      }
+      admin_district_of: {
+        Args: { p_lat: number; p_lng: number }
         Returns: string
       }
       admin_find_places: {

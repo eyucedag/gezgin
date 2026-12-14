@@ -192,7 +192,8 @@
     "map": "Harita",
     "menu": "Menü",
     "name": "Ad",
-    "province": "Şehir"
+    "province": "Şehir",
+    "district": "İlçe"
   },
   "addPlace": {
     "title": "Yer ekle",
