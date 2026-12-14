@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Yönetim sitesi onay listesi artık 500 ile sınırlı değil: tüm bekleyen öneriler sayfa sayfa çekilip gösterilir.
 - İstanbul için 1.748 OSM yeri (kültür, doğa, kamp/hostel, yolculuk) yönetici onayına yüklendi (mükerrer denetimi atlandı, fotoğrafsız). `places_xlsx.py import` artık 200’lük partilerle yükler; `SKIP_DUP_CHECK=1` mükerrer sorgusunu atlar.
 - `scripts/osm_to_xlsx.py`: Overpass GeoJSON dosyasını yer Excel şablonuna dönüştürür (yalnızca betik; yükleme `places_xlsx.py` ile).
 - 11 OSM yerine Wikimedia Commons fotoğrafı eklendi (CC BY-SA, yazar açıklamada; betik scratchpad, depoda yok). Yönetim panelinde istenmeyenler silinir.

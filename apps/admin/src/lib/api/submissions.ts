@@ -19,14 +19,22 @@ export function useSubmissions(statuses: SubmissionStatus[]) {
     queryKey: ['submissions', statuses.join(',')],
     refetchInterval: 60_000,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('place_submissions')
-        .select('*')
-        .in('status', statuses)
-        .order('created_at', { ascending: true })
-        .limit(500);
-      if (error) raise(error);
-      return withCoords(data ?? []);
+      // PostgREST caps one response; fetch every page so large imports are fully listed.
+      const PAGE = 500;
+      const all: Tables['place_submissions']['Row'][] = [];
+      for (let from = 0; ; from += PAGE) {
+        const { data, error } = await supabase
+          .from('place_submissions')
+          .select('*')
+          .in('status', statuses)
+          .order('created_at', { ascending: true })
+          .order('id', { ascending: true })
+          .range(from, from + PAGE - 1);
+        if (error) raise(error);
+        all.push(...(data ?? []));
+        if ((data?.length ?? 0) < PAGE) break;
+      }
+      return withCoords(all);
     },
   });
 }
