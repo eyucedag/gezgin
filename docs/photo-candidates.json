@@ -1,2982 +1,1799 @@
 [
 {
-"sid": "0b30fc80-4fe4-461f-b613-aa5f084b5789",
-"q": "Q20949672",
-"name": "Orhan Kemal Müzesi"
+"sid": "3966bb74-a4dc-4bc9-9eda-0cd341125620",
+"name": "Taksim Gezi Parkı",
+"q": "Q6048634",
+"cat": "Category:Taksim Gezi Park",
+"wp": "en:Taksim Gezi Park"
 },
 {
-"sid": "ae1ac214-3cf4-43ba-83bb-0bb96325a8c1",
-"q": "Q794349",
-"name": "Beylerbeyi Sarayı"
+"sid": "0d566d8c-ace1-4818-9876-aa97fa42bdeb",
+"name": "Alay Meydanı",
+"cat": "Category:First Courtyard (Topkapı Palace)"
 },
 {
-"sid": "43caacf0-979f-4a6c-aebf-a56b09a3ae26",
-"q": "Q4867763",
-"name": "Sepetçiler Kasrı"
-},
-{
-"sid": "926743c6-f17f-45cb-ad03-55ee08611cd6",
-"q": "Q6053818",
-"name": "Türkiye İş Bankası Müzesi"
-},
-{
-"sid": "0ddb2512-5d7e-46f9-9ca9-142b86eb5044",
-"q": "Q3150393",
-"name": "Şerefiye Sarnıcı"
-},
-{
-"sid": "3f106222-64b6-4f0e-bba2-52c9a4989396",
-"q": "Q127418626",
-"name": "Yedekçiler Mescidi"
-},
-{
-"sid": "59ace57c-98b6-4434-8a5e-ecefd8566a97",
-"q": "Q5303887",
-"name": "Dogançay Müzesi"
-},
-{
-"sid": "3a0bdb71-025e-4e6e-8f57-5c06f0b5139f",
-"q": "Q16850295",
-"name": "İslam bilim ve teknoloji tarihi müzesi"
-},
-{
-"sid": "e7ed84a7-b61a-4cf1-bf7d-48187f5b143b",
-"q": "Q6069887",
-"name": "Sait Faik Abasıyanık Müzesi"
-},
-{
-"sid": "e2de08ff-054f-4e7f-801c-e5d6f59e6c32",
-"q": "Q3076126",
-"name": "III. Ahmet Çeşmesi"
-},
-{
-"sid": "5623cbb7-e40c-47f7-978b-5c5ea40f54e4",
-"q": "Q111327320",
-"name": "Ragıp Paşa Köşkü"
-},
-{
-"sid": "d04726e1-f2bc-46d8-8b12-0761a30e0419",
-"q": "Q15078111",
-"name": "Vialand İsfanbul Tema Park"
-},
-{
-"sid": "f28077a1-df53-4e16-935e-c87630c22112",
-"q": "Q1378425",
-"name": "Sinan Paşa Türbesi"
-},
-{
-"sid": "c750763a-c0dc-4219-90cd-173d4949baed",
-"q": "Q3397413",
-"name": "Adile Sultan Sarayı"
-},
-{
-"sid": "4d5914b5-de1a-4807-af00-8c2d416d2207",
-"q": "Q24192239",
-"name": "Atatürk Arboretumu"
-},
-{
-"sid": "7d954aa3-408b-495d-97a4-83b2e8357540",
-"q": "Q2042945",
-"name": "Eksarhhane"
-},
-{
-"sid": "2e010562-f32a-4381-80a0-5ec0ee8f9147",
-"q": "Q131391154",
-"name": "Sümbül Efendi Türbesi"
-},
-{
-"sid": "1be65f16-8f3c-4705-b2d8-8f0d69971c41",
-"q": "Q2425979",
-"name": "Ayşe Hafsa Sultan Türbesi"
-},
-{
-"sid": "e9dc1b52-5c92-46b8-bc62-c8c10cdc0a36",
-"q": "Q25475109",
-"name": "Aya Dimitri Kilisesi"
-},
-{
-"sid": "3821c6d9-0f54-4db0-bc8e-7aa436f3cfab",
-"q": "Q112055971",
-"name": "Muhammed El-Ensari Türbesi"
-},
-{
-"sid": "a08b004c-75a8-4aa8-80aa-7403ec58fc42",
-"q": "Q119791227",
-"name": "Turabi Baba Türbesi"
-},
-{
-"sid": "838f8f22-23b7-4745-946c-31ea4056c851",
-"q": "Q2656330",
-"name": "Beyoğlu Tokatlıyan Oteli"
-},
-{
-"sid": "c3aa4c41-ee56-41ad-bd92-fdffc1ecb799",
-"q": "Q91682094",
-"name": "Şile Kalesi"
-},
-{
-"sid": "7deb4a6b-73b5-4c7a-9892-abf269ea6c5c",
-"q": "Q8077658",
-"name": "Çemberlitaş Hamamı"
-},
-{
-"sid": "f94b440c-1c2f-4f0c-9a7c-6fb3b2b92b6d",
-"q": "Q65053468",
-"name": "Vedat Tek Evi"
-},
-{
-"sid": "6d6dc136-e860-4caa-9741-823e6ea122cb",
-"q": "Q161872",
-"name": "Sultan II. Selim Türbesi"
-},
-{
-"sid": "3a888fe0-1025-4d2f-9bfb-9ee871af4bc3",
-"q": "Q131391479",
-"name": "Sarıgazi Türbesi"
-},
-{
-"sid": "966ac4ac-7a5c-49ce-8f1a-79cba120f596",
-"q": "Q132082279",
-"name": "Dağıstanlı İsa Ruhi Paşa Köşkü"
-},
-{
-"sid": "ab7869e5-b3e3-4ec1-93a1-09d82db968fe",
-"q": "Q128799467",
-"name": "Trotsky House"
-},
-{
-"sid": "3de6151f-9398-43f1-b1fe-714cb51e7c25",
-"q": "Q12811372",
-"name": "Perili Köşk"
-},
-{
-"sid": "8f6f6ef8-655c-4377-bb3b-15c372977166",
-"q": "Q112845065",
-"name": "Baba-Oğul Çeşmesi"
-},
-{
-"sid": "bc699c6b-9960-4920-b189-660585c754fe",
-"q": "Q122987748",
-"name": "Çırağan Sarayı Geçidi"
-},
-{
-"sid": "7e90351b-d0f3-4ad6-98f8-7724b85f9cd3",
-"q": "Q123420731",
-"name": "Sultan Abdülaziz Av Köşkü"
-},
-{
-"sid": "96f4df72-b6f5-412c-a331-2f6d30a5ec01",
+"sid": "91a48def-df5c-4251-8497-da5741bc30fd",
+"name": "İstanbul Surları",
 "q": "Q89917",
-"name": "İstanbul Surları"
+"wp": "en:Walls of Constantinople"
 },
 {
-"sid": "1963d007-72f4-4891-8d41-390447739315",
-"q": "Q6040439",
-"name": "Revan Köşkü"
-},
-{
-"sid": "a978d1a6-80e7-42f3-b1f0-dacd5e9967bb",
-"q": "Q551685",
-"name": "Atatürk Kültür Merkezi"
-},
-{
-"sid": "0e220f16-5717-4d4f-a2b2-6c153ea3e56b",
-"q": "Q6048738",
-"name": "Güzelce Su Kemeri"
-},
-{
-"sid": "c801898a-60f6-4004-ba14-8e4c0d591376",
-"q": "Q632795",
-"name": "Yedikule Zindanları"
-},
-{
-"sid": "26c4d994-df7e-493c-bb91-d1a02dab0b6a",
-"q": "Q1085952",
-"name": "Miniatürk"
-},
-{
-"sid": "efb23911-3e5a-4a09-9f3e-0eebdb9642ec",
-"q": "Q320876",
-"name": "Abide-i Hürriyet"
-},
-{
-"sid": "df6bdd38-a4d9-496f-8fae-8d5d7feedbd6",
-"q": "Q6077177",
-"name": "Tophane Çeşmesi"
-},
-{
-"sid": "3f3b6ee4-d9b4-4116-a7ca-3328738a717e",
-"q": "Q6090543",
-"name": "Sait Halim Paşa Yalısı"
-},
-{
-"sid": "0938dd0d-3de9-41af-adf1-43f3c2572014",
-"q": "Q6080321",
-"name": "Cemil Topuzlu Köşkü"
-},
-{
-"sid": "28be3228-733d-4469-be9b-d600e6b37d4c",
-"q": "Q19610908",
-"name": "Cennet Efendi Türbesi"
-},
-{
-"sid": "cec60a96-23f6-44b3-8118-235289caad8e",
-"q": "Q763854",
-"name": "Theodosius Dikilitaşı"
-},
-{
-"sid": "8609cf60-dec4-4a9b-8be4-6314daef7fd7",
-"q": "Q742474",
-"name": "Örme Dikilitaş"
-},
-{
-"sid": "b180eb4e-7cfe-4e59-9282-7741593d664a",
-"q": "Q122966445",
-"name": "Mihrimah Sultan Sıbyan Mektebi"
-},
-{
-"sid": "5c3844a0-a7ec-4445-b670-f90eb2527503",
-"q": "Q6056856",
-"name": "Balaban Tekkesi Mescidi"
-},
-{
-"sid": "617d557a-d36e-431e-9cdd-90bc7bb9a48d",
-"q": "Q119791698",
-"name": "Ak Baba Türbesi"
-},
-{
-"sid": "5eb9f24f-c513-4ba6-b2b1-c82b6cc0cc05",
-"q": "Q133826632",
-"name": "Sarnıç, Beylerbeyi"
-},
-{
-"sid": "8a9770ea-a6fa-4661-9a38-612b5dd8f0c7",
-"q": "Q6020259",
-"name": "Sadullah Paşa Yalısı"
-},
-{
-"sid": "08fe0243-797a-447e-9595-76ff200de8aa",
-"q": "Q121423006",
-"name": "Sirkeci Dede Türbesi"
-},
-{
-"sid": "1d03bb19-9b13-4e52-b982-2b529a4fa934",
-"q": "Q121423053",
-"name": "Aya Dede Türbesi"
-},
-{
-"sid": "742aecb8-50c3-47a0-bcd5-32e812d2da25",
-"q": "Q121423214",
-"name": "Cumhuriyet Çeşmesi"
-},
-{
-"sid": "5a8a6472-e63a-490e-8ba4-ab233a6a9c3a",
-"q": "Q121436052",
-"name": "Haraççı Çeşmesi"
-},
-{
-"sid": "059b58b9-510e-4027-b571-820e1ed1fc34",
-"q": "Q121438717",
-"name": "İhramcı Mehmet Sıddık Efendi Çeşmesi"
-},
-{
-"sid": "ba0be230-a29b-4106-a661-0e3bee10334d",
-"q": "Q121466582",
-"name": "Nalıncı Kasım Sokak Çeşmesi"
-},
-{
-"sid": "29aa3bdc-bb31-449e-b940-674e67d9a4e0",
-"q": "Q112147683",
-"name": "İskender Bey Çeşmesi"
-},
-{
-"sid": "5a3d45b8-e6c7-4de4-9143-300ae1b2c230",
-"q": "Q121944252",
-"name": "İvaz Efendi Çeşmesi"
-},
-{
-"sid": "dd51600d-07fd-4fc7-8274-cc71859ab936",
-"q": "Q122051242",
-"name": "Ebu Şeybe El-Hudri Türbesi"
-},
-{
-"sid": "1bb6f020-2619-447d-a73c-9f5fca709e95",
-"q": "Q118402326",
-"name": "Yakup Kethüda Çeşmesi"
-},
-{
-"sid": "dd348c53-7903-47f1-ac4c-72f14c62ae47",
-"q": "Q119644795",
-"name": "Lohusa Sultan Türbesi"
-},
-{
-"sid": "64b40789-bb43-4b0e-9df2-3cd4533c4683",
-"q": "Q119727507",
-"name": "Cezayirli Gazi Hasan Paşa Anıtı"
-},
-{
-"sid": "5e0a1321-d191-44a1-9050-611ce469c6b2",
-"q": "Q113407492",
-"name": "Lahanacılar Çeşmesi"
-},
-{
-"sid": "6e266eb8-58be-41e0-a6ca-5fcad07569af",
-"q": "Q119729640",
-"name": "Cezayirli Gazi Hasan Paşa Çeşmesi"
-},
-{
-"sid": "2bb1d22b-cefe-4e43-b3a1-3193294811c8",
-"q": "Q122382690",
-"name": "Çavuşzade Ahmet Efendi Çeşmesi"
-},
-{
-"sid": "d5914745-8ac3-460d-81dd-2a34ea6d7677",
-"q": "Q122705303",
-"name": "Hasan Ağa Çeşmesi"
-},
-{
-"sid": "7d532338-008a-4d11-93c3-ba98dc287d6d",
-"q": "Q122706407",
-"name": "Arpa Emini Çeşmesi"
-},
-{
-"sid": "1a3f3bce-2d95-4a4e-bd4f-575075160454",
-"q": "Q5996935",
-"name": "Bakireler Anıtı"
-},
-{
-"sid": "b3da4e19-2544-41ef-a2f2-db2dd87f93cb",
-"q": "Q6020014",
-"name": "Ahmet Kemali Efendi Çeşmesi"
-},
-{
-"sid": "a67d89f0-d0e9-4b5c-8bda-c2e6848a125f",
-"q": "Q116298429",
-"name": "Rakım Paşa Çeşmesi"
-},
-{
-"sid": "781d892d-93cf-4764-b131-cad42a997493",
-"q": "Q122978920",
-"name": "Hacı Mahmut Efendi Kütüphanesi"
-},
-{
-"sid": "a31b4db4-48ab-43a1-9a20-20ce20527dd9",
-"q": "Q6059842",
-"name": "Yahya Efendi Türbesi"
-},
-{
-"sid": "10f7b049-aa87-49aa-895a-bd2b2234de69",
-"q": "Q122980110",
-"name": "Güzelce Ali Paşa Türbesi"
-},
-{
-"sid": "17b115ac-5455-43a8-9571-215a04abd1d6",
-"q": "Q123046850",
-"name": "Matnah-ı Şerif"
-},
-{
-"sid": "326ec786-87f2-40fe-859b-b2d4ed53206e",
-"q": "Q133683457",
-"name": "İtalyan Yazlık Elçiliği"
-},
-{
-"sid": "5a751645-d167-401e-aaa4-9abf79cda16b",
-"q": "Q6062531",
-"name": "Amcazade Hüseyin Paşa Yalısı,"
-},
-{
-"sid": "d66f5d4a-e5ef-438a-8dae-38b0a091f295",
-"q": "Q131299566",
-"name": "Ayamama Köprüsü"
-},
-{
-"sid": "fe25ac1b-1416-41fa-ab61-be0978d8b245",
-"q": "Q109182686",
-"name": "Papaz Köprüsü"
-},
-{
-"sid": "089f2eb9-c6af-4350-87d0-484d121b78a8",
-"q": "Q131299773",
-"name": "Haseki Sultan Çeşmesi"
-},
-{
-"sid": "b79fc352-9740-4a9f-bdb9-62bdfbc28e9d",
-"q": "Q116701696",
-"name": "İncili Köşk"
-},
-{
-"sid": "57a7ec5a-6762-4e9b-97ab-9c73c40c2bc5",
-"q": "Q133822697",
-"name": "Beylerbeyi Namazgahı"
-},
-{
-"sid": "69335024-779c-4f9c-8b5f-2af45647c283",
-"q": "Q116142628",
-"name": "Zeyrek Sarnıcı"
-},
-{
-"sid": "c247cce5-9ad3-4442-b95b-cec1f888e6e8",
-"q": "Q131391069",
-"name": "Haseki Hafsa Sultan Türbesi"
-},
-{
-"sid": "dc13b40b-9690-4598-8823-a4dc0f8d2a67",
-"q": "Q118929941",
-"name": "İstanbul Üniversitesi Atatürk ve Gençlik Anıtı"
-},
-{
-"sid": "d165b97e-7e1f-44c0-a392-7f33d767b8f9",
-"q": "Q131368978",
-"name": "Behçet Bey Çeşmesi"
-},
-{
-"sid": "49c33de8-2754-46a0-aa82-07449366143c",
-"q": "Q133860367",
-"name": "Beylik Kubbesi"
-},
-{
-"sid": "0afc3b89-bf02-45a8-986a-180dc8cec2ff",
-"q": "Q85967486",
-"name": "Acımusluk Sarnıcı"
-},
-{
-"sid": "dc27bf7f-c475-4eb1-9c8f-dddf505c8ec9",
-"q": "Q6080570",
-"name": "Eyüp Sabri Akgöl Mezarı"
-},
-{
-"sid": "9bc2fcb3-7f20-4788-b53f-3e9a3dc0ca0e",
-"q": "Q134728107",
-"name": "Ahmed Şefik Midhat Paşa Anıt Mezarı"
-},
-{
-"sid": "a46ce190-9a1a-4041-834d-c308dbd59eb7",
-"q": "Q134728158",
-"name": "Talat Paşa Anıt Mezarı"
-},
-{
-"sid": "5a6be320-7fb5-4b3c-8e4e-ccf9f8415a95",
-"q": "Q134728159",
-"name": "Enver Paşa Anıt Mezarı"
-},
-{
-"sid": "d2939699-e0d0-4bb5-a767-f9f279d0af45",
-"q": "Q131391083",
-"name": "Mahmut Şevket Paşa Türbesi"
-},
-{
-"sid": "fadbd5f3-39a5-4a88-b71d-3f66db4ea76e",
-"q": "Q135429191",
-"name": "Karabaş Hazretleri Türbesi"
-},
-{
-"sid": "a80d6ec5-7868-4c83-8137-8e8a55c52e6e",
+"sid": "20608cc9-9fb6-4528-8d12-0c2e49d12f8a",
+"name": "İstanbul Surları",
 "q": "Q89917",
-"name": "İstanbul Surları"
+"wp": "en:Walls of Constantinople"
 },
 {
-"sid": "473c38cc-4b0a-4975-b8cc-93f7b47262f2",
+"sid": "864c0095-1a6e-4a2d-9a3a-36b486e45eb4",
+"name": "İstanbul Surları",
 "q": "Q89917",
-"name": "İstanbul Surları"
+"wp": "en:Walls of Constantinople"
 },
 {
-"sid": "5b52a7d4-a25a-400a-bd4a-5a8aa144a4d7",
+"sid": "dfc16cec-2273-4643-be24-6d2ee404efef",
+"name": "İstanbul Surları",
 "q": "Q89917",
-"name": "İstanbul Surları"
+"wp": "en:Walls of Constantinople"
 },
 {
-"sid": "631b8d15-6846-46c9-b48b-68906f062884",
-"q": "Q135429069",
-"name": "Hasan Paşa Kulesi"
+"sid": "656034fb-71c9-413c-a5b7-d70966058620",
+"name": "Mısır Çarşısı",
+"q": "Q668641",
+"cat": "Category:Spice Bazaar, Istanbul",
+"wp": "tr:Mısır Çarşısı"
 },
 {
-"sid": "d23d4fa2-66f1-4014-b7b7-1417b34b49b2",
-"q": "Q621548",
-"name": "Hatice Turhan Sultan Türbesi"
+"sid": "05a51bbe-1b74-45b6-b449-e2a82cf23e0c",
+"name": "Abbasağa Parkı",
+"q": "Q38186707"
 },
 {
-"sid": "8a55c0c5-d046-44f3-a3c0-b6151fc1a81a",
-"q": "Q1187329",
-"name": "Milyon Taşı"
+"sid": "314af571-25fc-47aa-9e33-2077c99c27cf",
+"name": "Fındıklı Parkı",
+"q": "Q123684244",
+"cat": "Category:Fındıklı Park",
+"wp": "en:Fındıklı Park"
 },
 {
-"sid": "5ee543ea-6f61-4c4a-b704-1279117d2670",
-"q": "Q1143790",
-"name": "Cumhuriyet Anıtı"
+"sid": "3b35547e-3008-4cc1-9d57-2fd334b16c40",
+"name": "Dolmabahçe Sarayı",
+"q": "Q274141",
+"cat": "Category:Dolmabahçe Palace",
+"wp": "en:Dolmabahçe Palace"
 },
 {
-"sid": "437b167a-ef0e-4d2c-9f2a-581e8a2e4010",
-"q": "Q111978995",
-"name": "2. Abdülhamit Anıtı"
+"sid": "22393dcf-dcfa-4f8f-9f79-306c906e9037",
+"name": "Arasta Çarşısı",
+"q": "Q120829207",
+"cat": "Category:Arasta Bazaar"
 },
 {
-"sid": "7682b72b-2cd0-490c-98ed-4f29e5efa7e6",
-"q": "Q97709411",
-"name": "Boğa Heykeli"
+"sid": "c730bc33-88d8-496f-b3e2-fc5187e46c9a",
+"name": "Sultanahmet Meydanı",
+"q": "Q387548",
+"cat": "Category:Hippodrome of Constantinople",
+"wp": "tr:Sultanahmet Meydanı"
 },
 {
-"sid": "5e69d181-4b84-4319-b93e-205aba744f30",
-"q": "Q285236",
-"name": "Kıztaşı"
+"sid": "89f73d21-b7e8-4050-98b4-be25854d6a2a",
+"name": "Gülhane Parkı",
+"q": "Q1560106",
+"cat": "Category:Gülhane Park",
+"wp": "en:Gülhane Park"
 },
 {
-"sid": "16323bf7-106a-4973-9e83-59388ff1ae0d",
-"q": "Q1447350",
-"name": "Hava Şehitleri Anıtı"
+"sid": "6f7acea4-27a1-46d8-a6d7-fe5644884f22",
+"name": "Maçka Parkı",
+"q": "Q6098591",
+"cat": "Category:Maçka Democracy Park",
+"wp": "tr:Maçka Demokrasi Parkı"
 },
 {
-"sid": "e3aac815-4218-479a-9ed1-9832b2a00c93",
-"q": "Q911734",
-"name": "Yıldız Sarayı"
+"sid": "db788811-b1a5-4c54-8f74-62c6db46b502",
+"name": "İstanbul Surları",
+"wp": "en:Walls of Constantinople"
 },
 {
-"sid": "55786b7d-1983-4296-a850-6b7fa760c228",
-"q": "Q8474",
-"name": "Kanuni Sultan Suleyman 1 Turbesi"
+"sid": "61763f9f-f98e-4788-a91a-adfde6107dd2",
+"name": "Saray Mutfakları",
+"cat": "Category:Palace kitchens (Topkapı Palace)"
 },
 {
-"sid": "2a751410-c47d-40c3-bf7f-24e9dcf25906",
-"q": "Q255809",
-"name": "Hurrem Haseki (Roksolana) Turbesi"
+"sid": "9db7a131-3da4-4423-9014-f17a29e72e0b",
+"name": "III. Ahmed Kütüphanesi",
+"q": "Q9170745",
+"cat": "Category:Enderûn Library (Library of Ahmed III)"
 },
 {
-"sid": "5b902482-24ab-4a06-9041-0d6370eef8d3",
-"q": "Q21524625",
-"name": "Saat Kulesi"
+"sid": "4abf9f3e-5fa2-4f82-b113-aa18b94e4a2c",
+"name": "Bağdad Köşkü",
+"q": "Q6096486",
+"cat": "Category:Baghdad Kiosk",
+"wp": "tr:Bağdat Köşkü"
 },
 {
-"sid": "807e96d1-34b2-4eb7-94a2-aab7fc4b98dc",
-"q": "Q2887370",
-"name": "Gotlar Sütunu"
+"sid": "8b32e02f-1cab-41cf-8d1d-2d71c8ac50c6",
+"name": "Bebek Parkı",
+"q": "Q65219281",
+"wp": "tr:Bebek Parkı"
 },
 {
-"sid": "d63042bc-2875-4e9b-96a3-bfe7404f4339",
-"q": "Q4809463",
-"name": "Turkuazoo"
+"sid": "9309d611-2f8e-47da-ad55-379a3f7800f6",
+"name": "Ulus Parkı",
+"q": "Q6030900",
+"wp": "tr:Ulus Parkı"
 },
 {
-"sid": "b45624bd-43f5-4290-93f0-919294481ce6",
-"q": "Q135392853",
-"name": "M.K. Atatürk & Salvador Allende"
+"sid": "dc62ccae-390d-4a12-aab4-83100da2d0a3",
+"name": "Çadır Köşkü",
+"q": "Q6100184",
+"cat": "Category:Çadır Kiosk",
+"wp": "tr:Çadır Köşkü"
 },
 {
-"sid": "815f50cd-669d-43ff-8895-3f887e844a77",
-"q": "Q131391134",
-"name": "Şeyh Ahmet Buhara Türbesi"
+"sid": "717a24d5-32b5-4d0a-8c99-3e5a7044e6dd",
+"name": "Yahya Kemal Parkı",
+"cat": "Category:Serencebey Park",
+"wp": "tr:Yahya Kemal Parkı"
 },
 {
-"sid": "6f03f3de-da7a-45cf-a233-c78afab386b6",
-"q": "Q131391107",
-"name": "Seyyit Velayet Türbesi"
+"sid": "3b7e5eed-c34d-4eed-8ab3-d980a414baf6",
+"name": "Kalamış Parkı",
+"q": "Q6006073",
+"cat": "Category:Kalamış Park",
+"wp": "tr:Kalamış Atatürk Parkı"
 },
 {
-"sid": "42ad040f-d53b-4e53-a7b7-8f4d2f1e2d1a",
-"q": "Q3580499",
-"name": "Panayia Belgradu Kilisesi"
+"sid": "f41c09f7-2ac6-4481-acea-00acc1720b5e",
+"name": "Göztepe 60. Yıl Parkı",
+"q": "Q65219354",
+"cat": "Category:Göztepe 60. Yıl Park",
+"wp": "tr:Göztepe 60. Yıl Parkı"
 },
 {
-"sid": "a858cb29-3553-49ac-9cf3-3b1ac523cf02",
-"q": "Q131368516",
-"name": "Cevri Kalfa Çeşmesi"
+"sid": "12d703e5-d35e-4201-bb0f-2333fbd41f1d",
+"name": "Yoğurtçu Parkı",
+"q": "Q65219450",
+"cat": "Category:Yoğurtçu Park",
+"wp": "tr:Yoğurtçu Parkı"
 },
 {
-"sid": "0874d583-5624-4ff9-bc6a-f4eaf43a5efd",
-"q": "Q111697638",
-"name": "Mehmet Efendi Çeşmesi"
+"sid": "c3dffc6f-7b04-4041-8ff7-aad944517a13",
+"name": "Bahçeşehir Doğa Parkı",
+"file": "File:Bahçeşehir gölet park.jpg"
 },
 {
-"sid": "93d07242-bbc9-43c7-b4b3-da3ebb7f83e1",
-"q": "Q131391167",
-"name": "Karababa Türbesi"
+"sid": "50c2aa62-57fa-4790-be10-83caf482aa67",
+"name": "Kız Kulesi",
+"q": "Q848397",
+"cat": "Category:Maiden's Tower",
+"wp": "tr:Kız Kulesi"
 },
 {
-"sid": "b64865f0-6f0d-422d-bd82-bf7ee494b5b5",
-"q": "Q21523731",
-"name": "Sarayburnu Atatürk Anıtı"
+"sid": "ff78868f-e2f9-49b9-ac67-cc44c97ea60f",
+"name": "Dîvân-ı Hümâyûn",
+"q": "Q6605155",
+"cat": "Category:Imperial Council (Topkapı Palace)"
 },
 {
-"sid": "53637ec2-1761-445f-bf4a-2c18b53cb729",
-"q": "Q5117225",
-"name": "Surp Kevork Kilisesi"
+"sid": "8e0e835b-63e8-4278-880b-c791ef2bc254",
+"name": "Arz Odası",
+"q": "Q6016576",
+"cat": "Category:Audience Chamber (Topkapı Palace)",
+"wp": "tr:Arz Odası"
 },
 {
-"sid": "619decab-1781-459d-b3fc-e946e0f4acb1",
-"q": "Q595289",
-"name": "Çiçek Pasajı"
+"sid": "8b0d8e91-b176-4da2-8d41-6a428ed450b7",
+"name": "Sultan Ahmet Türbesi",
+"q": "Q114749",
+"cat": "Category:Tomb of Sultan Ahmed I",
+"wp": "tr:I. Ahmed"
 },
 {
-"sid": "ac00cb8b-bd3d-44b8-b9f4-b9c628d04d25",
-"q": "Q3081830",
-"name": "Anemas Zindanları"
+"sid": "4adb0ed9-81a6-4dae-8e6e-d1d98a3769da",
+"name": "Sultan III. Mehmet Türbesi",
+"q": "Q171465",
+"cat": "Category:Tomb of Sultan Mehmed III",
+"wp": "tr:III. Mehmed"
 },
 {
-"sid": "82efc26c-ce4c-4a22-84d5-af1b08c3e963",
-"q": "Q131902164",
-"name": "Sarıkavak Kalesi"
+"sid": "5489e3f8-ebbc-4586-bee6-fbb7a3d78291",
+"name": "Sultan III. Murad Türbesi",
+"q": "Q159934",
+"cat": "Category:Murad III",
+"wp": "tr:III. Murad"
 },
 {
-"sid": "b01d6507-2f6a-4a91-8b10-4db3a6f46a10",
-"q": "Q135429787",
-"name": "Nişan Taşı"
+"sid": "28555e06-8902-40ea-8dea-ddada8ccde19",
+"name": "Türk Vakıf Hat Sanatları Müzesi",
+"q": "Q6549659",
+"cat": "Category:Museum of Turkish Calligraphy Art",
+"wp": "en:Museum of Turkish Calligraphy Art"
 },
 {
-"sid": "3936aa5a-f55b-45f2-8a5a-41c5fd54cdad",
-"q": "Q109173337",
-"name": "Çoban Çeşmesi"
+"sid": "25382348-27a7-4c2f-a780-ea75dab37313",
+"name": "Fatih Rehberlik ve Araştırma Merkezi",
+"q": "Q135428684"
 },
 {
-"sid": "86bcf416-6d3f-4e2d-b8ae-3c7f21fe1b90",
-"q": "Q109394292",
-"name": "Hazzopulo Pasajı"
-},
-{
-"sid": "21c3f49c-06ba-4906-b68a-768fbc25a475",
-"q": "Q13410316",
-"name": "Gezi Parkı olaylarının gerçekleştiği yer"
-},
-{
-"sid": "b06be43b-42b5-444b-b028-13336eba849b",
-"q": "Q170514",
-"name": "IV. Mehmet Türbesi"
-},
-{
-"sid": "931ca086-8d46-47a9-83c6-e842394d0982",
-"q": "Q151500",
-"name": "Sultan Abdulaziz Han kabri"
-},
-{
-"sid": "2b82e20a-f978-4121-a168-b2e79e440ce2",
-"q": "Q199827",
-"name": "V. Murat Türbesi"
-},
-{
-"sid": "4d0df761-ebf1-4bf2-983a-647ebfd2c95e",
-"q": "Q134817",
-"name": "II. Abdülhamid Türbesi"
-},
-{
-"sid": "433cae55-3c1f-426a-893b-7f85d929a9a0",
-"q": "Q65741537",
-"name": "Alman Protestan Kilisesi"
-},
-{
-"sid": "5b1e9a30-7024-49c0-8b8e-f39c59c98677",
-"q": "Q5058633",
-"name": "Cemal Reşit Rey Konser Salonu"
-},
-{
-"sid": "37476e00-66ff-4226-9c53-6f08aa5645be",
-"q": "Q16892078",
-"name": "Harbiye Muhsin Ertuğrul Tiyatrosu"
-},
-{
-"sid": "a49b3441-d2fc-4dc6-a4bd-5283a782607e",
-"q": "Q3561109",
-"name": "Mustafa Çavuş Mescidi"
-},
-{
-"sid": "aea200cf-8dba-4e21-a16b-6885ffcafae8",
-"q": "Q6022177",
-"name": "Sultan Mustafa İskele Camii"
-},
-{
-"sid": "42b675e3-7436-4546-99d9-d87cbd14c3c3",
-"q": "Q6029146",
-"name": "Osman Ağa Cami"
-},
-{
-"sid": "ec5cad5f-184d-4a00-a0b9-f1cfb1de8434",
-"q": "Q15533769",
-"name": "Haldun Taner Sahnesi"
-},
-{
-"sid": "656f7750-59e8-4cba-b036-25577f8d3273",
-"q": "Q127418427",
-"name": "Midillili Ali Reis Camii"
-},
-{
-"sid": "1c3bbf2d-ffb2-47c3-a917-17df7164d9bd",
-"q": "Q126475017",
-"name": "Helvacıbaşı İskenderağa Camii"
-},
-{
-"sid": "aad24c45-f9e1-4d92-bb90-d7b597c0aaa5",
-"q": "Q1153320",
-"name": "Zeynep Sultan Camii"
-},
-{
-"sid": "1d87ef8c-8a8b-493d-96d1-dd203f20a895",
-"q": "Q119729870",
-"name": "Güzelce Kasımpaşa Cami"
-},
-{
-"sid": "088d25cd-a76d-42f0-a14d-a99749575e48",
-"q": "Q4696460",
-"name": "Ahırkapı Feneri"
-},
-{
-"sid": "b66f9d62-a4f7-4e6b-bf0e-336aa2f1ac5e",
-"q": "Q6957244",
-"name": "Ahi Çelebi Cami"
-},
-{
-"sid": "9059505c-c58b-4c49-810b-15c23da00431",
-"q": "Q6046191",
-"name": "İstanbul Üniversitesi Merkez Kütüphanesi"
-},
-{
-"sid": "9c9961cf-87cf-4b4b-9441-5d9b12dcb076",
-"q": "Q127418624",
-"name": "Kaptanı Derya İbrahim Paşa Cami"
-},
-{
-"sid": "c62b1d4d-e052-4327-afd2-9d3caea3083e",
-"q": "Q131741315",
-"name": "Hasan Paşa Medresesi"
-},
-{
-"sid": "b980a490-0910-45ca-b850-404ca2aa944e",
-"q": "Q111047654",
-"name": "İBB Kütüphane Troleybüs"
-},
-{
-"sid": "1b7396e5-36b0-4389-a657-56f1deef2ff4",
-"q": "Q127418431",
-"name": "Mimar Mehmet Ağa Camii"
-},
-{
-"sid": "1467fcd2-aef5-4a9f-b9c1-ff6e22afb6c7",
-"q": "Q1758501",
-"name": "Kalenderhane Camii"
-},
-{
-"sid": "6ae03a63-e944-40e2-9fd1-4761463d802e",
-"q": "Q246275",
-"name": "Vefa Kilise Camii"
-},
-{
-"sid": "c985b89d-87d0-4b8e-8616-adbc6a40293d",
-"q": "Q112112542",
-"name": "Katip Şemsettin Cami"
-},
-{
-"sid": "1f3f017a-5add-4cd9-86f8-14e4e8d5f1d1",
-"q": "Q127418325",
-"name": "İshak Paşa Cami"
-},
-{
-"sid": "5d5702fa-c490-4708-99a5-6fadbc768aa5",
-"q": "Q127418093",
-"name": "Akbıyık Cami"
+"sid": "131484c1-ef5b-402f-8fc8-863da3718e98",
+"name": "Şehzade Mehmet Kervansarayı",
+"q": "Q132752930"
 },
 {
 "sid": "78d5d77f-2b25-4268-8a8d-cd7820ac20df",
+"name": "St. Antuan Katolik Kilisesi",
 "q": "Q810122",
-"name": "St. Antuan Katolik Kilisesi"
+"cat": "Category:St. Anthony of Padua Church in Istanbul",
+"wp": "en:Church of St. Anthony of Padua, Istanbul"
 },
 {
-"sid": "39773cfd-625b-4d89-979f-e16655169ec6",
-"q": "Q6036660",
-"name": "Kamer Hatun Camii"
+"sid": "a0989d61-1451-4706-855d-752ba35bcb48",
+"name": "Haseki Hürrem Hamamı",
+"q": "Q2712287",
+"cat": "Category:Haseki Hürrem Sultan Hamamı",
+"wp": "tr:Haseki Hamamı"
 },
 {
-"sid": "aa344eb5-0c55-408f-b84e-1e37631e15be",
-"q": "Q127418248",
-"name": "Firuz Ağa Camii"
-},
-{
-"sid": "7cebefc5-b0bd-4dd2-a061-d8d9fc3dfe58",
-"q": "Q111979059",
-"name": "Hamidiye Camii"
-},
-{
-"sid": "567b1bcd-fc1e-42b3-b019-dfc97ddf3d3f",
-"q": "Q1420984",
-"name": "Fethiye Camii"
-},
-{
-"sid": "301f6548-0fe2-43e2-a484-ad32def0bac5",
-"q": "Q5974966",
-"name": "İTÜ Mustafa İnan Kütüphanesi"
-},
-{
-"sid": "4ea0c426-1beb-4de0-9184-6f9e8f255a5c",
-"q": "Q113407470",
-"name": "Devlet Tiyatroları Tekel Sahnesi"
+"sid": "f3928fb6-0681-43b1-810e-36a717c2332e",
+"name": "Cüneyt Arkın Sanatçılar Parkı",
+"q": "Q97321014",
+"cat": "Category:Artists' Park",
+"wp": "en:Sanatçılar Park"
 },
 {
 "sid": "3b0b36a9-4b99-44ae-8c93-4bfa73e890c1",
+"name": "Kemankeş Karamustafa Paşa Camii",
 "q": "Q127418374",
-"name": "Kemankeş Karamustafa Paşa Camii"
+"cat": "Category:Kemankeş Mosque",
+"wp": "tr:Kemankeş Camii"
 },
 {
-"sid": "4d927f27-ea24-4811-bfc4-05aca8822556",
-"q": "Q5117030",
-"name": "Saint Benoît Latin Katolik Kilisesi"
+"sid": "d1c4fe40-80c5-490f-b562-dd565e7cab8f",
+"name": "Kılıç Ali Paşa Türbesi",
+"q": "Q131391077"
 },
 {
-"sid": "0372645a-c6ec-4df1-abab-b95467a604d3",
-"q": "Q2079847",
-"name": "Aşkenaz Sinagogu"
-},
-{
-"sid": "7aeb3049-f869-4b47-9a26-bad02e55c962",
-"q": "Q85972749",
-"name": "Makbul İbrahim Paşa Camii"
-},
-{
-"sid": "b60ec6fe-4521-4bfa-91bb-8862e8343bfa",
-"q": "Q131738544",
-"name": "Kılıç Ali Paşa Hamamı"
-},
-{
-"sid": "3713f46c-15f1-43bf-b2d9-e3a03cbc0594",
-"q": "Q20472836",
-"name": "Surp Krikor Lusavoriç Kilisesi"
-},
-{
-"sid": "8f4cabc5-19dd-4921-8e54-2d00d01c39ee",
-"q": "Q5185447",
-"name": "Kırım'ı Anma Kilisesi"
-},
-{
-"sid": "2f66df74-42c2-41fa-a20e-eebd84bd18f2",
-"q": "Q642478",
-"name": "Arap Camii"
+"sid": "1ec6a39c-caad-443c-8df7-0db7008d38a6",
+"name": "Mahmut Paşa Camii",
+"q": "Q6070291",
+"cat": "Category:Mahmut Pasha Mosque",
+"wp": "tr:Mahmud Paşa Camii"
 },
 {
 "sid": "45a00620-3516-4907-9670-0048882492b2",
+"name": "Sveti Stefan Bulgar Kilisesi",
 "q": "Q2094950",
-"name": "Sveti Stefan Bulgar Kilisesi"
+"cat": "Category:Saint_Stephen_Church,_Istanbul",
+"wp": "en:Bulgarian St. Stephen Church"
 },
 {
-"sid": "b9628f93-fe5a-46cd-9f9e-65a78126bc1b",
-"q": "Q3393562",
-"name": "Ahrida Sinagogu"
+"sid": "60cab8d5-371c-4ed1-b6f5-4897415debcb",
+"name": "Resim Müzesi",
+"q": "Q20051041",
+"cat": "Category:Milli Saraylar Resim Müzesi",
+"wp": "en:National Palaces Painting Museum"
 },
 {
-"sid": "4522215e-3876-4ffe-8428-28172c9c3673",
-"q": "Q25404984",
-"name": "Aya Efimia Rum Ortodoks Kilisesi"
+"sid": "38617fa6-b669-4ec1-a0cd-86ee803b740b",
+"name": "Atatürk Ormanı",
+"q": "Q131412096",
+"cat": "Category:Florya Ataturk Urban Forest",
+"wp": "tr:Florya Atatürk Kent Ormanı"
 },
 {
-"sid": "4787dd05-b90e-494c-97d6-199889356ea0",
-"q": "Q6051512",
-"name": "Altunizade Camii"
+"sid": "165951f4-e258-49bb-b16a-3f0372445d31",
+"name": "Özgürlük Parkı",
+"q": "Q106333372",
+"cat": "Category:Özgürlük Park",
+"wp": "tr:Özgürlük Parkı"
+},
+{
+"sid": "c730ab9e-1fe6-4fd7-8270-1ca34a2c67c5",
+"name": "Bathonea Kayıp Şehrinin Kalıntıları",
+"wp": "en:Bathonea"
+},
+{
+"sid": "95349964-b855-4bbf-9d15-14b68425aac7",
+"name": "Bostancı Tarihi Tren İstasyonu",
+"file": "File:Bostanci station 2005.jpg"
+},
+{
+"sid": "a38b5097-e8cb-4231-8264-0afaec503a2c",
+"name": "Hush Hostel Lounge",
+"q": "Q111122510"
 },
 {
 "sid": "936ba324-81bb-45ca-b44c-60d3a220e94a",
+"name": "Bodrum Camii",
 "q": "Q2305473",
-"name": "Bodrum Camii"
-},
-{
-"sid": "3cb79e21-4b2a-4c83-b1dd-751dfd7b1f38",
-"q": "Q110658521",
-"name": "Haydarpaşa Protokol Camii"
-},
-{
-"sid": "3dfab71b-7815-48b4-a74e-6ff633a9f371",
-"q": "Q6071980",
-"name": "Cihangir Camii"
+"cat": "Category:Bodrum Mosque",
+"wp": "tr:Bodrum Camii"
 },
 {
 "sid": "74b186e6-d3cb-4f8b-ac94-04df1be64246",
+"name": "Metroloji Filistin Ortodoks Kilisesi",
 "q": "Q112246368",
-"name": "Metroloji Filistin Ortodoks Kilisesi"
-},
-{
-"sid": "adb8c5b9-6446-4877-af51-7db9e0d58ada",
-"q": "Q5638730",
-"name": "Aya Triada Rum Ortodoks Kilisesi"
+"cat": "Category:Metroloji Church",
+"wp": "tr:Metroloji Kilisesi"
 },
 {
 "sid": "a9fd5373-7e0b-4cd0-9534-18eb607a3f18",
+"name": "Institut français d'études anatoliennes",
 "q": "Q1246531",
-"name": "Institut français d'études anatoliennes"
+"wp": "tr:Fransız Anadolu Araştırmaları Enstitüsü"
 },
 {
-"sid": "7d8550cb-cba2-4910-b0c8-86bf8031e8b4",
-"q": "Q115847840",
-"name": "Beyazid-i Cedid Camii"
+"sid": "905c3232-370e-414b-bdee-6fb3bfb81d57",
+"name": "Topkapı Şehir Parkı",
+"q": "Q6100374",
+"cat": "Category:Topkapı Park",
+"wp": "tr:Topkapı Parkı"
 },
 {
-"sid": "10d310e5-56d8-4c0b-9c1e-a20a56c6e7ab",
-"q": "Q25472930",
-"name": "Karabaş Mustafa Ağa Camii"
-},
-{
-"sid": "fdc0ef73-b65e-4895-8b25-761bc8d98db6",
-"q": "Q127418242",
-"name": "Fatma Hatun Camii"
-},
-{
-"sid": "1d979687-11f5-45ee-9111-75f51d5c8e24",
-"q": "Q12885210",
-"name": "Yeraltı Camii"
-},
-{
-"sid": "d58a5889-4ff0-4d12-85ed-fdcc7d4e544e",
-"q": "Q127418175",
-"name": "Canfeda Hatun Camii"
+"sid": "546927ea-bd44-4ad6-8df1-0fdaeea393d1",
+"name": "Küçüksu Kasrı",
+"q": "Q1755906",
+"cat": "Category:Küçüksu Palace",
+"wp": "tr:Küçüksu Kasrı"
 },
 {
 "sid": "8ad10bcf-9541-4d06-bd3b-ce5a241f8a92",
+"name": "Aya Triada Rum Ortodoks Kilisesi",
 "q": "Q25474792",
-"name": "Aya Triada Rum Ortodoks Kilisesi"
+"cat": "Category:Hagia Triada Greek Orthodox Church, Kadıköy",
+"wp": "tr:Kadıköy Aya Triada Rum Ortodoks Kilisesi"
 },
 {
 "sid": "ed1a3acb-46f8-4f63-b46a-39b00d0d72b9",
+"name": "Fransız Katolik Kilisesi",
 "q": "Q31188348",
-"name": "Fransız Katolik Kilisesi"
+"file": "File:Notre Dame de l'Assomption Istanbul 05 08 2016.jpg",
+"wp": "tr:Kadıköy Fransız Katolik Kilisesi"
 },
 {
 "sid": "58ddde71-276f-47b8-b37d-b42ccd15ec95",
+"name": "All Saints Moda İngiliz Kilisesi",
 "q": "Q20476315",
-"name": "All Saints Moda İngiliz Kilisesi"
+"file": "File:Allsaintsmoda front 05 08 2016.JPG",
+"wp": "tr:All Saints Moda Kilisesi"
 },
 {
-"sid": "210ec9de-849a-4173-97bc-82c4401c0ae5",
-"q": "Q6025368",
-"name": "Galip Paşa Cami"
+"sid": "ebe7790b-f05c-48b8-9b4a-ff3a0ecdf4f3",
+"name": "Barış Manço Evi",
+"cat": "Category:Barış Manço Museum",
+"wp": "en:Whittall Mansion, Moda"
 },
 {
-"sid": "6c602221-c5a5-4caf-97e4-66c97b1eb9ea",
-"q": "Q106063151",
-"name": "Fenerbahçe Camii"
+"sid": "a163b193-0ec9-4a1b-b3ef-c2e78824a020",
+"name": "Fenerbahçe Parkı",
+"q": "Q6035259",
+"cat": "Category:Fenerbahçe Park",
+"wp": "tr:Fenerbahçe Parkı"
 },
 {
-"sid": "9f3745cc-e800-4f8b-8596-02dbd771f17c",
-"q": "Q6019534",
-"name": "Zühtüpaşa Camii"
+"sid": "2dc92f66-537e-4aa2-bd3a-c061e44dce63",
+"name": "Tevhide Hanım Köşkü",
+"q": "Q132081444"
 },
 {
-"sid": "2f5630c9-4a2b-4cab-b547-b86b3d4cd7ab",
-"q": "Q20471319",
-"name": "Surp Takavor Ermeni Kilisesi"
-},
-{
-"sid": "5e951c0d-1804-4bd7-807c-5d4b9b579176",
-"q": "Q6085777",
-"name": "Fenerbahçe Feneri"
-},
-{
-"sid": "2c96bebe-a42d-4f18-b46d-d7fab86ede9b",
-"q": "Q6024151",
-"name": "Cafer Ağa Camii"
-},
-{
-"sid": "40307a44-12a1-4b13-8e72-3061870d9468",
-"q": "Q25474039",
-"name": "Surp Leon"
+"sid": "325b3e51-dcb9-4d6e-8568-fe5decdf96cf",
+"name": "Atatürk Anıtı",
+"q": "Q134728527",
+"cat": "Category:Statue of Atatürk in Kadıköy"
 },
 {
 "sid": "5a11d34a-947d-4bf8-bf85-f6f06f9a2920",
+"name": "Kadıköy Fransız Kilisesi",
 "q": "Q31188348",
-"name": "Kadıköy Fransız Kilisesi"
-},
-{
-"sid": "2df96ac0-dfb4-4f21-8cdd-1c7e877a1d5f",
-"q": "Q6064751",
-"name": "Söğütlüçeşme Camii"
-},
-{
-"sid": "02a100b8-ba8c-4c87-9b12-5062bfff26e7",
-"q": "Q127418594",
-"name": "Tüccar Başı Böcekli Cami"
-},
-{
-"sid": "d8a170e9-98b3-4e67-811d-a6186f6eb583",
-"q": "Q16825097",
-"name": "Büyük Selimiye Camii"
-},
-{
-"sid": "f5eee3f5-bc40-4038-b25a-5341f6cff5b4",
-"q": "Q20476395",
-"name": "Salacak Fatih Camii"
+"cat": "Category:Notre Dame de l'Assomption (Istanbul)",
+"wp": "tr:Kadıköy Fransız Katolik Kilisesi"
 },
 {
 "sid": "873439c4-79ce-4cfe-a36d-12ef63c320ba",
+"name": "Şemsi Paşa Camii",
 "q": "Q1572431",
-"name": "Şemsi Paşa Camii"
-},
-{
-"sid": "45c61108-d413-4791-b95f-84586d2a7438",
-"q": "Q112324470",
-"name": "Bulgurlu Mescit Camii"
-},
-{
-"sid": "366d1de8-9cb5-4479-b533-a3c77674e5f6",
-"q": "Q127418395",
-"name": "Küçük Ihsaniye Camii"
-},
-{
-"sid": "eba52520-4d74-4f01-8648-5fa1d7f0005f",
-"q": "Q127418245",
-"name": "Karacaahmet (Fehti Ahmet Paşa) Camii"
-},
-{
-"sid": "4a98d448-23f0-4974-b7be-3d86d0b6c62e",
-"q": "Q18515442",
-"name": "Çinili Cami"
-},
-{
-"sid": "9a95339c-3120-4189-be36-9de776e2b075",
-"q": "Q112112038",
-"name": "Hızır Çavuş Cami"
+"cat": "Category:Şemsi Pasha Mosque",
+"wp": "en:Şemsi Pasha Mosque"
 },
 {
 "sid": "8345d728-a542-42db-8533-c4af20edc48a",
+"name": "İlyas Çelebi Camii",
 "q": "Q127418319",
-"name": "İlyas Çelebi Camii"
-},
-{
-"sid": "46ab8fed-7f6c-488f-9845-43ddb1d93e5b",
-"q": "Q127418248",
-"name": "Firuzağa Camisi"
-},
-{
-"sid": "96a15813-0df4-4597-b1ff-5843e4cba938",
-"q": "Q112180573",
-"name": "Sirkeci Mustafa Ağa Camii"
-},
-{
-"sid": "58aa8f28-536c-4cde-866c-f4f3911864b6",
-"q": "Q6024164",
-"name": "Muhyiddin Molla Fenari Camii"
-},
-{
-"sid": "1f4ec08c-f2b8-4ba6-8eac-14e16ebf7463",
-"q": "Q20471609",
-"name": "Surp Harutyun Ermeni Kilisesi"
-},
-{
-"sid": "2585efe3-59ea-41af-91e0-ca7c6ca23778",
-"q": "Q6024259",
-"name": "Zihnipaşa Camii"
-},
-{
-"sid": "43a2ffa9-6153-4a18-9cae-20499ed017b1",
-"q": "Q132134510",
-"name": "Valide Hanı Mescidi"
-},
-{
-"sid": "619f1c62-72a9-4fde-964c-767d24248db1",
-"q": "Q127418623",
-"name": "Yavaşçı Şahin Mehmet Ali Paşa Cami"
-},
-{
-"sid": "43c9e4f3-e557-4252-b5b0-12012f0f1fd4",
-"q": "Q24916011",
-"name": "Piri Mehmet Paşa Camisi"
-},
-{
-"sid": "09e69368-7a98-45c9-a5a1-886d9e456df9",
-"q": "Q956677",
-"name": "Eyüp Sultan Camii"
-},
-{
-"sid": "363135e2-34af-4cec-934b-013fc0e5e3c6",
-"q": "Q127418589",
-"name": "Sofa-i Hümâyûn Camii"
-},
-{
-"sid": "f754e54a-5da6-4556-b040-d0df7188f9d7",
-"q": "Q1950180",
-"name": "Kanlı Kilise"
+"cat": "Category:Ilyas Çelebi Mosque"
 },
 {
 "sid": "3c8bc47d-28fd-47be-974b-b96e982a5ccf",
+"name": "Beşir Ağa Camii",
 "q": "Q127418145",
-"name": "Beşir Ağa Camii"
+"cat": "Category:Beşir Ağa Mosque"
 },
 {
-"sid": "978f4910-e48f-4c20-9e51-dc4d090ff495",
-"q": "Q1818013",
-"name": "Dolmabahçe Saat Kulesi"
-},
-{
-"sid": "59bc4b85-26bd-4169-9c2b-9c1bfaae971f",
-"q": "Q24897657",
-"name": "Hacı Beşir Ağa Camii"
-},
-{
-"sid": "8611c1bc-d61e-4cd7-a2de-13f372c95d9b",
-"q": "Q127418439",
-"name": "Molla Fenari Camii"
-},
-{
-"sid": "7abbce7f-3590-4d56-98e9-c6fe934cbb6e",
-"q": "Q6045784",
-"name": "Cezeri Kasımpaşa Camii"
-},
-{
-"sid": "21caac7b-3836-4db9-80fa-d72fb0704d2a",
-"q": "Q6061170",
-"name": "Şişli Merkez Camii"
-},
-{
-"sid": "611079da-5724-4d42-ab30-7d18a58b3266",
-"q": "Q127418519",
-"name": "Selime Hatun Camii"
+"sid": "bdadd791-185e-43cc-91bf-f9cea398f41b",
+"name": "Dolmabahçe Sarayı Hazine-i Hassa Dairesi",
+"q": "Q133817398",
+"cat": "Category:Hazine-i Hassa Dairesi (Dolmabahçe Sarayı)"
 },
 {
 "sid": "2cf05e33-8797-40be-bd12-74a39ac64321",
+"name": "Suna Kıraç Kütüphanesi",
 "q": "Q111150151",
-"name": "Suna Kıraç Kütüphanesi"
+"cat": "Category:Koç University Suna Kıraç Library",
+"wp": "en:Koç University Suna Kıraç Library"
 },
 {
-"sid": "7064841b-5c06-4aa0-b2b1-67b37d3909b0",
-"q": "Q20471257",
-"name": "Surp Garabed Kilisesi"
+"sid": "902aabf1-8d99-4f03-824d-0a87ab8d4d80",
+"name": "Sepetçi Han",
+"q": "Q135010073"
 },
 {
-"sid": "9fca8251-2b58-42e3-b0fa-84ddae758305",
-"q": "Q81523",
-"name": "Galata Köprüsü"
+"sid": "5b9ad2d2-efba-407d-8c04-2aee0d5a8861",
+"name": "Sandal Bedesten",
+"q": "Q110762885",
+"cat": "Category:Sandal Bedesten",
+"wp": "tr:Sandal Bedesteni"
 },
 {
-"sid": "14a7f6de-f3cb-44de-8832-04bd365f0e2b",
-"q": "Q23902800",
-"name": "Yahya Kemal Beyatlı Gösteri Merkezi"
-},
-{
-"sid": "796aa6d2-3663-4c78-a5ff-66113542aabc",
-"q": "Q127418587",
-"name": "Tomtom Camii"
-},
-{
-"sid": "1adcca11-4903-441e-8b2a-9dc4fe9d3042",
-"q": "Q123247735",
-"name": "Mecidiye Camii"
-},
-{
-"sid": "cb7c2a3e-58e1-475b-8c10-1fc79f88021b",
-"q": "Q1144576",
-"name": "Küçük Ayasofya Camii"
-},
-{
-"sid": "8d2008e9-3026-4ea1-8bc7-d318661d714d",
-"q": "Q127418393",
-"name": "Kuzguncuk Camii"
-},
-{
-"sid": "6ef5fcf2-a2cf-451e-a00c-dc25bd3c5299",
-"q": "Q127418625",
-"name": "Yayalar Köyü Cami"
-},
-{
-"sid": "a06b2ff9-778f-4bde-bba0-5fd005988a7b",
-"q": "Q122629808",
-"name": "Ali Kethüda Camii"
-},
-{
-"sid": "6bda0b6e-7710-476c-b020-d96e149bef98",
-"q": "Q124259375",
-"name": "Yerebatan Üskübi İbrahim Ağa Camii"
-},
-{
-"sid": "8273f1e0-1940-4c2a-9098-7d5af5996043",
-"q": "Q131741383",
-"name": "Şemsi Paşa Külliyesi Halk Kütüphanesi"
-},
-{
-"sid": "583e211a-16cb-46d4-ae98-62217f13cedb",
-"q": "Q5637873",
-"name": "Hadım İbrahim Paşa Camii"
-},
-{
-"sid": "9ccbe123-a1fd-49a8-8576-39a24129a0e5",
-"q": "Q127418105",
-"name": "Amine Hatun Cami"
-},
-{
-"sid": "c42d2bc9-39e2-4152-b30a-188ce634b4c7",
-"q": "Q20476707",
-"name": "Serbostani Mustafa Ağa Camii"
-},
-{
-"sid": "b8f0e986-ff7a-48a5-bb11-9b7dc9aa8f1a",
-"q": "Q127418187",
-"name": "Çakır Ağa Camii"
+"sid": "2234b720-b1ef-491c-986b-f2c7564e5264",
+"name": "Divan Meydanı",
+"cat": "Category:Second Courtyard (Topkapı Palace)"
 },
 {
 "sid": "d3d501f3-f25e-4943-90b6-a7d96a7b9dbb",
+"name": "Hacı İlyas Yatağan Cami",
 "q": "Q118384292",
-"name": "Hacı İlyas Yatağan Cami"
+"cat": "Category:Hacı İlyas Yatağan Mosque",
+"wp": "tr:Hacı İlyas Yatağan Camii"
 },
 {
-"sid": "80757c2d-cf41-42ac-8589-6b981692f099",
-"q": "Q20471287",
-"name": "Balat Surp Hireşdagabet Ermeni Kilisesi"
+"sid": "edb6c6a2-e5dd-45d2-a3f9-71cf44461ec2",
+"name": "Silahtarağa Gençlik Parkı",
+"q": "Q125501713",
+"cat": "Category:Silahtarağa Youth Park",
+"file": "File:Silahtarağa_Youth_Park_in_April_2023_02.jpg"
 },
 {
-"sid": "04867fb7-d929-42f7-8f76-a3f755a65305",
-"q": "Q118383677",
-"name": "Hoca Ali Cami"
+"sid": "cc290a1b-c48b-4068-abbb-b46059dee65c",
+"name": "Ihlamur Kasrı (Merasim Köşkü)",
+"q": "Q2330055",
+"cat": "Category:Ihlamur Palace",
+"wp": "tr:Ihlamur Kasrı"
 },
 {
-"sid": "ae6a5373-7325-4e75-95fb-ec9b128e20e9",
-"q": "Q31188778",
-"name": "Balat Balino Rum Kilisesi"
-},
-{
-"sid": "f0db0e8d-83eb-4019-8df2-cfb6c19c2ecb",
-"q": "Q112069154",
-"name": "Yusuf Secaattin Ambarı Camii"
-},
-{
-"sid": "09d43f24-c04a-4ad1-a764-84119a2b5e9f",
-"q": "Q127418388",
-"name": "Kovacı Dede Cami"
-},
-{
-"sid": "ae8ea3ac-53c3-432c-bf66-61a82216aefd",
-"q": "Q6089785",
-"name": "Bali Paşa Camii"
-},
-{
-"sid": "2535dac1-0da6-4c53-baf7-777bf8671881",
-"q": "Q31193307",
-"name": "Cezer-i Kasım Cami"
-},
-{
-"sid": "2fbc6d05-d576-40ce-81d9-8e203505c9d3",
-"q": "Q60581196",
-"name": "Etiler Cami"
-},
-{
-"sid": "79e7487a-fb9d-455e-b958-72c9f6c32bfb",
-"q": "Q5055609",
-"name": "Cağaloğlu Hamamı"
-},
-{
-"sid": "2d949ac5-1779-464b-8ed9-243aa1303f95",
-"q": "Q127418313",
-"name": "Hüseyin Kethüda Sormagir Camii"
-},
-{
-"sid": "ff59d0df-c175-4080-bf1d-35dd7cc7fd7b",
-"q": "Q6095391",
-"name": "Hekimoğlu Alipaşa Camii"
-},
-{
-"sid": "9bb94e03-c565-4dd7-b627-a68eaec3a734",
-"q": "Q6045782",
-"name": "İskender Paşa Camii"
-},
-{
-"sid": "9374636c-f958-49df-b453-d85f199e029a",
-"q": "Q127418334",
-"name": "Kaleiçi Camii"
-},
-{
-"sid": "b2c4b743-7aa2-444e-9ec1-fef989593846",
-"q": "Q127418286",
-"name": "Hamid-i Evvel Camii"
-},
-{
-"sid": "3f937f72-6b08-471b-94c9-d137abbc1a00",
-"q": "Q31190650",
-"name": "Şeb Sefa Hatun Camii"
+"sid": "d0f35064-6046-4709-b61f-b6fc6fa6f455",
+"name": "Kemal Sunal Müzesi",
+"wp": "tr:Kemal Sunal Müzesi"
 },
 {
 "sid": "7e291ebd-f221-4442-8f96-f50fc0a556f6",
+"name": "Reşat Nuri Sahnesi",
 "q": "Q19611224",
-"name": "Reşat Nuri Sahnesi"
-},
-{
-"sid": "62be418c-f2a4-4555-b031-bb1db4fa9b2b",
-"q": "Q132134385",
-"name": "Bala Süleyman Ağa Cami"
-},
-{
-"sid": "53ed7e88-717e-426b-9b1d-ce7fd7277793",
-"q": "Q6022200",
-"name": "Atik Ali Paşa Camii"
-},
-{
-"sid": "73542c5b-4ee2-4df1-b553-f39fa918b8c6",
-"q": "Q118406173",
-"name": "Öküz Mehmet Paşa Camii"
-},
-{
-"sid": "2a061888-959b-4e6b-ae39-f233f43ce0c5",
-"q": "Q6052881",
-"name": "Odabaşı Camii"
-},
-{
-"sid": "da95e3cf-f5e4-4442-adcc-56cd9eb5c85c",
-"q": "Q127418462",
-"name": "Nişancı Mehmet Paşa Camii"
+"wp": "tr:Fatih Reşat Nuri Sahnesi"
 },
 {
 "sid": "a7088425-2ae6-46c9-acd3-6f221bd49ae4",
+"name": "Aksaray Valide Sultan Camii",
 "q": "Q2719785",
-"name": "Aksaray Valide Sultan Camii"
+"cat": "Category:Pertevniyal Valide Sultan Mosque",
+"wp": "en:Pertevniyal Valide Sultan Mosque"
 },
 {
-"sid": "f432c1c7-1e64-4af4-8aa3-52cedb4c4957",
-"q": "Q60785191",
-"name": "Muratpasa Camii"
+"sid": "adeb7888-3250-4cd4-9c39-06daf2013111",
+"name": "İstanbul Arkeoloji Müzesi",
+"q": "Q136402588",
+"cat": "Category:Istanbul Archaeological Museums (main building)"
 },
 {
-"sid": "a8ccb75d-2e73-4d68-921c-02c3d753efe7",
-"q": "Q6024409",
-"name": "Cerrahpaşa Camii"
+"sid": "437e289b-9823-4dd4-8ef5-6e3f1d7ddcfa",
+"name": "Yıldız Sarayı Müze Müdürlüğü",
+"q": "Q108564974"
 },
 {
-"sid": "33213d72-27e1-4b49-8641-e9f8074f7b60",
-"q": "Q127418518",
-"name": "Selçuk Sultan Camii"
+"sid": "2d204c05-5c64-4e47-a40b-8a81330354bc",
+"name": "Şale Kasrı",
+"cat": "Category:Şale Kiosk"
 },
 {
-"sid": "32df3161-9bb6-4a58-910b-b278dd7753e5",
-"q": "Q6049169",
-"name": "İmrahor Camii"
+"sid": "20757484-d36a-457a-919f-5f92c8004dd5",
+"name": "Sultan 2. Mahmut Türbesi",
+"q": "Q174791",
+"cat": "Category:Mausoleum of Sultan Mahmud II",
+"wp": "tr:II. Mahmud"
 },
 {
-"sid": "0d0937d4-b7b1-46f8-a016-ea4631cd96a2",
-"q": "Q127418251",
-"name": "Gaysunizade Mehmet Efendi Camii"
-},
-{
-"sid": "bc7ecc85-b581-4491-b756-fe99146bdfee",
-"q": "Q608787",
-"name": "Sümbül Efendi Camii"
-},
-{
-"sid": "44412ded-6f27-4961-9f78-15bab08da7c9",
-"q": "Q121464930",
-"name": "Küçük Mustafa Paşa Hamamı"
-},
-{
-"sid": "8d982c0d-a1ef-4cc1-9931-83e9087ee0a0",
-"q": "Q6019417",
-"name": "Üç Mihraplı Camii"
-},
-{
-"sid": "f078c0e0-b800-40c2-abac-1b97e32f2dd3",
-"q": "Q127418624",
-"name": "Yavuz Ersinan Cami"
-},
-{
-"sid": "e59f147e-ad8c-4204-a1d9-9baad79e181e",
-"q": "Q2424612",
-"name": "Molla Fenari İsa Camii"
-},
-{
-"sid": "61452c0a-cbd0-4a38-8c6b-046926c37f09",
-"q": "Q127418339",
-"name": "Kantarcılar Mescidi"
-},
-{
-"sid": "785ca349-8965-4873-b642-2620ad2e355d",
-"q": "Q1572506",
-"name": "Hirami Ahmet Paşa Cami"
-},
-{
-"sid": "e364fc0d-acd6-4068-9a6e-8f6973bbc1c2",
-"q": "Q131738598",
-"name": "Mehmet Ağa Hamamı"
-},
-{
-"sid": "d211371b-d33a-448d-a3d7-6b4539f195bc",
-"q": "Q8082507",
-"name": "Şeyh Süleyman Mescidi"
-},
-{
-"sid": "f1279b58-79d4-44f9-afe6-e6503f1c2b77",
-"q": "Q514563",
-"name": "Sancaktar Hayrettin Cami"
-},
-{
-"sid": "db53fe19-ae24-4892-8d8a-1561c1e7847c",
-"q": "Q115631782",
-"name": "Hasan Ağa Nakilbent Camii"
-},
-{
-"sid": "dcdc63e3-2026-4093-9341-e224fc63f150",
-"q": "Q121411116",
-"name": "Haraççı Karamehmet Camii"
-},
-{
-"sid": "78193a36-e5b4-4a6e-8828-e708cb83c62d",
-"q": "Q125395790",
-"name": "Keçeçizade Fuat Paşa Cami"
-},
-{
-"sid": "d506bf73-f1c6-4bc2-afad-87926c82e2e0",
-"q": "Q2334536",
-"name": "Gül Cami"
-},
-{
-"sid": "0811a5ad-a0d3-4b44-8e72-6ba2ab39cdfa",
-"q": "Q127418102",
-"name": "Ali Yazıcı Cami"
-},
-{
-"sid": "549a6ea2-219c-4b3f-b449-907f62865d02",
-"q": "Q112066290",
-"name": "Hacı İsa Cami"
-},
-{
-"sid": "8f858ad4-14f2-4438-af75-4fdcb301d6ec",
-"q": "Q115953789",
-"name": "Hz. Kab Mescidi"
-},
-{
-"sid": "ba3d766e-6c22-4720-8ea4-c83c9c5c0e54",
-"q": "Q109664046",
-"name": "Katip Sinan Cami"
-},
-{
-"sid": "ad32b4c5-4b17-4cff-85a3-fe3522b0de23",
-"q": "Q127418362",
-"name": "Katip Muslihuddin Cami"
-},
-{
-"sid": "f8c46beb-50cf-40d4-ab7e-1c2ffd31dced",
-"q": "Q6036888",
-"name": "Bayezid Ağa Camii"
-},
-{
-"sid": "0a30fff3-1d09-4b0d-a6d8-98e5db0938f6",
-"q": "Q122705743",
-"name": "Ayios Nikolaos Rum Ortodoks Kilisesi"
-},
-{
-"sid": "1d09ce04-b397-4f4c-91f9-b6a40f27717d",
-"q": "Q20472922",
-"name": "Surp Nigogoyas Ermeni Kilisesi"
-},
-{
-"sid": "6ac2daa9-5768-4b14-bef8-93402e8a6af7",
-"q": "Q109391500",
-"name": "Hacı Evhaddin Camii"
-},
-{
-"sid": "86582d7c-74d1-4da7-b500-4772c353163d",
-"q": "Q127418400",
-"name": "Hacı Hüseyin Ağa Cami"
-},
-{
-"sid": "ec01cca8-10b1-445d-93cd-23ee35d1b79b",
-"q": "Q127418268",
-"name": "Hacı Hamza Camii"
-},
-{
-"sid": "b389528f-5fbe-4aaa-a00c-b69843d18cb6",
-"q": "Q127418099",
-"name": "Ali Fakih Cami"
-},
-{
-"sid": "1f3497e4-8d48-4148-a217-1df9c1049c29",
-"q": "Q127418265",
-"name": "Hacı Evliya Cami"
-},
-{
-"sid": "212c41d1-1c69-4a7d-bba2-b566e42fe158",
-"q": "Q127418413",
-"name": "Melek Hatun Cami"
-},
-{
-"sid": "6bc9354d-96a1-4259-aac1-553fc638b469",
-"q": "Q5117051",
-"name": "Aya Mina Rum Ortodoks Kilisesi"
-},
-{
-"sid": "26414996-72ea-4775-bf4b-e8cfa618433d",
-"q": "Q127418556",
-"name": "Şemi Molla Camii"
-},
-{
-"sid": "922a9f41-581e-45a5-b6b4-deb5b5189a9f",
-"q": "Q127418094",
-"name": "Akseki Mescidi"
-},
-{
-"sid": "fab6e502-1307-4c34-a604-69c6cc83d12b",
-"q": "Q127418095",
-"name": "Akşemsettin Camii"
-},
-{
-"sid": "8b4bbac2-12bc-4f9e-be3b-a533964620c3",
-"q": "Q6039725",
-"name": "Mimar Sinan Mescidi"
-},
-{
-"sid": "f929201a-9d6e-444d-989f-9efeb61b8890",
-"q": "Q127418345",
-"name": "Karabaş Veli Cami"
-},
-{
-"sid": "cb832b33-576b-4f87-bf3c-2585bbe5ccf2",
-"q": "Q56907",
-"name": "Mesih Mehmet Paşa Camii"
-},
-{
-"sid": "bbdb8fd1-872d-4a87-9e85-0045d3a45671",
-"q": "Q118402699",
-"name": "Keçeçi Piri Cami"
-},
-{
-"sid": "7bf38379-d1af-413d-b015-84ff27c3cf9c",
-"q": "Q118402596",
-"name": "Neslişah Sultan Cami"
-},
-{
-"sid": "39249569-8e16-4a81-9ea3-f2d7b3410d41",
-"q": "Q122050898",
-"name": "Panayasude Rum Kilisesi"
-},
-{
-"sid": "a1ccba31-30f9-4653-a550-b7742a2a14c7",
-"q": "Q112112914",
-"name": "K. Muslihittin Yazıcı Cami"
-},
-{
-"sid": "0f8362e1-ef7d-4110-8368-f8fabae2fc36",
-"q": "Q127418423",
-"name": "Mesnevihane Cami"
-},
-{
-"sid": "35372616-295c-432f-bb01-5e286d2b5aec",
-"q": "Q127418448",
-"name": "İbrahim Paşa Muhsine Hatum Cami"
-},
-{
-"sid": "0984edee-6a5d-451f-9846-1367a9d06c94",
-"q": "Q12811487",
-"name": "Ramazan Efendi Camii"
-},
-{
-"sid": "16903b92-56b4-4f7a-93a2-b45bb16e5a23",
-"q": "Q127418607",
-"name": "Vezir Camii"
+"sid": "509249e0-d890-4879-a761-b2fcc49e7462",
+"name": "Hz. Cabir Cami",
+"q": "Q2706762",
+"cat": "Category:Atik Mustafa Pasha Mosque",
+"wp": "en:Atik Mustafa Pasha Mosque"
 },
 {
 "sid": "b4bf8683-8977-4015-a08c-eb853b0126d1",
+"name": "Vilayet Camii",
 "q": "Q65054289",
-"name": "Vilayet Camii"
-},
-{
-"sid": "b04919be-0a6d-40a6-afc7-d4dad4e97f45",
-"q": "Q127418312",
-"name": "Hoca Paşa Cami"
-},
-{
-"sid": "ebedc2e8-3a11-4651-8e69-fba0b51d4881",
-"q": "Q20474894",
-"name": "Hidayet Camii"
-},
-{
-"sid": "f974b7c9-765d-4d9f-ad4d-156ae9968c83",
-"q": "Q127418274",
-"name": "Hacı Küçük Cami"
-},
-{
-"sid": "4af0c76a-4b80-4bf4-bc46-39c8e7de9f00",
-"q": "Q113681709",
-"name": "Dibekli Eminbey Cami"
-},
-{
-"sid": "022a6e7c-65a8-471e-b4e0-03c9f836c883",
-"q": "Q127418357",
-"name": "Kasap İlyas Cami"
-},
-{
-"sid": "72171ee0-d8df-4d44-b1a0-86b9c6a7550c",
-"q": "Q127418295",
-"name": "Haydar Kethüda Camii"
+"cat": "Category:Nallı Mosque",
+"wp": "en:Nallı Masjid"
 },
 {
 "sid": "9cb8a587-86a9-4db7-bd76-2f4a0771c9bb",
+"name": "Arakiyeci Mehmed Ağa Camii",
 "q": "Q101730414",
-"name": "Arakiyeci Mehmed Ağa Camii"
+"cat": "Category:Arakiyeci Mehmed Ağa Mosque",
+"wp": "tr:Arakiyeci Mehmed Ağa Camii"
 },
 {
-"sid": "b79e685b-e378-46ca-8d84-05fa10c3bdf0",
-"q": "Q127418327",
-"name": "İskender Çelebi Camii"
-},
-{
-"sid": "e800be55-e4c6-43ac-8767-2165cd0579fa",
-"q": "Q20473505",
-"name": "Surp Harutyun Ermeni Kilisesi"
-},
-{
-"sid": "f983ce75-7dde-4b91-9a5d-49a453a4a6bf",
-"q": "Q112111971",
-"name": "Aya Nikola Ayazması"
-},
-{
-"sid": "7ecf9bbf-5190-4202-9a9c-144bae443e02",
-"q": "Q110055688",
-"name": "Tahta Minare Cami"
-},
-{
-"sid": "b1efe8c5-bfb7-40c9-92e2-bd0afaff35a0",
-"q": "Q6028049",
-"name": "Kemalpaşa Camii"
-},
-{
-"sid": "e377edad-d0d0-4bb7-b9d3-0236ead9284a",
-"q": "Q1590626",
-"name": "Burmalı Mescid"
-},
-{
-"sid": "e2e82771-df72-45ca-b5d2-7bd8c726e584",
-"q": "Q31192524",
-"name": "İsmailağa Camii"
-},
-{
-"sid": "695099f4-5338-44a5-b7dc-4967b5078a28",
-"q": "Q31190453",
-"name": "Mimar Hayrettin Camii"
-},
-{
-"sid": "0919c683-6b41-4d81-9b98-6573833cf3af",
-"q": "Q112717779",
-"name": "Köprülü Mehmet Paşa Cami"
-},
-{
-"sid": "8d4a1e7d-f8ef-4e6a-ac46-f5f58fca4d26",
-"q": "Q131738573",
-"name": "Kadırga Hamamı"
+"sid": "b28bad53-2c75-4e81-b050-e7d73584cbdb",
+"name": "Fâtih Sultan Mehmed Han Türbesi",
+"q": "Q34503",
+"cat": "Category:Mehmed II",
+"wp": "tr:II. Mehmed"
 },
 {
 "sid": "fb10b84a-b944-47df-9a26-f466da8322ab",
+"name": "Bostani Ali Cami",
 "q": "Q127418152",
-"name": "Bostani Ali Cami"
+"cat": "Category:Bostancıbaşı Ali Ağa Mosque",
+"wp": "tr:Ali Ağa Camii (Fatih)"
 },
 {
-"sid": "3d1ea303-8f33-4cf6-8e04-b8fd6ff81d44",
-"q": "Q27925126",
-"name": "Surp Asdvadzadzin Ermeni Katolik Kilisesi"
-},
-{
-"sid": "79290309-a795-4262-a0cf-f3e3311598c7",
-"q": "Q31189160",
-"name": "Bereketzade Ali Efendi Cami"
-},
-{
-"sid": "c38cdb3e-eb0a-43a2-baac-95b965b11a17",
-"q": "Q127418301",
-"name": "Hobyar Camii"
-},
-{
-"sid": "586c63a7-001e-4891-9d76-cee222833d93",
-"q": "Q127418204",
-"name": "Çorlulu Ali Paşa Camii"
-},
-{
-"sid": "879e9e28-f851-425e-8261-4a1e1f9675b8",
-"q": "Q127418144",
-"name": "Bereketzade Cami"
-},
-{
-"sid": "ad2bc913-81db-4f9e-a48a-e614c2793faf",
-"q": "Q2537376",
-"name": "Mihrimah Sultan Camii"
-},
-{
-"sid": "37b45d04-c62e-4cb5-b245-218751decda2",
-"q": "Q1572444",
-"name": "Rum Mehmet Paşa Camii"
-},
-{
-"sid": "5c6b11a3-521c-41fb-9e9c-40eb3ebf0fd0",
-"q": "Q3324894",
-"name": "Ayazma Cami"
-},
-{
-"sid": "b1dfb58c-4ea1-4d67-a800-285a9d05e31c",
-"q": "Q6060925",
-"name": "Kurban Nasuh Baba Camii"
+"sid": "6a361197-9310-4af7-b9e7-4c416889e239",
+"name": "Sultan 1. Abdülhamit Türbesi",
+"q": "Q170707",
+"cat": "Category:Tomb of Sultan Abdul Hamid I",
+"wp": "tr:I. Abdülhamid"
 },
 {
 "sid": "f6340f3c-07db-487f-bc66-e8d2d9379dd5",
+"name": "Ahmediye Medresesi",
 "q": "Q131741377",
-"name": "Ahmediye Medresesi"
-},
-{
-"sid": "93152487-1181-4d8c-9690-b3d3cafcea86",
-"q": "Q6056835",
-"name": "Ahmediye Camii"
-},
-{
-"sid": "865a7339-b671-46d7-b60a-0915c31d27ad",
-"q": "Q97387344",
-"name": "Ya Vedüd Camii"
+"cat": "Category:Ahmediye Complex, Üsküdar"
 },
 {
 "sid": "0db736f6-0382-4a81-8a96-0073b5720d7c",
-"q": "Q131738563",
-"name": "Gedikpaşa Hamamı"
+"name": "Gedikpaşa Hamamı",
+"q": "Q131738563"
 },
 {
-"sid": "77db8811-571d-4ece-86cc-07f06251e6b9",
-"q": "Q20470393",
-"name": "Adalet kulesi"
+"sid": "3e575011-dc5b-4edc-b41c-28437ac163f7",
+"name": "Bâb-ı Hümâyûn",
+"cat": "Category:Imperial Gate (Topkapı Palace)"
 },
 {
-"sid": "bab696d6-f848-4312-a33f-2fc698d1a1a3",
-"q": "Q115629810",
-"name": "Azize Hamamı"
+"sid": "2f5311e4-e096-4898-820a-d0fbd215576d",
+"name": "Bâbüsselâm",
+"cat": "Category:Gate of Salutation (Topkapı Palace)"
 },
 {
-"sid": "b118fefc-d9b1-455c-b8be-0d002b8dffbd",
-"q": "Q21526905",
-"name": "Sancaklar Camii"
+"sid": "6a20a9d0-e2de-4cd6-9256-ab128eae150d",
+"name": "Darphane-i Amire",
+"wp": "tr:Darphane-i Amire"
+},
+{
+"sid": "ea699038-0483-4b96-b864-50a8e52a3942",
+"name": "Enderûn Avlusu",
+"cat": "Category:Third Courtyard (Topkapı Palace)"
+},
+{
+"sid": "b47cda8a-a77e-44d0-a6d2-ab816a9b3764",
+"name": "Palais Yeniköy",
+"file": "File:Csm Palais Yenikoy 1 247e989bf0.jpg"
 },
 {
 "sid": "0f92220a-37f4-4911-aad9-cdd2fa419484",
+"name": "Marmara İlahiyat Camii",
 "q": "Q21526567",
-"name": "Marmara İlahiyat Camii"
+"cat": "Category:Marmara İlahiyat Mosque",
+"wp": "tr:Marmara İlahiyat Camii"
 },
 {
-"sid": "8bcd4a42-3566-4c38-b0fb-d12b86f0b990",
-"q": "Q127418483",
-"name": "Paşabahçe Merkez Camii"
+"sid": "548746f3-989b-49bd-9fe9-dd11384e4320",
+"name": "Rabia Hanı, Kapalıçarşı",
+"q": "Q135010060"
 },
 {
-"sid": "0135b565-7006-41c0-867b-d672a3474cef",
-"q": "Q6031201",
-"name": "Levent Cami"
+"sid": "028ca077-361c-4259-b9ab-fcebe9230dc7",
+"name": "Sarı Köşk",
+"q": "Q115789189",
+"cat": "Category:Yellow Kiosk (Üsküdar)",
+"wp": "tr:Sarı Köşk (Üsküdar)"
 },
 {
-"sid": "c593e108-ac06-44d7-baaa-c5dda4e13d50",
-"q": "Q135629652",
-"name": "İzzetpaşa Camii"
+"sid": "5873a385-251c-42ce-87a4-60ef1be59948",
+"name": "Şairler Sofrası Parkı",
+"q": "Q12813039",
+"cat": "Category:Şairler Sofası",
+"wp": "en:Şairler Sofası"
 },
 {
-"sid": "bda900e7-ea52-44f0-bd9e-9cc63ea973cd",
-"q": "Q127418371",
-"name": "Kazlıçeşme Fatih Camii"
+"sid": "dd128d84-85cc-416c-9fc3-529ae585bb9b",
+"name": "Aydos (Aetos) Kalesi",
+"q": "Q1014724",
+"file": "File:DSC 5400 Aydos harabeleri - panoramio.jpg",
+"wp": "tr:Aydos Kalesi"
 },
 {
-"sid": "154e165c-47e3-4c71-9abb-dac21878cfb9",
-"q": "Q4484",
-"name": "15 Temmuz Şehitler Köprüsü"
-},
-{
-"sid": "23f3bdff-d81c-440e-950d-e2153dba1187",
-"q": "Q369967",
-"name": "Fatih Sultan Mehmet Köprüsü"
-},
-{
-"sid": "07801640-3462-49a5-aa4b-08f0da794f9b",
-"q": "Q12811493",
-"name": "Rasim Paşa Camii"
+"sid": "f9eb45cb-e208-4a37-acb9-192a88ea740e",
+"name": "Yılanlı Sütun",
+"q": "Q588892",
+"cat": "Category:Serpent Column",
+"wp": "tr:Yılanlı Sütun"
 },
 {
 "sid": "3539fea8-3bc7-474f-80db-8fc70ec5894f",
+"name": "Yıldız Hamidiye Camii",
 "q": "Q1573438",
-"name": "Yıldız Hamidiye Camii"
+"cat": "Category:Yıldız Hamidiye Mosque",
+"wp": "en:Yıldız Hamidiye Mosque"
 },
 {
 "sid": "3ee2a6f2-be5c-4f24-99a5-aac4ee38ecc0",
+"name": "Üryanizade Camii",
 "q": "Q127418603",
-"name": "Üryanizade Camii"
+"cat": "Category:Üryanizade Ahmet Esat Efendi Mosque"
 },
 {
-"sid": "aa54ee10-a763-41fa-8db5-9a28338444a7",
-"q": "Q6054560",
-"name": "Silahtar Abrurrahman Ağa Camii"
+"sid": "d1b0ff10-d2b5-4e5d-b2d4-a2fba333e8ec",
+"name": "Yenikapı Şehir Parkı",
+"q": "Q25477354",
+"file": "File:Istanbul Turkey - Flickr - brewbooks (5).jpg",
+"wp": "tr:Yenikapı Meydanı"
 },
 {
-"sid": "068c166e-8fc2-4644-9fa4-db7c7c473c3b",
-"q": "Q31189264",
-"name": "Kaşgari Murtaza Efendi Cami"
+"sid": "c8bd77b3-eecc-47cd-9490-76a5d0634d72",
+"name": "Beylerbeyi Parkı",
+"q": "Q133826188",
+"cat": "Category:Beylerbeyi Park"
 },
 {
-"sid": "9d49486a-4efa-4c75-87f7-4339698d8979",
-"q": "Q6049801",
-"name": "Sokullu Mehmet Paşa Camii"
+"sid": "9271d0bb-628a-4b8f-a375-f28cc0407bce",
+"name": "Hasan Dede Türbesi",
+"q": "Q131391610"
 },
 {
 "sid": "b0048b58-5211-41d1-9139-65578f98d980",
+"name": "Defterdar İbrahim Paşa Cami",
 "q": "Q112845160",
-"name": "Defterdar İbrahim Paşa Cami"
+"file": "File:20180114 Bosphorus 7046 (26273713158).jpg",
+"wp": "tr:Defterdar İbrahim Paşa Camii"
 },
 {
-"sid": "1976d03b-da73-4147-9b77-d3a215edb8d8",
-"q": "Q127418583",
-"name": "Husambey Tezgahcilar Camii"
+"sid": "10e61b29-aae6-4ae3-b8cb-c1b1996c84b1",
+"name": "Esenler Bölge Parkı",
+"q": "Q109387353",
+"file": "File:Esenler Bölge Parkı.jpg",
+"wp": "tr:Esenler Bölge Parkı"
 },
 {
-"sid": "97e0aa09-8909-4055-a934-14e8722b338f",
-"q": "Q28836336",
-"name": "İBB Atatürk Kitaplığı"
+"sid": "a7acb1f4-112c-4aa1-8f6c-26d1a7182624",
+"name": "Sultan Reşad Türbesi",
+"q": "Q151494",
+"cat": "Category:Tomb of Mehmed V",
+"wp": "tr:V. Mehmed"
 },
 {
 "sid": "59b8f236-b9e6-4fda-816c-d10c34ce1523",
+"name": "Süreyya Operası",
 "q": "Q551616",
-"name": "Süreyya Operası"
-},
-{
-"sid": "8ac480b0-9208-4027-9af7-3970a7096c03",
-"q": "Q127418496",
-"name": "Rumelifeneri Yeni Cami"
-},
-{
-"sid": "7ce549fc-9f54-4ace-bc0b-186911251647",
-"q": "Q64283162",
-"name": "Baltalimani Serhazir Suleyman Aga Camii"
-},
-{
-"sid": "1c60d13a-198a-40de-8ca1-3eb0c7d79ffc",
-"q": "Q6071493",
-"name": "Ferruh Kethuda Cami"
-},
-{
-"sid": "68fbf681-4218-42cb-94df-c80b4cd51989",
-"q": "Q19612704",
-"name": "Tevfikiye Cami"
-},
-{
-"sid": "60dba905-a99f-4e18-8a5f-794eba946b6b",
-"q": "Q25474782",
-"name": "Arnavutköy Aya Strati Taksiarhi Rum Ortodoks Kilisesi"
+"cat": "Category:Süreyya Opera House",
+"wp": "en:Süreyya Opera House"
 },
 {
 "sid": "aa7313d2-b92f-4a82-a24e-d996b9ee7e90",
+"name": "Büyük Mecidiye Camii",
 "q": "Q176380",
-"name": "Büyük Mecidiye Camii"
+"cat": "Category:Ortaköy Mosque",
+"wp": "en:Ortaköy Mosque"
 },
 {
-"sid": "d8110ac4-d40a-4a45-8a64-cac5f08cadb8",
-"q": "Q2719794",
-"name": "Küçük Mecidiye Camii"
+"sid": "45e470b5-6e10-4bc4-b261-14258147828d",
+"name": "Çırağan Sarayı",
+"q": "Q273225",
+"cat": "Category:Çırağan Palace",
+"wp": "tr:Çırağan Sarayı"
 },
 {
 "sid": "eb1f9043-12ac-4699-8bf8-16f0e18cf2c4",
+"name": "Abbasağa Camii",
 "q": "Q6051336",
-"name": "Abbasağa Camii"
+"cat": "Category:Abbas Ağa Mosque",
+"wp": "tr:Abbas Ağa Camii"
 },
 {
-"sid": "5a5b8134-16c0-4f71-ae92-245f71a8479b",
-"q": "Q2086068",
-"name": "Bezmialem Valide Sultan Camii"
+"sid": "b66b6be5-e63e-46af-a2cc-4db7abb519b1",
+"name": "Malta Köşkü",
+"q": "Q6744675",
+"cat": "Category:Malta Kiosk",
+"wp": "en:Malta Kiosk"
 },
 {
-"sid": "1a6fd7e5-ac59-40a7-bfe3-3aec6257fb66",
-"q": "Q614237",
-"name": "Nusretiye Camii"
+"sid": "f785aaa2-a818-4403-b233-cf094004f993",
+"name": "Nemlizade Tütün Deposu",
+"q": "Q135428661",
+"cat": "Category:Nemlizade Tütün Deposu"
 },
 {
-"sid": "14458f89-f4ed-4371-835e-ef9e8eb993db",
-"q": "Q6071846",
-"name": "Azapkapı Sokullu Mehmet Paşa Cami"
+"sid": "dbecb5a7-a75b-4b47-b854-5a8714c87ed7",
+"name": "III. Mustafa Türbesi",
+"q": "Q131391079",
+"cat": "Category:Tomb of Mustafa III and Selim III",
+"wp": "tr:III. Mustafa Türbesi"
 },
 {
-"sid": "c374fd6f-dfd2-49fd-b0f0-2db16a60c47b",
-"q": "Q7199786",
-"name": "Piyale Paşa Camii"
-},
-{
-"sid": "a4c591cc-dd11-47a8-b65b-ca0ec8bf78d2",
-"q": "Q2705343",
-"name": "Şakirin Cami"
-},
-{
-"sid": "fcb2673b-17cc-4ef9-8240-91537872cf7f",
-"q": "Q6845681",
-"name": "Beylerbeyi Camii"
-},
-{
-"sid": "709cd075-71fb-47af-8824-82e6bf7e10cd",
-"q": "Q6097353",
-"name": "Hırka-i Şerif Camii"
-},
-{
-"sid": "b8265cf5-a95e-4f60-8ba1-6b41565a2353",
-"q": "Q115943747",
-"name": "Şeyh Ebül Vefa Cami"
-},
-{
-"sid": "6b6abf52-c887-45e5-add4-78b94851d455",
-"q": "Q126271478",
-"name": "Yeşilköy Bezmi Alem Cami"
-},
-{
-"sid": "f24f4362-9279-4c9a-8515-bd2b037a6863",
-"q": "Q127418110",
-"name": "Arap Hekim Camii"
-},
-{
-"sid": "a9ee1bdf-8be4-40f2-97d7-624a5b169da5",
-"q": "Q127418225",
-"name": "Efdalzade Camii"
-},
-{
-"sid": "1f9e259c-f2da-4f7d-bde0-aa1de089eb5d",
-"q": "Q127418137",
-"name": "Bayezid-i Cedid Cami"
-},
-{
-"sid": "e6d72ae3-b4f2-4a72-b444-95c40a8ed089",
-"q": "Q127418101",
-"name": "Alipaşa Cami"
-},
-{
-"sid": "e42916ed-742d-47a9-8f15-7373144d171b",
-"q": "Q6062573",
-"name": "Haseki Sultan Camii"
-},
-{
-"sid": "409c5f44-ae77-4cce-ad97-87102decd9ef",
-"q": "Q127418369",
-"name": "Kazasker Abdurrahman Efendi Camii"
-},
-{
-"sid": "1415615b-3112-4f06-a05c-9aa720e90090",
-"q": "Q127418443",
-"name": "Molla Şeref Camii"
-},
-{
-"sid": "22c41f8f-9e83-4244-be9b-2f6c5f1f51da",
-"q": "Q127418533",
-"name": "Softa Sinan Camii"
-},
-{
-"sid": "569b5101-2267-4615-9006-6b99a365659c",
-"q": "Q127418336",
-"name": "Kaliçeçi Hasanağa Cami"
-},
-{
-"sid": "d6f59925-1495-4ab6-b328-916b99a102da",
-"q": "Q6580698",
-"name": "Ragıp Paşa Kütüphanesi"
-},
-{
-"sid": "926ff78d-58ca-464f-9a36-c2ff5fd2b736",
-"q": "Q127418202",
-"name": "Çoban Çavuş Cami"
-},
-{
-"sid": "3168cd83-4175-4464-9f99-9cc65e29f11e",
-"q": "Q127418487",
-"name": "Karamani Piri Mehmet Paşa Camii"
-},
-{
-"sid": "91920391-551b-48f8-8a82-a661fc4b9409",
-"q": "Q127418380",
-"name": "Keyci Hatun Camii"
-},
-{
-"sid": "f9cf493c-57e1-4903-86ca-4776ae1d164a",
-"q": "Q127418111",
-"name": "Haci Huseyin Aga Camii"
-},
-{
-"sid": "35c56b1b-319a-4e95-93f0-282e8861e2fb",
-"q": "Q124261549",
-"name": "Abdi Çelebi Camii"
-},
-{
-"sid": "342aa342-be7f-4bf4-a2ae-823ee0afb4e3",
-"q": "Q127418311",
-"name": "Hoca Üveyz Camii"
-},
-{
-"sid": "5c730258-cb9c-4ff8-85c7-38c5777305dc",
-"q": "Q6077822",
-"name": "Ahmediye Cami"
-},
-{
-"sid": "860aea5e-9b21-4fa0-96ab-2fd01609b000",
-"q": "Q6025870",
-"name": "Dülgerzade Camii"
-},
-{
-"sid": "909f1334-f616-49fc-811e-9c6b95a02732",
-"q": "Q112112736",
-"name": "Saatci Yokusu Softa Hatip Camiİ"
+"sid": "ce769dd8-9041-4fc9-b378-93b57e413383",
+"name": "Adnan Menderes Anıt Mezarı",
+"q": "Q6022064",
+"cat": "Category:Mausoleum of Adnan Menderes",
+"wp": "tr:Adnan Menderes Anıt Mezarı"
 },
 {
 "sid": "0d88b27b-68ab-49a4-b8e3-3b53063697ce",
+"name": "Atlamataşı Camii",
 "q": "Q127418118",
-"name": "Atlamataşı Camii"
+"cat": "Category:Atlamataşı Mosque"
 },
 {
-"sid": "d7160acf-b909-431f-9e14-d05e89e503db",
-"q": "Q118946557",
-"name": "Akbaba Mehmet Efendi Camii"
+"sid": "fd0fa23f-1f54-4c59-a522-49c7a060e526",
+"name": "Yavuz Sultan Selim Türbesi",
+"q": "Q494660",
+"cat": "Category:Selim I",
+"wp": "tr:I. Selim"
 },
 {
-"sid": "1e28efc1-ea3b-4440-a9a6-b0ab21ab1c07",
-"q": "Q127418535",
-"name": "Soğan Ağa Cami"
+"sid": "44674a3f-14b3-4391-99d7-6408fe23bed7",
+"name": "Abdülmecid Han Türbesi",
+"q": "Q174772",
+"cat": "Category:Abdül Mecid I",
+"wp": "tr:Abdülmecid"
 },
 {
-"sid": "401de9af-ac44-4dbf-8760-1cfc82481b94",
-"q": "Q127418600",
-"name": "Üçbaş Camii"
+"sid": "e9dc1b52-5c92-46b8-bc62-c8c10cdc0a36",
+"name": "Aya Dimitri Kilisesi",
+"q": "Q25475109",
+"cat": "Category:Church of Saint Demetrius, Fatih",
+"wp": "tr:Ayvansaray Aya Dimitri Kilisesi"
 },
 {
-"sid": "a979b369-5ca4-424a-8af9-4a702a7f80b9",
-"q": "Q127418298",
-"name": "Hızır Bey Camii"
-},
-{
-"sid": "c6560bc4-8b15-4bcd-a16b-378a0bc186b4",
-"q": "Q2410449",
-"name": "Eski İmaret Camii"
-},
-{
-"sid": "1b6c000a-5335-415f-ab69-b9daa8ff6fb7",
-"q": "Q115943451",
-"name": "Piri Mehmet Paşa Camii, Zeyrek"
-},
-{
-"sid": "e6370799-f91b-4bce-80b6-f68f1babdaac",
-"q": "Q126472813",
-"name": "Salih Paşa Cami"
-},
-{
-"sid": "3117e1ae-873b-4abd-80d5-e298083c92f5",
-"q": "Q132134377",
-"name": "Şazeli Tekke Cami"
-},
-{
-"sid": "24958c0c-b300-4151-af6f-637e737065eb",
-"q": "Q6039515",
-"name": "Üsküplü Çakırağa Cami"
-},
-{
-"sid": "70081590-950e-442e-8e04-8d60590a02bb",
-"q": "Q1346546",
-"name": "Aya Yorgi Patrikhane Kilisesi"
-},
-{
-"sid": "c64b8a1a-9a62-4aeb-9e40-7b328165aad4",
-"q": "Q127418513",
-"name": "Seferikoz Camii"
-},
-{
-"sid": "75719b07-1792-4d4c-9f56-03d297e0059f",
-"q": "Q4118811",
-"name": "Köprülü Kütüphanesi"
-},
-{
-"sid": "90a0dab4-78e1-4d06-bbe1-ecb87e512903",
-"q": "Q25477760",
-"name": "Ayios Yorgiyos Rum Ortodoks Kilisesi"
-},
-{
-"sid": "ca4accbc-3081-4509-a8dd-e1d55dffafd1",
-"q": "Q122706354",
-"name": "Harbi Mescidi"
-},
-{
-"sid": "663751b1-42cc-4575-908a-0374a28e6023",
-"q": "Q122705514",
-"name": "Fatma Sultan Camii"
-},
-{
-"sid": "c6ca315e-752c-43e7-a94d-31cad64581ce",
-"q": "Q127418351",
-"name": "Karaki Hüseyin Çelebi Camii"
-},
-{
-"sid": "fde7cce8-c98e-4e5f-9bba-4317a3f0e549",
-"q": "Q2058733",
-"name": "Defterdar Camii"
-},
-{
-"sid": "4c32ba6c-2cfe-4c42-a75d-b5334801b7ce",
-"q": "Q97386940",
-"name": "Emir Buhari Tekkesi Camii"
-},
-{
-"sid": "a5e03554-91db-4cb5-b629-35f4c75bca5c",
-"q": "Q121942739",
-"name": "Hançerli Hamam"
-},
-{
-"sid": "2ddcbf7b-3c43-4ce6-8783-a0ab1aa632aa",
-"q": "Q6019583",
-"name": "Czestochowalı Meryem Ana Kilisesi"
-},
-{
-"sid": "a6c4f835-9169-4e05-8d87-235f90f208b9",
-"q": "Q6061966",
-"name": "Vaniköy Camii"
-},
-{
-"sid": "c25b9cd2-33dc-4a6d-9115-44c559334606",
-"q": "Q6020772",
-"name": "Tütüncü Mehmet Efendi Camii"
-},
-{
-"sid": "5e585d8f-a986-4018-83c3-b28dd1efb341",
-"q": "Q127418501",
-"name": "Sahrayı Cedid Camii"
-},
-{
-"sid": "4b82f946-1d84-46b6-9805-73986d8584a2",
-"q": "Q127418370",
-"name": "Kazasker Camii"
-},
-{
-"sid": "22fc3e72-c107-4e57-b38f-7c99b519bc42",
-"q": "Q6025089",
-"name": "Suadiye Camii"
+"sid": "a9cdbaa3-f85c-47fd-bcf1-446e80caa7b7",
+"name": "Balat Or-Ahayim Musevi Hastanesi Sinagogu",
+"q": "Q135430173"
 },
 {
 "sid": "f2f1df4a-6f74-43cb-9ec9-5fb034b507dc",
+"name": "Sadabad Camii",
 "q": "Q6030600",
-"name": "Sadabad Camii"
+"cat": "Category:Kâğıthane Mosque",
+"wp": "tr:Kâğıthane Camii"
 },
 {
-"sid": "5a5e1bb5-f951-4da8-ba98-c41e3b08a486",
-"q": "Q31189278",
-"name": "Saçlı Abdülkadir Efendi Cami"
+"sid": "1dbd20cd-fb90-4e25-9a4b-a284b9adf39c",
+"name": "Emirgan Korusu",
+"q": "Q5185642",
+"cat": "Category:Emirgan Park",
+"wp": "en:Emirgan Park"
 },
 {
-"sid": "2660b5f0-a5e7-4a93-8944-40e2964db906",
-"q": "Q125458736",
-"name": "belgradkapı camii"
+"sid": "838f8f22-23b7-4745-946c-31ea4056c851",
+"name": "Beyoğlu Tokatlıyan Oteli",
+"q": "Q2656330",
+"cat": "Category:Tokatliyan Hotels",
+"wp": "tr:Tokatlıyan Oteli"
 },
 {
-"sid": "72d0f0db-5001-468d-a96b-3bc4b612288d",
-"q": "Q127418232",
-"name": "Emekyemez Camii"
+"sid": "7b0111d9-2e9f-4404-99f2-6caa35334ba5",
+"name": "Beykoz Çayırı",
+"q": "Q122840337",
+"wp": "tr:Beykoz Çayırı"
 },
 {
-"sid": "ab24c771-2fad-48a0-baf9-6e1fc7130ca3",
-"q": "Q127418555",
-"name": "Şehsuvar Bey Camii"
-},
-{
-"sid": "faf9ec36-62c4-4093-a21d-cf9499ccf08e",
-"q": "Q127418085",
-"name": "Abdüsselam Camii"
-},
-{
-"sid": "c389d714-3e8d-4b81-9b09-ed58def7eff0",
-"q": "Q119790767",
-"name": "Yeni Hamam"
-},
-{
-"sid": "85a63c85-65ae-46e0-9b57-fa0243c881a0",
-"q": "Q119729028",
-"name": "Yusuf Agah Camii"
-},
-{
-"sid": "7c85c52a-e10e-4d45-aa6e-2c7dc5e984b5",
-"q": "Q119791881",
-"name": "Büyük Hamam"
-},
-{
-"sid": "2b8ac22d-efc6-4fd2-b39b-8bf9b2bea5f9",
-"q": "Q127418407",
-"name": "Maktül Mustafa Paşa Cami"
-},
-{
-"sid": "35de8a74-76b9-4848-a687-58a716162901",
-"q": "Q20471279",
-"name": "Surp Haç Kilisesi"
-},
-{
-"sid": "3d701013-8be0-423b-94b0-3d067d3d6b85",
-"q": "Q3404711",
-"name": "Yeniköy sinagogu"
-},
-{
-"sid": "7d52fd26-e068-4ecf-b918-25b059154682",
-"q": "Q853029",
-"name": "Beyazıt Kulesi Anıt Müzesi"
+"sid": "c0e955e1-97ba-4aa0-936a-cd3662623463",
+"name": "Cundi Parkı",
+"q": "Q123594731",
+"wp": "en:Cundi Park"
 },
 {
 "sid": "6f0a8c42-e613-4596-80f8-3654f4afda6e",
+"name": "Goethe Institut İstanbul",
 "q": "Q58039321",
-"name": "Goethe Institut İstanbul"
+"cat": "Category:Goethe-Institut, Istanbul"
 },
 {
-"sid": "504669b0-e6cf-4add-ba5f-ed2432b2d022",
-"q": "Q127418540",
-"name": "Sultan I. Ahmet Camii"
-},
-{
-"sid": "e6c38880-9c04-40d6-b37f-5eb4803d1eab",
-"q": "Q79154",
-"name": "Saint Esprit Katedrali"
-},
-{
-"sid": "1fa4a33a-95ba-4ccb-9133-6c9089573059",
-"q": "Q115861945",
-"name": "Ayios Dimitrios Rum Ortodoks Kilisesi"
-},
-{
-"sid": "bc51d7af-6217-481b-bd19-70eab99cb935",
-"q": "Q8082523",
-"name": "Şile Feneri"
+"sid": "e8adf9f6-ec26-4da4-bfba-0ae6c891fb42",
+"name": "Menekşe Plajı",
+"q": "Q107357274",
+"wp": "tr:Menekşe Plajı"
 },
 {
 "sid": "756bd47f-e32a-49ed-8eca-a09e1931da7b",
+"name": "İBB Özgen Berkol Doğan Kütüphanesi",
 "q": "Q65219674",
-"name": "İBB Özgen Berkol Doğan Kütüphanesi"
-},
-{
-"sid": "30e46146-0dff-4560-a73d-3847f8af5f30",
-"q": "Q127418379",
-"name": "Ket Hüda Çarşı Camii"
+"wp": "tr:Özgen Berkol Doğan Bilimkurgu Kütüphanesi"
 },
 {
 "sid": "a075be3c-c116-4564-9a28-cc033bf9a2e4",
+"name": "Hemdat Israel Sinagogu",
 "q": "Q3409173",
-"name": "Hemdat Israel Sinagogu"
+"cat": "Category:Hemdat Israel Synagogue",
+"wp": "en:Hemdat Israel Synagogue"
 },
 {
-"sid": "6dae4467-9369-4966-a066-8b0b8d657b5d",
-"q": "Q2719784",
-"name": "Teşvikiye Camii"
+"sid": "58f2a8c0-3575-4fe3-b41b-b66430c60926",
+"name": "Atatürk Müzesi",
+"q": "Q3701681",
+"cat": "Category:Atatürk Museum, Şişli",
+"wp": "en:Atatürk Museum, Şişli"
 },
 {
-"sid": "b20e3461-910c-4758-a104-e4c0a467cb41",
-"q": "Q127418424",
-"name": "Meşrutiyet Hamidiye Camii"
+"sid": "468f0cbd-fe6c-43f3-b44b-608e4be1d35a",
+"name": "Galata Surları",
+"q": "Q135035194"
 },
 {
-"sid": "bbd047da-f79c-46c1-b758-8e6d5f240e71",
-"q": "Q31190969",
-"name": "Kaptan İbrahim Ağa Camii"
+"sid": "f0ea17df-47ad-43f2-938d-0df23ec730bc",
+"name": "Khalkedon Kilisesi",
+"q": "Q337381"
 },
 {
-"sid": "3d99e847-d569-468b-a246-1eddf7314ffa",
-"q": "Q6024694",
-"name": "İbrahim Ağa Camii"
-},
-{
-"sid": "ac9953e3-6c70-41ee-8f14-3788b077b7e5",
-"q": "Q127418396",
-"name": "Çiçekçi Camii"
-},
-{
-"sid": "2652d781-1415-40e5-b7b5-2cafacf2c387",
-"q": "Q127418213",
-"name": "Defterdar Tahir Efendi Camii"
-},
-{
-"sid": "0557a48d-4a7f-4c52-8061-f2932ad37508",
-"q": "Q112678669",
-"name": "İhsaniye Camii"
-},
-{
-"sid": "15a20753-8fc0-4d62-b788-dca5f54a4b91",
-"q": "Q127418109",
-"name": "Arakiyeci Hacı Caferağa Camii"
+"sid": "6d6dc136-e860-4caa-9741-823e6ea122cb",
+"name": "Sultan II. Selim Türbesi",
+"q": "Q161872",
+"cat": "Category:Tomb of Sultan Selim II",
+"wp": "tr:II. Selim"
 },
 {
 "sid": "1026435e-8e3f-4adf-bcb0-409d5b598a8a",
+"name": "Hasanpaşa Camii",
 "q": "Q19611609",
-"name": "Hasanpaşa Camii"
+"cat": "Category:Kaptan Hasan Paşa Mosque",
+"wp": "tr:Kaptan Hasan Paşa Camii"
 },
 {
-"sid": "ce4ff493-fa09-40a0-be6a-a44c383908b0",
-"q": "Q127418174",
-"name": "Canfeda Hatun Camii"
+"sid": "0832b618-1dd5-4793-8348-26e02c5d7445",
+"name": "15 Temmuz Millet Bahçesi",
+"q": "Q109389737",
+"cat": "Category:15 Temmuz Millet Bahçesi, Esenler",
+"wp": "tr:15 Temmuz Millet Bahçesi"
 },
 {
-"sid": "4a7b7e93-cd0f-4868-8bce-e72d9fc01ce6",
-"q": "Q127418438",
-"name": "Molla Fenari Camii"
+"sid": "cb610b8c-6649-4298-aa61-7d30ba90b015",
+"name": "Çengelköy Havuzbaşı Parkı",
+"q": "Q133822747",
+"cat": "Category:Havuzbaşı Parkı"
 },
 {
-"sid": "19b0fffc-f65c-4051-9558-0fc986de2573",
-"q": "Q18713089",
-"name": "Surp Nişan Ermeni Kilisesi"
+"sid": "03f54a28-1701-452f-9b01-77d564fa49e6",
+"name": "İBB Afife Batur Kütüphanesi",
+"file": "File:Afife Batur Kütüphanesi.jpg"
 },
 {
-"sid": "b0850440-eacb-4c6a-9071-b1f321e3b663",
-"q": "Q127418156",
-"name": "Bulgurlu Bayrampaşa Camii"
+"sid": "fa82b47a-e392-4253-bfc5-052ad61d53c3",
+"name": "Mihrabat Korusu",
+"q": "Q24884410",
+"cat": "Category:Mihrabat Nature Park",
+"wp": "tr:Mihrabat Tabiat Parkı"
 },
 {
-"sid": "f6a5cfc3-29fc-4b11-8744-19b66cf4e015",
-"q": "Q127418200",
-"name": "Çilehane Camii"
+"sid": "deaf70ba-9f30-439e-9e11-06e159aab086",
+"name": "Tophane Parkı",
+"q": "Q49571240",
+"cat": "Category:Tophane Park",
+"wp": "en:Tophane Park"
 },
 {
-"sid": "1f32d154-acc9-43a6-a143-0062eee133f9",
-"q": "Q127418324",
-"name": "İncirköy Sinanağa Camii"
+"sid": "37e1cf46-7ed8-43d4-a8fd-e374f27d40cd",
+"name": "Dolmabahçe Gazhanesi",
+"q": "Q6020236",
+"wp": "tr:Dolmabahçe Gazhanesi"
 },
 {
-"sid": "24715b95-9557-4f10-b576-59e0304f81bb",
-"q": "Q127418611",
-"name": "Yakacık Merkez Camii"
+"sid": "0e596d5e-557b-4b37-ab84-1f4e0bd85434",
+"name": "Eğri Kemer",
+"wp": "tr:Eğri Kemer"
 },
 {
-"sid": "84a71e9c-a503-4996-bca6-9cda435db57e",
-"q": "Q20472206",
-"name": "Surp Nigoğayos Ermeni Kilisesi"
+"sid": "bdd9cc91-289d-45cc-8de2-36a4a097f93c",
+"name": "Beykoz Korusu",
+"q": "Q6074699",
+"wp": "tr:Beykoz Korusu"
 },
 {
-"sid": "c93d8d6e-47a8-4e18-a877-6687d3458a07",
-"q": "Q127418419",
-"name": "Meryemzade Mescidi"
+"sid": "a978d1a6-80e7-42f3-b1f0-dacd5e9967bb",
+"name": "Atatürk Kültür Merkezi",
+"q": "Q551685",
+"cat": "Category:Atatürk Cultural Center, Istanbul",
+"wp": "tr:Atatürk Kültür Merkezi (İstanbul)"
 },
 {
-"sid": "55de35e9-486e-42fa-a039-d6d1df9f617c",
-"q": "Q127418262",
-"name": "Hacı Alibey Camii"
-},
-{
-"sid": "ec6c239c-60f9-4b43-b422-c0bb5ce10b30",
-"q": "Q6054045",
-"name": "Malatyalı İsmail Ağa Camii"
-},
-{
-"sid": "cc2945d5-5d45-490f-beb0-42441f5c3a7a",
-"q": "Q6061020",
-"name": "Nalçacı Halil Camii"
-},
-{
-"sid": "acf55680-8280-4aa4-b62b-7105c43d651b",
-"q": "Q127418188",
-"name": "Çakırcı Hasan Paşa Camii"
-},
-{
-"sid": "c5fcc689-cf06-49fd-a017-6900608361ab",
-"q": "Q6047829",
-"name": "Ahmet Çelebi Camii"
-},
-{
-"sid": "63225134-a202-4392-b2a0-69e5903562c7",
-"q": "Q20471234",
-"name": "Aziz Mahmut Hüdayi Camii"
-},
-{
-"sid": "5ab25531-bc96-47d4-b80c-f0fc9ed33fd5",
-"q": "Q127418254",
-"name": "Geredeli Çelebi Camii"
-},
-{
-"sid": "b0b0a917-6c9e-48f6-bb86-c0105c21a833",
-"q": "Q127418342",
-"name": "Kaptanpaşa Camii"
-},
-{
-"sid": "0016930b-b685-4300-a2c7-23f40c66e2d1",
-"q": "Q126453770",
-"name": "Karakadı Alaattin Camii"
-},
-{
-"sid": "3c70f9d5-7824-4732-9722-e7883f06906d",
-"q": "Q127418590",
-"name": "Toygar Hamza Çelebi Camii"
-},
-{
-"sid": "628e40cb-e294-42d7-a901-e374f3ebe5af",
-"q": "Q127418537",
-"name": "Solak Sinan Camii"
-},
-{
-"sid": "92affd6f-3703-4d73-a552-05598f74bc03",
-"q": "Q127418159",
-"name": "Fevziyehatun Camii"
-},
-{
-"sid": "a1026a25-531b-4a6f-943b-abc5875498fe",
-"q": "Q127418614",
-"name": "Yalıköy Serbostani Mustafa Ağa Camii"
-},
-{
-"sid": "77051014-6de1-4605-829f-6d1989914c88",
-"q": "Q6059840",
-"name": "Hacı Hesna Hatun Camii"
-},
-{
-"sid": "18964f15-49cb-4bb9-a893-c61e48ef8789",
-"q": "Q6031340",
-"name": "Şah Sultan Camii"
-},
-{
-"sid": "355815c8-7732-45d0-b19f-7f703381fcce",
-"q": "Q127418244",
-"name": "Fenai Ali Efendi Camii"
-},
-{
-"sid": "74d12381-04ff-4825-9959-661b700c1aa5",
-"q": "Q132745503",
-"name": "Abdülhakim Sancak Camii"
-},
-{
-"sid": "a0e384c6-11db-438d-ac97-3ee63c782f34",
-"q": "Q747244",
-"name": "Neve Şalom Sinagogu"
-},
-{
-"sid": "c0fdc267-e532-407b-a8a7-c829e9036cd7",
-"q": "Q6063292",
-"name": "Emirgan Hamid-i Evvel Camii"
-},
-{
-"sid": "9305e123-8f5b-420b-8e12-fd45cd6b6aa9",
-"q": "Q31190329",
-"name": "Taksim Camii"
-},
-{
-"sid": "6a01c32c-146b-4ec8-848a-b194bf1baca1",
-"q": "Q112845236",
-"name": "Feridun Paşa Camii"
-},
-{
-"sid": "4e24052f-bb86-4b9e-9945-611c925954e6",
-"q": "Q6104328",
-"name": "Kanlıca Camii"
-},
-{
-"sid": "17b77d03-e678-40eb-85be-f9fc51d2e936",
-"q": "Q6056669",
-"name": "Selmanağa Camii"
-},
-{
-"sid": "2ec38902-a78a-4f9a-8354-cf0b8916a849",
-"q": "Q127418551",
-"name": "Şehitlik Camii"
-},
-{
-"sid": "0663ab3c-1436-4141-a369-3505a633fcd4",
-"q": "Q6053967",
-"name": "Aşçıbaşı Camii"
-},
-{
-"sid": "d35c0361-c64a-47b2-ac13-0c623ad58e0b",
-"q": "Q127418544",
-"name": "Süleyman Subaşı Camii"
-},
-{
-"sid": "44a8392c-45f7-4db2-8757-04311de8abf5",
-"q": "Q6074552",
-"name": "Rami Kütüphanesi"
-},
-{
-"sid": "b13b9939-342e-4b64-a7c1-43f37368404a",
-"q": "Q756189",
-"name": "Fatih Mescidi"
-},
-{
-"sid": "41418158-abfa-4d7e-9903-89df2da5dac9",
-"q": "Q127418584",
-"name": "Tezkireci Osman Efendi Camii"
-},
-{
-"sid": "3a195457-e71d-4bdd-aa6c-53e263091c60",
-"q": "Q613002",
-"name": "Kartal Cemevi"
-},
-{
-"sid": "cf941a3f-e619-4387-b438-3a891becfd87",
-"q": "Q7784788",
-"name": "Yavuz Sultan Selim Köprüsü"
-},
-{
-"sid": "03138921-ed42-4530-b702-3b9360ca5b56",
-"q": "Q127418592",
-"name": "Turşucu Hüseyin Cami"
-},
-{
-"sid": "024e0b1c-f26b-4ed1-8b28-1ab1db7607bf",
-"q": "Q127418261",
-"name": "Hacı Ali Rıza Paşa Camii"
-},
-{
-"sid": "eeefc144-8acb-495e-ae5c-9c2998a49be5",
-"q": "Q1137517",
-"name": "Ertuğrul Tekke Camii"
-},
-{
-"sid": "e62ca7cb-3e60-4f3a-8c46-fd8273a3bf67",
-"q": "Q5058732",
-"name": "Harbiye Cemil Topuzlu Açık Hava Tiyatrosu"
+"sid": "c801898a-60f6-4004-ba14-8e4c0d591376",
+"name": "Yedikule Zindanları",
+"q": "Q632795",
+"cat": "Category:Yedikule Fortress",
+"wp": "tr:Yedikule Zindanları"
 },
 {
 "sid": "af57c486-ec7d-4d80-ba02-cec4e3239bf6",
+"name": "Genç Osman Camii",
 "q": "Q127418253",
-"name": "Genç Osman Camii"
+"cat": "Category:Genç Osman Mosque"
 },
 {
-"sid": "9c127a03-3079-4d97-928f-9d4772ac764d",
-"q": "Q6019725",
-"name": "Tuğlacıbaşı Camii"
+"sid": "bd431e9a-488e-47c3-b76d-9772e1c350fe",
+"name": "Tarihi Göztepe Tren İstasyonu",
+"file": "File:Istanbul asv2021-11 img55 Göztepe station.jpg"
 },
 {
-"sid": "864b82a8-54b9-4d95-90cc-c98570cf28aa",
-"q": "Q127418106",
-"name": "Anadolu Hisarı Camii"
+"sid": "f51416a3-2c4a-4f6f-8be9-6747c2986290",
+"name": "Damatrys Sarayı",
+"q": "Q6061015",
+"wp": "tr:Damatris Sarayı"
 },
 {
-"sid": "522f59e8-731b-4891-bd0a-cad8528a5bdf",
-"q": "Q127418429",
-"name": "Mihrişah Valide Sultan Camii"
+"sid": "d82c16ed-efd4-45bf-ab35-e877c3586f1e",
+"name": "Hamam Kalıntısı",
+"q": "Q131739074"
 },
 {
-"sid": "6d9ba3d0-a983-4d44-b175-30536c9dd7b5",
-"q": "Q140546120",
-"name": "Sabiha Gökçen Havalimanı Camii"
+"sid": "a84a18bf-957c-43f8-990c-81d42127cd15",
+"name": "Ural Ataman Klasik Otomobil Müzesi",
+"cat": "Category:Ural Ataman Classic Car Museum"
 },
 {
-"sid": "9a4c4883-246c-4382-84c4-e356cfadc2f5",
-"q": "Q6055439",
-"name": "Tabaklar Camii"
+"sid": "3ec3142c-e1b0-4a96-8328-01e2177cf961",
+"name": "Sadberk Hanım Müzesi",
+"q": "Q3300324",
+"cat": "Category:Sadberk Hanım Museum",
+"wp": "en:Sadberk Hanım Museum"
 },
 {
-"sid": "e68614e2-6b32-4e64-a05c-e7201b957767",
-"q": "Q115729549",
-"name": "Zincirlikuyu Cami"
+"sid": "688f2914-c459-49c4-8b5f-5cfcf644c118",
+"name": "Çobançeşme Köprüsü",
+"q": "Q109119944",
+"wp": "tr:Çobançeşme Köprüsü"
 },
 {
-"sid": "06d9e8bc-61e1-442e-8c4b-12e8693097f9",
-"q": "Q127418557",
-"name": "Şenlik Dede Mescidi"
+"sid": "fc1bf8fd-b3a6-4c14-ad3d-413d35049a41",
+"name": "Panorama 1453 Tarih Müzesi",
+"q": "Q6090202",
+"cat": "Category:Panorama 1453 History Museum",
+"wp": "tr:Panorama 1453 Tarih Müzesi"
 },
 {
-"sid": "c002bc95-32aa-4e4b-a37b-792f6a438551",
-"q": "Q127418338",
-"name": "Kandilli Camii"
+"sid": "c9f2d1d5-ff8a-4e29-9a0b-505b03d2449c",
+"name": "Çemberlitaş Sütunu",
+"q": "Q1247287",
+"cat": "Category:Column of Constantine",
+"wp": "en:Column of Constantine"
 },
 {
-"sid": "2dc9f01d-f9f5-4c34-afa0-c1f233736ed8",
-"q": "Q31190970",
-"name": "Ertuğrul Tekke Camii"
+"sid": "eb6693a9-1c12-4487-b108-5c738a19f692",
+"name": "Büyük Saray Mozaikleri Müzesi",
+"q": "Q2719230",
+"cat": "Category:Great Palace Mosaic Museum",
+"wp": "tr:Büyük Saray Mozaikleri Müzesi"
 },
 {
-"sid": "136ef313-ad71-493b-87a6-e65151a4df45",
-"q": "Q110815323",
-"name": "Hatice Sultan Camii, Alibeyköy"
+"sid": "dd348c53-7903-47f1-ac4c-72f14c62ae47",
+"name": "Lohusa Sultan Türbesi",
+"q": "Q119644795",
+"cat": "Category:Lohusa Sultan Türbesi"
 },
 {
-"sid": "38471e03-e7bf-4e94-92f8-73e57072b672",
-"q": "Q127418567",
-"name": "Şeyhülislam Mehmed Cemaleddin Efendi Camii"
+"sid": "222bf2d5-bf91-4acd-8237-d6468f5ff746",
+"name": "Mermer Köşk",
+"q": "Q117227058",
+"cat": "Category:Marble Pavilion",
+"wp": "tr:Mermer Köşk"
 },
 {
-"sid": "1994c9a1-eba7-418c-9561-e5ed18da827b",
-"q": "Q127418116",
-"name": "Aşçıbaşı Camii"
+"sid": "9601ae30-1ca9-489f-babd-fbc659783820",
+"name": "Ahır Köşkü",
+"q": "Q118119298",
+"wp": "tr:Ahır Köşkü"
 },
 {
-"sid": "390f3690-314a-4597-954a-ebeccf333ebc",
-"q": "Q20471356",
-"name": "Surp Yeyğa Ermeni Kilisesi"
-},
-{
-"sid": "53626e26-d3d0-4568-b181-cfb432890db2",
-"q": "Q7070378",
-"name": "Tophane Saat Kulesi"
-},
-{
-"sid": "6483f180-d3d6-47fb-a10f-76da89cf1638",
-"q": "Q127418381",
-"name": "Kısıklı Abdullahağa Camii"
-},
-{
-"sid": "974e8057-bcd0-4944-a253-32416e21ffc8",
-"q": "Q112609318",
-"name": "Mustafa Kavsar Baba Camii"
-},
-{
-"sid": "34a7da05-1229-4f5b-8149-a262bbce7262",
-"q": "Q127418347",
-"name": "Karadavud Paşa Camii"
-},
-{
-"sid": "7d1a82ed-662c-416a-ae1a-c783a46ba08f",
-"q": "Q131902876",
-"name": "İBB Taş Mektep Kütüphanesi"
-},
-{
-"sid": "7752ea99-6db7-4848-bc17-1a2bf154dca8",
-"q": "Q121466110",
-"name": "Molla Hüsrev Camii"
-},
-{
-"sid": "f6223ce9-c835-4a7e-84f1-8bfd836396ea",
-"q": "Q119649946",
-"name": "Bedrettin Camii"
-},
-{
-"sid": "9cc2a98c-d0e4-45e4-9ea5-0eff2df2e404",
-"q": "Q122706605",
-"name": "Arpa Emini Mescidi"
-},
-{
-"sid": "b7944b4b-4eb9-4a0a-91fd-8a3d3199ade5",
-"q": "Q64517880",
-"name": "Ali Pertek Camii"
-},
-{
-"sid": "b1a317e5-d0df-4330-a62c-10f2376d017a",
-"q": "Q122950173",
-"name": "Mor Efrem Süryani Kadim Ortodoks Kilisesi"
-},
-{
-"sid": "4c6c3672-9cc1-4471-b458-5a2037ab61ef",
-"q": "Q122980173",
-"name": "Yahya Efendi Camii"
-},
-{
-"sid": "263229d8-42ae-4d0d-b0c4-f64d1e8fb585",
-"q": "Q125471606",
-"name": "Takkeci Ibrahim Ağa Camii"
-},
-{
-"sid": "2fe55ace-4f80-4d56-bdb1-3b31a9a02cdb",
-"q": "Q111979068",
-"name": "Çarşı Camii"
-},
-{
-"sid": "e043f6b5-2ce7-40d5-a073-9221a95a476b",
-"q": "Q127418639",
-"name": "Zeynep Hatun Camii"
-},
-{
-"sid": "76031a98-0ff6-4831-b44d-5322a8c3fe15",
-"q": "Q127418191",
-"name": "Karaderviş Ağa Çarşı Cami"
-},
-{
-"sid": "6b23f635-0101-4bd0-988f-78ca9433fbae",
-"q": "Q127418134",
-"name": "Başıbüyük camii"
-},
-{
-"sid": "f8c99d15-487f-4984-ba20-0f9f2e848ab1",
-"q": "Q127418469",
-"name": "Isman Reis Camii"
+"sid": "208dcce1-bc42-4504-845f-319d24a203aa",
+"name": "Osman Hamdi Bey Anıtı",
+"file": "File:Osman_Hamdi_Bey_Monument_in_Silahtarağa_Youth_Park.jpg"
 },
 {
 "sid": "55cd6c1d-8476-4006-8329-5b478923fb48",
-"q": "Q131748430",
-"name": "Sazlıdere Köprüsü"
+"name": "Sazlıdere Köprüsü",
+"q": "Q131748430"
 },
 {
-"sid": "ffdecd8d-63d5-4bc0-b13e-be7730ec8704",
-"q": "Q111073658",
-"name": "Çandarlızade Atik İbrahim Paşa Camii"
+"sid": "13f098fe-7b59-43ff-a296-c128fce2234a",
+"name": "Devr-i Âlem–Round Voyage",
+"file": "File:Boats_in_Santralistanbul.jpg"
 },
 {
-"sid": "2dcebb22-5324-40a7-a194-f6a2e755e326",
-"q": "Q127418112",
-"name": "Arpacı Hayrettin Camii"
-},
-{
-"sid": "a2133e0f-3061-4028-a0e1-eee9c9d070e9",
-"q": "Q31190593",
-"name": "Selahi Mehmet Efendi Camii"
-},
-{
-"sid": "59b4478c-c7e9-4162-9bbd-803c24c8b286",
-"q": "Q127418243",
-"name": "Fatma Hatun Camii"
-},
-{
-"sid": "e30d73f9-02c5-42f8-a138-6787edb3dfc5",
-"q": "Q127418604",
-"name": "Sinan Paşa Camii"
+"sid": "4e36ee2b-3620-4f87-93d5-3831d2cda071",
+"name": "Eyüpsultan Türbe Hamamı Müzesi",
+"file": "File:Eyüpsultan Tomb Bath Museum 1.jpg"
 },
 {
 "sid": "04a31536-db8c-4db6-b85d-3ef31cf1a047",
+"name": "Nasuhi Mehmet Efendi Camii",
 "q": "Q112678704",
-"name": "Nasuhi Mehmet Efendi Camii"
+"cat": "Category:Nasuhi Mehmet Efendi Mosque"
 },
 {
-"sid": "72a343ed-a1e1-4bc9-8c09-86855cebbc21",
-"q": "Q127418517",
-"name": "Selami Ali Efendi Tekkesi Camii"
-},
-{
-"sid": "ae38b6ed-4518-418c-9a9f-b4ff3b23ba25",
-"q": "Q127418277",
-"name": "Hacı Ömer Efendi Camii"
-},
-{
-"sid": "fab621ee-f453-4a92-aedb-51878a48800a",
-"q": "Q127418366",
-"name": "Kayalar Mescidi"
-},
-{
-"sid": "48247c43-4911-49b8-8334-15cdf04c936b",
-"q": "Q111461841",
-"name": "Kasım Çavuş Camii"
-},
-{
-"sid": "0ddc47e1-0aae-4059-909d-0ca975de521a",
-"q": "Q127418573",
-"name": "Tarsusi Mehmet Efendi Mescidi"
-},
-{
-"sid": "6bf68cb2-5d07-48b5-a8fc-33e73a743109",
-"q": "Q127418582",
-"name": "Tevkii Câfer Camii"
-},
-{
-"sid": "f27e0cb0-3400-4380-b5d8-b0691f2b3b20",
-"q": "Q6089537",
-"name": "Merkezefendi Camii"
-},
-{
-"sid": "dd595537-10af-4cf2-ba95-31ccd8ef8393",
-"q": "Q127418285",
-"name": "Hamdullah Paşa Camii"
-},
-{
-"sid": "93acb177-a080-4afc-a4b1-e7ad2cb30e06",
-"q": "Q127418377",
-"name": "Kerime Hatun Camii"
-},
-{
-"sid": "fa71bf31-3d98-4c8b-a49d-ccc7f40dab4c",
-"q": "Q127418447",
-"name": "Muhaşşisinan Camii"
-},
-{
-"sid": "395baa64-676c-42fc-8a71-a25c3dbc1e25",
-"q": "Q6049880",
-"name": "Bebek Cami"
-},
-{
-"sid": "578c9f67-6be1-4b32-95ac-c8adabef8c12",
-"q": "Q127418508",
-"name": "Saribeyazit Camii"
+"sid": "5a751645-d167-401e-aaa4-9abf79cda16b",
+"name": "Amcazade Hüseyin Paşa Yalısı,",
+"q": "Q6062531",
+"cat": "Category:Amcazade Yalısı",
+"wp": "tr:Amcazâde Yalısı"
 },
 {
 "sid": "0a62dea8-4c5a-46cb-8b1b-0634d54cab69",
+"name": "Kürkçübaşı Camii",
 "q": "Q127418398",
-"name": "Kürkçübaşı Camii"
+"cat": "Category:Kürkçübaşı Mosque",
+"wp": "tr:Kürkçübaşı Camii"
 },
 {
-"sid": "b1310a69-e8a8-4767-b301-4bbab2582efd",
-"q": "Q2565343",
-"name": "Kefeli Camii"
+"sid": "d66f5d4a-e5ef-438a-8dae-38b0a091f295",
+"name": "Ayamama Köprüsü",
+"q": "Q131299566"
 },
 {
-"sid": "c498c43c-f686-40bb-8352-f31e5915fb15",
-"q": "Q127418467",
-"name": "Okçu Musa Camii"
+"sid": "089f2eb9-c6af-4350-87d0-484d121b78a8",
+"name": "Haseki Sultan Çeşmesi",
+"q": "Q131299773"
 },
 {
-"sid": "3b45f8c5-0647-4312-815f-de6b8af281b5",
-"q": "Q127418170",
-"name": "Cambaziye Camii"
+"sid": "92289e43-6c31-4c30-8974-c3ddbff16c82",
+"name": "Askeri Müze",
+"q": "Q12808583",
+"cat": "Category:Istanbul Military Museum",
+"wp": "en:Istanbul Military Museum"
 },
 {
-"sid": "b61e0cf0-2182-443e-821c-86988027785f",
-"q": "Q127418542",
-"name": "Sururi Daye Hatun Camii"
+"sid": "d691c1fd-3435-4e56-929f-0a2197bf7b8f",
+"name": "Miniatürk Müzesi",
+"q": "Q1085952",
+"cat": "Category:Miniatürk",
+"wp": "en:Miniatürk"
 },
 {
-"sid": "78937a18-10b9-4c9a-a906-103b1fbcab4f",
-"q": "Q127418316",
-"name": "Sultan Mustafa Camii"
-},
-{
-"sid": "4f4ff09e-bff9-4a04-9a01-757f7c7bffe4",
-"q": "Q105671926",
-"name": "Söğütlüçeşme Hamamı"
-},
-{
-"sid": "8fdabc43-2742-47d1-9503-4e34422a7ab2",
-"q": "Q127418089",
-"name": "Acemoğlu Camii"
-},
-{
-"sid": "9b025fa2-efdd-4d8b-ba86-db4093247fb0",
-"q": "Q127418119",
-"name": "Avcı Bey Camii"
-},
-{
-"sid": "261f76a1-5f42-4466-ada6-e6345553a69b",
-"q": "Q127418125",
-"name": "Baba Nakkaş Camii"
-},
-{
-"sid": "0fc109ae-5381-424d-b4b9-0ba44579ee78",
-"q": "Q127418169",
-"name": "Camcılar Camii"
+"sid": "63c26adf-25a7-4422-97d6-ed0f6055153c",
+"name": "Atatürk Havalimanı Millet Bahçesi",
+"q": "Q135677474",
+"wp": "tr:Atatürk Havalimanı Millet Bahçesi"
 },
 {
 "sid": "2e827832-95cc-4a92-b9d4-055cf30dcf46",
+"name": "Halep Mollası ve Müderris Abdülbaki Efendi Camii",
 "q": "Q127418282",
-"name": "Halep Mollası ve Müderris Abdülbaki Efendi Camii"
+"file": "File:Müderris Abdülbaki Efendi Mosque.jpg",
+"wp": "tr:Müderris Abdülbaki Efendi Camii"
 },
 {
-"sid": "201ee409-e393-4aaa-97e7-b5d1c0a17e7c",
-"q": "Q127418368",
-"name": "Kaymak Mustafa Paşa Camii"
+"sid": "15d561c7-f221-444d-b2e6-345aeb86261d",
+"name": "Germiyan Camii",
+"q": "Q132134495",
+"wp": "tr:Değirmenköy Eski Camii"
 },
 {
-"sid": "ab15f0fd-cc36-42b6-b090-99bd71245e5f",
-"q": "Q127418406",
-"name": "Mahmut Çavuş Camii, İstinye"
+"sid": "5703e290-727b-43d6-be1e-97e6051f10e3",
+"name": "Cankurtaran Mescidi",
+"q": "Q132134443",
+"wp": "tr:Cankurtaran Mescidi"
 },
 {
-"sid": "3c1164cb-1c4f-4884-964b-c7616762a141",
-"q": "Q127418456",
-"name": "Namazgah Camii"
+"sid": "b721cb30-ff49-48a3-ab36-51cde794fce6",
+"name": "Üçler Mescidi",
+"q": "Q132134411",
+"wp": "tr:Üçler Mescidi"
 },
 {
-"sid": "124ac4ee-cb95-49b5-935f-16ea596047eb",
-"q": "Q127418523",
-"name": "Seyid Ali Çelebi Camii"
-},
-{
-"sid": "9bbff067-d838-4154-a24c-e2ef319afcd5",
-"q": "Q127418546",
-"name": "Şaban Kaptan Camii"
-},
-{
-"sid": "c5c35707-262e-4906-80dc-1ad0b983b9ee",
-"q": "Q127418548",
-"name": "Şahkulu Camii"
-},
-{
-"sid": "ef628714-5c67-4cce-8fd8-5b6a1ceb944a",
-"q": "Q127418561",
-"name": "Şeyh Nevruz Camii"
-},
-{
-"sid": "8a2acec2-8cda-4e74-846b-23f79dd6fe3e",
-"q": "Q127418610",
-"name": "Yahya Kethüda Camii"
-},
-{
-"sid": "88fa6018-811d-4c1c-9f33-84248ec86314",
-"q": "Q12808839",
-"name": "Beylerbeyi Hamamı"
+"sid": "3f054a43-e198-47e1-8838-ff70521b2294",
+"name": "Katip Sinan Camii",
+"q": "Q127418364",
+"wp": "tr:Katip Sinan Mescidi"
 },
 {
 "sid": "3ca1b0f3-dc24-4fe8-ae4c-a6b335d69694",
+"name": "Yeşilköy Feneri",
 "q": "Q8053369",
-"name": "Yeşilköy Feneri"
+"file": "File:Yeşilköy Lighthouse.jpg",
+"wp": "en:Yeşilköy Feneri"
 },
 {
 "sid": "67c186ee-bea9-4ab2-a055-2c3d39d8cbf5",
+"name": "Ese Kapı Camii",
 "q": "Q5397556",
-"name": "Ese Kapı Camii"
+"cat": "Category:Ese Kapi Mosque",
+"wp": "tr:Ese Kapı Camii"
 },
 {
-"sid": "76c20f72-e9c0-4649-93cc-b410be6a1897",
-"q": "Q108929136",
-"name": "Menekşe Deresi Köprüsü"
+"sid": "69335024-779c-4f9c-8b5f-2af45647c283",
+"name": "Zeyrek Sarnıcı",
+"q": "Q116142628",
+"cat": "Category:Zeyrek cistern",
+"wp": "tr:Zeyrek Sarnıcı"
+},
+{
+"sid": "ebbdcb85-1273-4055-b198-7905db8929e4",
+"name": "Atışalanı Çeşmesi",
+"q": "Q131369023",
+"cat": "Category:Atışalanı Çeşmesi"
+},
+{
+"sid": "dc27bf7f-c475-4eb1-9c8f-dddf505c8ec9",
+"name": "Eyüp Sabri Akgöl Mezarı",
+"q": "Q6080570",
+"cat": "Category:Eyüp Sabri Akgöl",
+"wp": "tr:Eyüp Sabri Akgöl"
+},
+{
+"sid": "9bc2fcb3-7f20-4788-b53f-3e9a3dc0ca0e",
+"name": "Ahmed Şefik Midhat Paşa Anıt Mezarı",
+"q": "Q134728107"
+},
+{
+"sid": "a46ce190-9a1a-4041-834d-c308dbd59eb7",
+"name": "Talat Paşa Anıt Mezarı",
+"q": "Q134728158"
+},
+{
+"sid": "5a6be320-7fb5-4b3c-8e4e-ccf9f8415a95",
+"name": "Enver Paşa Anıt Mezarı",
+"q": "Q134728159"
+},
+{
+"sid": "d2939699-e0d0-4bb5-a767-f9f279d0af45",
+"name": "Mahmut Şevket Paşa Türbesi",
+"q": "Q131391083",
+"wp": "tr:Mahmud Şevket Paşa Türbesi"
+},
+{
+"sid": "fadbd5f3-39a5-4a88-b71d-3f66db4ea76e",
+"name": "Karabaş Hazretleri Türbesi",
+"q": "Q135429191"
 },
 {
 "sid": "ca3c5913-c23f-4cd8-82cd-2fc48e0b042d",
-"q": "Q134608723",
-"name": "Taksim Su Terazisi"
+"name": "Taksim Su Terazisi",
+"q": "Q134608723"
 },
 {
-"sid": "be6816ee-722a-4770-88ef-be88c06b7559",
-"q": "Q3671773",
-"name": "Azizler Petrus ve Pavlus Kilisesi"
+"sid": "d23d4fa2-66f1-4014-b7b7-1417b34b49b2",
+"name": "Hatice Turhan Sultan Türbesi",
+"q": "Q621548",
+"cat": "Category:New Mosque (Istanbul) - Hatice Turhan Mausoleum",
+"wp": "tr:Hatice Turhan Sultan"
 },
 {
-"sid": "e51eb727-6de7-48cd-b539-d6d7f1280a75",
-"q": "Q32239",
-"name": "Santa Maria Draperis Kilisesi"
+"sid": "f793dc5a-2aba-4652-89f7-ba3a9a875a5e",
+"name": "Mandıra Tepesi",
+"q": "Q31389212"
 },
 {
-"sid": "e756b572-4c4e-4240-9417-6b54b66fbb1d",
-"q": "Q124477642",
-"name": "Anadolu Hisarı Namazgah"
+"sid": "8a55c0c5-d046-44f3-a3c0-b6151fc1a81a",
+"name": "Milyon Taşı",
+"q": "Q1187329",
+"cat": "Category:Milion",
+"wp": "en:Milion"
 },
 {
-"sid": "15eae84d-0424-4059-8d20-de1b4fb25a37",
-"q": "Q3269761",
-"name": "Rumeli Feneri"
+"sid": "4e08eec8-0e8f-4938-8de0-e684771c6894",
+"name": "Sipahi Otel",
+"q": "Q111122542"
 },
 {
-"sid": "678a701f-3bd4-41e7-9e6c-b72c059a375c",
-"q": "Q3020134",
-"name": "Meryem Ana Rum Manastiri"
+"sid": "14e6b351-c89f-4ae7-891c-c2c0ca29fff0",
+"name": "Levanten Hostel",
+"q": "Q111122512"
 },
 {
-"sid": "0288c263-98c8-4852-93e0-e3dee2c9f304",
-"q": "Q124283487",
-"name": "Aziz Meryem"
+"sid": "3b0c0e5d-52f7-4318-9e57-7459ba9c0b98",
+"name": "Gürgen Tepe",
+"q": "Q32139581"
 },
 {
-"sid": "0313b808-db1a-48d4-ae68-4d768f09bf45",
-"q": "Q109393444",
-"name": "Baba Sahne"
+"sid": "5ee543ea-6f61-4c4a-b704-1279117d2670",
+"name": "Cumhuriyet Anıtı",
+"q": "Q1143790",
+"cat": "Category:Monument of the Republic, Istanbul",
+"wp": "en:Republic Monument"
+},
+{
+"sid": "97a56aed-1f9e-44d4-bdd4-f8c9816ee202",
+"name": "Sadun Oda Boro Heykeli",
+"file": "File:SadunOdaBoroStatueKadıköy.JPG"
+},
+{
+"sid": "31996c9e-2788-4b7e-b9d0-28e0ff3d66d3",
+"name": "Lefter Küçükandonyadis Heykeli",
+"cat": "Category:Statue of Lefter Küçükandonyadis"
+},
+{
+"sid": "4b9db6f6-6332-496f-878a-f6d28d6a1ac4",
+"name": "Süreyya İlmen Heykeli",
+"file": "File:2021 09 20 Yogurtcu Parki Sureyya Ilmen.jpg"
+},
+{
+"sid": "d9ef9478-c8b6-4c88-866e-ebdd538cb323",
+"name": "Fazıl Hüsnü Dağlarca Heykeli",
+"file": "File:2021 09 20 Fazil Husnu Daglarca.jpg"
+},
+{
+"sid": "3ce63509-47c2-4032-b43d-8f8da251d42a",
+"name": "Osman Hamdi Bey Heykeli",
+"file": "File:2021 09 20 Osman Hamdi Bey.jpg"
+},
+{
+"sid": "645fcbe6-351c-4536-9436-e17e4dab8be1",
+"name": "Aslı Nemutlu Heykeli",
+"file": "File:2021 09 20 Asli Nemutlu.jpg"
+},
+{
+"sid": "063e4516-7187-4a83-aac3-4b6ef01bdb86",
+"name": "Vecihi Hürkuş Heykeli",
+"file": "File:VecihiHürkuşStatueKadıköy.JPG"
+},
+{
+"sid": "a5a604d9-8510-43c9-9dc7-95f08cf87257",
+"name": "Kayış Dağı",
+"q": "Q6056994",
+"cat": "Category:Mount Auxentius",
+"wp": "en:Mount Auxentius"
+},
+{
+"sid": "2a8a5d4e-8b16-4c23-8cbf-93f9ebdebb76",
+"name": "Aydos Dağı",
+"q": "Q4817974",
+"wp": "tr:Aydos Tepesi"
+},
+{
+"sid": "ae6eba72-30c5-4255-b913-25bd9b816e95",
+"name": "Alem Dağı",
+"q": "Q6035755",
+"wp": "tr:Alemdağ"
+},
+{
+"sid": "05856864-9346-4409-82ff-f6b909926fe2",
+"name": "Avrasya Hostel",
+"q": "Q111122518"
+},
+{
+"sid": "adf101bb-b186-4119-ba6b-d8b9253c4654",
+"name": "Fatih Sultan Mehmet Anıtı",
+"cat": "Category:Monument to Mehmed II, Istanbul"
+},
+{
+"sid": "3247aaeb-a437-46e3-9127-456591ea100d",
+"name": "Galatasaray Müzesi",
+"q": "Q3329724",
+"cat": "Category:Galatasaray Museum",
+"wp": "en:Galatasaray Museum"
+},
+{
+"sid": "0c158fcf-0b80-425d-8e28-9c94deec585b",
+"name": "Taksim Green House Hostel",
+"q": "Q111122546"
+},
+{
+"sid": "2fba6fc4-8707-4210-ab53-f88017a8d689",
+"name": "Rodamón",
+"q": "Q111122592"
+},
+{
+"sid": "82195321-390a-4fd1-a0c6-c158f38f3732",
+"name": "The LOCAL",
+"q": "Q111122511"
+},
+{
+"sid": "b742a77b-c599-4d7f-8b5a-c730d05ac964",
+"name": "Piya Hostel",
+"q": "Q111122533"
+},
+{
+"sid": "07ac0387-3ff2-428b-906b-ca2c7e22c844",
+"name": "Galata West Hostel",
+"q": "Q111122517"
+},
+{
+"sid": "f9c04bfa-868b-44cd-9af0-47b7d4d59be6",
+"name": "Alibeyköy Mısır Heykeli",
+"file": "File:Alibeyköy_mısır.jpeg"
+},
+{
+"sid": "55786b7d-1983-4296-a850-6b7fa760c228",
+"name": "Kanuni Sultan Suleyman 1 Turbesi",
+"q": "Q8474",
+"cat": "Category:Suleiman I",
+"wp": "tr:I. Süleyman"
+},
+{
+"sid": "2a751410-c47d-40c3-bf7f-24e9dcf25906",
+"name": "Hurrem Haseki (Roksolana) Turbesi",
+"q": "Q255809",
+"cat": "Category:Roxelana",
+"wp": "tr:Hürrem Sultan"
+},
+{
+"sid": "80a78953-0bd1-4cf8-a4a2-3a6255dd1570",
+"name": "Alfred Heilbronn Botanik Bahçesi",
+"q": "Q55594541",
+"cat": "Category:Istanbul University Alfred Heilbronn Botanical Garden",
+"wp": "tr:İstanbul Üniversitesi Alfred Heilbronn Botanik Bahçesi"
+},
+{
+"sid": "0968fb38-07e9-44c5-9bfa-1812a00c3390",
+"name": "Atatürk Büstü",
+"file": "File:2021 09 18 Kadikoy Yogurtcu Parki Mustafa Kemal Ataturk.jpg"
+},
+{
+"sid": "a0b596f1-9d7d-4a94-9281-50011569b421",
+"name": "Hanchi",
+"q": "Q111122548"
+},
+{
+"sid": "8499c497-ebb1-4d57-85b4-5ceeb491baf5",
+"name": "Ali Suavi Anıtı",
+"file": "File:20131207 Istanbul 052.jpg"
+},
+{
+"sid": "b45624bd-43f5-4290-93f0-919294481ce6",
+"name": "M.K. Atatürk & Salvador Allende",
+"q": "Q135392853"
+},
+{
+"sid": "815f50cd-669d-43ff-8895-3f887e844a77",
+"name": "Şeyh Ahmet Buhara Türbesi",
+"q": "Q131391134"
 },
 {
 "sid": "de63d259-8a08-4f2d-bd95-65968d92552d",
+"name": "Samatya Aya Analipsiz Kilisesi",
 "q": "Q31188693",
-"name": "Samatya Aya Analipsiz Kilisesi"
+"cat": "Category:Hagia Analipsiz Church, Samatya",
+"wp": "tr:Samatya Aya Analipsiz Kilisesi"
 },
 {
-"sid": "4f6e6fb2-bbe8-493f-b2b0-d2cd8c65daa1",
-"q": "Q131721718",
-"name": "Orhan Kemal İl Halk Kütüphanesi"
+"sid": "1313ca26-0c5e-4c1e-8808-2030af8701e5",
+"name": "İstanbul Demiryolu Müzesi",
+"q": "Q15228897",
+"cat": "Category:Istanbul Railway Museum",
+"wp": "en:Istanbul Railway Museum"
 },
 {
-"sid": "de296756-5d52-4793-859b-c47f3520fc42",
-"q": "Q6099217",
-"name": "Beyazıt Devlet Kütüphanesi"
+"sid": "a858cb29-3553-49ac-9cf3-3b1ac523cf02",
+"name": "Cevri Kalfa Çeşmesi",
+"q": "Q131368516"
+},
+{
+"sid": "25028bcb-84c4-44ca-bb30-88036779d2e8",
+"name": "Türk ve İslam Eserleri Müzesi",
+"q": "Q525939",
+"cat": "Category:Turkish and Islamic Arts Museum",
+"wp": "en:Turkish and Islamic Arts Museum"
+},
+{
+"sid": "93d07242-bbc9-43c7-b4b3-da3ebb7f83e1",
+"name": "Karababa Türbesi",
+"q": "Q131391167"
 },
 {
 "sid": "5a7c13e5-1e33-444e-a710-b7bed21524be",
+"name": "Nuruosmaniye Kutuphanesi",
 "q": "Q6039907",
-"name": "Nuruosmaniye Kutuphanesi"
+"wp": "tr:Nuruosmaniye Kütüphanesi"
 },
 {
-"sid": "7506d552-6953-41d3-9c6a-7629eb88cb7c",
-"q": "Q25474010",
-"name": "Surp Pırgiç Kilisesi"
+"sid": "b64865f0-6f0d-422d-bd82-bf7ee494b5b5",
+"name": "Sarayburnu Atatürk Anıtı",
+"q": "Q21523731",
+"cat": "Category:Statue of Atatürk in Sarayburnu",
+"wp": "tr:Sarayburnu Atatürk Anıtı"
 },
 {
-"sid": "cff9cbf7-3483-481a-95c8-9238b485ad5c",
-"q": "Q16008767",
-"name": "Surp Asdvadzadzin Kilisesi"
+"sid": "5e59caa8-a6f9-4254-8d14-1e605c03873f",
+"name": "500. Yıl Vakfı Türk Musevileri Müzesi",
+"q": "Q1059699",
+"cat": "Category:500. Yıl Vakfı Türk Musevileri Müzesi (İstanbul)",
+"wp": "en:Jewish Museum of Turkey"
 },
 {
-"sid": "35277c11-3ef3-4ca4-b026-d3136fc81eb9",
-"q": "Q25477759",
-"name": "Aziz Yahya Türk Ortodoks Kilisesi"
+"sid": "619decab-1781-459d-b3fc-e946e0f4acb1",
+"name": "Çiçek Pasajı",
+"q": "Q595289",
+"cat": "Category:Çiçek Pasajı",
+"wp": "tr:Çiçek Pasajı"
 },
 {
-"sid": "95beaefe-f782-4074-810c-08be0ae374fa",
-"q": "Q6050267",
-"name": "Oyun Atölyesi"
+"sid": "91d3a95e-85ed-4775-951b-8ffa17d4a4e2",
+"name": "Melantias",
+"wp": "en:Melantias"
+},
+{
+"sid": "ac00cb8b-bd3d-44b8-b9f4-b9c628d04d25",
+"name": "Anemas Zindanları",
+"q": "Q3081830",
+"cat": "Category:Prison of Anemas",
+"wp": "tr:Anemas Zindanları"
 },
 {
 "sid": "ee67979d-060d-4f1a-9dc6-d471da7a3c7c",
-"q": "Q131738554",
-"name": "Sofular Hamamı"
+"name": "Sofular Hamamı",
+"q": "Q131738554"
 },
 {
-"sid": "1a776fc1-d4ad-4102-a320-6c0147b264d0",
-"q": "Q20471335",
-"name": "Surp Vartanans"
+"sid": "0a4e0529-04bc-496f-82e3-6c88d785a834",
+"name": "Poyraz Tepe",
+"q": "Q31386975"
 },
 {
-"sid": "b5060a4e-88c2-42b7-86bd-a59e7e7964ab",
-"q": "Q6345873",
-"name": "İnciburnu Feneri"
+"sid": "20646ceb-a3ec-427e-8ddc-425af97d9807",
+"name": "Fikret Mualla",
+"cat": "Category:Fikret Mualla"
 },
 {
-"sid": "0e31bd80-ef8f-424b-b66f-037936fdd37a",
-"q": "Q4750771",
-"name": "Anadolu Feneri"
+"sid": "7782d0dc-6334-4388-a6d0-4586e7f23d30",
+"name": "Cheers Midtown",
+"q": "Q111122509"
 },
 {
-"sid": "cb5d9f5c-36d8-472f-855a-eb03b8cea807",
-"q": "Q5402823",
-"name": "Şişli Etfal Hastanesi Saat Kulesi"
+"sid": "a05fecfb-46ef-4a80-9366-607009df729f",
+"name": "Taksim square hostel",
+"q": "Q111122537"
+},
+{
+"sid": "82efc26c-ce4c-4a22-84d5-af1b08c3e963",
+"name": "Sarıkavak Kalesi",
+"q": "Q131902164"
+},
+{
+"sid": "25301450-10cd-4817-95c8-8cff0486843a",
+"name": "Çamlıca Tepesi",
+"q": "Q2414579",
+"cat": "Category:Çamlıca",
+"wp": "en:Çamlıca Hill"
+},
+{
+"sid": "2da9abda-f13b-44eb-b112-5f08f1cddf63",
+"name": "Hostel le Banc",
+"q": "Q111133461"
+},
+{
+"sid": "5b89eb12-e5ca-46f5-972a-e74e0f4227e0",
+"name": "Mehmed Kemal Bey sepulchral monument",
+"cat": "Category:Mehmed Kemal Bey"
+},
+{
+"sid": "b01d6507-2f6a-4a91-8b10-4db3a6f46a10",
+"name": "Nişan Taşı",
+"q": "Q135429787"
+},
+{
+"sid": "76fe3a4c-a601-4c85-a689-e2a0be13445f",
+"name": "Falih Rıfkı Atay Tabiat Parkı",
+"q": "Q24915734",
+"cat": "Category:Falih Rıfkı Atay Nature Park",
+"wp": "en:Falih Rıfkı Atay Nature Park"
+},
+{
+"sid": "759e76dc-53a4-4bd3-a720-d5695fff78e1",
+"name": "Türk Eczacılık Tarihi İhtisas Müzesi",
+"q": "Q77780889",
+"wp": "tr:İstanbul Üniversitesi Türk Eczacılık Tarihi İhtisas Müzesi"
+},
+{
+"sid": "c4cabeed-6fa0-43a4-a52b-efdd27a245d3",
+"name": "Kevin's Hostel",
+"q": "Q111122540"
+},
+{
+"sid": "bb028a1b-01c1-4c29-87b6-af311779e834",
+"name": "Cheers Midtown Hostel",
+"q": "Q111122509"
+},
+{
+"sid": "9e4458bf-f8de-4a77-a020-c32b8d2f692b",
+"name": "Kalkedon Hostel",
+"q": "Q111122553"
 },
 {
 "sid": "b37d07f0-2688-45bd-9db6-3c6449cf9adc",
+"name": "Süleymaniye Kütüphanesi",
 "q": "Q4086354",
-"name": "Süleymaniye Kütüphanesi"
+"cat": "Category:Süleymaniye Library",
+"wp": "tr:Süleymaniye Yazma Eser Kütüphanesi"
+},
+{
+"sid": "44c7beb7-a84a-4ca6-89c2-c0d7858bae79",
+"name": "Kayışdağı Suyu Çeşmesi",
+"q": "Q119716768",
+"file": "File:Kayışdağı Suyu Çeşmesi (Sahrayıcedid).jpg",
+"wp": "tr:Kayışdağı Suyu Çeşmesi (Erenköy)"
+},
+{
+"sid": "dac32a08-7acb-4a00-b25e-5e358604bc17",
+"name": "File Market",
+"q": "Q112228237",
+"wp": "en:File (company)"
+},
+{
+"sid": "2bf94c49-bb1d-4df3-be3f-4a0f03537b6a",
+"name": "Hamam Hostel 1469",
+"q": "Q111122595"
+},
+{
+"sid": "e1715229-cba9-4f66-bd64-ad8c92d6927b",
+"name": "Arkadyos Sütunu",
+"q": "Q776353",
+"cat": "Category:Column of Arcadius",
+"wp": "tr:Arkadios Sütunu"
 },
 {
 "sid": "6e8f452c-4a29-426a-b6c4-17bb6057d75f",
+"name": "İBB Kadıköy İskele Kütüphanesi",
 "q": "Q125296671",
-"name": "İBB Kadıköy İskele Kütüphanesi"
+"cat": "Category:Kadikoy Pier Library"
+},
+{
+"sid": "26f4cdeb-bec0-4d65-8205-65a15f8df550",
+"name": "Çınçınlı Çeşme",
+"q": "Q118383770",
+"cat": "Category:Çınçınlı Fountain",
+"wp": "tr:Çınçınlı Çeşme"
+},
+{
+"sid": "b06be43b-42b5-444b-b028-13336eba849b",
+"name": "IV. Mehmet Türbesi",
+"q": "Q170514",
+"cat": "Category:Mehmed IV",
+"wp": "tr:IV. Mehmed"
+},
+{
+"sid": "931ca086-8d46-47a9-83c6-e842394d0982",
+"name": "Sultan Abdulaziz Han kabri",
+"q": "Q151500",
+"cat": "Category:Abdül Aziz I",
+"wp": "tr:Abdülaziz"
+},
+{
+"sid": "2b82e20a-f978-4121-a168-b2e79e440ce2",
+"name": "V. Murat Türbesi",
+"q": "Q199827",
+"cat": "Category:Murad V",
+"wp": "tr:V. Murad"
+},
+{
+"sid": "4d0df761-ebf1-4bf2-983a-647ebfd2c95e",
+"name": "II. Abdülhamid Türbesi",
+"q": "Q134817",
+"wp": "tr:II. Abdülhamid"
+},
+{
+"sid": "0200706b-dcbf-49c2-83f5-5f7019092c33",
+"name": "Caenophrurium",
+"wp": "tr:Caenophrurium"
+},
+{
+"sid": "2ff851c7-60ab-4497-b723-6177692b8d72",
+"name": "Ömerli Baraj Gölü",
+"q": "Q1090263",
+"cat": "Category:Ömerli Dam",
+"wp": "en:Ömerli Dam"
+},
+{
+"sid": "c186095a-fc7c-484a-9361-8a1a8f3c4c3d",
+"name": "Büyükçekmece Gölü",
+"q": "Q1021881",
+"cat": "Category:Lake Büyükçekmece",
+"wp": "tr:Büyükçekmece Gölü"
+},
+{
+"sid": "34f59da7-8c75-4ac2-9e53-0ba1b2c2b5c6",
+"name": "Alibey Baraj Gölü",
+"q": "Q2885011",
+"file": "File:Alibey Baraj Golu.jpg",
+"wp": "tr:Alibey Barajı"
+},
+{
+"sid": "73143156-4b39-4c7f-a0e3-89f64bf3c73c",
+"name": "Elmalı-2 Baraj Gölü",
+"q": "Q1089455",
+"wp": "tr:Elmalı-2 Barajı"
+},
+{
+"sid": "9bf0bfdb-a409-4c0c-afe4-6621937c89b3",
+"name": "Kâmil Abduş Gölü",
+"q": "Q6067162",
+"wp": "tr:Kâmil Abduş Gölü"
+},
+{
+"sid": "ba8a4dec-6654-4686-a8b9-0d357e9973c2",
+"name": "Aydos Ormanı",
+"q": "Q6015490",
+"wp": "tr:Aydos Ormanı"
+},
+{
+"sid": "9e17fcc3-ffe4-424f-9742-9fd7712d1f95",
+"name": "Küçük Çamlıca Korusu",
+"q": "Q6052345",
+"wp": "tr:Küçükçamlıca Korusu"
+},
+{
+"sid": "5d3ddb59-b813-4e9f-bc3a-3fc35d3a6613",
+"name": "Fethi Paşa Korusu",
+"q": "Q5182750",
+"file": "File:Fethipasakorusu1.jpg",
+"wp": "tr:Fethipaşa Korusu"
+},
+{
+"sid": "e9be2f1c-a119-4b19-8a08-5dd59e2d419f",
+"name": "Belgrad Ormanı",
+"q": "Q2734907",
+"wp": "tr:Belgrad Ormanı"
+},
+{
+"sid": "3481ea5f-ac36-42d5-befc-645020da93a5",
+"name": "Durugöl",
+"q": "Q4171154",
+"wp": "tr:Durusu Gölü"
+},
+{
+"sid": "9a995a00-b3c8-43ad-ae0f-1faa5476c144",
+"name": "Küçükçekmece Gölü",
+"q": "Q1797436",
+"cat": "Category:Lake Küçükçekmece",
+"wp": "tr:Küçükçekmece Gölü"
+},
+{
+"sid": "24f7f645-73d0-4fc3-82ab-249b2fb07644",
+"name": "Bahçeşehir Göleti",
+"file": "File:Istanbule Bahçeşehir gölet park.jpg"
+},
+{
+"sid": "a8519ca0-d2ab-44e7-ade9-ea97d64e51b9",
+"name": "ST608 Saray - Binkiliç",
+"wp": "en:Sultans Trail"
+},
+{
+"sid": "6200e771-ea39-40a5-b760-7b0ff09fba5f",
+"name": "ST609 Binkiliç - Gümüşpinar",
+"q": "Q699630",
+"wp": "en:Sultans Trail"
+},
+{
+"sid": "97b2f68a-65b5-4dbe-80a6-0ee5b2897710",
+"name": "ST610 Gümüşpinar - Dağyenice",
+"wp": "en:Sultans Trail"
+},
+{
+"sid": "6f4e0882-d45d-4108-bd47-666c567ff762",
+"name": "ST611 Dağyenice - Boyalik",
+"q": "Q699630",
+"wp": "en:Sultans Trail"
+},
+{
+"sid": "956a5bcb-5055-4614-837a-57c818191232",
+"name": "ST612 Boyalık - Sazlibosna",
+"wp": "en:Sultans Trail"
+},
+{
+"sid": "3b2b96a8-a1a2-47c6-ba95-5ee93a98e2dc",
+"name": "ST613 Sazlibosna - Pirinççi",
+"wp": "en:Sultans Trail"
+},
+{
+"sid": "8bc46a26-824f-4e0c-a085-95bbb4a1af2e",
+"name": "ST614 Pirinççi - Eyüp",
+"wp": "en:Sultans Trail"
+},
+{
+"sid": "aa410629-0968-47d8-8e2a-e5f7e4949b67",
+"name": "ST615 Eyüp - Istanbul",
+"wp": "en:Sultans Trail"
+},
+{
+"sid": "cdb1d813-86fa-4ae0-9b7d-e0ba5f7e5869",
+"name": "ST616 Epilogue",
+"wp": "en:Sultans Trail"
+},
+{
+"sid": "e2b10b50-75c6-4d13-acf2-859c7b3cbad1",
+"name": "Polonezköy Tabiat Parkı",
+"q": "Q30588302",
+"cat": "Category:Polonezköy Nature Park",
+"wp": "tr:Polonezköy Tabiat Parkı"
+},
+{
+"sid": "771d42ca-65a9-479c-a2fc-4334d15c19ef",
+"name": "Validebağ Korusu",
+"q": "Q6077579",
+"wp": "tr:Validebağ Korusu"
+},
+{
+"sid": "5e8b2fc0-185b-4eb5-ae93-56aa55cbf698",
+"name": "Yahya Efendi Çeşmesi",
+"q": "Q119512759",
+"cat": "Category:Yahya Efendi Fountain",
+"wp": "tr:Yahya Efendi Çeşmesi (Beşiktaş)"
+},
+{
+"sid": "7d3594d4-fbee-4bf0-8ff2-a6a7c2a16d5b",
+"name": "Hamidiye Çeşmesi (Yahya Efendi)",
+"q": "Q122979130",
+"cat": "Category:Hamidiye Fountain (Yahya Efendi)"
+},
+{
+"sid": "bff2ceaa-9aba-4c4f-aa1a-cad0cf299bd5",
+"name": "Patrikhane Çeşmesi",
+"q": "Q123237692",
+"cat": "Category:Patrikhane Fountain"
+},
+{
+"sid": "9774194e-8e74-4d1c-88cd-8bb2d295fa79",
+"name": "Kazlı Çeşme",
+"q": "Q118957366",
+"cat": "Category:Kazlıçeşme Fountain",
+"wp": "tr:Kazlı Çeşme"
+},
+{
+"sid": "8df283aa-2ba2-4efb-9b54-5465dde4b460",
+"name": "Hacı İsa Camii Çeşmesi",
+"q": "Q112066672",
+"cat": "Category:Hacı İsa Camii Çeşmesi",
+"wp": "tr:Hacı İsa Camii Çeşmesi"
+},
+{
+"sid": "b402dc49-6b66-4df8-a4d8-e016d38b0141",
+"name": "Abdülmecid Han Çeşmesi",
+"q": "Q126271316",
+"cat": "Category:Abdülmecid Fountain, Yeşilköy"
+},
+{
+"sid": "e70a829f-bced-4430-9375-da16a299ad3a",
+"name": "Sineperver Valide Sultan Çeşmesi",
+"q": "Q105702718",
+"cat": "Category:Sineperver Valide Sultan Fountain, Fatih",
+"wp": "tr:Sineperver Valide Sultan Çeşmesi (Fatih)"
+},
+{
+"sid": "0b7987d5-f3b1-44a1-a566-009d16752db8",
+"name": "Küçükçekmece Hamidiye Çeşmesi",
+"q": "Q108916880",
+"cat": "Category:Küçükçekmece Hamidiye Çeşmesi",
+"wp": "tr:Hamidiye Çeşmesi (Küçükçekmece)"
+},
+{
+"sid": "217fd11d-08d0-45ad-94ae-8ee31b893c16",
+"name": "Vezir Mehmet Paşa Çeşmesi",
+"q": "Q108915970",
+"cat": "Category:Vezir Mehmet Paşa Çeşmesi",
+"wp": "tr:Mehmed Paşa Çeşmesi (Küçükçekmece)"
+},
+{
+"sid": "0c576aea-879b-4fb5-ad76-9d0ccde2e3fa",
+"name": "Salih Paşa Çeşmesi",
+"q": "Q131836186",
+"cat": "Category:Salih Pasha Fountain"
+},
+{
+"sid": "678958ee-d029-43d1-b92e-8bc842368688",
+"name": "Tepedelen Çeşmesi",
+"q": "Q131368495",
+"cat": "Category:Tepedelen Fountain"
+},
+{
+"sid": "71363ce3-2286-4128-b43b-cec77de81012",
+"name": "Ferruh Kethüda Çeşmesi",
+"q": "Q112065331",
+"cat": "Category:Ferruh Kethüda Çeşmesi"
+},
+{
+"sid": "ebfeab6d-62af-4bd5-8073-7c863fe8ffc6",
+"name": "Neşet Suyu Tabiat Parkı",
+"wp": "tr:Neşet Suyu Tabiat Parkı"
+},
+{
+"sid": "5c33c7d2-4327-4ad2-9f71-39e95a5915d2",
+"name": "Pertevniyal Valide Sultan Çeşmesi",
+"q": "Q123564003",
+"cat": "Category:Pertevniyal Valide Sultan Fountain (Eyüpsultan)",
+"file": "File:Pertevniyal_Valide_Sultan_Fountain,_Eyüpsultan_02.jpg"
 }
 ]

@@ -7,6 +7,7 @@ import { execSync } from 'node:child_process';
 const UA = { 'User-Agent': 'GezginImport/1.0 (place photo import)' };
 const OUT = 'gezgin-photos';
 const list = JSON.parse(readFileSync(new URL('../docs/photo-candidates.json', import.meta.url)));
+const API = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&';
 mkdirSync(OUT, { recursive: true });
 const manifestPath = `${OUT}/manifest.json`;
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
@@ -25,8 +26,22 @@ async function get(url, binary = false) {
 let ok = 0;
 for (const [n, p] of list.entries()) {
   if (manifest[p.sid]) continue;
-  const ent = await get(`https://www.wikidata.org/wiki/Special:EntityData/${p.q}.json`);
-  const file = ent?.entities?.[p.q]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+  let file = null;
+  if (p.q) {
+    const ent = await get(`https://www.wikidata.org/wiki/Special:EntityData/${p.q}.json`);
+    file = ent?.entities?.[p.q]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value ?? null;
+  }
+  if (!file && p.file) file = p.file.replace(/^File:/i, '');
+  if (!file && p.cat) {
+    const cm = await get(`${API}list=categorymembers&cmtype=file&cmlimit=30&cmtitle=${encodeURIComponent(p.cat)}`);
+    file = (cm?.query?.categorymembers ?? []).map((x) => x.title.replace(/^File:/, '')).find((t) => /\.jpe?g$/i.test(t)) ?? null;
+  }
+  if (!file && p.wp) {
+    const [lang, ...t] = p.wp.split(':');
+    const w = await get(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=original&titles=${encodeURIComponent(t.join(':'))}`);
+    const src = Object.values(w?.query?.pages ?? {})[0]?.original?.source;
+    if (src && src.includes('/wikipedia/commons/')) file = decodeURIComponent(src.split('/').pop());
+  }
   if (!file || !/\.jpe?g$/i.test(file)) { manifest[p.sid] = { skip: 'nofile' }; continue; }
   const meta = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata&titles=${encodeURIComponent('File:' + file)}`);
   const em = Object.values(meta?.query?.pages ?? {})[0]?.imageinfo?.[0]?.extmetadata ?? {};
