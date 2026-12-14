@@ -2615,6 +2615,10 @@ export type Database = {
           title: string
         }[]
       }
+      admin_province_of: {
+        Args: { p_lat: number; p_lng: number }
+        Returns: string
+      }
       admin_reinstate_user: { Args: { p_user: string }; Returns: undefined }
       admin_resolve_report: {
         Args: {

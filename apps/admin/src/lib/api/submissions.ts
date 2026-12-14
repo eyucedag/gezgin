@@ -107,3 +107,16 @@ export function useUsernames(ids: (string | null | undefined)[]) {
     },
   });
 }
+
+/** Province name of a point (staff only). Null outside Türkiye. */
+export function useProvinceOf(lat: number, lng: number) {
+  return useQuery({
+    queryKey: ['province-of', lat, lng],
+    staleTime: Infinity,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('admin_province_of', { p_lat: lat, p_lng: lng });
+      if (error) raise(error);
+      return data;
+    },
+  });
+}

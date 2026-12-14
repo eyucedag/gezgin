@@ -191,7 +191,8 @@
     "screenshot": "Ekran görüntüsü",
     "map": "Harita",
     "menu": "Menü",
-    "name": "Ad"
+    "name": "Ad",
+    "province": "Şehir"
   },
   "addPlace": {
     "title": "Yer ekle",

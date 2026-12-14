@@ -244,3 +244,4 @@
 - 2026-12-14: 1.748 OSM yeri place_submissions'a (pending_review) yüklendi; mükerrer denetimi proje sahibi isteğiyle atlandı. Fotoğraflar sırada (Commons, öncelik: müze/tarihi yapı/kale/manzara).
 - 2026-12-14: 728 OSM doğa yeri daha place_submissions'a yüklendi (toplam OSM kaydı 2.506).
 - 2026-12-14: İnceleme kilidi sadece bildirim oldu (web yönetim sitesi, migration 82 uzağa uygulandı). Mobil yönetici ekranı hâlâ düğmeleri gizliyor; istenirse değiştirilir (EAS gerekir). Gerçek sitede denenmedi.
+- 2026-12-14: Öneri ayrıntısında il adı gösteriliyor (web). İlçe için sınır verisi gerekir; karar bekliyor. Gerçek sitede denenmedi.
