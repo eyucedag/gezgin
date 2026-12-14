@@ -249,6 +249,7 @@
     "cancel": "Vazgeç",
     "remove": "Haritadan kaldır",
     "removeConfirm": "Bu yer haritadan kaldırılacak (arşivlenir). Devam edilsin mi?",
-    "removed": "Yer haritadan kaldırıldı."
+    "removed": "Yer haritadan kaldırıldı.",
+    "removeShort": "Sil"
   }
 }

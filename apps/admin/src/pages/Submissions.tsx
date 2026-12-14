@@ -15,6 +15,7 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
   const list = useSubmissions(status === 'changes' ? ['changes_requested'] : status === 'approved' ? ['approved'] : ['pending_review', 'in_review'], status === 'approved');
   const names = useUsernames((list.data ?? []).map((s) => s.submitter_id));
   const withPhotos = useSubmissionsWithPhotos().data;
+  const archive = useArchivePlace();
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
   const rows = [...(list.data ?? [])].sort((a, b) => Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false));
   return (
@@ -33,6 +34,7 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
                 <th>{t('web.fields.submitter')}</th>
                 <th>{t('web.fields.date')}</th>
                 <th>{t('web.fields.status')}</th>
+                {status === 'approved' ? <th /> : null}
               </tr>
             </thead>
             <tbody>
@@ -43,6 +45,25 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
                   <td>{dateTime.format(new Date(s.created_at))}</td>
                   <td><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></td>
+                  {status === 'approved' ? (
+                    <td onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                      <div className="row">
+                        <button type="button" className="btn secondary" onClick={() => go(`/submission/${s.id}?edit=1`)}>{t('web.edit.open')}</button>
+                        {s.resulting_place_id ? (
+                          <button
+                            type="button"
+                            className="btn danger"
+                            disabled={archive.isPending}
+                            onClick={() => {
+                              if (window.confirm(t('web.edit.removeConfirm'))) archive.mutate(s.resulting_place_id as string);
+                            }}
+                          >
+                            {t('web.edit.removeShort')}
+                          </button>
+                        ) : null}
+                      </div>
+                    </td>
+                  ) : null}
                 </tr>
               ))}
             </tbody>
@@ -62,7 +83,7 @@ export function SubmissionDetail({ id }: { id: string }) {
   const claim = useClaim();
   const review = useReview();
   const [feedback, setFeedback] = useState('');
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('edit') === '1');
   const archive = useArchivePlace();
   const [local, setLocal] = useState<string | null>(null);
   const [me, setMe] = useState<string | null>(null);
