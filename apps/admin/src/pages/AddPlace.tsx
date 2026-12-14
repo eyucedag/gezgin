@@ -50,6 +50,12 @@ export function AddPlace() {
     } else setPointError(t(isShortMapsLink(text) ? 'web.addPlace.shortLink' : 'web.addPlace.badPoint'));
   };
 
+  // Keep the marks the remaining subcategories still allow; only the rest is dropped.
+  const keepAllowedAttributes = (subs: string[]) => {
+    const allowed = new Set(attributesForAll(subs.filter(Boolean)).map((d) => d.key));
+    setAttributes((cur) => Object.fromEntries(Object.entries(cur).filter(([k]) => allowed.has(k))));
+  };
+
   const setAttr = (key: string, value: AttrValue | undefined) =>
     setAttributes((cur) => {
       const next = { ...cur };
@@ -156,7 +162,7 @@ export function AddPlace() {
               onChange={(e) => {
                 setCategory(e.target.value);
                 setSubcategory('');
-                setAttributes({});
+                keepAllowedAttributes(extras);
               }}
               required
             >
@@ -175,7 +181,7 @@ export function AddPlace() {
               onChange={(e) => {
                 setSubcategory(e.target.value);
                 setExtras((cur) => cur.filter((x) => x !== e.target.value));
-                setAttributes({});
+                keepAllowedAttributes([e.target.value, ...extras.filter((x) => x !== e.target.value)]);
               }}
               required
               disabled={!category}

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { subcategoryBySlug } from '@gezgin/shared';
+import { subcategoriesOf, subcategoryBySlug } from '@gezgin/shared';
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { t } from '../../lib/i18n';
@@ -95,6 +95,15 @@ describe('add place (admin)', () => {
     expect((screen.getByRole('textbox', { name: t('place.new.name') }) as HTMLInputElement).value).toBe('Saklıkent Kanyonu');
   });
 
+  it('keeps the marks the new subcategory still allows when the subcategory changes', async () => {
+    await fillForm();
+    const caravan = () => screen.getByLabelText(t('attributes.caravan_suitable.label')) as HTMLInputElement;
+    fireEvent.click(caravan());
+    expect(caravan().checked).toBe(true);
+    const other = subcategoriesOf('accommodation').find((x) => x.slug !== 'campsite');
+    fireEvent.change(combos()[1]!, { target: { value: other?.slug } });
+    expect(caravan().checked).toBe(true);
+  });
   it('shows validation messages from the shared rules', async () => {
     await fillForm();
     fireEvent.change(screen.getByRole('textbox', { name: t('place.new.name') }), { target: { value: 'K' } });

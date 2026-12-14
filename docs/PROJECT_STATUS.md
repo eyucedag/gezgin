@@ -235,3 +235,4 @@
 - Yolculuk detay ekranında da tırmanış/alçalış görünür (2026-12-14, Y15 ile denenecek).
 - **Düzeltme (2026-12-14):** Yer eklerken kaynak türü 'Açık veri' gibi resmî olmayan bir kaynağa değiştirilince üstteki tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler (ör. 'içilebilir') temizleniyor. Otomatik test yok (form testi bulunmuyor); telefonda denenecek.
 - **İçilebilirlik kaldırıldı (2026-12-14):** Katalogdan, formdan, karttan ve metinlerden çıkarıldı; 0078 tanımı sildi (0 kayıt etkilendi). CLAUDE.md kuralı güncellendi. Kodda genel `officialOnlyValues` mekanizması duruyor ama kullanan alan yok.
+- **Düzeltme (2026-12-14):** Web yönetim sitesinde yer eklerken kategori/alt kategori değişince tüm işaretler siliniyordu; artık yeni seçime uyan işaretler korunuyor (test eklendi).
