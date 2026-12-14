@@ -58,7 +58,7 @@ export function Submissions({ status }: { status: 'pending' | 'changes' | 'appro
                   <td><CategoryDot subcategory={s.subcategory} />{s.name}{withPhotos?.has(s.id) ? <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}> 📷</span> : null}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
-                  <td>{dateTime.format(new Date(s.created_at))}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{dateTime.format(new Date(s.created_at))}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>
                     <StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} />
                     {status === 'approved' && s.reviewer_id ? <span className="muted"> · {names.data?.[s.reviewer_id] ?? '…'}</span> : null}
