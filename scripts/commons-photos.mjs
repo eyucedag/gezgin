@@ -56,6 +56,7 @@ for (const [n, p] of list.entries()) {
   ok++;
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 1));
   console.log(`${n + 1}/${list.length} ${p.name} (${lic})`);
+  if (process.env.UPLOAD_PY) { try { execSync(`python3 -I ${process.env.UPLOAD_PY} ${OUT} ${p.sid}`, { stdio: 'inherit' }); } catch { console.log('upload failed, retried by next run'); } }
   await sleep(500);
 }
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 1));

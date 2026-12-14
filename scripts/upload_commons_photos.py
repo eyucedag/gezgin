@@ -1,5 +1,5 @@
 """Uploads the photos downloaded by scripts/commons-photos.mjs to pending OSM-import suggestions that have no photo yet.
-Usage: SUPABASE_PROJECT_REF=... SUPABASE_ACCESS_TOKEN=... python3 -I scripts/upload_commons_photos.py <gezgin-photos dir>
+Usage: SUPABASE_PROJECT_REF=... SUPABASE_ACCESS_TOKEN=... python3 -I scripts/upload_commons_photos.py <gezgin-photos dir> [only_submission_id]
 The service_role key is fetched at run time from the Management API and never printed."""
 import json,io,uuid,os,sys,urllib.request
 from PIL import Image
@@ -15,10 +15,10 @@ SU=f'https://{REF}.supabase.co/storage/v1/object/place-photos/'
 def put(path,data): urllib.request.urlopen(urllib.request.Request(SU+path,data=data,method='POST',headers={'Authorization':'Bearer '+key,'apikey':key,'Content-Type':'image/jpeg'}),timeout=90).read()
 man=json.load(open(D+'manifest.json'))
 have={r['submission_id'] for r in sql("select distinct submission_id from place_photos where submission_id is not null")}
-pend={r['id'] for r in sql("select id from place_submissions where status='pending_review'")}
+pend={r['id'] for r in sql("select id from place_submissions where status in ('pending_review','in_review')")}
 ok=0
 for sid,m in man.items():
-    if 'skip' in m or sid in have or sid not in pend or not os.path.exists(D+sid+'.jpg'): continue
+    if (len(sys.argv)>2 and sid!=sys.argv[2]) or 'skip' in m or sid in have or sid not in pend or not os.path.exists(D+sid+'.jpg'): continue
     try: im=Image.open(D+sid+'.jpg').convert('RGB')
     except Exception: continue
     def enc(px):
