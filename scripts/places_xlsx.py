@@ -72,12 +72,12 @@ def template(cat, out):
             seen.setdefault(g, len(seen))
             fill = PatternFill('solid', fgColor=palette[seen[g] % 4])
             cell = ws.cell(1, j, lb); cell.font = Font(bold=True, color='FFFFFF'); cell.fill = fill
-            cell.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center', text_rotation=90 if kind in ('sub', 'opt', 'bool', 'src', 'sens') else 0)
+            cell.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center', text_rotation=0)
         rot = [len(lb) for g, lb, kind, ref in cols if kind in ('sub', 'opt', 'bool', 'src', 'sens')]
-        ws.row_dimensions[1].height = min(230, max(rot) * 6 + 16)
+        ws.row_dimensions[1].height = 62
         for j, (g, lb, kind, ref) in enumerate(cols, 1):
             if kind == 'text': ws.column_dimensions[L(j)].width = 10 if ref in ('lat', 'lng') else 18
-            else: ws.column_dimensions[L(j)].width = 5.5
+            else: ws.column_dimensions[L(j)].width = 14
             if kind != 'text':
                 for r in range(2, 301): ws.cell(r, j).alignment = Alignment(horizontal='center')
         for k in ('name', 'desc', 'sname', 'url'): ws.column_dimensions[L([x[3] for x in cols].index(k) + 1)].width = 36
