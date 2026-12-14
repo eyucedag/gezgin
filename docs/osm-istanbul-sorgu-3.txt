@@ -1,0 +1,22 @@
+/* Gezgin — İstanbul GENİŞ sorgu, 1. bölüm: kültür + doğa (overpass-turbo.eu)
+   Kullanım: siteyi aç, bu metni sol kutuya yapıştır, "Çalıştır"a bas (1-2 dk sürebilir),
+   sonra Dışa Aktar > GeoJSON > "indir" ile dosyayı bana gönder.
+   Fotoğraf için: wikidata / wikimedia_commons / image etiketi olan yerlerin kayıtlarına bakarım;
+   etiketi olmayanlara fotoğraf bulunamaz (kayıt fotoğrafsız yüklenir).
+   Zaman aşımı olursa: timeout değerini 180 yap ya da aşağıdaki bloğu ikiye böl. */
+[out:json][timeout:180];
+area["name"="İstanbul"]["admin_level"="4"]->.ist;
+(
+  nw["tourism"="museum"]["name"](area.ist);
+  nw["tourism"~"^(attraction|viewpoint|gallery|zoo|theme_park|aquarium)$"]["name"](area.ist);
+  nw["historic"~"^(castle|monument|building|ruins|fort|archaeological_site|city_gate|tower|memorial|manor|citywalls|wayside_shrine|tomb)$"]["name"](area.ist);
+  nw["building"~"^(mosque|church|synagogue|cathedral)$"]["name"]["wikidata"](area.ist);
+  nw["amenity"~"^(place_of_worship|theatre|library|public_bath|marketplace)$"]["name"]["wikidata"](area.ist);
+  nw["man_made"~"^(tower|lighthouse|bridge)$"]["name"]["wikidata"](area.ist);
+  nw["natural"~"^(beach|cave_entrance|peak|waterfall|spring|bay|cape)$"]["name"](area.ist);
+  nw["leisure"~"^(park|nature_reserve|garden)$"]["name"]["wikidata"](area.ist);
+  nw["leisure"~"^(park|nature_reserve|garden)$"]["name"]["wikimedia_commons"](area.ist);
+  nw["boundary"="national_park"]["name"](area.ist);
+  nw["landuse"="forest"]["name"]["wikidata"](area.ist);
+);
+out center tags;
