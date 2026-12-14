@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- `scripts/osm_to_xlsx.py`: Overpass GeoJSON dosyasını yer Excel şablonuna dönüştürür (yalnızca betik; yükleme `places_xlsx.py` ile).
 - 11 OSM yerine Wikimedia Commons fotoğrafı eklendi (CC BY-SA, yazar açıklamada; betik scratchpad, depoda yok). Yönetim panelinde istenmeyenler silinir.
 - Yer fotoğrafı öneri listesi (`docs/yer-fotograf-onerileri.md`): 30 OSM yeri için Wikimedia Commons bağlantıları; fotoğraflar elle yüklenecek.
 - **Düzeltme: "değişiklik istendi" durumunda fotoğraf değiştirilebiliyor:** Düzeltme ekranı gönderilmiş fotoğrafları gösterir; kullanıcı silebilir, yenisini ekleyebilir (1–5 kalmalı). Migration 0081 (`update_submission_photos`), pgTAP 61.
