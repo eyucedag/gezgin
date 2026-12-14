@@ -12,7 +12,7 @@
 - Supabase Auth: e-posta + şifre (minimum 10 karakter, sızdırılmış şifre kontrolü varsa açık), zorunlu e-posta doğrulama, PKCE akışı.
 - Oturum token'ları `expo-secure-store` ile şifreli saklanır. SecureStore'un değer boyutu sınırı nedeniyle Supabase'in önerdiği "AES anahtarı SecureStore'da, şifreli oturum yerel depoda" deseni uygulanır.
 - Kayıt ve şifre sıfırlamada CAPTCHA (Cloudflare Turnstile ücretsizdir ve Supabase tarafından desteklenir) kullanılır.
-- Yönetim paneli için moderatör ve yöneticilerde TOTP MFA zorunlu olur (Supabase MFA). RLS'te `aal2` kontrolü yapılır.
+- (Kaldırıldı 2026-12-15, proje sahibi kararı) Yönetim paneli için TOTP MFA artık yok; bkz. 9a.
 - Apple/Google girişi eklenirse aynı e-postalı hesaplar bilinçli bir şekilde bağlanır.
 
 ## 3. Yetkilendirme
@@ -78,7 +78,7 @@ Supabase Security Advisor (2026-11-29) 6 uyarı verdi: `anon/authenticated_secur
 
 Yeni bir RPC eklendiğinde bu liste güncellenir. `public` şemasındaki yeni fonksiyonlar varsayılan olarak `anon` tarafından çalıştırılamaz (migration 0004).
 
-## 9a. Yönetici iki adımlı doğrulama (2026-12-11)
+## 9a. Yönetici iki adımlı doğrulama (2026-12-11; KALDIRILDI 2026-12-15, migration 0080)
 - `admin` ve `moderator` rolleri yalnızca iki adımı tamamlamış oturumlarda (JWT `aal` = `aal2`) geçerlidir (`private.has_role`, migration 0070). Bütün yönetici RPC'leri, RLS ve storage kuralları bu fonksiyondan geçer.
 - Yöntem TOTP'dur (Supabase Auth, ücretsiz). Kurulum web yönetim sitesinde QR ile yapılır. Mobil uygulama Yönetim'e girerken kod ister.
 - İstemcide `useIsAdmin` / `useIsModerator` da aal2 ister. Doğrulanmamış oturumda yönetici, gezgin gibi davranır.

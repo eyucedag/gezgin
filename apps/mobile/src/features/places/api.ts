@@ -7,7 +7,6 @@ import type { MapPlacePoint } from '../map/bridge';
 import type { Bbox } from './geo';
 import type { PickedAsset } from '../media/pickImage';
 import { uploadNewPlacePhotos } from '../photos/api';
-import { useSessionAal } from '../admin/mfa';
 
 export const placeKeys = {
   all: ['places'] as const,
@@ -113,17 +112,15 @@ export function useHasAdminRole(): boolean {
   return useRoles().data?.includes('admin') ?? false;
 }
 
-/** Moderators and admins (alerts, moderation), in a two-step verified session (the server requires aal2). */
+/** Moderators and admins (alerts, moderation). */
 export function useIsModerator(): boolean {
   const roles = useRoles().data ?? [];
-  const aal = useSessionAal().data;
-  return (roles.includes('admin') || roles.includes('moderator')) && aal === 'aal2';
+  return roles.includes('admin') || roles.includes('moderator');
 }
 
-/** Admin in a two-step verified session; otherwise the app behaves as for a traveler (the server would refuse). */
+/** Admin role. */
 export function useIsAdmin(): boolean {
-  const aal = useSessionAal().data;
-  return (useRoles().data?.includes('admin') ?? false) && aal === 'aal2';
+  return useRoles().data?.includes('admin') ?? false;
 }
 
 export function useCreatePlace() {

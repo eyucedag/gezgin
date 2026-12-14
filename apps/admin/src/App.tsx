@@ -1,6 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState, type FormEvent } from 'react';
-import { MfaGate } from './components/MfaGate';
 import { Loading } from './components/ui';
 import { useContentReports, useDataRequests, useFeedbackList, useVerificationRequests, usePendingPhotos, usePendingVideos, usePlaceReports, useRoles, useSubmissions } from './lib/api';
 import { t } from './lib/i18n';
@@ -77,9 +76,7 @@ function AdminGate({ userId }: { userId: string }) {
   if (roles.isPending) return <div className="login"><Loading /></div>;
   if (!roles.data?.includes('admin')) return <Login notice={t('web.login.notAdmin')} />;
   return (
-    <MfaGate>
-      <Shell />
-    </MfaGate>
+    <Shell />
   );
 }
 

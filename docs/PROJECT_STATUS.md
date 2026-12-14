@@ -237,3 +237,4 @@
 - **İçilebilirlik kaldırıldı (2026-12-14):** Katalogdan, formdan, karttan ve metinlerden çıkarıldı; 0078 tanımı sildi (0 kayıt etkilendi). CLAUDE.md kuralı güncellendi. Kodda genel `officialOnlyValues` mekanizması duruyor ama kullanan alan yok.
 - **Düzeltme (2026-12-14):** Web yönetim sitesinde yer eklerken kategori/alt kategori değişince tüm işaretler siliniyordu; artık yeni seçime uyan işaretler korunuyor (test eklendi).
 - **Yer içe aktarma (2026-12-14):** Excel şablonu + `scripts/places_xlsx.py` (check/import) hazır; henüz gerçek veriyle içe aktarım yapılmadı, veritabanına kayıt eklenmedi.
+- **İki adımlı doğrulama kaldırıldı (2026-12-15):** Yönetici/moderatör yetkisi yalnızca rol kaydına bağlı (0080). Güvenlik azaldı: parolası ele geçirilen yönetici hesabı doğrudan yönetim verisine erişir; güçlü parola önerilir.

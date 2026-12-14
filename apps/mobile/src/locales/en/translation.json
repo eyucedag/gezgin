@@ -1092,16 +1092,7 @@
       "reason": "Reason for rejection (sent to the poster)",
       "reasonRequired": "Write a reason to reject."
     },
-    "storage": "Storage: {{used}} MB used (videos {{videos}} MB). The free tier limit is 1 GB.",
-    "mfa": {
-      "title": "Verification code",
-      "body": "Two-step verification is required for admin work. Enter the 6-digit code shown by the authenticator app on your phone.",
-      "code": "6-digit code",
-      "submit": "Verify",
-      "wrongCode": "The code couldn't be verified. Make sure your phone's clock is correct and try the new code.",
-      "notEnrolled": "Two-step verification isn't set up yet. First sign in to the web admin site; it will show a QR code. After scanning it with your authenticator app, come back here and enter the code.",
-      "openWeb": "Open the admin site"
-    }
+    "storage": "Storage: {{used}} MB used (videos {{videos}} MB). The free tier limit is 1 GB."
   },
   "photos": {
     "counter": "{{current}} / {{total}}",
