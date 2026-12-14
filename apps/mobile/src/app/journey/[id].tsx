@@ -93,6 +93,7 @@ export default function JourneyDetail() {
       <Text>
         {fmt.format(new Date(j.started_at))} · {formatDistance(j.distance_m, locale)} · {formatDuration(j.moving_s, { h: tr('journeys.h'), m: tr('journeys.m') })}
         {j.route_id ? ` · ${tr('journeys.stopsPassed', { count: j.stops_passed })}` : ''}
+        {j.ascent_m > 0 || j.descent_m > 0 ? ` · ↑ ${j.ascent_m} m ↓ ${j.descent_m} m` : ''}
       </Text>
       {j.route_id ? <Button label={tr('memory.create')} variant="secondary" onPress={() => router.push({ pathname: '/route-memory', params: { routeId: j.route_id ?? '' } })} /> : null}
       {j.distance_m > 0 ? (

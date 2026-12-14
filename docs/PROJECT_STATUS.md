@@ -232,3 +232,4 @@
 - **Yer durumu soruları (2026-12-13):** Proje sahibi 'su akıyor mu' gibi ek durum sorularını İSTEMEDİ; yapılmayacak. Hiçbir kod yazılmadı. Mevcut günlük 'Açık mı?' sorusu ve 'Hatalı bilgi bildir' olduğu gibi kalır.
 - **Rehber ve ipuçları kaldırıldı (2026-12-13):** Proje sahibi vazgeçti; ekranlar, metinler ve testler silindi, uzman denetimi listesi de gereksiz kaldı. İlk açılış tanıtımı (`features/intro`) etkilenmedi.
 - **Yükseklik (2026-12-13):** `journeys.ascent_m/descent_m` (0077, pgTAP 5), cihazda `elevationStep` süzgeci (15 m eşik, dikey doğruluk ≤ 30 m). Gerçek yürüyüşte denenmedi (Y15); doğruluk telefona göre değişir.
+- Yolculuk detay ekranında da tırmanış/alçalış görünür (2026-12-14, Y15 ile denenecek).
