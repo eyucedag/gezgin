@@ -157,6 +157,7 @@
   },
   "fields": {
     "hasPhoto": "Fotoğraflı",
+    "openInEarth": "Google Earth Pro'da aç (.kml dosyası iner)",
     "coordsLine": "Konum: {{lat}} {{lng}}",
     "content": "İçerik",
     "details": "Açıklama",

@@ -72,3 +72,6 @@ textarea { min-height: 90px; resize: vertical; }
   .kv { grid-template-columns: 1fr; }
 }
 .map-tall { height: 420px; cursor: crosshair; }
+
+button.link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline dotted; cursor: pointer; }
+button.link:hover { text-decoration: underline; }

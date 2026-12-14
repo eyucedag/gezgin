@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
 import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissionPhotos, useSubmissions, useSubmissionsWithPhotos, useUsernames } from '../lib/api';
 import { coord, dateTime, t } from '../lib/i18n';
+import { downloadPlacemark } from '../lib/kml';
 import { go } from '../lib/router';
 import { supabase } from '../lib/supabase';
 
@@ -104,7 +105,7 @@ export function SubmissionDetail({ id }: { id: string }) {
           <span className="muted">{t('web.fields.category')}</span><span>{t(`subcategories.${s.subcategory}`)} · {t(`categories.${category}`)}</span>
           <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} /></span>
           <span className="muted">{t('web.fields.submitter')}</span><span>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.unknownUser')} · {dateTime.format(new Date(s.created_at))}</span>
-          <span className="muted">{t('web.fields.location')}</span><span>{coord.format(s.lat)} {coord.format(s.lng)} {s.sensitivity === 'approximate' ? t('web.fields.approxShown') : ''}</span>
+          <span className="muted">{t('web.fields.location')}</span><span><button type="button" className="link" title={t('web.fields.openInEarth')} onClick={() => downloadPlacemark(s.name, s.lat, s.lng)}>{coord.format(s.lat)} {coord.format(s.lng)}</button> {s.sensitivity === 'approximate' ? t('web.fields.approxShown') : ''}</span>
           <span className="muted">{t('web.fields.details')}</span><span>{s.description || '—'}</span>
           {attrs.map((d) => (
             <span key={d.key} style={{ display: 'contents' }}>
