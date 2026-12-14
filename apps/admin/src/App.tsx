@@ -1,7 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Loading } from './components/ui';
-import { useContentReports, useDataRequests, useFeedbackList, useVerificationRequests, usePendingPhotos, usePendingVideos, usePlaceReports, useRoles, useSubmissions } from './lib/api';
+import { useContentReports, useDataRequests, useFeedbackList, useVerificationRequests, usePendingPhotos, usePendingVideos, usePlaceReports, useRoles, useSubmissions, useApprovedCount } from './lib/api';
 import { t } from './lib/i18n';
 import { match, useRoute } from './lib/router';
 import { supabase } from './lib/supabase';
@@ -84,6 +84,7 @@ function Shell() {
   const route = useRoute();
   const pending = useSubmissions(['pending_review', 'in_review']);
   const changes = useSubmissions(['changes_requested']);
+  const approved = useApprovedCount();
   const photos = usePendingPhotos();
   const feedback = useFeedbackList('open');
   const reports = usePlaceReports('open');
@@ -96,7 +97,7 @@ function Shell() {
     { to: '/', label: t('web.nav.dashboard'), active: route.path === '/' },
     { to: '/submissions', label: t('web.nav.submissions'), count: pending.data?.length, active: route.path.startsWith('/submission') && route.query.get('status') !== 'changes' && route.query.get('status') !== 'approved' },
     { to: '/submissions?status=changes', label: t('web.nav.changes'), count: changes.data?.length, active: route.query.get('status') === 'changes' },
-    { to: '/submissions?status=approved', label: t('web.nav.approved'), active: route.query.get('status') === 'approved' },
+    { to: '/submissions?status=approved', label: t('web.nav.approved'), count: approved.data, active: route.query.get('status') === 'approved' },
     { to: '/photos', label: t('web.nav.photos'), count: photos.data?.length, active: route.path.startsWith('/photo') },
     { to: '/videos', label: t('web.nav.videos'), count: videos.data?.length, active: route.path === '/videos' },
     { to: '/content-reports', label: t('admin.contentReports.title'), count: contentReports.data?.length, active: route.path === '/content-reports' },

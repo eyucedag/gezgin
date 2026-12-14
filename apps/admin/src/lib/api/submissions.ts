@@ -133,3 +133,16 @@ export function useDistrictOf(lat: number, lng: number) {
     },
   });
 }
+
+/** Number of approved suggestions (head count, no rows). */
+export function useApprovedCount() {
+  return useQuery({
+    queryKey: ['submissions', 'approved-count'],
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const { count, error } = await supabase.from('place_submissions').select('id', { count: 'exact', head: true }).eq('status', 'approved');
+      if (error) raise(error);
+      return count ?? 0;
+    },
+  });
+}
