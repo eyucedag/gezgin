@@ -6,7 +6,7 @@
   python3 scripts/places_xlsx.py import   <catalog.json> <filled.xlsx>   # inserts as pending_review
 
 Layout mirrors the app's place form: every choice is its own column, marked with X.
-Row 1 = group (form section), row 2 = choice, data from row 3.
+Row 1 = column header, data from row 2.
 catalog.json: node --experimental-strip-types scripts/dump-catalog.mjs > catalog.json
 check (duplicates) / import need SUPABASE_PROJECT_REF and SUPABASE_ACCESS_TOKEN.
 """
@@ -31,18 +31,18 @@ def columns(c):
     for a in sorted(c['attributes'], key=lambda a: a['sort']):
         if a['type'] == 'enum':
             for o in a['options']:
-                cols.append((a['label'], a['optionLabels'][o], 'opt', (a['key'], o)))
+                cols.append((a['label'], f"{a['label']}: {a['optionLabels'][o]}", 'opt', (a['key'], o)))
         elif a['type'] == 'boolean':
             if a['key'] == 'caravan_suitable':
-                cols += [(a['label'], 'Evet', 'bool', (a['key'], True)), (a['label'], 'Hayır', 'bool', (a['key'], False))]
+                cols += [(a['label'], f"{a['label']}: Evet", 'bool', (a['key'], True)), (a['label'], f"{a['label']}: Hayır", 'bool', (a['key'], False))]
             else:
                 cols.append(('Olanaklar', a['label'], 'bool', (a['key'], True)))
         else:
             cols.append((a['label'], a['label'], 'text', a['key']))
     cols.append((G_DESC, G_DESC, 'text', 'desc'))
-    for k in c['sourceKinds']: cols.append((G_SRC, k['label'], 'src', k['slug']))
+    for k in c['sourceKinds']: cols.append((G_SRC, f"Kaynak: {k['label']}", 'src', k['slug']))
     cols += [(G_SNAME, G_SNAME, 'text', 'sname'), (G_URL, G_URL, 'text', 'url')]
-    for v, lb in SENS: cols.append((G_SENS, lb, 'sens', v))
+    for v, lb in SENS: cols.append((G_SENS, f'Konum: {lb}', 'sens', v))
     return cols
 
 def template(cat, out):
@@ -52,7 +52,7 @@ def template(cat, out):
     for i, line in enumerate([
         'Gezgin — yer içe aktarma şablonu (uygulamadaki ekleme formuyla aynı sıra)',
         'Her satır bir yerdir; kayıtlar yönetici onayına düşer. Fotoğraf gerekmez.',
-        'Seçenekler ayrı sütundur: seçtiğiniz kutuya X yazın (uygulamada dokunduğunuz seçenek gibi).',
+        'Seçenekler ayrı sütundur (başlıkta grup adı yazar, örn. "Ücret: Ücretsiz"): seçtiğiniz kutuya X yazın (uygulamada dokunduğunuz seçenek gibi).',
         'Alt kategori: en az 1 X. Birden fazla X varsa soldaki ana kategori, diğerleri ek kategori olur (en çok 1+4).',
         'Ücret, araçla erişim, internet, karavan ve bilgi kaynağı türünde en fazla bir seçenek işaretlenir. Konum paylaşımı boşsa "Tam konum" sayılır.',
         'Olanaklar (elektrik, su, tuvalet…) için varsa X; yoksa/bilinmiyorsa boş.',
@@ -66,13 +66,12 @@ def template(cat, out):
     for j, (g, lb, kind, ref) in enumerate(cols, 1):
         seen.setdefault(g, len(seen))
         fill = PatternFill('solid', fgColor=palette[seen[g] % 4])
-        for r, v in ((1, g if (j == 1 or cols[j - 2][0] != g) else None), (2, lb)):
-            cell = ws.cell(r, j, v); cell.font = Font(bold=True, color='FFFFFF'); cell.fill = fill
-            cell.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center', text_rotation=90 if (r == 2 and kind in ('sub', 'opt', 'bool', 'src', 'sens')) else 0)
+        cell = ws.cell(1, j, lb); cell.font = Font(bold=True, color='FFFFFF'); cell.fill = fill
+        cell.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center', text_rotation=90 if kind in ('sub', 'opt', 'bool', 'src', 'sens') else 0)
         ws.column_dimensions[L(j)].width = 5 if kind in ('sub', 'opt', 'bool', 'src', 'sens') else 16
-    ws.row_dimensions[2].height = 120
+    ws.row_dimensions[1].height = 150
     for k in ('name', 'desc', 'sname', 'url'): ws.column_dimensions[L([x[3] for x in cols].index(k) + 1)].width = 34
-    ws.freeze_panes = 'B3'
+    ws.freeze_panes = 'B2'
     # grey out attribute columns that do not apply to any chosen subcategory
     sub_cols = [(j, ref) for j, (g, lb, kind, ref) in enumerate(cols, 1) if kind == 'sub']
     subcat = {s['slug']: s for s in c['subcategories']}
@@ -83,13 +82,13 @@ def template(cat, out):
         if not key: continue
         a = attrs[key]
         ok = [L(sj) for sj, s in sub_cols if s in a['subcategories'] or subcat[s]['category'] in a['categories']]
-        terms = '+'.join(f'COUNTIF({x}3:{x}1000,"X")*0+({x}3="X")' for x in ok) if False else '+'.join(f'({x}3="X")' for x in ok)
-        f = f'AND(COUNTIF(${first}3:${last}3,"X")>0,({terms})=0)'
-        ws.conditional_formatting.add(f'{L(j)}3:{L(j)}1000', FormulaRule(formula=[f], fill=grey))
+        terms = '+'.join(f'({x}2="X")' for x in ok)
+        f = f'AND(COUNTIF(${first}2:${last}2,"X")>0,({terms})=0)'
+        ws.conditional_formatting.add(f'{L(j)}2:{L(j)}1000', FormulaRule(formula=[f], fill=grey))
     ex = {'name': 'ÖRNEK Kamp alanı', 'lat': 36.8541, 'lng': 30.7654, 'desc': 'Kısa, özgün bir açıklama.', 'sname': 'Kendi ziyaretim'}
     for j, (g, lb, kind, ref) in enumerate(cols, 1):
         v = ex.get(ref) if kind == 'text' else ('X' if (kind, ref) in (('sub', 'campsite'), ('src', 'site_visit'), ('sens', 'public'), ('opt', ('fee', 'free'))) or (kind == 'bool' and ref in (('amenity_toilet', True), ('amenity_water', True))) else None)
-        if v is not None: ws.cell(3, j, v).font = Font(color='888888', italic=True)
+        if v is not None: ws.cell(2, j, v).font = Font(color='888888', italic=True)
     wb.active = 1
     wb.save(out); print('yazıldı', out)
 
@@ -100,7 +99,7 @@ def read(cat, path):
     kinds = {k['slug']: k for k in c['sourceKinds']}
     ws = load_workbook(path, data_only=True)['Yerler']
     rows, errs = [], []
-    for n, r in enumerate(ws.iter_rows(min_row=3, values_only=True), 3):
+    for n, r in enumerate(ws.iter_rows(min_row=2, values_only=True), 2):
         if not any(v not in (None, '') for v in r): continue
         cell = lambda j: (str(r[j]).strip() if j < len(r) and r[j] not in (None, '') else '')
         txt, subs, srcs, sens, groups = {}, [], [], [], {}
