@@ -12,7 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
-- Yönetim sitesi menüsüne "Sayfayı yenile (Ctrl+Shift+R)" düğmesi: önbelleği temizleyip sayfayı yeniden yükler (yalnızca web, EAS yayını yok).
+- Yönetim sitesi menüsüne "Yenile" düğmesi: önbelleği temizleyip sayfayı yeniden yükler (yalnızca web, EAS yayını yok).
 - Öneri listelerinin üstünde fotoğraflı / fotoğrafsız yer sayısı gösterilir.
 - Öneri listelerinde fotoğraf simgesi ayrı sütunda; başlığa (📷) tıklayınca fotoğraflılar üstte/altta sıralanır.
 - OSM dönüştürücü artık öğrenci yurtlarını (adı "yurdu/yurt" geçen konaklama) almıyor; bekleyen 13 yurt kaydı silindi.
