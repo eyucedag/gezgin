@@ -97,11 +97,11 @@ function Shell() {
 
   const nav: { to: string; label: string; count?: number; active: boolean }[] = [
     { to: '/', label: t('web.nav.dashboard'), active: route.path === '/' },
-    { to: '/submissions', label: t('web.nav.submissions'), count: userCount, active: route.path.startsWith('/submission') && !route.query.get('status') },
     { to: '/submissions?status=bulk', label: t('web.nav.bulk'), count: bulkCount, active: route.query.get('status') === 'bulk' },
-    { to: '/submissions?status=changes', label: t('web.nav.changes'), count: changes.data?.filter((x) => !!x.submitter_id).length, active: route.query.get('status') === 'changes' },
     { to: '/submissions?status=bulkchanges', label: t('web.nav.bulkChanges'), count: changes.data?.filter((x) => !x.submitter_id).length, active: route.query.get('status') === 'bulkchanges' },
     { to: '/submissions?status=approved', label: t('web.nav.approved'), count: approved.data, active: route.query.get('status') === 'approved' },
+    { to: '/submissions', label: t('web.nav.submissions'), count: userCount, active: route.path.startsWith('/submission') && !route.query.get('status') },
+    { to: '/submissions?status=changes', label: t('web.nav.changes'), count: changes.data?.filter((x) => !!x.submitter_id).length, active: route.query.get('status') === 'changes' },
     { to: '/photos', label: t('web.nav.photos'), count: photos.data?.length, active: route.path.startsWith('/photo') },
     { to: '/videos', label: t('web.nav.videos'), count: videos.data?.length, active: route.path === '/videos' },
     { to: '/content-reports', label: t('admin.contentReports.title'), count: contentReports.data?.length, active: route.path === '/content-reports' },
