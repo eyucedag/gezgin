@@ -3,6 +3,7 @@
 // Accept rule: JPEG whose title contains ALL distinctive words of the name; if the file has coordinates it must be
 // within 2 km of the place. Category route: Category:<name> exists -> first JPEG member (within 2 km if it has coordinates).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 const UA = { 'User-Agent': 'GezginImport/1.0 (place photo import)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const norm = (s) => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
@@ -43,7 +44,14 @@ for (const [n, p] of places.entries()) {
     hit = pick(c?.query?.pages, p, false); if (hit) via = 'category';
   }
   console.log(`${n + 1} ${p.name} .. ${hit ? via + ' <- ' + hit.t + (hit.d != null ? ' (' + Math.round(hit.d) + ' m)' : ' (no coords)') : 'no match'}`);
-  if (hit) out.push({ sid: p.sid, name: p.name, file: hit.t, via, d: hit.d == null ? null : Math.round(hit.d) });
+  if (hit && out.some((o) => o.file === hit.t)) { console.log('  skip: file already used for another place'); hit = null; }
+  if (hit) {
+    out.push({ sid: p.sid, name: p.name, file: hit.t, via, d: hit.d == null ? null : Math.round(hit.d) });
+    if (process.env.UPLOAD_PY) { // download + upload right away (cwd holds gezgin-photos/manifest.json)
+      writeFileSync(new URL('../docs/photo-candidates.json', import.meta.url), JSON.stringify([{ sid: p.sid, name: p.name, file: hit.t }]));
+      try { execSync(`node ${new URL('./commons-photos.mjs', import.meta.url).pathname}`, { stdio: 'inherit' }); } catch { console.log('download failed'); }
+    }
+  }
   await sleep(700);
 }
 writeFileSync(rep, JSON.stringify(out, null, 1));
