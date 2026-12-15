@@ -23,7 +23,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const unsure = useUnsurePhotoSubmissions().data;
   const archive = useArchivePlace();
   const [q, setQ] = useState('');
-  const [photoF, setPhotoF] = useState<'all' | 'with' | 'without' | 'unsure'>('all');
+  const [photoF, setPhotoF] = useState<'all' | 'with' | 'sure' | 'without' | 'unsure'>('all');
   const [subF, setSubF] = useState('');
   const [catF, setCatF] = useState('');
   const cats = [...new Set((list.data ?? []).map((s) => catOf(s.subcategory)))].sort((a, b) => t(`categories.${a}`).localeCompare(t(`categories.${b}`), 'tr-TR'));
@@ -34,7 +34,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
       (!needle || s.name.toLocaleLowerCase('tr-TR').includes(needle)) &&
       (!catF || catOf(s.subcategory) === catF) &&
       (!subF || s.subcategory === subF) &&
-      (photoF === 'all' || (photoF === 'with' ? !!withPhotos?.has(s.id) : photoF === 'without' ? !withPhotos?.has(s.id) : !!unsure?.has(s.id) && s.status !== 'approved')),
+      (photoF === 'all' || (photoF === 'with' ? !!withPhotos?.has(s.id) : photoF === 'without' ? !withPhotos?.has(s.id) : photoF === 'sure' ? !!withPhotos?.has(s.id) && !(unsure?.has(s.id) && s.status !== 'approved') : !!unsure?.has(s.id) && s.status !== 'approved')),
   );
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
@@ -60,6 +60,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
           <select value={photoF} onChange={(e) => setPhotoF(e.target.value as typeof photoF)} aria-label={t('web.filters.photo')}>
             <option value="all">{t('web.filters.photoAll')}</option>
             <option value="with">{t('web.filters.photoWith')}</option>
+            <option value="sure">{t('web.filters.photoSure')}</option>
             <option value="without">{t('web.filters.photoWithout')}</option>
             <option value="unsure">{t('web.filters.photoUnsure')}</option>
           </select>
