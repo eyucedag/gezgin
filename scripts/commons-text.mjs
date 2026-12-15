@@ -1,0 +1,45 @@
+// Dry run: finds Commons photos for places by NAME (text search + category), not only by coordinates.
+// Usage: node scripts/commons-text.mjs <places.json> <report.json>   (places: [{sid,name,lat,lng}]). Downloads nothing.
+// Accept rule: JPEG whose title contains ALL distinctive words of the name; if the file has coordinates it must be
+// within 2 km of the place. Category route: Category:<name> exists -> first JPEG member (within 2 km if it has coordinates).
+import { readFileSync, writeFileSync } from 'node:fs';
+const UA = { 'User-Agent': 'GezginImport/1.0 (place photo import)' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const norm = (s) => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+const STOP = new Set(['park', 'parki', 'camii', 'cami', 'mescidi', 'muzesi', 'cesmesi', 'cesme', 'hamami', 'kalesi', 'koyu', 'plaji', 'turkiye', 'istanbul', 'ankara', 'izmir']);
+const words = (s) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP.has(w));
+const dist = (a, b, c, d) => Math.hypot((a - c) * 111320, (b - d) * 111320 * Math.cos((a * Math.PI) / 180));
+async function get(params) {
+  const url = 'https://commons.wikimedia.org/w/api.php?format=json&action=query&' + new URLSearchParams(params);
+  for (let i = 0; i < 8; i++) {
+    let r; try { r = await fetch(url, { headers: UA }); } catch { return null; }
+    if (r.status === 429 || r.status === 503) { await sleep((Number(r.headers.get('retry-after')) || 30) * 1000 + 2000); continue; }
+    return r.ok ? r.json() : null;
+  }
+  return null;
+}
+const pick = (pages, p, strict) => {
+  const w = words(p.name);
+  return Object.values(pages ?? {}).map((f) => ({ t: f.title, c: f.coordinates?.[0] })).filter((f) => /\.jpe?g$/i.test(f.t))
+    .filter((f) => !strict || w.every((x) => words(f.t).includes(x)))
+    .map((f) => ({ ...f, d: f.c ? dist(p.lat, p.lng, f.c.lat, f.c.lon) : null }))
+    .filter((f) => f.d === null || f.d <= 2000).sort((a, b) => (a.d ?? 1e9) - (b.d ?? 1e9))[0];
+};
+const places = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const out = [];
+for (const [n, p] of places.entries()) {
+  const w = words(p.name ?? '');
+  if (!w.length) { console.log(`${n + 1} ${p.name} .. skip (generic)`); continue; }
+  let hit = null, via = '';
+  const s = await get({ generator: 'search', gsrsearch: `${p.name} istanbul`, gsrnamespace: 6, gsrlimit: 15, prop: 'coordinates' });
+  hit = pick(s?.query?.pages, p, true); if (hit) via = 'text';
+  if (!hit) {
+    const c = await get({ generator: 'categorymembers', gcmtitle: `Category:${p.name}`, gcmtype: 'file', gcmlimit: 15, prop: 'coordinates' });
+    hit = pick(c?.query?.pages, p, false); if (hit) via = 'category';
+  }
+  console.log(`${n + 1} ${p.name} .. ${hit ? via + ' <- ' + hit.t + (hit.d != null ? ' (' + Math.round(hit.d) + ' m)' : ' (no coords)') : 'no match'}`);
+  if (hit) out.push({ sid: p.sid, name: p.name, file: hit.t, via, d: hit.d == null ? null : Math.round(hit.d) });
+  await sleep(700);
+}
+writeFileSync(process.argv[3], JSON.stringify(out, null, 1));
+console.log(`TEXT DONE ${out.length}/${places.length}`);
