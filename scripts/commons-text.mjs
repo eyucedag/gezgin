@@ -24,7 +24,7 @@ const pick = (pages, p, strict) => {
   return Object.values(pages ?? {}).map((f) => ({ t: f.title, c: f.coordinates?.[0] })).filter((f) => /\.jpe?g$/i.test(f.t))
     .filter((f) => !strict || w.every((x) => words(f.t).includes(x)))
     .map((f) => ({ ...f, d: f.c ? dist(p.lat, p.lng, f.c.lat, f.c.lon) : null }))
-    .filter((f) => f.d === null ? w.length >= 2 : f.d <= 2000).sort((a, b) => (a.d ?? 1e9) - (b.d ?? 1e9))[0];
+    .filter((f) => f.d !== null && f.d <= Number(process.env.TX_RADIUS || 300)).sort((a, b) => (a.d ?? 1e9) - (b.d ?? 1e9))[0];
 };
 const places = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const rep = process.argv[3];
