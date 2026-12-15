@@ -249,3 +249,4 @@
 - 2026-12-14: Yönetici öneri düzenleme (web) eklendi; gerçek sitede denenmedi. Konum düzenleme kapsam dışı.
 - 2026-12-14: Onaylanan/düzeltme bekleyen önerilerde düzenleme + haritadan kaldır (arşiv), özette onaylananlar (web). Gerçek sitede denenmedi.
 - 2026-12-15: Admin sitesinde düzeltme isteyen kişinin adı gösterilir (liste + ayrıntı). Yalnızca web; EAS yayını gerekmez.
+- 2026-12-15: Commons atfı: place_photos.source_url + galeri bağlantısı + Kullanım Koşulları §8 (sürüm artırıldı, yeniden onay). Hukukçu incelemesine eklenmeli (docs/legal/kullanim-kosullari.md madde 8). pnpm check geçti; cihaz testi yapılmadı.

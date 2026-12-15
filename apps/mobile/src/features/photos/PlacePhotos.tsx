@@ -23,7 +23,7 @@ export function PlacePhotos({ placeId, placeName }: { placeId: string; placeName
   const [viewing, setViewing] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const list = photos.data ?? [];
-  const gallery = list.flatMap((p) => (p.status === 'approved' && p.fullUrl ? [{ key: p.id, uri: p.fullUrl, caption: p.caption }] : []));
+  const gallery = list.flatMap((p) => (p.status === 'approved' && p.fullUrl ? [{ key: p.id, uri: p.fullUrl, caption: p.caption, sourceUrl: p.source_url }] : []));
   
   const pendingPhoto = usePendingPhoto((s) => s.photoId);
   const clearPending = usePendingPhoto((s) => s.setPhotoId);

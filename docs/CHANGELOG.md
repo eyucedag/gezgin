@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Yer fotoğrafı atfı: Wikimedia Commons fotoğraflarının galeri altyazısında "Kaynak: Wikimedia Commons" bağlantısı (yeni `place_photos.source_url`, migration 88; 892 mevcut fotoğraf dolduruldu, 143 tanesi dosya kaydı kayıp/uyuşmadığı için boş). Kullanım Koşulları 8. bölüme Commons atfı eklendi (tr + en, `LEGAL_VERSIONS.terms` → 2026-12-15-draft; kullanıcıya yeniden onay çıkar). Yükleme betiği artık kaynak adresini yazar; `LOOSE_LIC=1` kamu malı/FAL kabul eder. Mobil: Claude gönderen adı da bu yayında.
 - Yönetim sitesi: "Düzeltme bekleyen" ve "Toplu düzeltme" listelerinde, ayrıca kayıt ayrıntısında düzeltmeyi isteyen yöneticinin kullanıcı adı artık görünüyor.
 - Yönetim sitesi başvuru listelerinin üstüne filtreler: ada göre arama, fotoğraf durumu (tümü / fotoğraflı / fotoğrafsız / kesin değil) ve tür (yalnızca web).
 - Koordinatla eşleşen (kesin olmayan) fotoğraflar işaretlendi: `place_photos.match_unsure` alanı; yönetici listesinde 📷❓, detayda uyarı. Wikidata/Commons etiketiyle bulunanlar işaretsiz (yalnızca web + veritabanı).

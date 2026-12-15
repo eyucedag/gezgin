@@ -1,6 +1,6 @@
 # Gezgin — Kullanım Koşulları
 
-> **TASLAK — hukuki inceleme bekliyor.** Sürüm: `2026-12-draft` (uygulamadaki `LEGAL_VERSIONS.terms`; değişince artırılır).
+> **TASLAK — hukuki inceleme bekliyor.** Sürüm: `2026-12-15-draft` (uygulamadaki `LEGAL_VERSIONS.terms`; değişince artırılır).
 > Uygulamadaki metin (`translation.json` → `legal.terms.body`) bu belgeden üretilir.
 > Kayıtta "Kullanım Koşulları'nı okudum ve kabul ediyorum" onayı alınıyor (`consents.terms`).
 > Köşeli parantezli yerleri proje sahibi ya da hukukçu dolduracak. Sondaki notlara bakın.
@@ -77,6 +77,7 @@ Kişisel verilerinin nasıl işlendiği KVKK Aydınlatma Metni'nde anlatılır. 
 
 - Gezgin uygulaması, tasarımı, adı ve logosu bize aittir. İzin almadan kopyalanamaz ya da çoğaltılamaz.
 - Harita verileri © OpenStreetMap katkıcıları (ODbL lisansı). Harita görselleri OpenFreeMap tarafından sağlanır. Hava durumu verileri Norveç Meteoroloji Enstitüsü'nden (MET Norway) alınır.
+- Bazı yer fotoğrafları Wikimedia Commons'tan alınmıştır ve yazarlarının belirttiği açık lisanslarla (CC BY, CC BY-SA, CC0 ya da kamu malı) kullanılır. Yazar adı, lisans ve kaynak sayfasına bağlantı fotoğrafın altında gösterilir. CC BY-SA lisanslı fotoğrafların uygulamadaki küçültülmüş hâlleri de aynı lisansla paylaşılır.
 
 ## 9. Hizmetin değişmesi ve kesintiler
 

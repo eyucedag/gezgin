@@ -1,7 +1,7 @@
 """Uploads the photos downloaded by scripts/commons-photos.mjs to pending OSM-import suggestions that have no photo yet.
 Usage: SUPABASE_PROJECT_REF=... SUPABASE_ACCESS_TOKEN=... python3 -I scripts/upload_commons_photos.py <gezgin-photos dir> [only_submission_id]
 The service_role key is fetched at run time from the Management API and never printed."""
-import json,io,uuid,os,sys,urllib.request
+import json,io,uuid,os,sys,urllib.request,urllib.parse
 from PIL import Image
 D=sys.argv[1].rstrip('/')+'/'
 REF=os.environ['SUPABASE_PROJECT_REF'];TOK=os.environ['SUPABASE_ACCESS_TOKEN']
@@ -26,7 +26,8 @@ for sid,m in man.items():
     (w,h),full=enc(1600);_,th=enc(400)
     base=f'osm-import/{sid}/{uuid.uuid4()}'
     put(base+'.jpg',full);put(base+'_thumb.jpg',th)
+    src="'https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(m['file'].replace(' ','_'),safe="()!,-._~:@&=+$")+"'" if m.get('file') else 'null'
     cap=f"Fotoğraf: {m['author']}, {m['license']}, Wikimedia Commons"[:200].replace("'","''")
-    sql(f"insert into public.place_photos(submission_id,storage_path,thumb_path,width,height,caption,stayed_declared,added_with_place,status,match_unsure) values ('{sid}','{base}.jpg','{base}_thumb.jpg',{w},{h},'{cap}',false,true,'pending',{'true' if os.environ.get('GEO_PIPE')=='1' else 'false'})")
+    sql(f"insert into public.place_photos(submission_id,storage_path,thumb_path,width,height,caption,stayed_declared,added_with_place,status,match_unsure,source_url) values ('{sid}','{base}.jpg','{base}_thumb.jpg',{w},{h},'{cap}',false,true,'pending',{'true' if os.environ.get('GEO_PIPE')=='1' else 'false'},{src})")
     ok+=1;print('ok',m['name'],flush=True)
 print('uploaded',ok)

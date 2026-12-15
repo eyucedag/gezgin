@@ -1072,6 +1072,7 @@ export type Database = {
           reject_reason: string | null
           reviewed_at: string | null
           reviewed_by: string | null
+          source_url: string | null
           status: Database["public"]["Enums"]["photo_status"]
           stayed_declared: boolean
           storage_path: string
@@ -1092,6 +1093,7 @@ export type Database = {
           reject_reason?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          source_url?: string | null
           status?: Database["public"]["Enums"]["photo_status"]
           stayed_declared: boolean
           storage_path: string
@@ -1111,6 +1113,7 @@ export type Database = {
           reject_reason?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          source_url?: string | null
           status?: Database["public"]["Enums"]["photo_status"]
           stayed_declared?: boolean
           storage_path?: string

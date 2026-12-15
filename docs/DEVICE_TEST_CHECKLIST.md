@@ -122,6 +122,7 @@
 | Y14 | Yarın başlayan, ilk durağı olan rota oluştur; saatlik kontrolü bekle (ya da sunucudan `weather-alerts` çağır) | Hava eşiği aşılırsa tek bildirim gelir; aynı rota için ikinci gelmez; sakin havada gelmez | | |
 | Y15 | Eğimli bir yolda yolculuk kaydet, bitir, özet kartına ve yolculuk detay ekranına bak | Tırmanış ve alçalış gerçeğe yakın, iki yerde de aynı; düz yolda 0 ya da çok küçük (iPhone ve Android ayrı dene) | | |
 | Y16 | Yönetici bir öneride "değişiklik iste" desin; öneren kişi düzeltme ekranında bir fotoğrafı silsin, yenisini eklesin, gönder | Eski fotoğraf kalkar, yenisi yönetici ekranında görünür; tek fotoğraf varken silinirse gönderilemez | | |
+| Y17 | Bir yer detayında Commons fotoğrafını aç; altında yazar/lisans ve "Kaynak: Wikimedia Commons" bağlantısı görünmeli, dokununca Commons sayfası açılmalı. Ayarlar → Yasal metinler → Kullanım Koşulları 8. bölümde Commons satırı olmalı; uygulamayı açınca yeniden onay ekranı çıkmalı | | |
 
 ## 6. Çevrimdışı harita (Ç)
 

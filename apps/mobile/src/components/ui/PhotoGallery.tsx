@@ -2,7 +2,7 @@ import { X } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ZoomableImage } from './ZoomableImage';
-import { FlatList, Modal, Pressable, useWindowDimensions, View } from 'react-native';
+import { FlatList, Linking, Modal, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
 import { Text } from './Text';
@@ -11,6 +11,8 @@ export interface GalleryItem {
   key: string;
   uri: string;
   caption?: string | null | undefined;
+  /** Commons file page of an imported photo; opened from the credit line. */
+  sourceUrl?: string | null | undefined;
 }
 
 /** Full-screen photo gallery: swipe left/right between photos, "3 / 7" counter, close button. `index` null = closed. */
@@ -30,6 +32,7 @@ function Gallery({ items, start, onClose }: { items: readonly GalleryItem[]; sta
   const { width } = useWindowDimensions();
   const [current, setCurrent] = useState(start);
   const caption = items[current]?.caption;
+  const sourceUrl = items[current]?.sourceUrl;
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.mediaBackdrop }}>
       <FlatList
@@ -48,7 +51,14 @@ function Gallery({ items, start, onClose }: { items: readonly GalleryItem[]; sta
         )}
       />
       {caption ? (
-        <Text style={{ color: t.colors.onMedia, padding: t.spacing.md, paddingBottom: t.spacing.md + insets.bottom }}>{caption}</Text>
+        <View style={{ padding: t.spacing.md, paddingBottom: t.spacing.md + insets.bottom, gap: t.spacing.xs }}>
+          <Text style={{ color: t.colors.onMedia }}>{caption}</Text>
+          {sourceUrl ? (
+            <Pressable accessibilityRole="link" onPress={() => void Linking.openURL(sourceUrl)} hitSlop={8}>
+              <Text variant="caption" style={{ color: t.colors.onMedia, textDecorationLine: 'underline' }}>{tr('photos.source')}</Text>
+            </Pressable>
+          ) : null}
+        </View>
       ) : (
         <View style={{ height: insets.bottom }} />
       )}
