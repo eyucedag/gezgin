@@ -47,7 +47,8 @@ for (const [n, p] of list.entries()) {
   const meta = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata&titles=${encodeURIComponent('File:' + file)}`);
   const em = Object.values(meta?.query?.pages ?? {})[0]?.imageinfo?.[0]?.extmetadata ?? {};
   const author = (em.Artist?.value ?? '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim().slice(0, 60);
-  const lic = (em.LicenseShortName?.value ?? '').match(/^(CC BY(?:-SA)? \d\.\d|CC0)/)?.[1];
+  const licRe = process.env.LOOSE_LIC ? /^(CC BY(?:-SA)? \d\.\d|CC0|Public domain|FAL)/ : /^(CC BY(?:-SA)? \d\.\d|CC0)/;
+  const lic = (em.LicenseShortName?.value ?? '').match(licRe)?.[1];
   if (!author || /http/.test(author) || !lic) { manifest[p.sid] = { skip: 'license' }; continue; }
   const img = await get(`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=1600`, true);
   if (!img) continue;
