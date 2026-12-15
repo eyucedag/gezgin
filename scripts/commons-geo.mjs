@@ -1,7 +1,8 @@
 // Finds Wikimedia Commons photos near photoless OSM suggestions (by coordinates) and keeps only files whose
 // title shares a distinctive word with the place name. Writes docs/photo-candidates.json (field `file`) for
 // commons-photos.mjs. Usage: node scripts/commons-geo.mjs <places.json>   (places.json: [{sid,name,lat,lng}])
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 const UA = { 'User-Agent': 'GezginImport/1.0 (place photo import)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const norm = (s) => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
@@ -17,13 +18,18 @@ async function get(url) {
 }
 const places = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const out = [];
+const PIPE = !!process.env.GEO_PIPE; // search one place, then download and upload it right away
+const done = existsSync('gezgin-photos/manifest.json') ? JSON.parse(readFileSync('gezgin-photos/manifest.json', 'utf8')) : {};
+const candFile = new URL('../docs/photo-candidates.json', import.meta.url);
 for (const [n, p] of places.entries()) {
+  if (PIPE && done[p.sid]) continue;
   const w = words(p.name ?? '');
   if (!w.length) continue;
   const g = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gslimit=30&gsradius=150&gscoord=${p.lat}|${p.lng}`);
   const hit = (g?.query?.geosearch ?? []).find((f) => /\.jpe?g$/i.test(f.title) && words(f.title).some((x) => w.includes(x)));
-  if (hit) { out.push({ sid: p.sid, name: p.name, file: hit.title }); console.log(`${n + 1}/${places.length} ${p.name} <- ${hit.title}`); }
+  if (hit) { out.push({ sid: p.sid, name: p.name, file: hit.title }); console.log(`${n + 1}/${places.length} ${p.name} <- ${hit.title}`);
+    if (PIPE) { writeFileSync(candFile, JSON.stringify([out[out.length - 1]])); try { execSync(`node ${new URL('./commons-photos.mjs', import.meta.url).pathname}`, { stdio: 'inherit' }); } catch { console.log('download failed'); } } }
   await sleep(600);
 }
-writeFileSync(new URL('../docs/photo-candidates.json', import.meta.url), JSON.stringify(out, null, 0));
+if (!PIPE) writeFileSync(candFile, JSON.stringify(out, null, 0));
 console.log(`Done geo: ${out.length} matches`);
