@@ -84,7 +84,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
             <thead>
               <tr>
                 {th('name', t('web.fields.name'))}
-                {th('photo', '📷')}
+                <th style={{ minWidth: 64, whiteSpace: 'nowrap' }}>{th('photo', '📷').props.children}</th>
                 {th('category', t('web.fields.category'))}
                 {th('subcategory', t('web.fields.subcategory'))}
                 {th('submitter', t('web.fields.submitter'))}
@@ -97,7 +97,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
               {rows.map((s) => (
                 <tr key={s.id} className="clickable" tabIndex={0} onClick={() => go(`/submission/${s.id}`)} onKeyDown={(e) => e.key === 'Enter' && go(`/submission/${s.id}`)}>
                   <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
-                  <td>{withPhotos?.has(s.id) ? unsure?.has(s.id) && s.status !== 'approved' ? <span title={t('web.fields.unsurePhoto')} aria-label={t('web.fields.unsurePhoto')}>📷❓</span> : <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
+                  <td style={{ whiteSpace: 'nowrap', minWidth: 64 }}>{withPhotos?.has(s.id) ? unsure?.has(s.id) && s.status !== 'approved' ? <span title={t('web.fields.unsurePhoto')} aria-label={t('web.fields.unsurePhoto')}>📷❓</span> : <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
                   <td>{t(`categories.${catOf(s.subcategory)}`)}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
