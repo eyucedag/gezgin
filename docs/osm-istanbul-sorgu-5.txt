@@ -1,0 +1,13 @@
+// Overpass Turbo: İstanbul — seyahat ihtiyaçları (atık boşaltma, çamaşırhane), doğa (bisiklet/yürüyüş rotaları), kültür (el sanatı atölyeleri).
+// Çalıştır → Dışa aktar → GeoJSON indir, bana yükle.
+[out:json][timeout:240];
+area["ISO3166-2"="TR-34"]->.a;
+(
+  nwr(area.a)["amenity"="sanitary_dump_station"];
+  nwr(area.a)["amenity"="laundry"]["name"];
+  rel(area.a)["route"="bicycle"]["name"];
+  rel(area.a)["route"="foot"]["name"];
+  nwr(area.a)["craft"]["name"];
+  nwr(area.a)["shop"="craft"]["name"]["wikidata"];
+);
+out center tags;

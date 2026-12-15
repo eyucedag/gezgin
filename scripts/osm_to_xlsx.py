@@ -64,6 +64,12 @@ def rule(p):
     if t('leisure') == 'nature_reserve' and wd: return 'nature', 'national_park'
     if t('leisure') in ('park', 'garden') and wd: return 'nature', 'other_nature'
     if t('landuse') == 'forest' and wd: return 'nature', 'other_nature'
+    if t('amenity') == 'sanitary_dump_station': return 'travel_needs', 'waste'
+    if t('amenity') == 'laundry': return 'travel_needs', 'hygiene'
+    if t('route') == 'bicycle': return 'nature', 'cycling_route'
+    if t('route') == 'foot' and (t('name') or t('ref')): return 'nature', 'trekking'
+    if t('craft') and (t('name') and (wd or t('tourism'))): return 'culture', 'crafts'
+    if t('shop') == 'craft' and t('name') and wd: return 'culture', 'crafts'
     return None
 
 def point(g):
