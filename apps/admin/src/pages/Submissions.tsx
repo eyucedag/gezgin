@@ -11,7 +11,9 @@ import { supabase } from '../lib/supabase';
 // MapLibre (~1 MB) is loaded only when a submission is opened.
 const MiniMap = lazy(() => import('../components/MiniMap').then((m) => ({ default: m.MiniMap })));
 
-type SortKey = 'photo' | 'name' | 'subcategory' | 'submitter' | 'date' | 'status';
+type SortKey = 'photo' | 'name' | 'category' | 'subcategory' | 'submitter' | 'date' | 'status';
+
+const catOf = (sub: string) => subcategoryBySlug(sub)?.category ?? '';
 
 export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes' | 'bulkchanges' | 'approved' }) {
   const raw = useSubmissions(status === 'changes' || status === 'bulkchanges' ? ['changes_requested'] : status === 'approved' ? ['approved'] : ['pending_review', 'in_review'], status === 'approved');
@@ -23,11 +25,14 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const [q, setQ] = useState('');
   const [photoF, setPhotoF] = useState<'all' | 'with' | 'without' | 'unsure'>('all');
   const [subF, setSubF] = useState('');
-  const subs = [...new Set((list.data ?? []).map((s) => s.subcategory))].sort((a, b) => t(`subcategories.${a}`).localeCompare(t(`subcategories.${b}`), 'tr-TR'));
+  const [catF, setCatF] = useState('');
+  const cats = [...new Set((list.data ?? []).map((s) => catOf(s.subcategory)))].sort((a, b) => t(`categories.${a}`).localeCompare(t(`categories.${b}`), 'tr-TR'));
+  const subs = [...new Set((list.data ?? []).filter((s) => !catF || catOf(s.subcategory) === catF).map((s) => s.subcategory))].sort((a, b) => t(`subcategories.${a}`).localeCompare(t(`subcategories.${b}`), 'tr-TR'));
   const needle = q.trim().toLocaleLowerCase('tr-TR');
   const shown = (list.data ?? []).filter(
     (s) =>
       (!needle || s.name.toLocaleLowerCase('tr-TR').includes(needle)) &&
+      (!catF || catOf(s.subcategory) === catF) &&
       (!subF || s.subcategory === subF) &&
       (photoF === 'all' || (photoF === 'with' ? !!withPhotos?.has(s.id) : photoF === 'without' ? !withPhotos?.has(s.id) : !!unsure?.has(s.id) && s.status !== 'approved')),
   );
@@ -35,7 +40,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const submitterName = (id: string | null) => (id ? (names.data?.[id] ?? '') : t('admin.systemSubmitter'));
   const sortValue = (s: ReturnType<typeof useSubmissions>['data'] extends (infer R)[] | undefined ? R : never, key: SortKey) =>
-    key === 'photo' ? String(withPhotos?.has(s.id) ? 0 : 1) : key === 'name' ? s.name : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
+    key === 'photo' ? String(withPhotos?.has(s.id) ? 0 : 1) : key === 'name' ? s.name : key === 'category' ? t(`categories.${catOf(s.subcategory)}`) : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
   const rows = [...shown].sort((a, b) =>
     sort ? sort.dir * sortValue(a, sort.key).localeCompare(sortValue(b, sort.key), 'tr-TR') : Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false),
   );
@@ -58,6 +63,10 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
             <option value="without">{t('web.filters.photoWithout')}</option>
             <option value="unsure">{t('web.filters.photoUnsure')}</option>
           </select>
+          <select value={catF} onChange={(e) => { setCatF(e.target.value); setSubF(''); }} aria-label={t('web.fields.category')}>
+            <option value="">{t('web.filters.catAll')}</option>
+            {cats.map((x) => (<option key={x} value={x}>{t(`categories.${x}`)}</option>))}
+          </select>
           <select value={subF} onChange={(e) => setSubF(e.target.value)} aria-label={t('web.filters.subcategory')}>
             <option value="">{t('web.filters.subAll')}</option>
             {subs.map((x) => (<option key={x} value={x}>{t(`subcategories.${x}`)}</option>))}
@@ -76,6 +85,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
               <tr>
                 {th('name', t('web.fields.name'))}
                 {th('photo', '📷')}
+                {th('category', t('web.fields.category'))}
                 {th('subcategory', t('web.fields.subcategory'))}
                 {th('submitter', t('web.fields.submitter'))}
                 {th('date', t('web.fields.date'))}
@@ -88,6 +98,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
                 <tr key={s.id} className="clickable" tabIndex={0} onClick={() => go(`/submission/${s.id}`)} onKeyDown={(e) => e.key === 'Enter' && go(`/submission/${s.id}`)}>
                   <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
                   <td>{withPhotos?.has(s.id) ? unsure?.has(s.id) && s.status !== 'approved' ? <span title={t('web.fields.unsurePhoto')} aria-label={t('web.fields.unsurePhoto')}>📷❓</span> : <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
+                  <td>{t(`categories.${catOf(s.subcategory)}`)}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{dateTime.format(new Date(s.created_at))}</td>

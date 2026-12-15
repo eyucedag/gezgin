@@ -167,6 +167,7 @@
     "photoUnsure": "Fotoğrafı kesin değil",
     "subcategory": "Tür",
     "subAll": "Tüm türler",
+    "catAll": "Tüm kategoriler",
     "shown": "{{shown}} / {{total}} gösteriliyor"
   },
   "fields": {
