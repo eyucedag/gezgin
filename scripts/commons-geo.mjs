@@ -6,7 +6,7 @@ import { execSync } from 'node:child_process';
 const UA = { 'User-Agent': 'GezginImport/1.0 (place photo import)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const norm = (s) => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
-const STOP = new Set(['park', 'parki', 'camii', 'cami', 'mescidi', 'muzesi', 'cesmesi', 'cesme', 'hamami', 'kalesi', 'koyu', 'plaji', 'turkiye', 'istanbul', 'ankara', 'izmir']);
+const STOP = new Set(['park', 'parki', 'camii', 'cami', 'mescidi', 'muzesi', 'cesmesi', 'cesme', 'hamami', 'kalesi', 'koyu', 'plaji', 'turkiye', 'istanbul', 'ankara', 'izmir', 'kosku','kosk','kasri','sarayi','saray','kilisesi','kilise','sinagogu','turbesi','turbe','tepesi','dagi','golu','sahili','sahil','plaj','meydani','meydan','medresesi','hani','aniti','heykeli','muze','museum','church','mosque','palace','tower','kulesi','kule','korusu','koru','tabiat','dinlenme','yeri','tesisleri','mezarligi','sarnici','koprusu','kopru','cadde','sokak','merkezi','vakfi','kultur','sanat','galerisi','evi','konagi','yalisi','yali','tarihi','eski','buyuk','kucuk','yeni','nature','bridge','fountain','gate','kapisi','hamam','camisi','mescit','kalesi','kalintilari','harabeleri','nokta','noktasi','alani']);
 const words = (s) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP.has(w));
 async function get(url) {
   for (let i = 0; i < 8; i++) {
@@ -25,7 +25,7 @@ for (const [n, p] of places.entries()) {
   if (PIPE && done[p.sid]) continue;
   const w = words(p.name ?? '');
   if (!w.length) continue;
-  const g = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gslimit=30&gsradius=${process.env.GS_RADIUS||150}&gscoord=${p.lat}|${p.lng}`);
+  const g = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gslimit=${process.env.GS_LIMIT||30}&gsradius=${process.env.GS_RADIUS||150}&gscoord=${p.lat}|${p.lng}`);
   const hit = (g?.query?.geosearch ?? []).find((f) => /\.jpe?g$/i.test(f.title) && words(f.title).some((x) => w.includes(x)));
   if (!hit) console.log(`${n + 1}/${places.length} ${p.name} .. ${g ? 'no match' : 'search failed'}`);
   if (hit) { out.push({ sid: p.sid, name: p.name, file: hit.title }); console.log(`${n + 1}/${places.length} ${p.name} <- ${hit.title}`);
