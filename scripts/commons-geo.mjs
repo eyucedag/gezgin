@@ -27,6 +27,7 @@ for (const [n, p] of places.entries()) {
   if (!w.length) continue;
   const g = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gsnamespace=6&gslimit=30&gsradius=${process.env.GS_RADIUS||150}&gscoord=${p.lat}|${p.lng}`);
   const hit = (g?.query?.geosearch ?? []).find((f) => /\.jpe?g$/i.test(f.title) && words(f.title).some((x) => w.includes(x)));
+  if (!hit) console.log(`${n + 1}/${places.length} ${p.name} .. ${g ? 'no match' : 'search failed'}`);
   if (hit) { out.push({ sid: p.sid, name: p.name, file: hit.title }); console.log(`${n + 1}/${places.length} ${p.name} <- ${hit.title}`);
     if (PIPE) { writeFileSync(candFile, JSON.stringify([out[out.length - 1]])); try { execSync(`node ${new URL('./commons-photos.mjs', import.meta.url).pathname}`, { stdio: 'inherit' }); } catch { console.log('download failed'); } } }
   await sleep(600);
