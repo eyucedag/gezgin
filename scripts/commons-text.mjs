@@ -2,7 +2,7 @@
 // Usage: node scripts/commons-text.mjs <places.json> <report.json>   (places: [{sid,name,lat,lng}]). Downloads nothing.
 // Accept rule: JPEG whose title contains ALL distinctive words of the name; if the file has coordinates it must be
 // within 2 km of the place. Category route: Category:<name> exists -> first JPEG member (within 2 km if it has coordinates).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const UA = { 'User-Agent': 'GezginImport/1.0 (place photo import)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const norm = (s) => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
@@ -23,11 +23,16 @@ const pick = (pages, p, strict) => {
   return Object.values(pages ?? {}).map((f) => ({ t: f.title, c: f.coordinates?.[0] })).filter((f) => /\.jpe?g$/i.test(f.t))
     .filter((f) => !strict || w.every((x) => words(f.t).includes(x)))
     .map((f) => ({ ...f, d: f.c ? dist(p.lat, p.lng, f.c.lat, f.c.lon) : null }))
-    .filter((f) => f.d === null || f.d <= 2000).sort((a, b) => (a.d ?? 1e9) - (b.d ?? 1e9))[0];
+    .filter((f) => f.d === null ? w.length >= 2 : f.d <= 2000).sort((a, b) => (a.d ?? 1e9) - (b.d ?? 1e9))[0];
 };
 const places = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-const out = [];
+const rep = process.argv[3];
+const out = existsSync(rep) ? JSON.parse(readFileSync(rep, 'utf8')) : [];
+const seen = new Set(existsSync(rep + '.seen') ? JSON.parse(readFileSync(rep + '.seen', 'utf8')) : []);
 for (const [n, p] of places.entries()) {
+  if (seen.has(p.sid)) continue;
+  seen.add(p.sid);
+  if (n % 20 === 0) { writeFileSync(rep, JSON.stringify(out, null, 1)); writeFileSync(rep + '.seen', JSON.stringify([...seen])); }
   const w = words(p.name ?? '');
   if (!w.length) { console.log(`${n + 1} ${p.name} .. skip (generic)`); continue; }
   let hit = null, via = '';
@@ -41,5 +46,9 @@ for (const [n, p] of places.entries()) {
   if (hit) out.push({ sid: p.sid, name: p.name, file: hit.t, via, d: hit.d == null ? null : Math.round(hit.d) });
   await sleep(700);
 }
-writeFileSync(process.argv[3], JSON.stringify(out, null, 1));
+writeFileSync(rep, JSON.stringify(out, null, 1));
+writeFileSync(rep + '.seen', JSON.stringify([...seen]));
+// a file picked for several different places is probably a generic name: drop all of them
+const cnt = {}; for (const o of out) cnt[o.file] = (cnt[o.file] ?? 0) + 1;
+writeFileSync(rep.replace(/\.json$/, '.final.json'), JSON.stringify(out.filter((o) => cnt[o.file] === 1), null, 1));
 console.log(`TEXT DONE ${out.length}/${places.length}`);
