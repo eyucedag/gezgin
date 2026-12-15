@@ -1,82 +1,107 @@
 [
  {
-  "sid": "76fe3a4c-a601-4c85-a689-e2a0be13445f",
-  "name": "Falih Rıfkı Atay Tabiat Parkı",
-  "file": "FalihRıfkıAtayNaturePark.jpg"
+  "sid": "5434fba6-81c6-427f-a081-8bc278d9d7f1",
+  "name": "Kaşık Adası Sahili",
+  "q": "Q110585"
+ },
+ {
+  "sid": "526d21fa-0585-48c5-8762-3229bad721df",
+  "name": "Şehzadeler Türbesi",
+  "q": "Q131391130"
  },
  {
   "sid": "1ec6a39c-caad-443c-8df7-0db7008d38a6",
   "name": "Mahmut Paşa Camii",
-  "file": "Istanbul asv2021-11 img37 Mahmut Pasha Mosque.jpg"
+  "q": "Q6070291"
  },
  {
   "sid": "a9fd5373-7e0b-4cd0-9534-18eb607a3f18",
   "name": "Institut français d'études anatoliennes",
-  "file": "Palace of France, Istanbul (16034968799).jpg"
+  "q": "Q1246531"
+ },
+ {
+  "sid": "4cd31ea7-0bf4-4b08-b030-5df9a244bf1b",
+  "name": "Sağlık Müzesi",
+  "q": "Q6090051"
  },
  {
   "sid": "cc290a1b-c48b-4068-abbb-b46059dee65c",
   "name": "Ihlamur Kasrı (Merasim Köşkü)",
-  "file": "Ihlamur Palace Ceremonial House 01.jpg"
+  "q": "Q2330055"
  },
  {
-  "sid": "b4bf8683-8977-4015-a08c-eb853b0126d1",
-  "name": "Vilayet Camii",
-  "file": "Istanbul asv2020-02 img38 Nallı Mosque.jpg"
- },
- {
-  "sid": "9cb8a587-86a9-4db7-bd76-2f4a0771c9bb",
-  "name": "Arakiyeci Mehmed Ağa Camii",
-  "cat": "Category:Arakiyeci Mehmed Ağa Mosque"
- },
- {
-  "sid": "fb10b84a-b944-47df-9a26-f466da8322ab",
-  "name": "Bostani Ali Cami",
-  "cat": "Category:Bostancıbaşı Ali Ağa Mosque"
+  "sid": "d0f35064-6046-4709-b61f-b6fc6fa6f455",
+  "name": "Kemal Sunal Müzesi",
+  "q": "Q127689004"
  },
  {
   "sid": "028ca077-361c-4259-b9ab-fcebe9230dc7",
   "name": "Sarı Köşk",
-  "file": "Yellow Pavilion-exterior.jpg"
+  "q": "Q115789189"
  },
  {
-  "sid": "0d88b27b-68ab-49a4-b8e3-3b53063697ce",
-  "name": "Atlamataşı Camii",
-  "cat": "Category:Atlamataşı Mosque"
+  "sid": "5ced1c17-0550-492f-95af-2957d037b89d",
+  "name": "Değirmenköy Germiyan Rum Kilisesi",
+  "q": "Q25472339"
  },
  {
   "sid": "a075be3c-c116-4564-9a28-cc033bf9a2e4",
   "name": "Hemdat Israel Sinagogu",
-  "file": "Istanbul asv2021-11 img01 Hemdat Israel Synagogue.jpg"
+  "q": "Q3409173"
  },
  {
   "sid": "58f2a8c0-3575-4fe3-b41b-b66430c60926",
   "name": "Atatürk Müzesi",
-  "file": "Istanbul asv2021-11 img69 Atatürk Museum.jpg"
+  "q": "Q3701681"
  },
  {
   "sid": "222bf2d5-bf91-4acd-8237-d6468f5ff746",
   "name": "Mermer Köşk",
-  "file": "Marble Kiosk, Beylerbeyi Palace-exterior 2 (cropped).jpg"
+  "q": "Q117227058"
  },
  {
   "sid": "67c186ee-bea9-4ab2-a055-2c3d39d8cbf5",
   "name": "Ese Kapı Camii",
-  "cat": "Category:Ese Kapi Mosque"
+  "q": "Q5397556"
+ },
+ {
+  "sid": "6a420bc4-e0cc-41ba-b74b-73163b5f69b5",
+  "name": "II. Abdülhamit Çeşmesi",
+  "q": "Q131836311"
  },
  {
   "sid": "1313ca26-0c5e-4c1e-8808-2030af8701e5",
   "name": "İstanbul Demiryolu Müzesi",
-  "cat": "Category:Istanbul Railway Museum"
+  "q": "Q15228897"
  },
  {
   "sid": "5e59caa8-a6f9-4254-8d14-1e605c03873f",
   "name": "500. Yıl Vakfı Türk Musevileri Müzesi",
-  "cat": "Category:500. Yıl Vakfı Türk Musevileri Müzesi (İstanbul)"
+  "q": "Q1059699"
  },
  {
-  "sid": "2ff851c7-60ab-4497-b723-6177692b8d72",
-  "name": "Ömerli Baraj Gölü",
-  "cat": "Category:Ömerli Dam"
+  "sid": "43ceaad8-133d-4bbc-9db5-27297fb87ca3",
+  "name": "İstanbul’un Orta Noktası",
+  "q": "Q133817688"
+ },
+ {
+  "sid": "0ba354b1-263c-4429-a48b-9ccb593ae1d4",
+  "name": "MSGSÜ Istanbul Resim ve Heykel Müzesi",
+  "q": "Q6447963"
+ },
+ {
+  "sid": "9228a576-a6df-425b-8f2d-fd68c27e621f",
+  "name": "Fildamı",
+  "q": "Q6078807"
+ },
+ {
+  "sid": "2a8a5d4e-8b16-4c23-8cbf-93f9ebdebb76",
+  "name": "Aydos Dağı",
+  "q": "Q4817974"
+ },
+ {
+  "sid": "ebfeab6d-62af-4bd5-8073-7c863fe8ffc6",
+  "name": "Neşet Suyu Tabiat Parkı",
+  "q": "Q28220056"
  }
 ]
