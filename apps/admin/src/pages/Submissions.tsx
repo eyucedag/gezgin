@@ -1,7 +1,7 @@
 import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
-import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUsernames } from '../lib/api';
+import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUnsurePhotoSubmissions, useUsernames } from '../lib/api';
 import { SubmissionEditForm } from '../components/SubmissionEditForm';
 import { coord, dateTime, t } from '../lib/i18n';
 import { downloadPlacemark } from '../lib/kml';
@@ -18,6 +18,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const list = { ...raw, data: raw.data?.filter((s) => (status === 'bulk' || status === 'bulkchanges' ? !s.submitter_id : status === 'pending' || status === 'changes' ? !!s.submitter_id : true)) };
   const names = useUsernames((list.data ?? []).flatMap((s) => [s.submitter_id, status === 'approved' ? s.reviewer_id : null]));
   const withPhotos = useSubmissionsWithPhotos().data;
+  const unsure = useUnsurePhotoSubmissions().data;
   const archive = useArchivePlace();
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
@@ -59,7 +60,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
               {rows.map((s) => (
                 <tr key={s.id} className="clickable" tabIndex={0} onClick={() => go(`/submission/${s.id}`)} onKeyDown={(e) => e.key === 'Enter' && go(`/submission/${s.id}`)}>
                   <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
-                  <td>{withPhotos?.has(s.id) ? <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
+                  <td>{withPhotos?.has(s.id) ? unsure?.has(s.id) ? <span title={t('web.fields.unsurePhoto')} aria-label={t('web.fields.unsurePhoto')}>📷❓</span> : <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{dateTime.format(new Date(s.created_at))}</td>
@@ -199,6 +200,7 @@ export function SubmissionDetail({ id }: { id: string }) {
         <div className="card">
           <strong>{t('place.new.photos')}</strong>
           {photos.isPending ? <Loading /> : null}
+          {photos.data?.some((p) => p.match_unsure) ? <p className="alert">{t('web.fields.unsurePhotoNote')}</p> : null}
           {photos.data && photos.data.length === 0 ? <p className="muted">{t('admin.detail.noPhotos')}</p> : null}
           <div className="photo-grid">
             {(photos.data ?? []).map((p) => (p.fullUrl ? <a key={p.id} href={p.fullUrl} target="_blank" rel="noopener noreferrer"><img src={p.thumbUrl ?? p.fullUrl} alt="" loading="lazy" /></a> : null))}

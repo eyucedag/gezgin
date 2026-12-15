@@ -1067,6 +1067,7 @@ export type Database = {
           created_at: string
           height: number
           id: string
+          match_unsure: boolean
           place_id: string | null
           reject_reason: string | null
           reviewed_at: string | null
@@ -1086,6 +1087,7 @@ export type Database = {
           created_at?: string
           height: number
           id?: string
+          match_unsure?: boolean
           place_id?: string | null
           reject_reason?: string | null
           reviewed_at?: string | null
@@ -1104,6 +1106,7 @@ export type Database = {
           created_at?: string
           height?: number
           id?: string
+          match_unsure?: boolean
           place_id?: string | null
           reject_reason?: string | null
           reviewed_at?: string | null

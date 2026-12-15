@@ -27,6 +27,6 @@ for sid,m in man.items():
     base=f'osm-import/{sid}/{uuid.uuid4()}'
     put(base+'.jpg',full);put(base+'_thumb.jpg',th)
     cap=f"Fotoğraf: {m['author']}, {m['license']}, Wikimedia Commons"[:200].replace("'","''")
-    sql(f"insert into public.place_photos(submission_id,storage_path,thumb_path,width,height,caption,stayed_declared,added_with_place,status) values ('{sid}','{base}.jpg','{base}_thumb.jpg',{w},{h},'{cap}',false,true,'pending')")
+    sql(f"insert into public.place_photos(submission_id,storage_path,thumb_path,width,height,caption,stayed_declared,added_with_place,status,match_unsure) values ('{sid}','{base}.jpg','{base}_thumb.jpg',{w},{h},'{cap}',false,true,'pending',{'true' if os.environ.get('GEO_PIPE')=='1' else 'false'})")
     ok+=1;print('ok',m['name'],flush=True)
 print('uploaded',ok)

@@ -160,6 +160,8 @@
   },
   "fields": {
     "hasPhoto": "Fotoğraflı",
+    "unsurePhoto": "Fotoğraf konumla eşleşti, kesin değil: doğrulayın",
+    "unsurePhotoNote": "Bu fotoğraf yalnızca koordinat ve ad benzerliğiyle bulundu, kesin değil. Doğru yerin fotoğrafı mı diye bakın; değilse fotoğrafı kaldırın.",
     "openInEarth": "Google Earth Pro'da aç (.kml dosyası iner)",
     "coordsLine": "Konum: {{lat}} {{lng}}",
     "content": "İçerik",

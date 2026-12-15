@@ -74,6 +74,24 @@ export function usePlaceNames(ids: (string | null | undefined)[]) {
 }
 
 /** Ids of suggestions that have at least one photo (for marking and sorting the queue). */
+/** Suggestion ids whose photo was matched by coordinates only (needs a human check). */
+export function useUnsurePhotoSubmissions() {
+  return useQuery({
+    queryKey: ['photos', 'unsure-ids'],
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const ids = new Set<string>();
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await supabase.from('place_photos').select('submission_id').eq('match_unsure', true).not('submission_id', 'is', null).order('id').range(from, from + 999);
+        if (error) raise(error);
+        for (const r of data ?? []) if (r.submission_id) ids.add(r.submission_id);
+        if (!data || data.length < 1000) break;
+      }
+      return ids;
+    },
+  });
+}
+
 export function useSubmissionsWithPhotos() {
   return useQuery({
     queryKey: ['photos', 'submission-ids'],
