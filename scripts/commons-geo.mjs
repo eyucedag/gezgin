@@ -9,9 +9,9 @@ const norm = (s) => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[Ì€-Í
 const STOP = new Set(['park', 'parki', 'camii', 'cami', 'mescidi', 'muzesi', 'cesmesi', 'cesme', 'hamami', 'kalesi', 'koyu', 'plaji', 'turkiye', 'istanbul', 'ankara', 'izmir']);
 const words = (s) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP.has(w));
 async function get(url) {
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 8; i++) {
     let r; try { r = await fetch(url, { headers: UA }); } catch { return null; }
-    if (r.status === 429 || r.status === 503) { await sleep(20000 * (i + 1)); continue; }
+    if (r.status === 429 || r.status === 503) { await sleep((Number(r.headers.get("retry-after")) || 30) * 1000 + 2000); continue; }
     return r.ok ? r.json() : null;
   }
   return null;
