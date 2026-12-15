@@ -18,7 +18,8 @@ const catOf = (sub: string) => subcategoryBySlug(sub)?.category ?? '';
 export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes' | 'bulkchanges' | 'approved' }) {
   const raw = useSubmissions(status === 'changes' || status === 'bulkchanges' ? ['changes_requested'] : status === 'approved' ? ['approved'] : ['pending_review', 'in_review'], status === 'approved');
   const list = { ...raw, data: raw.data?.filter((s) => (status === 'bulk' || status === 'bulkchanges' ? !s.submitter_id : status === 'pending' || status === 'changes' ? !!s.submitter_id : true)) };
-  const names = useUsernames((list.data ?? []).flatMap((s) => [s.submitter_id, status === 'approved' ? s.reviewer_id : null]));
+  const showReviewer = status === 'approved' || status === 'changes' || status === 'bulkchanges';
+  const names = useUsernames((list.data ?? []).flatMap((s) => [s.submitter_id, showReviewer ? s.reviewer_id : null]));
   const withPhotos = useSubmissionsWithPhotos().data;
   const unsure = useUnsurePhotoSubmissions().data;
   const archive = useArchivePlace();
@@ -105,7 +106,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
                   <td style={{ whiteSpace: 'nowrap' }}>{dateTime.format(new Date(s.created_at))}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>
                     <StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} />
-                    {status === 'approved' && s.reviewer_id ? <span className="muted"> · {names.data?.[s.reviewer_id] ?? '…'}</span> : null}
+                    {showReviewer && s.reviewer_id ? <span className="muted"> · {names.data?.[s.reviewer_id] ?? '…'}</span> : null}
                   </td>
                   {status === 'approved' ? (
                     <td style={{ whiteSpace: 'nowrap', width: 1 }} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
@@ -216,7 +217,7 @@ export function SubmissionDetail({ id }: { id: string }) {
         {archive.error ? <div className="alert bad">{errorMessage(archive.error)}</div> : null}
         <div className="card kv">
           <span className="muted">{t('web.fields.category')}</span><span>{t(`subcategories.${s.subcategory}`)} · {t(`categories.${category}`)}</span>
-          <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} />{s.status === 'approved' && s.reviewer_id ? <span className="muted"> · {names.data?.[s.reviewer_id] ?? '…'}</span> : null}</span>
+          <span className="muted">{t('web.fields.status')}</span><span><StatusBadge status={s.status} label={t(`submissions.status.${s.status}`)} />{(s.status === 'approved' || s.status === 'changes_requested') && s.reviewer_id ? <span className="muted"> · {names.data?.[s.reviewer_id] ?? '…'}</span> : null}</span>
           <span className="muted">{t('web.fields.submitter')}</span><span>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')} · {dateTime.format(new Date(s.created_at))}</span>
           <span className="muted">{t('web.fields.location')}</span><span><button type="button" className="link" title={t('web.fields.openInEarth')} onClick={() => downloadPlacemark(s.name, s.lat, s.lng)}>{coord.format(s.lat)} {coord.format(s.lng)}</button> {s.sensitivity === 'approximate' ? t('web.fields.approxShown') : ''}</span>
           <span className="muted">{t('web.fields.province')}</span><span><ProvinceName lat={s.lat} lng={s.lng} /></span>
@@ -233,7 +234,7 @@ export function SubmissionDetail({ id }: { id: string }) {
             {t(`sourceKinds.${s.source_kind}`)}{s.source_name ? ` · ${s.source_name}` : ''}{' '}
             {s.source_url?.startsWith('https://') ? <a href={s.source_url} target="_blank" rel="noopener noreferrer">{t('web.fields.link')}</a> : null}
           </span>
-          {s.reviewer_feedback ? (<><span className="muted">{t('web.fields.previousNote')}</span><span>{s.reviewer_feedback}</span></>) : null}
+          {s.reviewer_feedback ? (<><span className="muted">{t('web.fields.previousNote')}</span><span>{s.reviewer_feedback}{s.reviewer_id ? <span className="muted"> · {names.data?.[s.reviewer_id] ?? '…'}</span> : null}</span></>) : null}
         </div>
 
         <div className="card">
