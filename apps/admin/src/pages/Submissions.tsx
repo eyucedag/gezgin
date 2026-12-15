@@ -29,7 +29,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
     (s) =>
       (!needle || s.name.toLocaleLowerCase('tr-TR').includes(needle)) &&
       (!subF || s.subcategory === subF) &&
-      (photoF === 'all' || (photoF === 'with' ? !!withPhotos?.has(s.id) : photoF === 'without' ? !withPhotos?.has(s.id) : !!unsure?.has(s.id))),
+      (photoF === 'all' || (photoF === 'with' ? !!withPhotos?.has(s.id) : photoF === 'without' ? !withPhotos?.has(s.id) : !!unsure?.has(s.id) && s.status !== 'approved')),
   );
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
@@ -87,7 +87,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
               {rows.map((s) => (
                 <tr key={s.id} className="clickable" tabIndex={0} onClick={() => go(`/submission/${s.id}`)} onKeyDown={(e) => e.key === 'Enter' && go(`/submission/${s.id}`)}>
                   <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
-                  <td>{withPhotos?.has(s.id) ? unsure?.has(s.id) ? <span title={t('web.fields.unsurePhoto')} aria-label={t('web.fields.unsurePhoto')}>📷❓</span> : <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
+                  <td>{withPhotos?.has(s.id) ? unsure?.has(s.id) && s.status !== 'approved' ? <span title={t('web.fields.unsurePhoto')} aria-label={t('web.fields.unsurePhoto')}>📷❓</span> : <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{dateTime.format(new Date(s.created_at))}</td>
@@ -227,7 +227,7 @@ export function SubmissionDetail({ id }: { id: string }) {
         <div className="card">
           <strong>{t('place.new.photos')}</strong>
           {photos.isPending ? <Loading /> : null}
-          {photos.data?.some((p) => p.match_unsure) ? <p className="alert">{t('web.fields.unsurePhotoNote')}</p> : null}
+          {photos.data?.some((p) => p.match_unsure) && s.status !== 'approved' ? <p className="alert">{t('web.fields.unsurePhotoNote')}</p> : null}
           {photos.data && photos.data.length === 0 ? <p className="muted">{t('admin.detail.noPhotos')}</p> : null}
           <div className="photo-grid">
             {(photos.data ?? []).map((p) => (p.fullUrl ? <a key={p.id} href={p.fullUrl} target="_blank" rel="noopener noreferrer"><img src={p.thumbUrl ?? p.fullUrl} alt="" loading="lazy" /></a> : null))}
