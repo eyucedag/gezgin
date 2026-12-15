@@ -20,12 +20,23 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const withPhotos = useSubmissionsWithPhotos().data;
   const unsure = useUnsurePhotoSubmissions().data;
   const archive = useArchivePlace();
+  const [q, setQ] = useState('');
+  const [photoF, setPhotoF] = useState<'all' | 'with' | 'without' | 'unsure'>('all');
+  const [subF, setSubF] = useState('');
+  const subs = [...new Set((list.data ?? []).map((s) => s.subcategory))].sort((a, b) => t(`subcategories.${a}`).localeCompare(t(`subcategories.${b}`), 'tr-TR'));
+  const needle = q.trim().toLocaleLowerCase('tr-TR');
+  const shown = (list.data ?? []).filter(
+    (s) =>
+      (!needle || s.name.toLocaleLowerCase('tr-TR').includes(needle)) &&
+      (!subF || s.subcategory === subF) &&
+      (photoF === 'all' || (photoF === 'with' ? !!withPhotos?.has(s.id) : photoF === 'without' ? !withPhotos?.has(s.id) : !!unsure?.has(s.id))),
+  );
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const submitterName = (id: string | null) => (id ? (names.data?.[id] ?? '') : t('admin.systemSubmitter'));
   const sortValue = (s: ReturnType<typeof useSubmissions>['data'] extends (infer R)[] | undefined ? R : never, key: SortKey) =>
     key === 'photo' ? String(withPhotos?.has(s.id) ? 0 : 1) : key === 'name' ? s.name : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
-  const rows = [...(list.data ?? [])].sort((a, b) =>
+  const rows = [...shown].sort((a, b) =>
     sort ? sort.dir * sortValue(a, sort.key).localeCompare(sortValue(b, sort.key), 'tr-TR') : Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false),
   );
   const th = (key: SortKey, label: string) => (
@@ -38,7 +49,23 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   return (
     <>
       <h1>{status === 'bulk' ? t('web.nav.bulk') : status === 'bulkchanges' ? t('web.nav.bulkChanges') : status === 'changes' ? t('admin.changes') : status === 'approved' ? t('web.nav.approved') : t('admin.pending')}</h1>
-      {list.data && withPhotos ? <p className="muted">{t('web.fields.photoCounts', { withCount: list.data.filter((x) => withPhotos.has(x.id)).length, withoutCount: list.data.filter((x) => !withPhotos.has(x.id)).length })}</p> : null}
+      {list.data && list.data.length > 0 ? (
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('web.filters.search')} aria-label={t('web.filters.search')} />
+          <select value={photoF} onChange={(e) => setPhotoF(e.target.value as typeof photoF)} aria-label={t('web.filters.photo')}>
+            <option value="all">{t('web.filters.photoAll')}</option>
+            <option value="with">{t('web.filters.photoWith')}</option>
+            <option value="without">{t('web.filters.photoWithout')}</option>
+            <option value="unsure">{t('web.filters.photoUnsure')}</option>
+          </select>
+          <select value={subF} onChange={(e) => setSubF(e.target.value)} aria-label={t('web.filters.subcategory')}>
+            <option value="">{t('web.filters.subAll')}</option>
+            {subs.map((x) => (<option key={x} value={x}>{t(`subcategories.${x}`)}</option>))}
+          </select>
+          <span className="muted" style={{ alignSelf: 'center' }}>{t('web.filters.shown', { shown: shown.length, total: list.data.length })}</span>
+        </div>
+      ) : null}
+      {list.data && withPhotos ? <p className="muted">{t('web.fields.photoCounts', { withCount: shown.filter((x) => withPhotos.has(x.id)).length, withoutCount: shown.filter((x) => !withPhotos.has(x.id)).length })}</p> : null}
       {list.isPending ? <Loading /> : null}
       {list.isError ? <ErrorBox message={errorMessage(list.error)} onRetry={() => void list.refetch()} /> : null}
       {list.data && list.data.length === 0 ? <Empty>{t('admin.queueEmpty')}</Empty> : null}

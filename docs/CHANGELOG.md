@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Yönetim sitesi başvuru listelerinin üstüne filtreler: ada göre arama, fotoğraf durumu (tümü / fotoğraflı / fotoğrafsız / kesin değil) ve tür (yalnızca web).
 - Koordinatla eşleşen (kesin olmayan) fotoğraflar işaretlendi: `place_photos.match_unsure` alanı; yönetici listesinde 📷❓, detayda uyarı. Wikidata/Commons etiketiyle bulunanlar işaretsiz (yalnızca web + veritabanı).
 - Yönetim sitesinde başvurular ayrıldı: "Kullanıcı başvuruları" (kişilerin gönderdikleri) ve "Toplu yükleme" (Claude/OSM aktarımı, gönderen yok). "Düzeltme bekleyen" ve "Toplu düzeltme" da ayrıldı; Onaylananlar ikisini birlikte gösterir (yalnızca web).
 - Yönetim sitesi menüsüne "Yenile" düğmesi: önbelleği temizleyip sayfayı yeniden yükler (yalnızca web, EAS yayını yok).

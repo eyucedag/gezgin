@@ -158,6 +158,17 @@
     "updated": "Son değişiklik: {{date}}",
     "invalid": "0 ile 3650 arasında bir tam sayı gir."
   },
+  "filters": {
+    "search": "Ada göre ara",
+    "photo": "Fotoğraf durumu",
+    "photoAll": "Tümü",
+    "photoWith": "Fotoğraflı",
+    "photoWithout": "Fotoğrafsız",
+    "photoUnsure": "Fotoğrafı kesin değil",
+    "subcategory": "Tür",
+    "subAll": "Tüm türler",
+    "shown": "{{shown}} / {{total}} gösteriliyor"
+  },
   "fields": {
     "hasPhoto": "Fotoğraflı",
     "unsurePhoto": "Fotoğraf konumla eşleşti, kesin değil: doğrulayın",
