@@ -42,7 +42,7 @@
 - CI iş akışının GitHub'da ilk çalışması (gönderildikten sonra görülecek)
 
 ### Bilinen sınırlamalar / bilinçli ertelemeler
-- Yer açıklamaları (2026-12-16): 109 yayındaki yerin tümüne girildi; Çilingoz Plajı, Belgrad Kapı, çeşmeler, kamplar gibi kaynağı zayıf yerlerde ifade genel tutuldu, yönetici gözden geçirmeli. Kategorisi yanlış görünenler: Dolmabahçe Sarayı (other_nature), Endem TV Kulesi (cultural_site), SHARZ AVM (power). Mükerrer: iki Topkapı Sarayı, iki Caddebostan Plajı.
+- Yer açıklamaları (2026-12-16): 109 yayındaki yerin tümüne girildi; Çilingoz Plajı, Belgrad Kapı, çeşmeler, kamplar gibi kaynağı zayıf yerlerde ifade genel tutuldu, yönetici gözden geçirmeli. Dolmabahçe Sarayı (müze) ve Endem TV Kulesi (seyir noktası) kategorileri düzeltildi, mükerrer Topkapı Sarayı birleştirildi (merged). Açık: SHARZ AVM kategorisi (power), iki Caddebostan Plajı (proje sahibi birleştirme istemedi). Toplu yüklemedeki 528 fotoğrafı kesin öneriye kısa, temkinli açıklama girildi (yalnızca tür + ilçe; doğrulanmayan yıl/mimar yazılmadı); eşleşmesi belirsiz fotoğraflılar ve fotoğrafsızlar açıklamasız.
 - Kullanıcı adı 10 günde bir değiştirilebilir; eski ad 30 gün korunur (2026-12-11)
 - Misafir modu (2026-12-03, proje sahibi kararıyla daraltıldı): misafir yalnızca pusula, rakım, acil durum ve SOS ışığını kullanır; haritada gezginlerin eklediği yerleri yalnızca simge olarak görür (dokununca giriş çağrısı). Yer ayrıntısı, puan, değerlendirme, arama, yakındaki yerler sunucuda da misafire kapalı (migration 0028). Misafir modu kalıcı değil. Cihaz testi bekleniyor.
 - ~~Hesap silme ve veri dışa aktarma~~ ✅ 2026-12-03 (Aşama 6)
