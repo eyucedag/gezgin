@@ -24,7 +24,6 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const unsure = useUnsurePhotoSubmissions().data;
   const archive = useArchivePlace();
   const bulkReject = useBulkReject();
-  const removePhotos = useRemoveSubmissionPhotos();
   const canSelect = status === 'bulk';
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [q, setQ] = useState('');
@@ -97,17 +96,6 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
             }}
           >
             {t('web.filters.bulkReject')}
-          </button>
-          <button
-            type="button"
-            className="btn secondary"
-            disabled={removePhotos.isPending}
-            onClick={() => {
-              if (!window.confirm(t('web.filters.removePhotosConfirm', { count: picked.size }))) return;
-              removePhotos.mutate([...picked], { onSuccess: (n) => window.alert(t('web.filters.removePhotosDone', { count: n })) });
-            }}
-          >
-            {t('web.filters.removePhotos')}
           </button>
         </div>
       ) : null}
@@ -197,6 +185,7 @@ export function SubmissionDetail({ id }: { id: string }) {
   const s = sub.data;
   const dup = useDuplicates(s);
   const photos = useSubmissionPhotos(s?.id);
+  const removePhotos = useRemoveSubmissionPhotos();
   const names = useUsernames([s?.submitter_id, s?.reviewer_id]);
   const claim = useClaim();
   const review = useReview();
@@ -299,6 +288,20 @@ export function SubmissionDetail({ id }: { id: string }) {
           <div className="photo-grid">
             {(photos.data ?? []).map((p) => (p.fullUrl ? <a key={p.id} href={p.fullUrl} target="_blank" rel="noopener noreferrer"><img src={p.thumbUrl ?? p.fullUrl} alt="" loading="lazy" /></a> : null))}
           </div>
+          {!s.submitter_id && (awaiting || s.status === 'changes_requested') && photos.data && photos.data.length > 0 ? (
+            <button
+              type="button"
+              className="btn danger"
+              style={{ marginTop: 8 }}
+              disabled={removePhotos.isPending}
+              onClick={() => {
+                if (!window.confirm(t('web.filters.removePhotosConfirmOne'))) return;
+                removePhotos.mutate([s.id]);
+              }}
+            >
+              {t('web.filters.removePhotos')}
+            </button>
+          ) : null}
         </div>
 
         {dup.data && dup.data.length > 0 ? (

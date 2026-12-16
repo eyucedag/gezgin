@@ -177,9 +177,8 @@
     "bulkRejectConfirm": "{{count}} kayıt reddedilecek. Devam edilsin mi?",
     "bulkRejectReason": "Toplu yükleme kaydı kaldırıldı",
     "bulkRejectFailed": "{{failed}} kayıt reddedilemedi.",
-    "removePhotos": "Seçilenlerin fotoğrafını kaldır",
-    "removePhotosConfirm": "{{count}} kaydın fotoğrafı kaldırılacak, kayıtlar kalacak. Devam edilsin mi?",
-    "removePhotosDone": "{{count}} fotoğraf kaldırıldı."
+    "removePhotos": "Fotoğrafı kaldır",
+    "removePhotosConfirmOne": "Bu kaydın fotoğrafı kaldırılacak, kayıt kalacak. Devam edilsin mi?"
   },
   "fields": {
     "hasPhoto": "Fotoğraflı",

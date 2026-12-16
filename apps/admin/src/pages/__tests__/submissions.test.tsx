@@ -68,18 +68,16 @@ describe('suggestion queue', () => {
     confirm.mockRestore();
   });
 
-  it('bulk page: removes only the photos of the selected suggestions after confirmation', async () => {
-    tables.place_submissions = [row({ id: 'b1', name: 'Bir', submitter_id: null }), row({ id: 'b2', name: 'İki', submitter_id: null })];
+  it('detail of a bulk suggestion: removes its photo after confirmation, the suggestion stays', async () => {
+    tables.place_submissions = [row({ id: 's1', submitter_id: null, status: 'pending_review' })];
+    tables.place_photos = [{ id: 'p1', submission_id: 's1', place_id: null, storage_path: 'a.jpg', thumb_path: 'a_t.jpg', status: 'pending', match_unsure: false, created_at: '2026-12-16T10:00:00Z' }];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
-    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => undefined);
-    renderPage(<Submissions status="bulk" />);
-    fireEvent.click(await screen.findByLabelText(t('web.filters.selectRow', { name: 'Bir' })));
-    fireEvent.click(screen.getByText(t('web.filters.removePhotos')));
-    expect(confirm).toHaveBeenCalledWith(t('web.filters.removePhotosConfirm', { count: 1 }));
-    await waitFor(() => expect(rpcCalls()).toContainEqual(['admin_remove_submission_photos', { p_submission_ids: ['b1'] }]));
+    renderPage(<SubmissionDetail id="s1" />);
+    fireEvent.click(await screen.findByText(t('web.filters.removePhotos')));
+    expect(confirm).toHaveBeenCalledWith(t('web.filters.removePhotosConfirmOne'));
+    await waitFor(() => expect(rpcCalls()).toContainEqual(['admin_remove_submission_photos', { p_submission_ids: ['s1'] }]));
     expect(rpcCalls().some(([n]) => n === 'admin_review_submission')).toBe(false);
     confirm.mockRestore();
-    alertSpy.mockRestore();
   });
 
   it('the normal queue has no selection boxes', async () => {
