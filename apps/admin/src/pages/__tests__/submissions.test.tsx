@@ -57,6 +57,27 @@ describe('suggestion queue', () => {
     expect(names[2]).toContain('Sessiz');
   });
 
+  it('bulk page: filters by popularity data', async () => {
+    tables.place_submissions = [
+      row({ id: 'q1', name: 'Sessiz', submitter_id: null, web_views: 0, osm_signals: 0 }),
+      row({ id: 'q2', name: 'Ünlü', submitter_id: null, web_views: 5000, osm_signals: 3 }),
+      row({ id: 'q3', name: 'Etiketli', submitter_id: null, web_views: 0, osm_signals: 2 }),
+    ];
+    renderPage(<Submissions status="bulk" />);
+    await screen.findByText('Ünlü');
+    const pick = (v: string) => fireEvent.change(screen.getByLabelText(t('web.filters.popularity')), { target: { value: v } });
+    pick('views');
+    expect(screen.queryByText('Sessiz')).toBeNull();
+    expect(screen.queryByText('Etiketli')).toBeNull();
+    expect(screen.getByText('Ünlü')).toBeTruthy();
+    pick('signals');
+    expect(screen.getByText('Etiketli')).toBeTruthy();
+    expect(screen.queryByText('Ünlü')).toBeNull();
+    pick('none');
+    expect(screen.getByText('Sessiz')).toBeTruthy();
+    expect(screen.queryByText('Etiketli')).toBeNull();
+  });
+
   it('bulk page: selects several suggestions and rejects them after confirmation', async () => {
     tables.place_submissions = [row({ id: 'b1', name: 'Bir', submitter_id: null }), row({ id: 'b2', name: 'İki', submitter_id: null }), row({ id: 'b3', name: 'Üç', submitter_id: null })];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);

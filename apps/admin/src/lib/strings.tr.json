@@ -170,6 +170,11 @@
   "filters": {
     "search": "Ada göre ara",
     "photo": "Fotoğraf durumu",
+    "popularity": "İnternet popülerliği",
+    "popAll": "Popülerlik: tümü",
+    "popViews": "Vikipedi okunması olanlar",
+    "popSignals": "Yalnızca OSM etiketi olanlar",
+    "popNone": "Hiç verisi olmayanlar",
     "photoAll": "Tümü",
     "photoWith": "Fotoğraflı",
     "photoWithout": "Fotoğrafsız",

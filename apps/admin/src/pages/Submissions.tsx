@@ -28,6 +28,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [q, setQ] = useState('');
   const [photoF, setPhotoF] = useState<'all' | 'with' | 'sure' | 'without' | 'unsure'>('all');
+  const [popF, setPopF] = useState<'all' | 'views' | 'signals' | 'none'>('all');
   const [subF, setSubF] = useState('');
   const [catF, setCatF] = useState('');
   const cats = [...new Set((list.data ?? []).map((s) => catOf(s.subcategory)))].sort((a, b) => t(`categories.${a}`).localeCompare(t(`categories.${b}`), 'tr-TR'));
@@ -38,6 +39,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
       (!needle || s.name.toLocaleLowerCase('tr-TR').includes(needle)) &&
       (!catF || catOf(s.subcategory) === catF) &&
       (!subF || s.subcategory === subF) &&
+      (popF === 'all' || (popF === 'views' ? (s.web_views ?? 0) > 0 : popF === 'signals' ? (s.web_views ?? 0) === 0 && (s.osm_signals ?? 0) > 0 : (s.web_views ?? 0) === 0 && (s.osm_signals ?? 0) === 0)) &&
       (photoF === 'all' || (photoF === 'with' ? !!withPhotos?.has(s.id) : photoF === 'without' ? !withPhotos?.has(s.id) : photoF === 'sure' ? !!withPhotos?.has(s.id) && !(unsure?.has(s.id) && s.status !== 'approved') : !!unsure?.has(s.id) && s.status !== 'approved')),
   );
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
@@ -68,6 +70,14 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
             <option value="without">{t('web.filters.photoWithout')}</option>
             <option value="unsure">{t('web.filters.photoUnsure')}</option>
           </select>
+          {status === 'bulk' ? (
+            <select value={popF} onChange={(e) => setPopF(e.target.value as typeof popF)} aria-label={t('web.filters.popularity')}>
+              <option value="all">{t('web.filters.popAll')}</option>
+              <option value="views">{t('web.filters.popViews')}</option>
+              <option value="signals">{t('web.filters.popSignals')}</option>
+              <option value="none">{t('web.filters.popNone')}</option>
+            </select>
+          ) : null}
           <select value={catF} onChange={(e) => { setCatF(e.target.value); setSubF(''); }} aria-label={t('web.fields.category')}>
             <option value="">{t('web.filters.catAll')}</option>
             {cats.map((x) => (<option key={x} value={x}>{t(`categories.${x}`)}</option>))}
