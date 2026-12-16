@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi
+- **Yer açıklamaları (2026-12-16):** Yayındaki 109 onaylı yerin hepsine kısa Türkçe açıklama girildi (`places.description` ve ilgili onaylı öneri kayıtları; doğrudan SQL, şema değişikliği yok). Az bilinen yerler web aramasıyla doğrulandı; kesin tarihi doğrulanamayan yerlerde genel ifade kullanıldı.
+
 ### Kaldırıldı
 - **Su 'içilebilirlik' alanı:** Yer ekleme formundan, yer kartından ve katalogdan kaldırıldı (proje sahibi kararı). Migration 0078 yalnızca alan tanımını siler; hiçbir yerde bu değer kayıtlı değildi (0 kayıt, kontrol edildi), veri silinmedi.
 
