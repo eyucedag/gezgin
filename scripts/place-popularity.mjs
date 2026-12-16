@@ -46,8 +46,11 @@ async function yearViews(lang, title) {
   const n = (j?.items ?? []).reduce((s, x) => s + (x.views ?? 0), 0);
   views.set(k, n); await sleep(150); return n;
 }
+console.log(`wikidata ${wd.size} items`);
 const out = [];
+let n = 0;
 for (const r of refs) {
+  if (++n % 100 === 0) console.log(`views ${n}/${refs.length}`);
   const t = tags.get(r.key); if (!t) continue;
   const arts = [];
   const wp = /^(tr|en):(.+)$/.exec(t.wikipedia ?? ''); if (wp) arts.push([wp[1], wp[2]]);
