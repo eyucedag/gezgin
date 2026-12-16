@@ -1322,6 +1322,7 @@ export type Database = {
           locked_by: string | null
           locked_until: string | null
           name: string
+          osm_signals: number | null
           resulting_place_id: string | null
           reviewed_at: string | null
           reviewer_feedback: string | null
@@ -1334,6 +1335,7 @@ export type Database = {
           subcategory: string
           submitter_id: string | null
           updated_at: string
+          web_views: number | null
         }
         ComputedFields: never
         Insert: {
@@ -1346,6 +1348,7 @@ export type Database = {
           locked_by?: string | null
           locked_until?: string | null
           name: string
+          osm_signals?: number | null
           resulting_place_id?: string | null
           reviewed_at?: string | null
           reviewer_feedback?: string | null
@@ -1358,6 +1361,7 @@ export type Database = {
           subcategory: string
           submitter_id?: string | null
           updated_at?: string
+          web_views?: number | null
         }
         Update: {
           attributes?: NonNullable<Json>
@@ -1369,6 +1373,7 @@ export type Database = {
           locked_by?: string | null
           locked_until?: string | null
           name?: string
+          osm_signals?: number | null
           resulting_place_id?: string | null
           reviewed_at?: string | null
           reviewer_feedback?: string | null
@@ -1381,6 +1386,7 @@ export type Database = {
           subcategory?: string
           submitter_id?: string | null
           updated_at?: string
+          web_views?: number | null
         }
         Relationships: [
           {
