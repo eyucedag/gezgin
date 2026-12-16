@@ -1314,6 +1314,7 @@ export type Database = {
       place_submissions: {
         Row: {
           attributes: NonNullable<Json>
+          commons_files: number | null
           created_at: string
           description: string
           extra_subcategories: string[]
@@ -1340,6 +1341,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           attributes?: NonNullable<Json>
+          commons_files?: number | null
           created_at?: string
           description?: string
           extra_subcategories?: string[]
@@ -1365,6 +1367,7 @@ export type Database = {
         }
         Update: {
           attributes?: NonNullable<Json>
+          commons_files?: number | null
           created_at?: string
           description?: string
           extra_subcategories?: string[]

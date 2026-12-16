@@ -39,14 +39,14 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
       (!needle || s.name.toLocaleLowerCase('tr-TR').includes(needle)) &&
       (!catF || catOf(s.subcategory) === catF) &&
       (!subF || s.subcategory === subF) &&
-      (popF === 'all' || (popF === 'views' ? (s.web_views ?? 0) > 0 : popF === 'signals' ? (s.web_views ?? 0) === 0 && (s.osm_signals ?? 0) > 0 : (s.web_views ?? 0) === 0 && (s.osm_signals ?? 0) === 0)) &&
+      (popF === 'all' || (popF === 'views' ? (s.web_views ?? 0) > 0 : popF === 'signals' ? (s.web_views ?? 0) === 0 && ((s.osm_signals ?? 0) > 0 || (s.commons_files ?? 0) > 0) : (s.web_views ?? 0) === 0 && (s.osm_signals ?? 0) === 0 && (s.commons_files ?? 0) === 0)) &&
       (photoF === 'all' || (photoF === 'with' ? !!withPhotos?.has(s.id) : photoF === 'without' ? !withPhotos?.has(s.id) : photoF === 'sure' ? !!withPhotos?.has(s.id) && !(unsure?.has(s.id) && s.status !== 'approved') : !!unsure?.has(s.id) && s.status !== 'approved')),
   );
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const submitterName = (id: string | null) => (id ? (names.data?.[id] ?? '') : t('admin.systemSubmitter'));
   const sortValue = (s: ReturnType<typeof useSubmissions>['data'] extends (infer R)[] | undefined ? R : never, key: SortKey) =>
-    key === 'photo' ? String(withPhotos?.has(s.id) ? 0 : 1) : key === 'popularity' ? String((s.web_views ?? 0) * 10 + (s.osm_signals ?? 0)).padStart(12, '0') : key === 'name' ? s.name : key === 'category' ? t(`categories.${catOf(s.subcategory)}`) : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
+    key === 'photo' ? String(withPhotos?.has(s.id) ? 0 : 1) : key === 'popularity' ? String((s.web_views ?? 0) * 1000 + Math.min(s.commons_files ?? 0, 99) * 10 + Math.min(s.osm_signals ?? 0, 9)).padStart(14, '0') : key === 'name' ? s.name : key === 'category' ? t(`categories.${catOf(s.subcategory)}`) : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
   const rows = [...shown].sort((a, b) =>
     sort ? sort.dir * sortValue(a, sort.key).localeCompare(sortValue(b, sort.key), 'tr-TR') : Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false),
   );
@@ -153,7 +153,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
                   ) : null}
                   <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
                   <td style={{ whiteSpace: 'nowrap', minWidth: 64 }}>{withPhotos?.has(s.id) ? unsure?.has(s.id) && s.status !== 'approved' ? <span title={t('web.fields.unsurePhoto')} aria-label={t('web.fields.unsurePhoto')}>📷❓</span> : <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
-                  {status === 'bulk' ? <td style={{ whiteSpace: 'nowrap' }}>{(s.web_views ?? 0) > 0 ? t('web.fields.popularityViews', { n: (s.web_views ?? 0).toLocaleString('tr-TR') }) : (s.osm_signals ?? 0) > 0 ? t('web.fields.popularitySignals', { n: s.osm_signals ?? 0 }) : '–'}</td> : null}
+                  {status === 'bulk' ? <td style={{ whiteSpace: 'nowrap' }}>{(s.web_views ?? 0) > 0 ? t('web.fields.popularityViews', { n: (s.web_views ?? 0).toLocaleString('tr-TR') }) : (s.commons_files ?? 0) > 0 ? t('web.fields.popularityCommons', { n: s.commons_files ?? 0 }) : (s.osm_signals ?? 0) > 0 ? t('web.fields.popularitySignals', { n: s.osm_signals ?? 0 }) : '–'}</td> : null}
                   <td>{t(`categories.${catOf(s.subcategory)}`)}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
