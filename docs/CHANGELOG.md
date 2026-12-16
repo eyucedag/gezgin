@@ -5,6 +5,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 ## [Yayınlanmadı]
 
 ### Eklendi
+- Aynı öneriler arasında 34 müze, kütüphane ve sahneye (ve Beylerbeyi Sarayı, Şerefiye Sarnıcı'na) adını aldığı kişi, kurucu veya açılış yılı gibi doğrulanabilir bilgiler eklendi. Veri girişi.
 - Toplu yüklemedeki, fotoğraf eşleşmesi kesin 528 öneriye kısa ve temkinli açıklama girildi (tür + ilçe; bilinen yapılarda elle yazılmış cümle). Veri girişi, kod değişikliği yok.
 - **Yer açıklamaları (2026-12-16):** Yayındaki 109 onaylı yerin hepsine kısa Türkçe açıklama girildi (`places.description` ve ilgili onaylı öneri kayıtları; doğrudan SQL, şema değişikliği yok). Az bilinen yerler web aramasıyla doğrulandı; kesin tarihi doğrulanamayan yerlerde genel ifade kullanıldı.
 - **Çeşme açıklamaları düzeltildi (2026-12-16):** 9 çeşmenin açıklaması web aramasıyla yeniden yazıldı. Pertevniyal Valide Sultan Çeşmesi'ndeki yanlış konum (Aksaray) Karagümrük/Karabulut Sokağı olarak düzeltildi; Alman Çeşmesi ve Salih Paşa Çeşmesi somut bilgiyle yazıldı; kaynağı bulunamayan Tepedelen ve Vezir Mehmet Paşa çeşmelerinde yaptıran/tarih "doğrulanamadı" diye belirtildi.
