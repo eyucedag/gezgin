@@ -12,7 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
-- Konum incelemesi 2. tur: Wikidata İstanbul dökümü (35 bin öğe, `scripts/wikidata-istanbul-dump.mjs`) ile ad eşleşmesi + konum farkı; bakılacak 17 kaydın adının başına "0 " eklendi (geri alınabilir, yalnızca ad). Commons ile karşılaştırma Wikimedia sınırı (429) yüzünden yapılamadı.
+- Konum incelemesi 2. tur: Wikidata İstanbul dökümü (35 bin öğe, `scripts/wikidata-istanbul-dump.mjs`) ile ad eşleşmesi + konum farkı; bakılacak 17 kaydın adının başına "0 " eklendi (geri alınabilir, yalnızca ad). Commons ile karşılaştırma Wikimedia sınırı (429) yüzünden yapılamadı. İşaret biçimi tek tip: boşluksuz "0Ad" (eski işaretlerle aynı).
 - Konum incelemesi: ilçe sınırı, ad-konum, yığılma ve yakın mükerrer kontrolleri + OSM konumu ile Wikidata konumunun karşılaştırması (`scripts/check-wikidata-coords.mjs`, 677 kayıt). Kesin hatalı konum bulunmadı; birkaç şüpheli kayıt harita üzerinde elle bakılmalı (Fatih Mescidi, Firuz Ağa Camii, Mesih Mehmet Paşa Camii). Veri değiştirilmedi.
 - Popülerlik verisi genişletildi: OSM wikidata etiketi olmayan yerler için yakındaki Wikidata öğesi (ad tam eşleşmesi) aranıp okunma sayısı eklendi (`scripts/place-popularity-near.mjs`; 16 yer, el ile elenmiş). Eşleşme yanlışları (semt/başka yapı) bilerek yazılmadı.
 - Toplu yükleme listesi: "İnternet popülerliği" süzgeci (tümü / Vikipedi okunması olanlar / yalnızca OSM etiketi olanlar / hiç verisi olmayanlar).
