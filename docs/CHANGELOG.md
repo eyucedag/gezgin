@@ -6,6 +6,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ### Eklendi
 - **Yer açıklamaları (2026-12-16):** Yayındaki 109 onaylı yerin hepsine kısa Türkçe açıklama girildi (`places.description` ve ilgili onaylı öneri kayıtları; doğrudan SQL, şema değişikliği yok). Az bilinen yerler web aramasıyla doğrulandı; kesin tarihi doğrulanamayan yerlerde genel ifade kullanıldı.
+- **Çeşme açıklamaları düzeltildi (2026-12-16):** 9 çeşmenin açıklaması web aramasıyla yeniden yazıldı. Pertevniyal Valide Sultan Çeşmesi'ndeki yanlış konum (Aksaray) Karagümrük/Karabulut Sokağı olarak düzeltildi; Alman Çeşmesi ve Salih Paşa Çeşmesi somut bilgiyle yazıldı; kaynağı bulunamayan Tepedelen ve Vezir Mehmet Paşa çeşmelerinde yaptıran/tarih "doğrulanamadı" diye belirtildi.
+- **Kategori ve yinelenen kayıt (2026-12-16):** Dolmabahçe Sarayı `museum`, Endem TV Kulesi `viewpoint` yapıldı. Yinelenen Topkapı Sarayı kayıtlarından biri `merged` durumuna alınıp diğerine bağlandı (silinmedi, geri alınabilir).
 
 ### Kaldırıldı
 - **Su 'içilebilirlik' alanı:** Yer ekleme formundan, yer kartından ve katalogdan kaldırıldı (proje sahibi kararı). Migration 0078 yalnızca alan tanımını siler; hiçbir yerde bu değer kayıtlı değildi (0 kayıt, kontrol edildi), veri silinmedi.
