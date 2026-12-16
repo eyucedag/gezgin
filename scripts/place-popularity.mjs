@@ -15,7 +15,6 @@ async function get(url, init = {}) {
   }
   return null;
 }
-const OVERPASS = 'https://overpass.kumi.systems/api/interpreter';
 const SIGNALS = ['wikidata', 'wikipedia', 'website', 'opening_hours', 'phone', 'image', 'wikimedia_commons'];
 const [placesF, outF] = process.argv.slice(2);
 const places = JSON.parse(readFileSync(placesF, 'utf8'));
@@ -23,12 +22,14 @@ const refs = places.map((p) => { const m = /\/(node|way|relation)\/(\d+)/.exec(p
 const tags = new Map();
 for (let i = 0; i < refs.length; i += 300) {
   const part = refs.slice(i, i + 300);
-  const ids = (t) => part.filter((r) => r.type === t).map((r) => r.id).join(',');
-  const q = `[out:json][timeout:120];(${['node', 'way', 'relation'].map((t) => (ids(t) ? `${t}(id:${ids(t)});` : '')).join('')});out tags;`;
-  const j = await get(OVERPASS, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { ...UA, 'Content-Type': 'application/x-www-form-urlencoded' } });
-  for (const e of j?.elements ?? []) tags.set(`${e.type}/${e.id}`, e.tags ?? {});
-  console.log(`tags ${Math.min(i + 300, refs.length)}/${refs.length}`);
-  await sleep(2000);
+  for (const t of ['node', 'way', 'relation']) {
+    const ids = part.filter((r) => r.type === t).map((r) => r.id);
+    if (!ids.length) continue;
+    const j = await get(`https://www.openstreetmap.org/api/0.6/${t}s.json?${t}s=${ids.join(',')}`);
+    for (const e of j?.elements ?? []) tags.set(`${e.type}/${e.id}`, e.tags ?? {});
+    await sleep(1000);
+  }
+  console.log(`tags ${Math.min(i + 300, refs.length)}/${refs.length} (${tags.size} found)`);
 }
 // Wikidata sitelinks (tr/en wiki titles) for items without a direct wikipedia tag.
 const qids = [...new Set([...tags.values()].map((t) => t.wikidata).filter((v) => /^Q\d+$/.test(v ?? '')))];
