@@ -204,3 +204,16 @@ export function useBulkReject() {
     onSuccess: () => qc.invalidateQueries(),
   });
 }
+
+/** Removes only the photos of the given bulk-imported suggestions (the suggestions stay); returns how many photos went. */
+export function useRemoveSubmissionPhotos() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (ids: string[]) => {
+      const { data, error } = await supabase.rpc('admin_remove_submission_photos', { p_submission_ids: ids });
+      if (error) raise(error);
+      return data ?? 0;
+    },
+    onSuccess: () => qc.invalidateQueries(),
+  });
+}

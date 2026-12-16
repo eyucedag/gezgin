@@ -68,6 +68,20 @@ describe('suggestion queue', () => {
     confirm.mockRestore();
   });
 
+  it('bulk page: removes only the photos of the selected suggestions after confirmation', async () => {
+    tables.place_submissions = [row({ id: 'b1', name: 'Bir', submitter_id: null }), row({ id: 'b2', name: 'İki', submitter_id: null })];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => undefined);
+    renderPage(<Submissions status="bulk" />);
+    fireEvent.click(await screen.findByLabelText(t('web.filters.selectRow', { name: 'Bir' })));
+    fireEvent.click(screen.getByText(t('web.filters.removePhotos')));
+    expect(confirm).toHaveBeenCalledWith(t('web.filters.removePhotosConfirm', { count: 1 }));
+    await waitFor(() => expect(rpcCalls()).toContainEqual(['admin_remove_submission_photos', { p_submission_ids: ['b1'] }]));
+    expect(rpcCalls().some(([n]) => n === 'admin_review_submission')).toBe(false);
+    confirm.mockRestore();
+    alertSpy.mockRestore();
+  });
+
   it('the normal queue has no selection boxes', async () => {
     tables.place_submissions = [row()];
     renderPage(<Submissions status="pending" />);

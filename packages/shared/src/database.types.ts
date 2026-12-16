@@ -2649,6 +2649,10 @@ export type Database = {
         Returns: string
       }
       admin_reinstate_user: { Args: { p_user: string }; Returns: undefined }
+      admin_remove_submission_photos: {
+        Args: { p_submission_ids: string[] }
+        Returns: number
+      }
       admin_resolve_report: {
         Args: {
           p_action: string

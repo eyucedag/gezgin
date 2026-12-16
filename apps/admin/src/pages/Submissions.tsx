@@ -1,7 +1,7 @@
 import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
-import { errorMessage, useClaim, useDuplicates, useReview, useBulkReject, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUnsurePhotoSubmissions, useUsernames } from '../lib/api';
+import { errorMessage, useClaim, useDuplicates, useReview, useBulkReject, useRemoveSubmissionPhotos, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUnsurePhotoSubmissions, useUsernames } from '../lib/api';
 import { SubmissionEditForm } from '../components/SubmissionEditForm';
 import { coord, dateTime, t } from '../lib/i18n';
 import { downloadPlacemark } from '../lib/kml';
@@ -24,6 +24,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const unsure = useUnsurePhotoSubmissions().data;
   const archive = useArchivePlace();
   const bulkReject = useBulkReject();
+  const removePhotos = useRemoveSubmissionPhotos();
   const canSelect = status === 'bulk';
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [q, setQ] = useState('');
@@ -96,6 +97,17 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
             }}
           >
             {t('web.filters.bulkReject')}
+          </button>
+          <button
+            type="button"
+            className="btn secondary"
+            disabled={removePhotos.isPending}
+            onClick={() => {
+              if (!window.confirm(t('web.filters.removePhotosConfirm', { count: picked.size }))) return;
+              removePhotos.mutate([...picked], { onSuccess: (n) => window.alert(t('web.filters.removePhotosDone', { count: n })) });
+            }}
+          >
+            {t('web.filters.removePhotos')}
           </button>
         </div>
       ) : null}
