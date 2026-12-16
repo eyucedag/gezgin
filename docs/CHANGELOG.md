@@ -5,6 +5,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 ## [Yayınlanmadı]
 
 ### Eklendi
+- Toplu yükleme açıklamaları web aramasıyla yeniden doğrulandı: 40 kayıt (kilise, sinagog, türbe, hamam, müze, kütüphane, anıt, park) yalnızca kaynaklarda teyit edilen bilgilerle düzeltildi; teyit edilemeyen ayrıntılar (ör. Sinan atfı, kuruluş yılı, konum ifadeleri) çıkarıldı. Köprülü Kütüphanesi (1678), Beyazıt Devlet Kütüphanesi (1884), Havacılık Müzesi (1985) gibi yanlış yazılmış yıllar düzeltildi. Yalnızca veri; kod değişmedi.
 - Aynı öneriler arasında 34 müze, kütüphane ve sahneye (ve Beylerbeyi Sarayı, Şerefiye Sarnıcı'na) adını aldığı kişi, kurucu veya açılış yılı gibi doğrulanabilir bilgiler eklendi. Veri girişi.
 - Toplu yükleme: 26 sinagog, türbe, hamam ve kiliseye bilinen yapıcı/yıl/cemaat bilgisi eklendi (kaynaktan tek tek doğrulanmadı, emin olunmayanlar şablonda bırakıldı). Veri girişi.
 - Toplu yüklemedeki, fotoğraf eşleşmesi kesin 528 öneriye kısa ve temkinli açıklama girildi (tür + ilçe; bilinen yapılarda elle yazılmış cümle). Veri girişi, kod değişikliği yok.
