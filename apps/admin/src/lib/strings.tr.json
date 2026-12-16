@@ -169,7 +169,14 @@
     "subcategory": "Tür",
     "subAll": "Tüm türler",
     "catAll": "Tüm kategoriler",
-    "shown": "{{shown}} / {{total}} gösteriliyor"
+    "shown": "{{shown}} / {{total}} gösteriliyor",
+    "selectAll": "Tümünü seç",
+    "selectRow": "Seç: {{name}}",
+    "selectedCount": "{{count}} seçili",
+    "bulkReject": "Seçilenleri reddet",
+    "bulkRejectConfirm": "{{count}} kayıt reddedilecek. Devam edilsin mi?",
+    "bulkRejectReason": "Toplu yükleme kaydı kaldırıldı",
+    "bulkRejectFailed": "{{failed}} kayıt reddedilemedi."
   },
   "fields": {
     "hasPhoto": "Fotoğraflı",

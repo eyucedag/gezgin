@@ -188,3 +188,19 @@ export function useArchivePlace() {
     onSuccess: () => qc.invalidateQueries(),
   });
 }
+
+/** Rejects several suggestions one by one (same RPC as the single reject); returns the ids that failed. */
+export function useBulkReject() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { ids: string[]; feedback: string }) => {
+      const failed: string[] = [];
+      for (const id of v.ids) {
+        const { error } = await supabase.rpc('admin_review_submission', { p_submission_id: id, p_action: 'reject', p_feedback: v.feedback });
+        if (error) failed.push(id);
+      }
+      return failed;
+    },
+    onSuccess: () => qc.invalidateQueries(),
+  });
+}

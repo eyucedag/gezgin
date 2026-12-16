@@ -1,7 +1,7 @@
 import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
-import { errorMessage, useClaim, useDuplicates, useReview, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUnsurePhotoSubmissions, useUsernames } from '../lib/api';
+import { errorMessage, useClaim, useDuplicates, useReview, useBulkReject, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUnsurePhotoSubmissions, useUsernames } from '../lib/api';
 import { SubmissionEditForm } from '../components/SubmissionEditForm';
 import { coord, dateTime, t } from '../lib/i18n';
 import { downloadPlacemark } from '../lib/kml';
@@ -23,6 +23,9 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const withPhotos = useSubmissionsWithPhotos().data;
   const unsure = useUnsurePhotoSubmissions().data;
   const archive = useArchivePlace();
+  const bulkReject = useBulkReject();
+  const canSelect = status === 'bulk';
+  const [picked, setPicked] = useState<Set<string>>(new Set());
   const [q, setQ] = useState('');
   const [photoF, setPhotoF] = useState<'all' | 'with' | 'sure' | 'without' | 'unsure'>('all');
   const [subF, setSubF] = useState('');
@@ -77,6 +80,25 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
         </div>
       ) : null}
       {list.data && withPhotos ? <p className="muted">{t('web.fields.photoCounts', { withCount: shown.filter((x) => withPhotos.has(x.id)).length, withoutCount: shown.filter((x) => !withPhotos.has(x.id)).length })}</p> : null}
+      {canSelect && picked.size > 0 ? (
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12 }}>
+          <span>{t('web.filters.selectedCount', { count: picked.size })}</span>
+          <button
+            type="button"
+            className="btn danger"
+            disabled={bulkReject.isPending}
+            onClick={() => {
+              if (!window.confirm(t('web.filters.bulkRejectConfirm', { count: picked.size }))) return;
+              bulkReject.mutate(
+                { ids: [...picked], feedback: t('web.filters.bulkRejectReason') },
+                { onSuccess: (failed) => { setPicked(new Set(failed)); if (failed.length) window.alert(t('web.filters.bulkRejectFailed', { failed: failed.length })); } },
+              );
+            }}
+          >
+            {t('web.filters.bulkReject')}
+          </button>
+        </div>
+      ) : null}
       {list.isPending ? <Loading /> : null}
       {list.isError ? <ErrorBox message={errorMessage(list.error)} onRetry={() => void list.refetch()} /> : null}
       {list.data && list.data.length === 0 ? <Empty>{t('admin.queueEmpty')}</Empty> : null}
@@ -85,6 +107,16 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
           <table>
             <thead>
               <tr>
+                {canSelect ? (
+                  <th style={{ width: 1 }}>
+                    <input
+                      type="checkbox"
+                      aria-label={t('web.filters.selectAll')}
+                      checked={rows.length > 0 && rows.every((r) => picked.has(r.id))}
+                      onChange={(e) => setPicked(e.target.checked ? new Set(rows.map((r) => r.id)) : new Set())}
+                    />
+                  </th>
+                ) : null}
                 {th('name', t('web.fields.name'))}
                 <th style={{ minWidth: 64, whiteSpace: 'nowrap' }}>{th('photo', '📷').props.children}</th>
                 {th('category', t('web.fields.category'))}
@@ -98,6 +130,16 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
             <tbody>
               {rows.map((s) => (
                 <tr key={s.id} className="clickable" tabIndex={0} onClick={() => go(`/submission/${s.id}`)} onKeyDown={(e) => e.key === 'Enter' && go(`/submission/${s.id}`)}>
+                  {canSelect ? (
+                    <td style={{ width: 1 }} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        aria-label={t('web.filters.selectRow', { name: s.name })}
+                        checked={picked.has(s.id)}
+                        onChange={(e) => setPicked((cur) => { const n = new Set(cur); if (e.target.checked) n.add(s.id); else n.delete(s.id); return n; })}
+                      />
+                    </td>
+                  ) : null}
                   <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
                   <td style={{ whiteSpace: 'nowrap', minWidth: 64 }}>{withPhotos?.has(s.id) ? unsure?.has(s.id) && s.status !== 'approved' ? <span title={t('web.fields.unsurePhoto')} aria-label={t('web.fields.unsurePhoto')}>📷❓</span> : <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
                   <td>{t(`categories.${catOf(s.subcategory)}`)}</td>

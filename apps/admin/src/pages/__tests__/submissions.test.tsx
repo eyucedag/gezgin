@@ -42,6 +42,39 @@ describe('suggestion queue', () => {
     expect(window.location.hash).toBe('#/submission/s1');
   });
 
+  it('bulk page: selects several suggestions and rejects them after confirmation', async () => {
+    tables.place_submissions = [row({ id: 'b1', name: 'Bir', submitter_id: null }), row({ id: 'b2', name: 'İki', submitter_id: null }), row({ id: 'b3', name: 'Üç', submitter_id: null })];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    renderPage(<Submissions status="bulk" />);
+    fireEvent.click(await screen.findByLabelText(t('web.filters.selectRow', { name: 'Bir' })));
+    fireEvent.click(screen.getByLabelText(t('web.filters.selectRow', { name: 'İki' })));
+    expect(screen.getByText(t('web.filters.selectedCount', { count: 2 }))).toBeTruthy();
+    fireEvent.click(screen.getByText(t('web.filters.bulkReject')));
+    expect(confirm).toHaveBeenCalledWith(t('web.filters.bulkRejectConfirm', { count: 2 }));
+    await waitFor(() => expect(rpcCalls().filter(([n]) => n === 'admin_review_submission')).toHaveLength(2));
+    expect(rpcCalls()).toContainEqual(['admin_review_submission', { p_submission_id: 'b1', p_action: 'reject', p_feedback: t('web.filters.bulkRejectReason') }]);
+    expect(rpcCalls().some(([, a]) => (a as { p_submission_id?: string }).p_submission_id === 'b3')).toBe(false);
+    confirm.mockRestore();
+  });
+
+  it('bulk page: select all, and a cancelled confirmation rejects nothing', async () => {
+    tables.place_submissions = [row({ id: 'b1', name: 'Bir', submitter_id: null }), row({ id: 'b2', name: 'İki', submitter_id: null })];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    renderPage(<Submissions status="bulk" />);
+    fireEvent.click(await screen.findByLabelText(t('web.filters.selectAll')));
+    expect(screen.getByText(t('web.filters.selectedCount', { count: 2 }))).toBeTruthy();
+    fireEvent.click(screen.getByText(t('web.filters.bulkReject')));
+    expect(rpcCalls().some(([n]) => n === 'admin_review_submission')).toBe(false);
+    confirm.mockRestore();
+  });
+
+  it('the normal queue has no selection boxes', async () => {
+    tables.place_submissions = [row()];
+    renderPage(<Submissions status="pending" />);
+    await screen.findByText('Göl kenarı kamp');
+    expect(screen.queryByLabelText(t('web.filters.selectAll'))).toBeNull();
+  });
+
   it('shows the empty state', async () => {
     tables.place_submissions = [];
     renderPage(<Submissions status="pending" />);
