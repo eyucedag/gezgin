@@ -190,6 +190,9 @@
     "removePhotosConfirmOne": "Bu kaydın fotoğrafı kaldırılacak, kayıt kalacak. Devam edilsin mi?"
   },
   "fields": {
+    "popularity": "İnternet popülerliği",
+    "popularityViews": "{{n}} okunma/yıl",
+    "popularitySignals": "{{n}} OSM etiketi",
     "hasPhoto": "Fotoğraflı",
     "unsurePhoto": "Fotoğraf konumla eşleşti, kesin değil: doğrulayın",
     "unsurePhotoNote": "Bu fotoğraf yalnızca koordinat ve ad benzerliğiyle bulundu, kesin değil. Doğru yerin fotoğrafı mı diye bakın; değilse fotoğrafı kaldırın.",

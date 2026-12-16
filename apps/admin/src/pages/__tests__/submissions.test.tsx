@@ -42,6 +42,21 @@ describe('suggestion queue', () => {
     expect(window.location.hash).toBe('#/submission/s1');
   });
 
+  it('bulk page: sorts by internet popularity, most read first', async () => {
+    tables.place_submissions = [
+      row({ id: 'p1', name: 'Sessiz', submitter_id: null, web_views: 0, osm_signals: 1 }),
+      row({ id: 'p2', name: 'Ünlü', submitter_id: null, web_views: 5000, osm_signals: 3 }),
+      row({ id: 'p3', name: 'Orta', submitter_id: null, web_views: 200, osm_signals: 2 }),
+    ];
+    renderPage(<Submissions status="bulk" />);
+    fireEvent.click(await screen.findByText(t('web.fields.popularity')));
+    expect(screen.getByText(t('web.fields.popularityViews', { n: (5000).toLocaleString('tr-TR') }))).toBeTruthy();
+    const names = screen.getAllByRole('row').slice(1).map((r) => r.textContent ?? '');
+    expect(names[0]).toContain('Ünlü');
+    expect(names[1]).toContain('Orta');
+    expect(names[2]).toContain('Sessiz');
+  });
+
   it('bulk page: selects several suggestions and rejects them after confirmation', async () => {
     tables.place_submissions = [row({ id: 'b1', name: 'Bir', submitter_id: null }), row({ id: 'b2', name: 'İki', submitter_id: null }), row({ id: 'b3', name: 'Üç', submitter_id: null })];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);

@@ -11,7 +11,7 @@ import { supabase } from '../lib/supabase';
 // MapLibre (~1 MB) is loaded only when a submission is opened.
 const MiniMap = lazy(() => import('../components/MiniMap').then((m) => ({ default: m.MiniMap })));
 
-type SortKey = 'photo' | 'name' | 'category' | 'subcategory' | 'submitter' | 'date' | 'status';
+type SortKey = 'photo' | 'name' | 'category' | 'subcategory' | 'submitter' | 'date' | 'status' | 'popularity';
 
 const catOf = (sub: string) => subcategoryBySlug(sub)?.category ?? '';
 
@@ -44,13 +44,13 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const submitterName = (id: string | null) => (id ? (names.data?.[id] ?? '') : t('admin.systemSubmitter'));
   const sortValue = (s: ReturnType<typeof useSubmissions>['data'] extends (infer R)[] | undefined ? R : never, key: SortKey) =>
-    key === 'photo' ? String(withPhotos?.has(s.id) ? 0 : 1) : key === 'name' ? s.name : key === 'category' ? t(`categories.${catOf(s.subcategory)}`) : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
+    key === 'photo' ? String(withPhotos?.has(s.id) ? 0 : 1) : key === 'popularity' ? String((s.web_views ?? 0) * 10 + (s.osm_signals ?? 0)).padStart(12, '0') : key === 'name' ? s.name : key === 'category' ? t(`categories.${catOf(s.subcategory)}`) : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
   const rows = [...shown].sort((a, b) =>
     sort ? sort.dir * sortValue(a, sort.key).localeCompare(sortValue(b, sort.key), 'tr-TR') : Number(withPhotos?.has(b.id) ?? false) - Number(withPhotos?.has(a.id) ?? false),
   );
   const th = (key: SortKey, label: string) => (
     <th>
-      <button type="button" className="link" onClick={() => setSort((cur) => (cur?.key === key ? { key, dir: cur.dir === 1 ? -1 : 1 } : { key, dir: 1 }))}>
+      <button type="button" className="link" onClick={() => setSort((cur) => (cur?.key === key ? { key, dir: cur.dir === 1 ? -1 : 1 } : { key, dir: key === 'popularity' ? -1 : 1 }))}>
         {label}{sort?.key === key ? (sort.dir === 1 ? ' ▲' : ' ▼') : ''}
       </button>
     </th>
@@ -119,6 +119,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
                 ) : null}
                 {th('name', t('web.fields.name'))}
                 <th style={{ minWidth: 64, whiteSpace: 'nowrap' }}>{th('photo', '📷').props.children}</th>
+                {status === 'bulk' ? th('popularity', t('web.fields.popularity')) : null}
                 {th('category', t('web.fields.category'))}
                 {th('subcategory', t('web.fields.subcategory'))}
                 {th('submitter', t('web.fields.submitter'))}
@@ -142,6 +143,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
                   ) : null}
                   <td><CategoryDot subcategory={s.subcategory} />{s.name}</td>
                   <td style={{ whiteSpace: 'nowrap', minWidth: 64 }}>{withPhotos?.has(s.id) ? unsure?.has(s.id) && s.status !== 'approved' ? <span title={t('web.fields.unsurePhoto')} aria-label={t('web.fields.unsurePhoto')}>📷❓</span> : <span title={t('web.fields.hasPhoto')} aria-label={t('web.fields.hasPhoto')}>📷</span> : null}</td>
+                  {status === 'bulk' ? <td style={{ whiteSpace: 'nowrap' }}>{(s.web_views ?? 0) > 0 ? t('web.fields.popularityViews', { n: (s.web_views ?? 0).toLocaleString('tr-TR') }) : (s.osm_signals ?? 0) > 0 ? t('web.fields.popularitySignals', { n: s.osm_signals ?? 0 }) : '–'}</td> : null}
                   <td>{t(`categories.${catOf(s.subcategory)}`)}</td>
                   <td>{t(`subcategories.${s.subcategory}`)}</td>
                   <td>{s.submitter_id ? (names.data?.[s.submitter_id] ?? '…') : t('admin.systemSubmitter')}</td>
