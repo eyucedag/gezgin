@@ -76,7 +76,7 @@ How your personal data is processed is explained in the KVKK Privacy Notice. The
 
 - The Gezgin app, its design, name and logo belong to us. They may not be copied or reproduced without permission.
 - Map data © OpenStreetMap contributors (ODbL licence). Map images are provided by OpenFreeMap. Weather data comes from the Norwegian Meteorological Institute (MET Norway).
-- Some place photos come from Wikimedia Commons and are used under the open licences their authors chose (CC BY, CC BY-SA, CC0 or public domain). The author, the licence and a link to the source page are shown under the photo. Resized copies of CC BY-SA photos shown in the app are shared under the same licence.
+- Some place photos come from Wikimedia Commons or Mapillary (CC BY-SA 4.0) and are used under the open licences their authors chose (CC BY, CC BY-SA, CC0 or public domain). The author, the licence and a link to the source page are shown under the photo. Resized copies of CC BY-SA photos shown in the app are shared under the same licence.
 
 ## 9. Changes to the service and interruptions
 

@@ -26,8 +26,11 @@ for sid,m in man.items():
     (w,h),full=enc(1600);_,th=enc(400)
     base=f'osm-import/{sid}/{uuid.uuid4()}'
     put(base+'.jpg',full);put(base+'_thumb.jpg',th)
-    src="'https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(m['file'].replace(' ','_'),safe="()!,-._~:@&=+$")+"'" if m.get('file') else 'null'
-    cap=f"Fotoğraf: {m['author']}, {m['license']}, Wikimedia Commons"[:200].replace("'","''")
-    sql(f"insert into public.place_photos(submission_id,storage_path,thumb_path,width,height,caption,stayed_declared,added_with_place,status,match_unsure,source_url) values ('{sid}','{base}.jpg','{base}_thumb.jpg',{w},{h},'{cap}',false,true,'pending',{'true' if os.environ.get('GEO_PIPE')=='1' else 'false'},{src})")
+    if m.get('source')=='mapillary': src="'https://www.mapillary.com/app/?pKey="+str(int(m['file']))+"'";site='Mapillary'
+    else:
+        site='Wikimedia Commons'
+        src="'https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(m['file'].replace(' ','_'),safe="()!,-._~:@&=+$")+"'" if m.get('file') else 'null'
+    cap=f"Fotoğraf: {m['author']}, {m['license']}, {site}"[:200].replace("'","''")
+    sql(f"insert into public.place_photos(submission_id,storage_path,thumb_path,width,height,caption,stayed_declared,added_with_place,status,match_unsure,source_url) values ('{sid}','{base}.jpg','{base}_thumb.jpg',{w},{h},'{cap}',false,true,'pending',{'true' if os.environ.get('GEO_PIPE')=='1' or m.get('source')=='mapillary' else 'false'},{src})")
     ok+=1;print('ok',m['name'],flush=True)
 print('uploaded',ok)

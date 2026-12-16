@@ -88,7 +88,7 @@ export const DATA_REQUEST_KINDS = ['access', 'rectify', 'erase', 'object', 'with
  * terms and the cross-border transfer consent are accepted again; a new privacy notice is shown as "updated".
  */
 export const LEGAL_VERSIONS = {
-  terms: '2026-12-15-draft',
+  terms: '2026-12-16-draft',
   privacy_notice: '2026-12-draft',
   cross_border_transfer: '2026-12-draft',
   age_confirmation: '2026-12-draft',
