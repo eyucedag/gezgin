@@ -21,11 +21,12 @@ for (const [n, p] of places.entries()) {
   const w = words(p.name ?? '');
   const rawTokens = (p.name ?? '').replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').split(/[^\p{L}\p{N}]+/u).filter(Boolean).length;
   if (!w.length) continue;
-  const j = await search(`${(p.name ?? '').replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').trim()} istanbul`);
-  const need = rawTokens >= 3 ? 2 : Math.min(2, new Set(w).size);
+  const NOLOC = !!process.env.OV_NOLOC; // plain-name query, no Istanbul requirement (needs >= 2 distinctive shared words)
+  const j = await search(`${(p.name ?? '').replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').trim()}${NOLOC ? '' : ' istanbul'}`);
+  const need = NOLOC ? Math.max(2, rawTokens >= 3 ? 2 : 0) : rawTokens >= 3 ? 2 : Math.min(2, new Set(w).size);
   const ok = (j?.results ?? []).filter((r) => {
     const t = norm(`${r.title ?? ''} ${(r.tags ?? []).map((x) => x.name).join(' ')}`);
-    return new Set(w.filter((x) => t.includes(x))).size >= need && /istanbul|i̇stanbul|turkey|turkiye/.test(t);
+    return new Set(w.filter((x) => t.includes(x))).size >= need && (NOLOC || /istanbul|i̇stanbul|turkey|turkiye/.test(t));
   });
   if (!ok.length) { console.log(`${n + 1}/${places.length} ${p.name} .. ${j ? 'no match' : 'search failed'}`); await sleep(700); continue; }
   const r = ok[0];
