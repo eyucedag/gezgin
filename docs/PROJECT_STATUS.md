@@ -255,3 +255,4 @@
 - 2026-12-16: Önerilerde baştaki "0 " öneki (20 kayıt) ve [ilçe] etiketleri (55 kayıt) isimlerden kaldırıldı; "[Paylaşımlı]" ve "[??]" korundu. Yedek: oturum scratchpad'i (backup-names.json). Yayında olan 1 yer de yeniden adlandırıldı.
 - 2026-12-16: Toplu yüklemede 'sadece fotoğrafı kaldır' (migration 90; uzak veritabanına uygulandı, tipler yenilendi). Not: uzak veritabanında başka bir oturumun 89 numaralı migration'ı (photo_source_mapillary) var, o dosya henüz main'de yok; numara çakışmasın diye benimki 90 oldu. Silinen fotoğrafların depolama dosyaları yetim kalır (temizlik işi yok).
 - 2026-12-16: Fotoğraf kaldırma düğmesi liste yerine kayıt ayrıntı sayfasına taşındı (proje sahibi isteği); listedeki toplu fotoğraf düğmesi kaldırıldı.
+- 2026-12-16: Yönetim sitesi Yerler sayfasına sıralama eklendi (popüler / ziyaret / yorum); migration 91 `admin_rank_places` uzak veritabanında. Gerçek sitede ekran testi yapılmadı.

@@ -2648,6 +2648,26 @@ export type Database = {
         Args: { p_lat: number; p_lng: number }
         Returns: string
       }
+      admin_rank_places: {
+        Args: { p_query: string; p_sort: string }
+        Returns: {
+          created_at: string
+          id: string
+          lat: number
+          lng: number
+          merged_into_id: string
+          name: string
+          photos: number
+          rating_avg: number
+          rating_count: number
+          reviews: number
+          saves: number
+          score: number
+          status: string
+          subcategory: string
+          visits: number
+        }[]
+      }
       admin_reinstate_user: { Args: { p_user: string }; Returns: undefined }
       admin_remove_submission_photos: {
         Args: { p_submission_ids: string[] }

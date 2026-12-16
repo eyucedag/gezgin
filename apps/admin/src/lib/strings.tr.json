@@ -124,6 +124,15 @@
     "title": "Yerler ve mükerrer birleştirme",
     "searchHint": "Yer adı (en az 2 harf) ya da yer kimliği",
     "counts": "{{reviews}} değerlendirme · {{saves}} kaydeden · {{photos}} fotoğraf",
+    "sortLabel": "Sıralama",
+    "sort": {
+      "none": "Sıralama yok (arama)",
+      "popular": "En popüler",
+      "visited": "En çok ziyaret edilen",
+      "reviewed": "En çok yorumlanan"
+    },
+    "sortExplain": "İlk 50 yer gösterilir. En popüler: puan ortalaması; az oy alan yerler genel ortalamaya yaklaştırılır. Arama kutusu boş olabilir.",
+    "rankStats": "{{visits}} ziyaret · puan {{rating}} ({{ratingCount}} oy)",
     "status": {
       "published": "Yayında",
       "hidden": "Gizli",

@@ -136,6 +136,15 @@ describe('places and merging', () => {
     await screen.findByText('Şelale');
   };
 
+  it('ranks places by the chosen sort even with an empty search', async () => {
+    rpcData.admin_rank_places = [place({ visits: 7, rating_avg: 4.5, rating_count: 3, score: 4.1 })];
+    renderPage(<Places />);
+    fireEvent.change(screen.getByLabelText(t('web.places.sortLabel')), { target: { value: 'visited' } });
+    await screen.findByText('Şelale');
+    expect(screen.getByText(t('web.places.rankStats', { visits: 7, rating: '4.5', ratingCount: 3 }))).toBeTruthy();
+    expect(rpcCalls()).toContainEqual(['admin_rank_places', { p_query: '', p_sort: 'visited' }]);
+  });
+
   it('merges into a nearby duplicate after confirmation and shows what moved', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     rpcData.find_duplicate_candidates = [place(), { id: 'd2', name: 'Şelale (eski)', subcategory: 'waterfall', distance_m: 30 }];
@@ -181,7 +190,7 @@ describe('places and merging', () => {
     expect(await screen.findByText(t('web.places.checks', { open: 4, closed: 0 }))).toBeTruthy();
     fireEvent.click(screen.getByLabelText(/Ağustos/));
     fireEvent.click(screen.getByLabelText(/Haziran/));
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'free' } });
+    fireEvent.change(screen.getAllByRole('combobox')[1]!, { target: { value: 'free' } });
     fireEvent.click(screen.getByText(t('common.save')));
     await waitFor(() =>
       expect(rpcCalls()).toContainEqual([

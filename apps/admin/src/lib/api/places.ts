@@ -6,6 +6,23 @@ import { raise } from './common';
 
 export type AdminPlaceRow = Database['public']['Functions']['admin_find_places']['Returns'][number];
 
+export type PlaceSort = 'popular' | 'visited' | 'reviewed';
+export type RankedPlaceRow = Database['public']['Functions']['admin_rank_places']['Returns'][number];
+
+/** Places ordered by weighted rating, visit count or review count (works with an empty search). */
+export function useRankPlaces(query: string, sort: PlaceSort | '') {
+  return useQuery({
+    queryKey: ['admin-places-rank', query, sort],
+    enabled: sort !== '',
+    queryFn: async (): Promise<RankedPlaceRow[]> => {
+      if (sort === '') return [];
+      const { data, error } = await supabase.rpc('admin_rank_places', { p_query: query.trim(), p_sort: sort });
+      if (error) raise(error);
+      return data ?? [];
+    },
+  });
+}
+
 export function useFindPlaces(query: string) {
   return useQuery({
     queryKey: ['admin-places', query],

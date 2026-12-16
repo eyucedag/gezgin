@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
-import { errorMessage, useFindPlaces, useMergePlace, usePlaceDuplicates, usePlaceInfo, useSetPlaceInfo, type AdminPlaceRow, type PlaceInfo, type PlacePriceKind } from '../lib/api';
+import { errorMessage, useFindPlaces, useMergePlace, useRankPlaces, usePlaceDuplicates, usePlaceInfo, useSetPlaceInfo, type AdminPlaceRow, type PlaceInfo, type PlacePriceKind, type PlaceSort, type RankedPlaceRow } from '../lib/api';
 import { t } from '../lib/i18n';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -9,7 +9,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function Places() {
   const [text, setText] = useState('');
   const [query, setQuery] = useState('');
-  const list = useFindPlaces(query);
+  const [sort, setSort] = useState<PlaceSort | ''>('');
+  const found = useFindPlaces(sort === '' ? query : '');
+  const ranked = useRankPlaces(query, sort);
+  const list = sort === '' ? found : ranked;
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setQuery(text.trim());
@@ -23,8 +26,18 @@ export function Places() {
           {t('web.common.search')}
         </button>
       </form>
+      <label className="row" style={{ marginBottom: 12 }}>
+        <span className="muted">{t('web.places.sortLabel')}</span>
+        <select aria-label={t('web.places.sortLabel')} value={sort} onChange={(e) => setSort(e.target.value as PlaceSort | '')}>
+          <option value="">{t('web.places.sort.none')}</option>
+          <option value="popular">{t('web.places.sort.popular')}</option>
+          <option value="visited">{t('web.places.sort.visited')}</option>
+          <option value="reviewed">{t('web.places.sort.reviewed')}</option>
+        </select>
+      </label>
       <p className="muted small">{t('web.places.explain')}</p>
-      {query.length >= 2 && list.isPending ? <Loading /> : null}
+      {sort !== '' ? <p className="muted small">{t('web.places.sortExplain')}</p> : null}
+      {(sort !== '' || query.length >= 2) && list.isPending ? <Loading /> : null}
       {list.isError ? <ErrorBox message={errorMessage(list.error)} onRetry={() => void list.refetch()} /> : null}
       {list.data && list.data.length === 0 ? <Empty /> : null}
       {(list.data ?? []).map((p) => (
@@ -34,7 +47,7 @@ export function Places() {
   );
 }
 
-function PlaceCard({ p }: { p: AdminPlaceRow }) {
+function PlaceCard({ p }: { p: AdminPlaceRow | RankedPlaceRow }) {
   const [open, setOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
   return (
@@ -52,6 +65,14 @@ function PlaceCard({ p }: { p: AdminPlaceRow }) {
       </span>
       <span />
       <span className="muted">{t('web.places.counts', { reviews: p.reviews, saves: p.saves, photos: p.photos })}</span>
+      {'visits' in p ? (
+        <>
+          <span />
+          <span className="muted">
+            {t('web.places.rankStats', { visits: p.visits, rating: p.rating_count > 0 ? String(p.rating_avg) : '–', ratingCount: p.rating_count })}
+          </span>
+        </>
+      ) : null}
       {p.merged_into_id ? (
         <>
           <span />

@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Yönetim sitesi, Yerler sayfası: "Sıralama" seçimi (En popüler = ağırlıklı puan ortalaması, En çok ziyaret edilen, En çok yorumlanan). Arama kutusu boş olabilir, ilk 50 yer gelir. Yeni RPC `admin_rank_places` (migration 91, yalnızca okuma, yönetici). Test: pgTAP 65 + places.test.tsx. Mobil uygulamada sıralama yok (proje sahibi yalnızca yönetim sitesini seçti).
 - Yönetim sitesi: Toplu yükleme kaydının ayrıntı sayfasında "Fotoğrafı kaldır" düğmesi (gönderensiz, açık kayıtlar; kayıt kalır). Yeni `admin_remove_submission_photos` (migration 90; fotoğraf satırları silinir, depolama dosyaları kalır). pgTAP 64 + admin testi. Yalnızca web.
 - Yönetim sitesi: "Toplu yükleme" listesinde kutucukla çoklu seçim, "Tümünü seç" ve "Seçilenleri reddet" (onay penceresiyle; mevcut reddet işlevini kullanır, geri alınabilir). Yalnızca web; EAS yayını gerekmez.
 - Fotoğraf arama betikleri: `LOOSE_LIC=1` (Public domain + FAL), `commons-osm-tags.mjs` (OSM wikimedia_commons/wikidata etiketleri), `commons-wikidata.mjs` (yakındaki Wikidata görselleri), geniş yarıçap (`GS_RADIUS=2000`, doğal alanlar). Excel adaylarından ve yeniden taramadan toplam ~35 fotoğraf eklendi; yanlış eşleşmeler hemen silindi.
