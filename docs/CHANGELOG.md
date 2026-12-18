@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Toplu yüklemeden Kültür ve Yerel Yaşam kategorisinde popülerlik verisi olmayan 109 gereksiz kayıt silindi (Atatürk anıt/büstleri, küçük heykeller, uçak sergileri, özel galeriler, tanımsız ve mükerrer kayıtlar; proje sahibi onayıyla; yedek oturum geçici klasöründe, 29 fotoğraf satırı dahil; depolama dosyaları yetim kaldı).
 - Toplu yüklemeden 4 kayıt silindi: Emin Baba Tekkesi, Canfeda Tekkesi Haziresi, Esekapı Medresesi, "0" işaretli Sultan 1. Abdülhamit Medresesi (verisi olmayan; proje sahibi onayıyla; yedek oturum geçici klasöründe).
 - Toplu yüklemeden "0" işaretli 3 cami silindi (Aşçıbaşı Camii [okunması 0 olan], Fatma Hatun Camii x2; proje sahibi onayıyla; yedek oturum geçici klasöründe). "0" işaretli kiliseler kaldı.
 - Toplu yüklemeden "0" işaretli 4 türbe silindi (Şehzadeler, Merkez Efendi, Şeyh Ahmet Buhara, Muhammed El-Ensari; okunma 9.000 altı; proje sahibi onayıyla; yedek oturum geçici klasöründe). Toplu listede 18 türbe kaldı.
