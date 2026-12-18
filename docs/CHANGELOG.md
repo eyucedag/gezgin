@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Toplu yüklemeden onay bekleyen 2 şarj kaydı silindi (Tekerlekli Sandalye Şarj istasyonu: araç şarjı değil; Sharz - Selimpaşa Energy: SHARZ Selimpaşa Petrol ile 17 m mükerrer; proje sahibinin talimatıyla; yedek oturum geçici klasöründe; fotoğraf yoktu). ZES - ICA Fenertepe çifti kaldı (330 m arayla, iki ayrı OSM düğümü).
 - Toplu yüklemeden onay bekleyen "Hostel Bahane" kaydı silindi (rezervasyon sitesinde işletme belgesi yok notu; proje sahibinin talimatıyla; yedek oturum geçici klasöründe; depolama dosyaları yetim kaldı).
 - Toplu yüklemeden onay bekleyen konaklama kayıtlarından otel silindi (Bern Hotel; hostel, pansiyon ve konuk evleri kaldı; proje sahibinin talimatıyla; yedek oturum geçici klasöründe; depolama dosyaları yetim kaldı).
 - Konumu Wikidata ile doğrulanan 4 toplu yükleme kaydının başındaki "0" işareti kaldırıldı (Tarihi Hacı Kadın Hamamı, Sinan Paşa Türbesi, Sultan Abdülaziz Av Köşkü, Yalı Köşkü). Belirsiz 7 kayıtta "0" duruyor.
