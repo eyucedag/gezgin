@@ -257,3 +257,5 @@
 - 2026-12-16: Fotoğraf kaldırma düğmesi liste yerine kayıt ayrıntı sayfasına taşındı (proje sahibi isteği); listedeki toplu fotoğraf düğmesi kaldırıldı.
 - 2026-12-16: Yönetim sitesi Yerler sayfasına sıralama eklendi (popüler / ziyaret / yorum); migration 91 `admin_rank_places` uzak veritabanında. Gerçek sitede ekran testi yapılmadı.
 - 2026-12-16: Toplu yükleme listesine internet popülerliği sütunu eklendi; veri (Vikipedi + OSM) yazıldı. Gerçek sitede ekran testi yapılmadı. Yeni kayıt eklenirse betik yeniden çalıştırılır.
+
+- **Toplu yükleme (OSM) incelemesi (2026-12-18):** Ölçüt "gezginin işine yarar mı?". Türler tek tek incelendi (dini yapılar, kültür, ticari, konaklama, şarj, bisiklet, doğa, su, müze/tarihi yapı, arkeolojik alan, zirve, göl, plaj, küçük türler); her silme proje sahibinin onayıyla yapıldı, yedekler oturum geçici klasöründe (depoda değil). Silinen kaydın fotoğraf satırları gider, depolama dosyaları sahipsiz kalır (temizleme işi yok). Aktif toplu liste 728 → 477. "Doğa ve Keşif" 122 kayıt onaylandı. Bekleyen kararlar: kültürel alan 19, milli park 5, diğer doğa 24, kamp 27 + karavan 6, "0" işaretli kayıtlar.
