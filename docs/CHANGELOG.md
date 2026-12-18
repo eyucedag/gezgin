@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Toplu yüklemeden onay bekleyen konaklama kayıtlarından otel silindi (Bern Hotel; hostel, pansiyon ve konuk evleri kaldı; proje sahibinin talimatıyla; yedek oturum geçici klasöründe; depolama dosyaları yetim kaldı).
 - Konumu Wikidata ile doğrulanan 4 toplu yükleme kaydının başındaki "0" işareti kaldırıldı (Tarihi Hacı Kadın Hamamı, Sinan Paşa Türbesi, Sultan Abdülaziz Av Köşkü, Yalı Köşkü). Belirsiz 7 kayıtta "0" duruyor.
 - Toplu yüklemeden onay bekleyen 4 dinî kayıt daha silindi (Surp Leon, Surp Vartanans, Aziz Meryem, Meryem Ana Rum Manastırı; proje sahibinin talimatıyla; yedek oturum geçici klasöründe, 4 fotoğraf satırı dahil; depolama dosyaları yetim kaldı).
 - Toplu yüklemeden onay bekleyen tüm cami/mescit/kilise/katedral kayıtları silindi (294 kayıt; adında camii, cami, mescit, kilise, katedral geçenler; proje sahibinin talimatıyla; yedek oturum geçici klasöründe, 283 fotoğraf satırı dahil; depolama dosyaları yetim kaldı).
