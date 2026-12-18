@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Önceki incelemelerde sahibine sorulan 86 müze ve tarihi yapı kaydı OSM etiketlerine bakılarak değerlendirildi; proje sahibi onayıyla 26 tanesi silindi (İstanbul Surları kopyaları, tekrarlar, halka açık olmayan yapılar, tek mezarlar), 60 kayıt kaldı. Yedek: oturum geçici klasöründe.
 - Önceki incelemelerde sahibine sorulan 63 kayıt (arkeolojik alan, zirve, göl, plaj, küçük türler) OSM etiketlerine bakılarak değerlendirildi; proje sahibi onayıyla 34 tanesi silindi (17 arkeolojik, 5 zirve, 9 göl, 2 plaj, 1 manzara noktası), 29 kayıt kaldı. Yedek: oturum geçici klasöründe.
 - Toplu yüklemeden gelen 33 küçük tür önerisi (manzara noktası, tuvalet, şelale, yerel pazar, akaryakıt, duş) incelendi; proje sahibi onayıyla 3 tanesi silindi (idari birim, tekrar eden seyir noktası, adsız "Şelale"). 7 kayıt sahibine soruldu, 23 kayıt kaldı. Yedek: oturum geçici klasöründe.
 - Toplu yüklemeden gelen 26 plaj önerisi incelendi; proje sahibi onayıyla 1 tanesi silindi ("Yeniköy Sahili Köpek Çiftliği Önü"). 9 kayıt sahibine soruldu, 16 kayıt kaldı. Yedek: oturum geçici klasöründe.
