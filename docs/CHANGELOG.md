@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Toplu yüklemeden onay bekleyen 9 bisiklet kaydı daha silindi (6 park içi yol, 3 adsız "Sahil Bisiklet Yolu"; proje sahibinin talimatıyla; yedek oturum geçici klasöründe, 4 fotoğraf satırı dahil; depolama dosyaları yetim kaldı). Bisiklette 23 güzergâh kaldı.
 - Toplu yüklemeden onay bekleyen 29 şehir içi cadde bisiklet şeridi kaydı silindi (ölçüt: gezginin işine yarar; proje sahibinin talimatıyla; yedek oturum geçici klasöründe, 11 fotoğraf satırı dahil; depolama dosyaları yetim kaldı). Park içi yollar ve adsız "Sahil Bisiklet Yolu" (9) karar bekliyor.
 - Toplu yüklemeden onay bekleyen "ZES - ICA Fenertepe Dinlenme Tesisi" kayıtlarından biri silindi (330 m arayla iki kayıt vardı; proje sahibinin talimatıyla; yedek oturum geçici klasöründe; fotoğraf yoktu).
 - Toplu yüklemeden onay bekleyen 2 şarj kaydı silindi (Tekerlekli Sandalye Şarj istasyonu: araç şarjı değil; Sharz - Selimpaşa Energy: SHARZ Selimpaşa Petrol ile 17 m mükerrer; proje sahibinin talimatıyla; yedek oturum geçici klasöründe; fotoğraf yoktu). ZES - ICA Fenertepe çifti kaldı (330 m arayla, iki ayrı OSM düğümü).
