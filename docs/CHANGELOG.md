@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Kopya bekleyen toplu kayıtlar silindi (proje sahibi onayıyla; yedekli): İstanbul Arkeoloji Müzesi (yayındaki Müzeleri ile aynı kompleks) ve Sahil Kamp İstanbul (yayındaki yerle aynı konum). Açık: ARTER bekleyen kaydı (yer bugün arşivlendi) ve Sultan Hostel / Sultan Hostel Guesthouse çifti için proje sahibinin kararı bekleniyor. Fotoğraf dosyaları günlük temizlikle kalkar.
 - Topkapı Sarayı çift kaydı (proje sahibi onayıyla): giriş pini (`ef07015f`) 2026-12-16 tarihli bir birleştirmeyle orta pine (`9908f3e7`) bağlıydı; yön tersine çevrildi: giriş pini yeniden yayında, orta pin ona birleştirildi (merged). Doğrudan veritabanı güncellemesi (birleştirme RPC'si yönetici kimliği gerektirir); moderation_logs'a actor'suz kayıt yazıldı, fotoğraflar kendi kayıtlarında kaldı. Haritada gözle doğrulanmadı.
 - Kağıthan kaydı silindi (proje sahibi talimatıyla; yedekli). Fotoğraf dosyası günlük temizlikle kalkar.
 - Şehzade Camii yerinin konumu (proje sahibi onayıyla) kervansarayın üstünden caminin merkezine taşındı: 41.014065, 28.958088 → 41.013794, 28.957175 (Wikidata Q644677, yaklaşık 83 m). Yer ve ilgili kayıt birlikte güncellendi; doğrudan veritabanı güncellemesi (konumu düzenleyen bir yönetici RPC'si yok), moderation_logs kaydı yazılmadı. Haritada gözle doğrulanmadı.
