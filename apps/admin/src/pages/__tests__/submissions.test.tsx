@@ -116,6 +116,21 @@ describe('suggestion queue', () => {
     confirm.mockRestore();
   });
 
+  it('detail of an approved bulk place: the remove-photo button is offered', async () => {
+    tables.place_submissions = [row({ id: 's2', submitter_id: null, status: 'approved' })];
+    tables.place_photos = [{ id: 'p2', submission_id: 's2', place_id: 'pl1', storage_path: 'a.jpg', thumb_path: 'a_t.jpg', status: 'approved', match_unsure: false, created_at: '2026-12-16T10:00:00Z' }];
+    renderPage(<SubmissionDetail id="s2" />);
+    expect(await screen.findByText(t('web.filters.removePhotos'))).toBeTruthy();
+  });
+
+  it('detail of a user-submitted approved place: no remove-photo button', async () => {
+    tables.place_submissions = [row({ id: 's3', submitter_id: 'u1', status: 'approved' })];
+    tables.place_photos = [{ id: 'p3', submission_id: 's3', place_id: 'pl2', storage_path: 'a.jpg', thumb_path: 'a_t.jpg', status: 'approved', match_unsure: false, created_at: '2026-12-16T10:00:00Z' }];
+    renderPage(<SubmissionDetail id="s3" />);
+    await screen.findByText(t('place.new.photos'));
+    expect(screen.queryByText(t('web.filters.removePhotos'))).toBeNull();
+  });
+
   it('the normal queue has no selection boxes', async () => {
     tables.place_submissions = [row()];
     renderPage(<Submissions status="pending" />);

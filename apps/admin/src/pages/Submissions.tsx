@@ -300,7 +300,7 @@ export function SubmissionDetail({ id }: { id: string }) {
           <div className="photo-grid">
             {(photos.data ?? []).map((p) => (p.fullUrl ? <a key={p.id} href={p.fullUrl} target="_blank" rel="noopener noreferrer"><img src={p.thumbUrl ?? p.fullUrl} alt="" loading="lazy" /></a> : null))}
           </div>
-          {!s.submitter_id && (awaiting || s.status === 'changes_requested') && photos.data && photos.data.length > 0 ? (
+          {!s.submitter_id && (awaiting || s.status === 'changes_requested' || s.status === 'approved') && photos.data && photos.data.length > 0 ? (
             <button
               type="button"
               className="btn danger"

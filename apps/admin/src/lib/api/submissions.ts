@@ -205,7 +205,7 @@ export function useBulkReject() {
   });
 }
 
-/** Removes only the photos of the given bulk-imported suggestions (the suggestions stay); returns how many photos went. */
+/** Removes only the photos of the given bulk-imported suggestions, open or approved (the suggestions and places stay); returns how many photos went. */
 export function useRemoveSubmissionPhotos() {
   const qc = useQueryClient();
   return useMutation({

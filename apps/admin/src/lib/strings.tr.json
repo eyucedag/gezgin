@@ -192,7 +192,7 @@
     "bulkRejectReason": "Toplu yükleme kaydı kaldırıldı",
     "bulkRejectFailed": "{{failed}} kayıt reddedilemedi.",
     "removePhotos": "Fotoğrafı kaldır",
-    "removePhotosConfirmOne": "Bu kaydın fotoğrafı kaldırılacak, kayıt kalacak. Devam edilsin mi?"
+    "removePhotosConfirmOne": "Bu kaydın fotoğrafı kaldırılacak, kayıt (onaylıysa yer de) kalacak. Devam edilsin mi?"
   },
   "fields": {
     "popularity": "İnternet popülerliği",
