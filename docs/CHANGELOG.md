@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Toplu yüklemeden onay bekleyen 4 dinî kayıt daha silindi (Surp Leon, Surp Vartanans, Aziz Meryem, Meryem Ana Rum Manastırı; proje sahibinin talimatıyla; yedek oturum geçici klasöründe, 4 fotoğraf satırı dahil; depolama dosyaları yetim kaldı).
 - Toplu yüklemeden onay bekleyen tüm cami/mescit/kilise/katedral kayıtları silindi (294 kayıt; adında camii, cami, mescit, kilise, katedral geçenler; proje sahibinin talimatıyla; yedek oturum geçici klasöründe, 283 fotoğraf satırı dahil; depolama dosyaları yetim kaldı).
 - Toplu yüklemeden 9 ticari kayıt silindi: 7 siteye/otele ait plaj kaydı (Altınorak, Selimpaşa Başkent, Semizkum Başkent-4, Uyumkent, Yeniköy Sahili Otel Önü, West İstanbul Marina, Aya Nikola Halk Plajı) ve 2 özel oyuncak müzesi (proje sahibinin talimatıyla; yedek oturum geçici klasöründe). Şarj istasyonları, konaklama ve kamp alanları için karar bekliyor.
 - Toplu yüklemeden "0" işaretli ve onay bekleyen 7 cami/mescit/kilise silindi (Canfeda Hatun, Cankurtaran Mescidi, Hamid-i Evvel, Şah Sultan, Şehsuvar Bey, Santa Maria Draperis, Surp Harutyun; proje sahibinin talimatıyla; yedek oturum geçici klasöründe). Reddedilmiş kayıtlara dokunulmadı.
