@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Toplu yüklemeden gelen 26 plaj önerisi incelendi; proje sahibi onayıyla 1 tanesi silindi ("Yeniköy Sahili Köpek Çiftliği Önü"). 9 kayıt sahibine soruldu, 16 kayıt kaldı. Yedek: oturum geçici klasöründe.
 - Toplu yüklemeden gelen 42 göl önerisi incelendi; proje sahibi onayıyla 21 tanesi silindi (17 verisiz küçük gölet, sarnıç, 2 süs havuzu, özel sitedeki gölet). 13 kayıt sahibine soruldu, 8 kayıt kaldı. Yedek: oturum geçici klasöründe.
 - Toplu yüklemeden gelen 44 zirve önerisi incelendi; proje sahibi onayıyla 31 tanesi silindi (2 tekrar, 29 verisiz sıradan tepe). 9 kayıt sahibine soruldu, 4 kayıt kaldı. Yedek: oturum geçici klasöründe.
 - Toplu yüklemeden gelen 48 arkeolojik alan önerisi incelendi; proje sahibi onayıyla 9 tanesi silindi (tekrar eden Yedikule kayıtları, çok genel adlılar, arkeolojik olmayan bir sanayi yapısı). 25 kayıt sahibine soruldu, 14 kayıt kaldı. Yedek: oturum geçici klasöründe.
