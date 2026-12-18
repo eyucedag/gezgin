@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Doğa ve Keşif kategorisinde kalan 27 toplu yükleme önerisi (3 milli park, 13 koy/körfez, 6 şehir içi tepe, 5 orman/park) proje sahibinin talimatıyla onaylandı; yöntem öncekiyle aynı (`admin_review_submission`, sahibinin yönetici hesabı adına, onay notu "Toplu onay (Claude, proje sahibinin talimatıyla)"). Doğa ve Keşif içinde onay bekleyen yalnızca "0" işaretli 1 kayıt ve düzeltme bekleyen 1 plaj kaldı.
 - Önceki incelemede sahibine sorulan milli park (5) ve diğer doğa (24) kayıtları değerlendirildi; proje sahibi onayıyla 2 "Yaban Hayatı Geliştirme Sahası" sınır kaydı silindi, 27 kayıt kaldı. Yedek: oturum geçici klasöründe.
 - Yönetim sitesi: "Fotoğrafı kaldır" düğmesi artık onaylanmış toplu yükleme kayıtlarında da var (yalnızca gönderen kişisi olmayan kayıtlar). Yer ve kayıt kalır, yalnızca fotoğraf satırları silinir (depolama dosyaları kalır). Yeni migration 0094 uzak veritabanına uygulandı; pgTAP (tam takım) ve yönetim sitesi testi geçti. Gerçek sitede denenmedi.
 - Önceki incelemede sahibine sorulan 19 kültürel alan kaydı OSM etiketlerine bakılarak değerlendirildi; proje sahibi onayıyla 7 tanesi silindi (kişisel iletişim bilgisi içeren kayıt, özel yalı, tekrarlar, kazı alanı ve diğer gezgine yönelik olmayanlar), 12 kayıt kaldı. Yedek: oturum geçici klasöründe.
