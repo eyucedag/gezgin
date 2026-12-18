@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 
 ### Eklendi
+- Toplu yüklemeden 5 kilise kaydı silindi: 1 mükerrer (Fransız Katolik Kilisesi) + verisi olmayan 4 köy kilisesi (proje sahibi onayıyla; yedek oturum geçici klasöründe; depolama dosyaları yetim kaldı).
 - Toplu yüklemeden 12 küçük yerel türbe (baba/dede) silindi (proje sahibi onayıyla; yedek oturum geçici klasöründe, 8 fotoğraf satırı dahil; depolama dosyaları yetim kaldı).
 - Toplu yüklemeden 76 küçük mahalle camisi/mescidi silindi (Wikidata adı ve Wikipedia okunması yok; "0" işaretliler, kilise ve türbeler hariç; proje sahibi onayıyla). Yedek: oturum geçici klasöründe (kayıt + fotoğraf satırları). Fotoğraf depolama dosyaları yetim kaldı (temizlik işi yok).
 - Konum incelemesi 2. tur: Wikidata İstanbul dökümü (35 bin öğe, `scripts/wikidata-istanbul-dump.mjs`) ile ad eşleşmesi + konum farkı; bakılacak 17 kaydın adının başına "0 " eklendi (geri alınabilir, yalnızca ad). Commons ile karşılaştırma Wikimedia sınırı (429) yüzünden yapılamadı. İşaret biçimi tek tip: boşluksuz "0Ad" (eski işaretlerle aynı).
