@@ -1,7 +1,7 @@
 import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
-import { errorMessage, useClaim, useDuplicates, useReview, useBulkReject, useRemoveSubmissionPhotos, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUnsurePhotoSubmissions, useUsernames } from '../lib/api';
+import { errorMessage, useClaim, useDuplicates, useReview, useBulkReject, useBulkArchive, useRemoveSubmissionPhotos, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUnsurePhotoSubmissions, useUsernames } from '../lib/api';
 import { SubmissionEditForm } from '../components/SubmissionEditForm';
 import { coord, dateTime, t } from '../lib/i18n';
 import { downloadPlacemark } from '../lib/kml';
@@ -24,7 +24,10 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const unsure = useUnsurePhotoSubmissions().data;
   const archive = useArchivePlace();
   const bulkReject = useBulkReject();
-  const canSelect = status === 'bulk';
+  const bulkArchive = useBulkArchive();
+  const canSelect = status === 'bulk' || status === 'approved';
+  // Approved rows can be taken off the map only when the place still exists.
+  const selectable = (s: { resulting_place_id: string | null }) => status !== 'approved' || !!s.resulting_place_id;
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [q, setQ] = useState('');
   const [photoF, setPhotoF] = useState<'all' | 'with' | 'sure' | 'without' | 'unsure'>('all');
@@ -93,6 +96,20 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
       {canSelect && picked.size > 0 ? (
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12 }}>
           <span>{t('web.filters.selectedCount', { count: picked.size })}</span>
+          {status === 'approved' ? (
+            <button
+              type="button"
+              className="btn danger"
+              disabled={bulkArchive.isPending}
+              onClick={() => {
+                if (!window.confirm(t('web.filters.bulkArchiveConfirm', { count: picked.size }))) return;
+                const items = rows.filter((r) => picked.has(r.id) && r.resulting_place_id).map((r) => ({ id: r.id, placeId: r.resulting_place_id as string }));
+                bulkArchive.mutate(items, { onSuccess: (failed) => { setPicked(new Set(failed)); if (failed.length) window.alert(t('web.filters.bulkArchiveFailed', { failed: failed.length })); } });
+              }}
+            >
+              {t('web.filters.bulkArchive')}
+            </button>
+          ) : (
           <button
             type="button"
             className="btn danger"
@@ -107,6 +124,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
           >
             {t('web.filters.bulkReject')}
           </button>
+          )}
         </div>
       ) : null}
       {list.isPending ? <Loading /> : null}
@@ -122,8 +140,8 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
                     <input
                       type="checkbox"
                       aria-label={t('web.filters.selectAll')}
-                      checked={rows.length > 0 && rows.every((r) => picked.has(r.id))}
-                      onChange={(e) => setPicked(e.target.checked ? new Set(rows.map((r) => r.id)) : new Set())}
+                      checked={rows.some(selectable) && rows.filter(selectable).every((r) => picked.has(r.id))}
+                      onChange={(e) => setPicked(e.target.checked ? new Set(rows.filter(selectable).map((r) => r.id)) : new Set())}
                     />
                   </th>
                 ) : null}
@@ -147,6 +165,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
                         type="checkbox"
                         aria-label={t('web.filters.selectRow', { name: s.name })}
                         checked={picked.has(s.id)}
+                        disabled={!selectable(s)}
                         onChange={(e) => setPicked((cur) => { const n = new Set(cur); if (e.target.checked) n.add(s.id); else n.delete(s.id); return n; })}
                       />
                     </td>

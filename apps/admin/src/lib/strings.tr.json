@@ -191,6 +191,9 @@
     "bulkRejectConfirm": "{{count}} kayıt reddedilecek. Devam edilsin mi?",
     "bulkRejectReason": "Toplu yükleme kaydı kaldırıldı",
     "bulkRejectFailed": "{{failed}} kayıt reddedilemedi.",
+    "bulkArchive": "Seçilenleri haritadan kaldır",
+    "bulkArchiveConfirm": "{{count}} yer haritadan kaldırılacak (arşivlenir). Devam edilsin mi?",
+    "bulkArchiveFailed": "{{failed}} yer kaldırılamadı.",
     "removePhotos": "Fotoğrafı kaldır",
     "removePhotosConfirmOne": "Bu kaydın fotoğrafı kaldırılacak, kayıt (onaylıysa yer de) kalacak. Devam edilsin mi?"
   },

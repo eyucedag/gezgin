@@ -189,6 +189,22 @@ export function useArchivePlace() {
   });
 }
 
+/** Takes the places of several approved suggestions off the map one by one (same RPC as the single removal); returns the submission ids that failed. */
+export function useBulkArchive() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (items: { id: string; placeId: string }[]) => {
+      const failed: string[] = [];
+      for (const it of items) {
+        const { error } = await supabase.rpc('admin_archive_place', { place_id: it.placeId });
+        if (error) failed.push(it.id);
+      }
+      return failed;
+    },
+    onSuccess: () => qc.invalidateQueries(),
+  });
+}
+
 /** Rejects several suggestions one by one (same RPC as the single reject); returns the ids that failed. */
 export function useBulkReject() {
   const qc = useQueryClient();

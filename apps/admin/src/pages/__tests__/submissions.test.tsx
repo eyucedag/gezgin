@@ -131,6 +131,39 @@ describe('suggestion queue', () => {
     expect(screen.queryByText(t('web.filters.removePhotos'))).toBeNull();
   });
 
+  it('approved page: selects several and takes their places off the map after confirmation; rows without a place cannot be picked', async () => {
+    tables.place_submissions = [
+      row({ id: 'a1', name: 'Bir', status: 'approved', resulting_place_id: 'pl1' }),
+      row({ id: 'a2', name: 'İki', status: 'approved', resulting_place_id: 'pl2' }),
+      row({ id: 'a3', name: 'Üç', status: 'approved', resulting_place_id: 'pl3' }),
+      row({ id: 'a4', name: 'Dört', status: 'approved', resulting_place_id: null }),
+    ];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    renderPage(<Submissions status="approved" />);
+    expect((await screen.findByLabelText(t('web.filters.selectRow', { name: 'Dört' }))) as HTMLInputElement).toHaveProperty('disabled', true);
+    fireEvent.click(screen.getByLabelText(t('web.filters.selectRow', { name: 'Bir' })));
+    fireEvent.click(screen.getByLabelText(t('web.filters.selectRow', { name: 'İki' })));
+    expect(screen.getByText(t('web.filters.selectedCount', { count: 2 }))).toBeTruthy();
+    fireEvent.click(screen.getByText(t('web.filters.bulkArchive')));
+    expect(confirm).toHaveBeenCalledWith(t('web.filters.bulkArchiveConfirm', { count: 2 }));
+    await waitFor(() => expect(rpcCalls().filter(([n]) => n === 'admin_archive_place')).toHaveLength(2));
+    expect(rpcCalls()).toContainEqual(['admin_archive_place', { place_id: 'pl1' }]);
+    expect(rpcCalls().some(([, a]) => (a as { place_id?: string }).place_id === 'pl3')).toBe(false);
+    expect(rpcCalls().some(([n]) => n === 'admin_review_submission')).toBe(false);
+    confirm.mockRestore();
+  });
+
+  it('approved page: select all skips rows without a place, and a cancelled confirmation removes nothing', async () => {
+    tables.place_submissions = [row({ id: 'a1', name: 'Bir', status: 'approved', resulting_place_id: 'pl1' }), row({ id: 'a4', name: 'Dört', status: 'approved', resulting_place_id: null })];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    renderPage(<Submissions status="approved" />);
+    fireEvent.click(await screen.findByLabelText(t('web.filters.selectAll')));
+    expect(screen.getByText(t('web.filters.selectedCount', { count: 1 }))).toBeTruthy();
+    fireEvent.click(screen.getByText(t('web.filters.bulkArchive')));
+    expect(rpcCalls().some(([n]) => n === 'admin_archive_place')).toBe(false);
+    confirm.mockRestore();
+  });
+
   it('the normal queue has no selection boxes', async () => {
     tables.place_submissions = [row()];
     renderPage(<Submissions status="pending" />);
