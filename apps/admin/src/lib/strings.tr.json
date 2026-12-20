@@ -194,6 +194,9 @@
     "bulkArchive": "Seçilenleri haritadan kaldır",
     "bulkArchiveConfirm": "{{count}} yer haritadan kaldırılacak (arşivlenir). Devam edilsin mi?",
     "bulkArchiveFailed": "{{failed}} yer kaldırılamadı.",
+    "bulkDelete": "Seçilenleri kalıcı sil",
+    "bulkDeleteConfirm": "{{count}} yer ve bu yerlerin kayıtları KALICI olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
+    "bulkDeleteSkipped": "{{skipped}} yer silinmedi (kullanıcı verisi olan, kullanıcıdan gelen veya başka bir yerin birleştiği yerler silinmez; bunlar için \"Haritadan kaldır\" kullanın).",
     "removePhotos": "Fotoğrafı kaldır",
     "removePhotosConfirmOne": "Bu kaydın fotoğrafı kaldırılacak, kayıt (onaylıysa yer de) kalacak. Devam edilsin mi?"
   },

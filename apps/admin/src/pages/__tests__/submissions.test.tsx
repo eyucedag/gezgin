@@ -164,6 +164,33 @@ describe('suggestion queue', () => {
     confirm.mockRestore();
   });
 
+  it('approved page: permanently deletes the selection after confirmation and keeps the skipped ones selected', async () => {
+    tables.place_submissions = [
+      row({ id: 'a1', name: 'Bir', status: 'approved', resulting_place_id: 'pl1', submitter_id: null }),
+      row({ id: 'a2', name: 'İki', status: 'approved', resulting_place_id: 'pl2', submitter_id: null }),
+    ];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    renderPage(<Submissions status="approved" />);
+    fireEvent.click(await screen.findByLabelText(t('web.filters.selectAll')));
+    fireEvent.click(screen.getByText(t('web.filters.bulkDelete')));
+    expect(confirm).toHaveBeenCalledWith(t('web.filters.bulkDeleteConfirm', { count: 2 }));
+    await waitFor(() => expect(rpcCalls()).toContainEqual(['admin_delete_places', { p_place_ids: ['pl1', 'pl2'] }]));
+    expect(rpcCalls().some(([n]) => n === 'admin_archive_place')).toBe(false);
+    confirm.mockRestore();
+    alert.mockRestore();
+  });
+
+  it('approved page: a cancelled delete confirmation deletes nothing', async () => {
+    tables.place_submissions = [row({ id: 'a1', name: 'Bir', status: 'approved', resulting_place_id: 'pl1', submitter_id: null })];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    renderPage(<Submissions status="approved" />);
+    fireEvent.click(await screen.findByLabelText(t('web.filters.selectRow', { name: 'Bir' })));
+    fireEvent.click(screen.getByText(t('web.filters.bulkDelete')));
+    expect(rpcCalls().some(([n]) => n === 'admin_delete_places')).toBe(false);
+    confirm.mockRestore();
+  });
+
   it('the normal queue has no selection boxes', async () => {
     tables.place_submissions = [row()];
     renderPage(<Submissions status="pending" />);

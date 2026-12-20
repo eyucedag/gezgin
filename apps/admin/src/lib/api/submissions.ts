@@ -205,6 +205,19 @@ export function useBulkArchive() {
   });
 }
 
+/** Permanently deletes the places (and their suggestions) of approved bulk suggestions; returns the ids of the places that were really deleted (used or user-made places are skipped by the database). */
+export function useDeletePlaces() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (placeIds: string[]) => {
+      const { data, error } = await supabase.rpc('admin_delete_places', { p_place_ids: placeIds });
+      if (error) raise(error);
+      return data ?? [];
+    },
+    onSuccess: () => qc.invalidateQueries(),
+  });
+}
+
 /** Rejects several suggestions one by one (same RPC as the single reject); returns the ids that failed. */
 export function useBulkReject() {
   const qc = useQueryClient();

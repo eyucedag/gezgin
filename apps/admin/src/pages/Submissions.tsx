@@ -1,7 +1,7 @@
 import { ATTRIBUTE_DEFS, attributesFor, subcategoryBySlug } from '@gezgin/shared';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BackLink, CategoryDot, Empty, ErrorBox, Loading, StatusBadge } from '../components/ui';
-import { errorMessage, useClaim, useDuplicates, useReview, useBulkReject, useBulkArchive, useRemoveSubmissionPhotos, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUnsurePhotoSubmissions, useUsernames } from '../lib/api';
+import { errorMessage, useClaim, useDuplicates, useReview, useBulkReject, useBulkArchive, useDeletePlaces, useRemoveSubmissionPhotos, useSubmission, useSubmissionPhotos, useSubmissions, useArchivePlace, useDistrictOf, useProvinceOf, useSubmissionsWithPhotos, useUnsurePhotoSubmissions, useUsernames } from '../lib/api';
 import { SubmissionEditForm } from '../components/SubmissionEditForm';
 import { coord, dateTime, t } from '../lib/i18n';
 import { downloadPlacemark } from '../lib/kml';
@@ -25,6 +25,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   const archive = useArchivePlace();
   const bulkReject = useBulkReject();
   const bulkArchive = useBulkArchive();
+  const deletePlaces = useDeletePlaces();
   const canSelect = status === 'bulk' || status === 'approved';
   // Approved rows can be taken off the map only when the place still exists.
   const selectable = (s: { resulting_place_id: string | null }) => status !== 'approved' || !!s.resulting_place_id;
@@ -109,7 +110,28 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
             >
               {t('web.filters.bulkArchive')}
             </button>
-          ) : (
+          ) : null}
+          {status === 'approved' ? (
+            <button
+              type="button"
+              className="btn danger"
+              disabled={deletePlaces.isPending}
+              onClick={() => {
+                if (!window.confirm(t('web.filters.bulkDeleteConfirm', { count: picked.size }))) return;
+                const items = rows.filter((r) => picked.has(r.id) && r.resulting_place_id);
+                deletePlaces.mutate(items.map((r) => r.resulting_place_id as string), {
+                  onSuccess: (deleted) => {
+                    const gone = new Set(deleted);
+                    setPicked(new Set(items.filter((r) => !gone.has(r.resulting_place_id as string)).map((r) => r.id)));
+                    if (gone.size < items.length) window.alert(t('web.filters.bulkDeleteSkipped', { skipped: items.length - gone.size }));
+                  },
+                });
+              }}
+            >
+              {t('web.filters.bulkDelete')}
+            </button>
+          ) : null}
+          {status !== 'approved' ? (
           <button
             type="button"
             className="btn danger"
@@ -124,7 +146,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
           >
             {t('web.filters.bulkReject')}
           </button>
-          )}
+          ) : null}
         </div>
       ) : null}
       {list.isPending ? <Loading /> : null}

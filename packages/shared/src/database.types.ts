@@ -2592,6 +2592,10 @@ export type Database = {
         }
         Returns: string
       }
+      admin_delete_places: {
+        Args: { p_place_ids: string[] }
+        Returns: string[]
+      }
       admin_district_of: {
         Args: { p_lat: number; p_lng: number }
         Returns: string
@@ -3122,6 +3126,7 @@ export type Database = {
         Returns: string[]
       }
       orphan_message_photos: { Args: { p_limit?: number }; Returns: string[] }
+      orphan_place_photos: { Args: { p_limit?: number }; Returns: string[] }
       place_amenities_in_view: {
         Args: {
           max_lat: number
