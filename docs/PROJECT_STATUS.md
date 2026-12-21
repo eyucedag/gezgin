@@ -175,3 +175,4 @@ _2026-12-11 → 2026-12-15 kayıtları (rota/profil sadeleştirme, KVKK adımlar
 - Düzeltme: yer kartında üst çubuk, kaydırılan içeriğin üstüne biniyordu (`PlaceSheet`). Diğer alt kartlar tarandı; aynı kalıp yok.
 - Test: `pnpm check` geçti; telefonda görsel kontrol yapılmadı. Not: paralel oturumlar `main` dalından yayın yapıyor; bu iş `main`'e birleşmeden yayınlanırsa sonraki bir `main` yayını üzerine yazar.
 - 2026-12-21 (uygulama): pusula/yükseklik sayfalarındaki "Kalibre et" düğmesi kaldırıldı, yerine iOS ve Android için ayrı bilgi metni kondu (CalibrationPanel yerine SensorHelp); haritadaki mavi konum noktasına yön konisi eklendi (useUserHeading, setUserHeading komutu). Cihaz testi Y18 (2) ve (5).
+- 2026-12-21 (uygulama): yön konisi adım adım dönüyordu; CSS geçişli işaretçiye çevrildi ve sensör eşiği inceltildi. Chromium'da denendi, telefonda denenmedi (Y18 (5)).

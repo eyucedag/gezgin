@@ -107,42 +107,44 @@ export const layersScript = `
         'circle-radius': 9, 'circle-color': cfg.pinColor, 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF' } });
     }
     if (!map.getSource('user')) {
-      // Direction the phone points: a translucent cone under the dot, turned with the compass heading.
-      registerHeadingCone();
-      map.addSource('user-heading', { type: 'geojson', data: headingData });
-      map.addLayer({ id: 'user-heading', type: 'symbol', source: 'user-heading', layout: {
-        'icon-image': 'user-heading-cone', 'icon-rotate': ['get', 'heading'], 'icon-rotation-alignment': 'map',
-        'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
       map.addSource('user', { type: 'geojson', data: userData });
       map.addLayer({ id: 'user-dot', type: 'circle', source: 'user', paint: {
         'circle-radius': 7, 'circle-color': cfg.userDotColor, 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF' } });
     }
   }
 
-  // Cone pointing north (up); 'icon-rotate' turns it clockwise by the heading in degrees.
-  function registerHeadingCone() {
-    if (map.hasImage('user-heading-cone')) return;
-    var s = 128, c = document.createElement('canvas');
-    c.width = s; c.height = s;
-    var g = c.getContext('2d');
-    var m = s / 2, r = s / 2 - 2, a = 38 * Math.PI / 180, up = -Math.PI / 2;
-    g.beginPath();
-    g.moveTo(m, m);
-    g.arc(m, m, r, up - a, up + a);
-    g.closePath();
-    g.globalAlpha = 0.4;
-    g.fillStyle = cfg.userDotColor;
-    g.fill();
-    map.addImage('user-heading-cone', g.getImageData(0, 0, s, s), { pixelRatio: 2 });
-  }
+  // Direction the phone points: a translucent cone around the location dot. A DOM marker (not a map layer) so
+  // the CSS transition turns it smoothly between compass readings instead of jumping from one to the next.
+  var headingMarker = null, headingEl = null, headingTurn = 0;
+  var headingSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
+    + '<defs><linearGradient id="hc" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="24">'
+    + '<stop offset="0" stop-color="' + cfg.userDotColor + '" stop-opacity="0.05"/>'
+    + '<stop offset="1" stop-color="' + cfg.userDotColor + '" stop-opacity="0.55"/></linearGradient></defs>'
+    + '<path d="M25.23 23.33 L13.53 8.36 A30 30 0 0 1 50.47 8.36 L38.77 23.33 A11 11 0 0 0 25.23 23.33 Z" fill="url(#hc)"/></svg>';
 
-  // Cone data = the user's point with the current heading; empty while either is unknown.
   function refreshHeading() {
     var f = userData.features && userData.features[0];
-    headingData = f && userHeading !== null
-      ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { heading: userHeading }, geometry: f.geometry }] }
-      : empty;
-    if (map.getSource('user-heading')) map.getSource('user-heading').setData(headingData);
+    if (!f || userHeading === null) {
+      if (headingMarker) { headingMarker.remove(); headingMarker = null; headingEl = null; }
+      return;
+    }
+    var first = !headingMarker;
+    if (first) {
+      var box = document.createElement('div');
+      box.style.cssText = 'width:64px;height:64px;pointer-events:none;';
+      headingEl = document.createElement('div');
+      headingEl.style.cssText = 'width:64px;height:64px;transition:transform 0.2s linear;will-change:transform;';
+      headingEl.innerHTML = headingSvg;
+      box.appendChild(headingEl);
+      headingMarker = new maplibregl.Marker({ element: box, rotationAlignment: 'map', pitchAlignment: 'map' })
+        .setLngLat(f.geometry.coordinates).addTo(map);
+      headingTurn = userHeading;
+    } else {
+      headingMarker.setLngLat(f.geometry.coordinates);
+      // Turn the short way round (359 -> 1 is +2 degrees, not -358).
+      headingTurn += ((userHeading - headingTurn) % 360 + 540) % 360 - 180;
+    }
+    headingEl.style.transform = 'rotate(' + headingTurn + 'deg)';
   }
 
   // Hide the base map's own points of interest (OSM campsites, cafés, stops…): only Gezgin's

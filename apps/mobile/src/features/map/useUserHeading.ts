@@ -2,8 +2,8 @@ import * as Location from 'expo-location';
 import { useEffect, useState } from 'react';
 
 /** Smallest change (degrees) and spacing (ms) between updates, so the map is not redrawn on every sensor tick. */
-const MIN_STEP_DEG = 5;
-const MIN_INTERVAL_MS = 150;
+const MIN_STEP_DEG = 2;
+const MIN_INTERVAL_MS = 80;
 
 function angleDiff(a: number, b: number): number {
   const d = Math.abs(a - b) % 360;

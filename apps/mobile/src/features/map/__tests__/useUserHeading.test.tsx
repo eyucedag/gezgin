@@ -41,13 +41,13 @@ describe('useUserHeading', () => {
   it('wraps around north when measuring the change', async () => {
     const { result } = await renderHook(() => useUserHeading(true));
     await act(async () => {});
-    await act(async () => emit({ trueHeading: 358, magHeading: 358 }));
+    await act(async () => emit({ trueHeading: 359, magHeading: 359 }));
     jest.setSystemTime(1_001_000);
-    await act(async () => emit({ trueHeading: 2, magHeading: 2 }));
-    expect(result.current).toBe(358);
+    await act(async () => emit({ trueHeading: 0.4, magHeading: 0.4 }));
+    expect(result.current).toBe(359);
     jest.setSystemTime(1_002_000);
-    await act(async () => emit({ trueHeading: 20, magHeading: 20 }));
-    expect(result.current).toBe(20);
+    await act(async () => emit({ trueHeading: 4, magHeading: 4 }));
+    expect(result.current).toBe(4);
   });
 
   it('shows no direction without permission and stops listening when inactive', async () => {

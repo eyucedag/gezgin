@@ -54,11 +54,12 @@ describe('map page', () => {
     expect(html).toContain(`href="${MAPLIBRE_ASSETS.css.url}" integrity="${MAPLIBRE_ASSETS.css.integrity}"`);
     expect(MAPLIBRE_ASSETS.js.url).toContain(`@${MAPLIBRE_ASSETS.version}/`);
   });
-  it('draws the phone heading as a cone under the location dot', () => {
+  it('draws the phone heading as a smoothly turning cone around the location dot', () => {
     const html = buildMapHtml(cfg);
     expect(html).toContain("case 'setUserHeading'");
-    expect(html).toContain("id: 'user-heading'");
-    expect(html).toContain("'icon-rotation-alignment': 'map'");
+    // A DOM marker with a CSS transition, so the cone turns smoothly instead of in steps.
+    expect(html).toContain("new maplibregl.Marker({ element: box, rotationAlignment: 'map'");
+    expect(html).toContain('transition:transform');
     // The page script must still parse.
     const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
     for (const s of scripts) expect(() => new Function(s)).not.toThrow();
