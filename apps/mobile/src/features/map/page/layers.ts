@@ -11,12 +11,26 @@ export const layersScript = `
   }
 
   function registerMarkers() {
+    registerPickBulb();
     cfg.markers.forEach(function (m) {
       if (map.hasImage(m.id)) return;
       var img = new Image(64, 64);
       img.onload = function () { if (!map.hasImage(m.id)) map.addImage(m.id, img, { pixelRatio: 2 }); };
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(m.svg);
     });
+  }
+
+  // Light-bulb badge for today's picks: round badge in the pick colour with a white bulb.
+  function registerPickBulb() {
+    if (map.hasImage('pick-bulb')) return;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">'
+      + '<circle cx="24" cy="24" r="21" fill="' + cfg.pickColor + '" stroke="#FFFFFF" stroke-width="3"/>'
+      + '<g transform="translate(12 12)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>'
+      + '<path d="M9 18h6"/><path d="M10 22h4"/></g></svg>';
+    var img = new Image(48, 48);
+    img.onload = function () { if (!map.hasImage('pick-bulb')) map.addImage('pick-bulb', img, { pixelRatio: 2 }); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
   // Route (straight line through the stops) + recorded track. Drawn below Gezgin places.
@@ -75,13 +89,7 @@ export const layersScript = `
     }
     if (!map.getSource('places')) {
       map.addSource('places', { type: 'geojson', data: placesData, cluster: true, clusterRadius: 48, clusterMaxZoom: 14 });
-      // Today's picks: a soft ring and dot under the markers (so a marker hides the dot, a hidden category still shows it).
       map.addSource('highlights', { type: 'geojson', data: highlightData });
-      map.addLayer({ id: 'highlight-ring', type: 'circle', source: 'highlights', paint: {
-        'circle-radius': 24, 'circle-color': cfg.clusterColor, 'circle-opacity': 0.22,
-        'circle-stroke-color': cfg.clusterColor, 'circle-stroke-width': 3, 'circle-stroke-opacity': 0.9 } });
-      map.addLayer({ id: 'highlight-dot', type: 'circle', source: 'highlights', paint: {
-        'circle-radius': 6, 'circle-color': cfg.clusterColor, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2 } });
       map.addLayer({ id: 'clusters', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: {
         'circle-color': cfg.clusterColor, 'circle-opacity': 0.92, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 3,
         'circle-radius': ['step', ['get', 'point_count'], 16, 10, 20, 50, 26] } });
@@ -90,6 +98,9 @@ export const layersScript = `
         paint: { 'text-color': '#FFFFFF' } });
       map.addLayer({ id: 'places', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: {
         'icon-image': ['concat', cfg.markerPrefix, ['get', 's']], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+      // Today's picks: a small light bulb ("idea") on the marker's top-right corner, above the markers.
+      map.addLayer({ id: 'highlight-bulb', type: 'symbol', source: 'highlights', layout: {
+        'icon-image': 'pick-bulb', 'icon-offset': [14, -14], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     }
     if (!map.getSource('friends')) {
       map.addSource('friends', { type: 'geojson', data: friendsData });

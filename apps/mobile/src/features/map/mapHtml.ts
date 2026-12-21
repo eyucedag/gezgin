@@ -14,6 +14,8 @@ export interface MapPageConfig {
   background: string;
   userDotColor: string;
   pinColor: string;
+  /** badge colour of today's picks */
+  pickColor: string;
   /** ISO 639-1 code used for map labels (falls back to the local name). */
   language: string;
   /** Cluster bubble color. */

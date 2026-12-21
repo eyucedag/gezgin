@@ -38,5 +38,5 @@ export function buildMarkerImages(): MarkerImage[] {
   }));
 }
 
-/** Density (heat) layer ramp on the zoomed-out map, low → high: pale teal, brand green, amber, deep orange. Same in light and dark. */
-export const DENSITY_HEAT_COLORS = ['rgba(120,190,170,0.55)', 'rgba(47,122,79,0.75)', 'rgba(230,160,40,0.85)', 'rgba(200,70,30,0.95)'] as const;
+/** Density (heat) layer ramp on the zoomed-out map, low → high: lightest green to darkest green (no warm colours). Same in light and dark. */
+export const DENSITY_HEAT_COLORS = ['rgba(176,222,160,0.6)', 'rgba(106,184,112,0.75)', 'rgba(46,125,82,0.88)', 'rgba(14,66,42,0.96)'] as const;

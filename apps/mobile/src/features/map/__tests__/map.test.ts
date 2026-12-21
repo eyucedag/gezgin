@@ -11,6 +11,7 @@ const cfg = {
   language: 'tr',
   clusterColor: '#28483F',
   pinColor: '#B3261E',
+  pickColor: '#B7791F',
   markers: [],
 };
 
@@ -64,12 +65,13 @@ describe('map page', () => {
     const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
     for (const s of scripts) expect(() => new Function(s)).not.toThrow();
   });
-  it("rings today's picks under the markers and accepts them by command", () => {
+  it("marks today's picks with a small light bulb on the marker and accepts them by command", () => {
     const html = buildMapHtml(cfg);
     expect(html).toContain("case 'setHighlights'");
-    expect(html).toContain("id: 'highlight-ring'");
+    expect(html).toContain("id: 'highlight-bulb'");
+    expect(html).not.toContain('highlight-ring');
     expect(commandToScript({ type: 'setHighlights', points: [{ id: 'p1', lng: 29, lat: 41 }] })).toContain('"setHighlights"');
-    // Tapping a ring opens the place, but never twice when a marker sits on top.
+    // Tapping a bulb opens the place, but never twice when a marker sits on top.
     expect(html).toContain("map.on('click', id, function (e) {\n      if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters'] })");
     // The page script must still parse (a syntax error would break the whole map).
     const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');

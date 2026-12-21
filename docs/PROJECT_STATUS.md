@@ -177,3 +177,4 @@ _2026-12-11 → 2026-12-15 kayıtları (rota/profil sadeleştirme, KVKK adımlar
 - 2026-12-21 (uygulama): pusula/yükseklik sayfalarındaki "Kalibre et" düğmesi kaldırıldı, yerine iOS ve Android için ayrı bilgi metni kondu (CalibrationPanel yerine SensorHelp); haritadaki mavi konum noktasına yön konisi eklendi (useUserHeading, setUserHeading komutu). Cihaz testi Y18 (2) ve (5).
 - 2026-12-21 (uygulama): yön konisi adım adım dönüyordu; CSS geçişli işaretçiye çevrildi ve sensör eşiği inceltildi. Chromium'da denendi, telefonda denenmedi (Y18 (5)).
 - 2026-12-21 (uygulama): yön konisi daraltıldı (±38° → ±28°) ve biraz kısaltıldı (30 → 27 px); Chromium'da görüntüsü kontrol edildi, telefonda denenmedi.
+- 2026-12-21 (uygulama): günün noktalarında halka yerine köşede ampul rozeti, şerit ve yazı aynı sarı renkte; yoğunluk katmanı açık yeşil → koyu yeşil (kırmızı yok). Cihaz testi Y18 (6) ve (7).

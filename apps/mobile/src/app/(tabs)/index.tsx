@@ -107,6 +107,7 @@ export default function MapTab() {
         background={t.colors.background}
         userDotColor={t.colors.info}
         pinColor={t.colors.danger}
+        pickColor={t.colors.warning}
         pin={searchPin}
         highlights={highlights}
         clusterColor={t.colors.primary}

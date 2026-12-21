@@ -19,8 +19,8 @@ export const eventsScript = `
     var f = e.features && e.features[0];
     if (f && f.properties && f.properties.id) post({ type: 'placePress', id: String(f.properties.id) });
   });
-  // A tap on a pick's ring opens the place too (unless a marker or cluster is on top: that one handles the tap).
-  ['highlight-ring', 'highlight-dot'].forEach(function (id) {
+  // A tap on a pick's light bulb opens the place too (unless a marker or cluster is on top: that one handles the tap).
+  ['highlight-bulb'].forEach(function (id) {
     map.on('click', id, function (e) {
       if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters'] }).length > 0) return;
       var f = e.features && e.features[0];
@@ -33,7 +33,7 @@ export const eventsScript = `
       if (f && f.properties && f.properties.username) post({ type: 'friendPress', username: String(f.properties.username) });
     });
   });
-  ['clusters', 'places', 'highlight-ring'].forEach(function (id) {
+  ['clusters', 'places', 'highlight-bulb'].forEach(function (id) {
     map.on('mouseenter', id, function () { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; });
   });

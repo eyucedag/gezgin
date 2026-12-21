@@ -39,6 +39,8 @@ export interface MapViewProps {
   clusterColor: string;
   /** colour of the temporary search pin (defaults to clusterColor) */
   pinColor?: string;
+  /** colour of the light-bulb badge on today's picks (default: cluster colour) */
+  pickColor?: string;
   /** temporary pin (a searched location) */
   pin?: { lng: number; lat: number } | null;
   /** places to ring on the map (today's picks) */
@@ -75,6 +77,7 @@ export function MapView({
   userDotColor,
   clusterColor,
   pinColor,
+  pickColor,
   pin = null,
   highlights = NO_HIGHLIGHTS,
   language,
@@ -98,7 +101,7 @@ export function MapView({
   const [reloadKey, setReloadKey] = useState(0);
 
   // The page is built once per (re)load; later changes go through commands so the map is not reset.
-  const [initial] = useState(() => ({ styleUrl, initialCenter, initialZoom, background, userDotColor, clusterColor, pinColor: pinColor ?? clusterColor, language, offlineRouteId }));
+  const [initial] = useState(() => ({ styleUrl, initialCenter, initialZoom, background, userDotColor, clusterColor, pinColor: pinColor ?? clusterColor, pickColor: pickColor ?? clusterColor, language, offlineRouteId }));
   const html = useMemo(
     () =>
       buildMapHtml({
@@ -111,6 +114,7 @@ export function MapView({
         language: initial.language,
         clusterColor: initial.clusterColor,
         pinColor: initial.pinColor,
+        pickColor: initial.pickColor,
         markers: buildMarkerImages(),
       }),
     [initial],

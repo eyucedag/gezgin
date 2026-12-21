@@ -1,3 +1,4 @@
+import { Lightbulb } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Text } from '../../components/ui';
@@ -28,8 +29,9 @@ function PickChip({ pick }: { pick: StoredPick }) {
         paddingHorizontal: t.spacing.md,
         borderRadius: t.radius.chip,
         backgroundColor: t.colors.surfaceRaised,
-        borderWidth: 1,
-        borderColor: t.colors.border,
+        borderWidth: 1.5,
+        // Same colour as the light bulb on the map, so the chips and the marked places belong together.
+        borderColor: t.colors.warning,
       }}
     >
       <CatalogIcon subcategory={pick.subcategory} size={16} color={categoryColor(pick.category)} />
@@ -53,6 +55,9 @@ export function DailyPicks({ picks, hidden }: { picks: StoredPick[]; hidden: boo
       <View
         style={{
           alignSelf: 'flex-start',
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: t.spacing.xxs,
           marginLeft: t.spacing.md,
           paddingHorizontal: t.spacing.sm,
           paddingVertical: 2,
@@ -60,6 +65,7 @@ export function DailyPicks({ picks, hidden }: { picks: StoredPick[]; hidden: boo
           backgroundColor: t.colors.surfaceRaised,
         }}
       >
+        <Lightbulb size={14} color={t.colors.warning} />
         <Text variant="caption" tone="secondary">
           {tr('map.daily.title')}
         </Text>
