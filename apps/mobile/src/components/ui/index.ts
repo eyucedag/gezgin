@@ -20,6 +20,7 @@ export * from './CountBadge';
 export * from './PhotoViewer';
 export * from './PhotoGallery';
 export * from './HeaderSilhouette';
+export * from './GradientFill';
 export * from './DateField';
 export { InfoRow } from './InfoRow';
 export * from './CollapsibleSection';

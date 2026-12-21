@@ -64,6 +64,16 @@ export interface SemanticColors {
   onWarning: string;
   /** Selected tab in the bottom bar (on `header`). */
   tabActive: string;
+  /** Header band gradient ends (derived from `header`; `onHeader` stays readable on both). */
+  headerFrom: string;
+  headerTo: string;
+  /** Lighter top of the primary button gradient (`textOnPrimary` stays readable on it). */
+  primaryLight: string;
+  /** Hairline around cards and the ring around icon circles / soft buttons (derived from the theme). */
+  cardBorder: string;
+  ring: string;
+  /** Soft glow under the primary button and the selected tab. */
+  glow: string;
   /** Dimmed backdrop behind bottom sheets. */
   scrim: string;
   /** Behind full-screen photos and videos, and small controls laid over a photo. */
@@ -135,10 +145,26 @@ const sharedDark = {
   ],
 } as const;
 
+/** Linear blend of two #RRGGBB colours (`t` = 0 gives `a`, 1 gives `b`). */
+export const mixHex = (a: string, b: string, t: number): string => {
+  const ch = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
+  return `#${[0, 1, 2].map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * t).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+};
+
 const build = (spec: ThemeSpec, shared: typeof sharedLight | typeof sharedDark): SemanticColors => {
   const { tint, ...rest } = spec;
+  const dark = shared === sharedDark;
+  // Rich look (owner decision 2026-12-21): gradient ends, borders and glows are derived so every theme gets them.
+  const derived = {
+    headerFrom: mixHex(rest.header, '#FFFFFF', dark ? 0.06 : 0.35),
+    headerTo: dark ? mixHex(rest.header, '#000000', 0.25) : mixHex(rest.header, rest.primary, 0.12),
+    primaryLight: mixHex(rest.primary, '#FFFFFF', dark ? 0.12 : 0.1),
+    cardBorder: mixHex(rest.border, rest.primary, 0.12),
+    ring: mixHex(rest.primarySoft, rest.primary, 0.3),
+    glow: `${rest.primary}${dark ? '66' : '55'}`,
+  };
   // Cards look the same everywhere (owner consistency pass 2026-12-04): `surface` and `surfaceRaised` are one colour.
-  return { ...shared, ...rest, surface: rest.surfaceRaised, tints: [tint, ...shared.tints] };
+  return { ...shared, ...rest, ...derived, surface: rest.surfaceRaised, tints: [tint, ...shared.tints] };
 };
 
 /**
@@ -506,9 +532,12 @@ export type ProfileAccent = keyof typeof profileAccents;
 
 export const spacing = { xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
 
-export const radius = { chip: 999, button: 12, card: 16, sheet: 24 } as const;
+export const radius = { chip: 999, button: 14, card: 20, sheet: 28 } as const;
 
 export const fontSize = { xs: 12, sm: 14, md: 16, lg: 18, xl: 22, xxl: 28, display: 34 } as const;
+
+/** Sizes of the three heading variants (Fraunces); body text keeps `fontSize`. */
+export const headingSize = { display: 32, title: 24, heading: 19 } as const;
 
 /** Line height: roomy for reading sizes, tighter for headings so titles do not float in empty space. */
 export const lineHeight = (size: number): number => Math.round(size * (size >= 20 ? 1.25 : 1.4));
@@ -518,6 +547,9 @@ export const fontFamily = {
   medium: 'Inter_500Medium',
   semibold: 'Inter_600SemiBold',
   bold: 'Inter_700Bold',
+  /** Headings (owner decision 2026-12-21). */
+  displayBold: 'Fraunces_700Bold',
+  displaySemibold: 'Fraunces_600SemiBold',
 } as const;
 
 export const motion = { fast: 150, normal: 200, slow: 250 } as const;

@@ -30,6 +30,13 @@ Modern, minimalist, organik, premium, harita odaklı. Haritada arayüz "geri çe
 - Kart zemini tektir: `surface` = `surfaceRaised` (tutarlılık turu, 2026-12-04).
 - Başlık bandının altında tüm temalarda aynı silik dağ çizgisi var (temaya özel silüetler denenip 2026-12-05'te bırakıldı); tüm başlıklarda (sekme ve açılan sayfalar) görünür.
 
+## 2b. Zengin görünüm (proje sahibi kararı, 2026-12-21)
+- Başlık bandı: `headerFrom` → `headerTo` çapraz geçiş + nokta dokusu + iki katmanlı dağ (`HeaderBackground`). Geçiş uçları temadan türetilir (`build` içinde); `onHeader` ve `onHeaderMuted` her iki uçta AA testlidir.
+- Kart: 1 px çizgi + kısa gölge (`cardShadow`); `SectionCard`'ta üstte 4 px `primary → accent` şeridi. Kart iç boşluğu 16.
+- Ana buton: `primaryLight → primary` dikey geçiş, üstte ince ışık çizgisi, tema renginde parlama. İkincil buton `ring` çizgili. Seçili çip: `primarySoft` dolgu + `primary` çizgi, yazı ve ✓.
+- Sekme çubuğu: `header → headerTo` geçiş; seçili sekme yuvarlak hap (`tabActive`) ve hafif parlama.
+- Gradyanlar `GradientFill` (react-native-svg) ile çizilir; gölge ile kırpma aynı görünümde olmaz (iOS gölgeyi keser), kırpılan katman ayrı tutulur.
+
 ## 3. ⚠️ Kategori ve Arayüz Renk Çakışması
 
 Gereksinim "kategori renkleri ile arayüz renkleri karışmamalı" diyor. Ancak:
@@ -60,12 +67,13 @@ Gereksinim "kategori renkleri ile arayüz renkleri karışmamalı" diyor. Ancak:
 Türkçe karakter (ğ, ü, ş, ı, İ, ö, ç) desteği şarttır.
 - **Öneri A (sade):** Inter (gövde + başlık). Geniş dil desteği, ekran okunabilirliği yüksek.
 - **Öneri B (organik karakter):** başlıklarda Fraunces veya Literata, gövdede Inter.
+- **Güncelleme (2026-12-21, proje sahibi):** başlık değişkenleri (`display` 32, `title` 24, `heading` 19) Fraunces (Bold / SemiBold); gövde, etiket ve alt yazı Inter kalır. Boyutlar `headingSize` token'ında.
 - Ölçek: 12 / 14 / 16 (gövde) / 18 / 22 / 28 / 34. Satır yüksekliği 1.4–1.5. Dinamik yazı boyutu desteklenir (en az %200'e kadar kırılmadan).
 - Büyük harf dönüşümlerinde `tr-TR` yerel ayarı kullanılır.
 
 ## 6. Boşluk, Köşe, Gölge, Hareket
 - Boşluk ölçeği: 4 · 8 · 12 · 16 · 24 · 32 · 48
-- Köşe yarıçapı: çip 999, buton 12, kart 16, sheet 24 (üst köşeler)
+- Köşe yarıçapı: çip 999, buton 14, kart 20, sheet 28 (üst köşeler) — zengin tema, 2026-12-21
 - Gölge: tek seviye `elevation.1` (harita üstü kontroller), `elevation.2` (sheet)
   - Kodda: `cardShadow` (kart), `floatShadow` (harita üstü düğmeler), `sheetShadow` (alt sayfalar) — `components/ui/cardShadow.ts`. Satır içi gölge yazılmaz.
 - Renk eşleri (2026-12-03, açık + koyu temada kontrast testli): `danger` üstünde `onDanger`, `warning` üstünde `onWarning`, `primary` üstünde `textOnPrimary`. Seçili sekme zemini `tabActive`. Karartma `scrim`; fotoğraf görüntüleyici `mediaBackdrop` / `mediaControl` / `onMedia`. Kategori renkleri üstündeki beyaz ikon ve SOS ışığı değişmez.

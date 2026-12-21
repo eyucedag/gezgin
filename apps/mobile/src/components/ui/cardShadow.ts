@@ -1,12 +1,17 @@
 import type { ViewStyle } from 'react-native';
 
-/** Soft elevation for cards (stronger in dark mode, where light shadows are invisible). */
+/**
+ * Soft elevation for cards (stronger in dark mode, where light shadows are invisible), plus a 1 px neutral hairline
+ * (rich look, owner decision 2026-12-21). A card can override `borderColor` with a theme colour.
+ */
 export const cardShadow = (scheme: 'light' | 'dark'): ViewStyle => ({
   shadowColor: '#000000',
-  shadowOpacity: scheme === 'dark' ? 0.55 : 0.14,
-  shadowRadius: 20,
-  shadowOffset: { width: 0, height: 10 },
-  elevation: 6,
+  shadowOpacity: scheme === 'dark' ? 0.45 : 0.1,
+  shadowRadius: 16,
+  shadowOffset: { width: 0, height: 6 },
+  elevation: 5,
+  borderWidth: 1,
+  borderColor: scheme === 'dark' ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.05)',
 });
 
 /** Buttons floating over the map (rail buttons, round map buttons). */

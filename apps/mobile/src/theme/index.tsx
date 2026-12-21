@@ -4,6 +4,7 @@ import {
   type ThemeName,
   fontFamily,
   fontSize,
+  headingSize,
   lineHeight,
   minTouchTarget,
   motion,
@@ -23,6 +24,7 @@ export interface Theme {
   spacing: typeof spacing;
   radius: typeof radius;
   fontSize: typeof fontSize;
+  headingSize: typeof headingSize;
   fontFamily: typeof fontFamily;
   lineHeight: typeof lineHeight;
   motion: typeof motion;
@@ -36,6 +38,7 @@ export const buildTheme = (scheme: ColorScheme, name: ThemeName = DEFAULT_THEME)
   spacing,
   radius,
   fontSize,
+  headingSize,
   fontFamily,
   lineHeight,
   motion,

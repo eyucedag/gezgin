@@ -5,7 +5,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 ## [Yayınlanmadı]
 
 ### Eklendi
-- **Zengin tema önizlemesi** (`docs/design/theme-rich-preview.html`): başlıkta geçiş ve dokulu dağ, Fraunces başlıklar, kart üst şeridi, yumuşak köşeler. Yalnızca önizleme; uygulamaya geçirilmedi.
+- **Zengin tema** (proje sahibi kararı, önizleme: `docs/design/theme-rich-preview.html`): başlık bandında renk geçişi, nokta dokusu ve çift katmanlı dağ; başlıklarda Fraunces (yeni paket `@expo-google-fonts/fraunces`); kartlarda ince çizgi ve kısa gölge, başlıklı kartlarda üst şerit; geçişli ana buton; seçili çipte dolgu; sekme çubuğunda geçiş ve yuvarlak seçili sekme. Köşeler: buton 14, kart 20, sheet 28; başlık boyutları display 32, title 24, heading 19.
 
 ### Kaldırıldı
 - **Su 'içilebilirlik' alanı:** Yer ekleme formundan, yer kartından ve katalogdan kaldırıldı (proje sahibi kararı). Migration 0078 yalnızca alan tanımını siler; hiçbir yerde bu değer kayıtlı değildi (0 kayıt, kontrol edildi), veri silinmedi.

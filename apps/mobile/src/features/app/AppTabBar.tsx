@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Keyboard, Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
-import { CountBadge, Text } from '../../components/ui';
+import { CountBadge, GradientFill, Text } from '../../components/ui';
 import { useTheme } from '../../theme';
 import { useUnreadMessages } from '../messages/api';
 
@@ -83,8 +83,9 @@ export function AppTabBar({ enabled }: { enabled: boolean }) {
   return (
     <View
       accessibilityRole="tablist"
-      style={{ flexDirection: 'row', backgroundColor: t.colors.header, paddingBottom: Math.max(insets.bottom - TAB_BAR_INSET_TRIM, 0), paddingLeft: insets.left, paddingRight: insets.right }}
+      style={{ flexDirection: 'row', backgroundColor: t.colors.header, overflow: 'hidden', paddingBottom: Math.max(insets.bottom - TAB_BAR_INSET_TRIM, 0), paddingLeft: insets.left, paddingRight: insets.right }}
     >
+      <GradientFill from={t.colors.header} to={t.colors.headerTo} direction="vertical" />
       {TAB_NAMES.map((name) => {
         const Icon = ICON[name];
         const on = name === active;
@@ -103,17 +104,24 @@ export function AppTabBar({ enabled }: { enabled: boolean }) {
               justifyContent: 'center',
               paddingVertical: 6,
               minHeight: 52,
-              backgroundColor: on ? t.colors.tabActive : 'transparent',
               opacity: pressed ? 0.8 : 1,
             })}
           >
-            <View>
-              <Icon size={24} color={color} />
-              {name === 'messages' ? <CountBadge count={unread} style={{ position: 'absolute', top: -4, right: -12 }} /> : null}
+            {/* The selected tab is a rounded pill with a soft glow (rich look, 2026-12-21). */}
+            <View
+              style={[
+                { alignItems: 'center', paddingHorizontal: 12, paddingVertical: 4, borderRadius: t.radius.button + 2, backgroundColor: on ? t.colors.tabActive : 'transparent' },
+                on ? { shadowColor: t.colors.primary, shadowOpacity: 0.3, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2 } : null,
+              ]}
+            >
+              <View>
+                <Icon size={24} color={color} />
+                {name === 'messages' ? <CountBadge count={unread} style={{ position: 'absolute', top: -4, right: -12 }} /> : null}
+              </View>
+              <Text variant="caption" numberOfLines={1} style={{ color, fontFamily: t.fontFamily.medium, marginTop: 2 }}>
+                {tr(LABEL[name])}
+              </Text>
             </View>
-            <Text variant="caption" numberOfLines={1} style={{ color, fontFamily: t.fontFamily.medium, marginTop: 2 }}>
-              {tr(LABEL[name])}
-            </Text>
           </Pressable>
         );
       })}
