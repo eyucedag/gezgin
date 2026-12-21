@@ -86,7 +86,6 @@ textarea { min-height: 90px; resize: vertical; }
   .stat { padding: 12px; }
   .stat .num { font-size: 26px; }
 }
-}
 .map-tall { height: 420px; cursor: crosshair; }
 
 button.link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline dotted; cursor: pointer; }
@@ -114,5 +113,9 @@ button.link:hover { text-decoration: underline; }
 .nav-footer { position: sticky; bottom: -20px; margin: 0 -12px -20px; padding: 8px 12px 12px; background: var(--surface); border-top: 1px solid var(--border); display: flex; flex-direction: column; }
 
 /* Form labels: caption above the control (checkbox / radio labels stay inline). */
-form.card.grid label:has(> input:not([type='checkbox']):not([type='radio']), > select, > textarea) { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
-form.card.grid label > :is(input, select, textarea) { font-size: 15px; font-weight: 400; color: var(--text-primary); }
+form.card.grid label:has(> input:not([type='checkbox']):not([type='radio'])),
+form.card.grid label:has(> select),
+form.card.grid label:has(> textarea) { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+form.card.grid label > input,
+form.card.grid label > select,
+form.card.grid label > textarea { font-size: 15px; font-weight: 400; color: var(--text-primary); }

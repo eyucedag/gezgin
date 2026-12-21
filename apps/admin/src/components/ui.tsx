@@ -2,6 +2,7 @@ import { categoryColors } from '@gezgin/design-tokens';
 import { subcategoryBySlug } from '@gezgin/shared';
 import type { ReactNode } from 'react';
 import { t } from '../lib/i18n';
+import { canGoBack, goBack } from '../lib/router';
 
 export function Loading() {
   return (
@@ -40,10 +41,20 @@ export function StatusBadge({ status, label }: { status: string; label: string }
   return <span className={`badge ${tone[status] ?? 'neutral'}`}>{label}</span>;
 }
 
+/** Goes back to the page the user came from (list position and filters are restored); `to` is used when there is none. */
 export function BackLink({ to }: { to: string }) {
   return (
     <p>
-      <a href={`#${to}`}>{t('web.common.back')}</a>
+      <a
+        href={`#${to}`}
+        onClick={(e) => {
+          if (!canGoBack()) return;
+          e.preventDefault();
+          goBack(to);
+        }}
+      >
+        {t('web.common.back')}
+      </a>
     </p>
   );
 }

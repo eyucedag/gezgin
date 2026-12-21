@@ -4,7 +4,7 @@ import { Toaster } from './components/Toaster';
 import { Loading } from './components/ui';
 import { useContentReports, useDataRequests, useFeedbackList, useVerificationRequests, usePendingPhotos, usePendingVideos, usePlaceReports, useRoles, useSubmissions, useApprovedCount } from './lib/api';
 import { t } from './lib/i18n';
-import { match, useRoute } from './lib/router';
+import { lastNavWasTraversal, match, useRoute } from './lib/router';
 import { supabase } from './lib/supabase';
 import { Dashboard } from './pages/Dashboard';
 import { DataRequests } from './pages/DataRequests';
@@ -87,6 +87,10 @@ function Shell() {
   // A tapped link changes the route; fold the mobile menu away so the page is visible.
   useEffect(() => {
     setMenuOpen(false);
+  }, [route.path, route.query]);
+  // A clicked link opens the new page at the top; back/forward keep (or restore, see listState) the old position.
+  useEffect(() => {
+    if (!lastNavWasTraversal()) window.scrollTo(0, 0);
   }, [route.path, route.query]);
   const pending = useSubmissions(['pending_review', 'in_review']);
   const bulkCount = pending.data?.filter((x) => !x.submitter_id).length;
