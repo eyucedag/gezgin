@@ -64,6 +64,12 @@
 5. Windows bilgisayarda Expo Go ile test (iPhone + Android): `docs/TESTING_EXPO_GO.md`. Önce Supabase'e `exp://**` redirect URL'si eklenmeli
 6. iPhone'da test için Apple Developer üyeliği (yıllık ~$99); Android için gerekmez
 
+### Açık hukuki ve KVKK kararları (2026-12-11 kayıtlarından alındı; kayıtlar arşivde: `archive/STATUS_2026-12.md`)
+- Proje sahibinin dolduracakları: veri sorumlusu ve iletişim bilgileri, e-posta servisi, kullanım koşullarında hizmet sağlayıcı ve itiraz yolu.
+- Hukukçunun belirleyecekleri: yurt dışı aktarım dayanağı (standart sözleşme mi, açık rıza mı; sonuca göre aktarım metni bilgilendirmeye dönüşebilir ve kayıttaki kutu kalkabilir), VERBİS, kalan saklama süreleri (şikâyet, moderasyon kaydı, KVKK başvurusu ve onaylar şimdilik silinmiyor), kullanım koşullarında yetkili mahkeme, sorumluluk sınırı, 5651 yükümlülükleri.
+- Yasal metinler taslak (`docs/legal/`, sürüm `2026-12-draft`); markdown ana kaynaktır, uygulama metni ondan üretilir. Ayrıntı: `docs/KVKK.md` §6–7.
+- Cihaz testi bekleyen işler tek listede: `docs/DEVICE_TEST_CHECKLIST.md`.
+
 ## Kararlar (2026-11-29'da kabul edildi)
 
 | # | Karar | Seçenekler | Karar |
@@ -103,109 +109,7 @@
 
 ## Son kayıtlar (yeni kayıt en alta eklenir)
 
-### 2026-12-11 — Rota sayfası ve oluşturma ekranı sadeleştirme
-- Kararlar (proje sahibi): rota sayfasında açılır bölümler; oluşturmada tek sayfa kompakt düzen. Menüye taşıma sorusu yanıtlanmadı, bir şey taşınmadı.
-- Yapılan testler: `pnpm check` (228 mobil test; düzenleyicide satırların açılması için yeni test).
-- Yapılmayan testler: cihazda görünüm (iki ekran, açık/koyu tema, küçük ekranda yan yana düğmeler).
-
-### 2026-12-11 — Genel sadeleştirme
-- Önerilen 5 maddeden proje sahibi yalnızca "başlık şeritleri + profil kısayolları"nı seçti. Rotalar sekmesi butonları, harita +/− butonları ve yer ekleme formu değiştirilmedi.
-- Hero bileşeni kompakt (tek satır); profil kısayolları yatay kaydırılabilir hap düğmeler.
-- Cihaz testi bekliyor.
-- 2026-12-11: Profil seyahat biçiminden "Karma" kaldırıldı (enum değeri silinmedi; yıkıcı işlem yok). Cihaz testi bekliyor.
-- 2026-12-11: Profil üst kısmı "Yan yana, kompakt" düzene geçti (ProfileHeader; kendi profilim ve başkalarının profili). Cihaz testi bekliyor.
-
-### 2026-12-11 — KVKK değerlendirmesi
-- Proje sahibinin KVKK metnine göre uygulama değerlendirildi; ilk adım (A) olarak `docs/KVKK.md` veri envanteri yazıldı.
-- Sıradaki öneriler (onay bekliyor): B uygulama düzeltmeleri (18+ beyanı, aydınlatma bağlantısı, rıza yönetimi, veri indirmeyi tamamlama, KVKK başvuru yolu), C saklama süreleri (veri silen işlem; onay gerekli), D yönetici iki adımlı doğrulama.
-- Açık kararlar: veri sorumlusu, yurt dışı aktarım yöntemi, VERBİS, hukuki metinlerin son hâli (hukukçu).
-- 2026-12-11 KVKK B adımı kodlandı:
-  - 18+ beyanı ve aydınlatma bağlantısı
-  - Onaylarım ekranı
-  - KVKK başvurusu (mobil + yönetim sitesi)
-  - Tam veri indirme
-  - Migration 0067–0068 uzak veritabanına uygulandı; pgTAP 51 eklendi. `push` fonksiyonu yeni bildirim metinleriyle yeniden yayınlandı.
-  - Cihaz testi bekliyor.
-  - Sırada: C (saklama süreleri, onay gerekli), D (yönetici iki adımlı doğrulama).
-- 2026-12-11 KVKK C adımı kodlandı:
-  - Saklama süreleri proje sahibi onayıyla belirlendi (`docs/KVKK.md` §3.11).
-  - Migration 0069 uygulandı; pgTAP 52 eklendi. `storage-cleanup` yeniden yayınlandı.
-  - Deneme çalıştırması (geri alındı): ilk gece yalnızca 12 gönderilmiş bildirim kuyruğu kaydı silinecek.
-  - Şikâyet, moderasyon kaydı, KVKK başvurusu ve onaylar hukukçu görüşüne kadar silinmiyor.
-  - "İzimi sakla" varsayılan kapalı.
-  - Sırada: D (yönetici iki adımlı doğrulama).
-- 2026-12-11 KVKK D adımı kodlandı:
-  - Yönetici ve moderatör için iki adımlı doğrulama (TOTP, aal2). Migration 0070, pgTAP 53, mobil ve web kod ekranları.
-  - Proje sahibi ilk girişte web sitesinden kurulum yapmalı.
-  - KVKK teknik adımları (A–D) tamamlandı. Kalanlar hukukçu ve proje sahibi işleri: veri sorumlusu, aktarım yöntemi, VERBİS, metinler (`docs/KVKK.md` §6–7).
-- 2026-12-11 Aydınlatma metni taslağı hazırlandı (`docs/legal/aydinlatma-metni.md`) ve uygulamaya da kondu.
-  - Proje sahibinin dolduracakları: veri sorumlusu ve iletişim bilgileri, e-posta servisi.
-  - Hukukçunun belirleyecekleri: aktarım dayanağı, kalan saklama süreleri.
-  - "Yurt Dışına Aktarım" metni henüz güncellenmedi (aktarım yöntemi kararına bağlı).
-  - Metin değişince markdown ana kaynaktır ve uygulama metni ondan üretilir.
-- 2026-12-11 Yurt dışına aktarım metni taslağı hazırlandı (`docs/legal/yurt-disi-aktarim.md`) ve uygulamaya da kondu.
-  - Kayıttaki açık rıza kutusu artık ABD'yi de anıyor (bildirimler, uygulama güncellemeleri).
-  - Sürüm aynı kaldı (`2026-12-draft`).
-  - Hukukçunun belirlemesi gereken: aktarım dayanağı (standart sözleşme mi, açık rıza mı). Sonuca göre metin bilgilendirmeye dönüşebilir ve kayıttaki kutu kaldırılabilir.
-- 2026-12-11 Kullanım koşulları taslağı hazırlandı (`docs/legal/kullanim-kosullari.md`) ve uygulamaya da kondu.
-  - Proje sahibinin dolduracakları: hizmet sağlayıcı, iletişim bilgileri, itiraz yolu.
-  - Hukukçunun belirleyecekleri: yetkili mahkeme, sorumluluk sınırı, 5651 yükümlülükleri.
-  - Açık konu: Metin sürümü değişince kullanıcıdan yeniden onay istenmiyor. Gerekirse yeniden onay ekranı eklenecek (hukukçu notu 6).
-  - Üç yasal metnin taslağı da hazır (aydınlatma, yurt dışına aktarım, kullanım koşulları). Markdown ana kaynaktır; uygulama metni ondan üretilir.
-- 2026-12-11 Karar (proje sahibi): Metin sürümü değişince yeniden onay ekranı şimdilik eklenmeyecek. Güncel metinler uygulamada yayımlanır. Hukukçu gerekli görürse yeniden ele alınır.
-- 2026-12-11 Aşama 6 kapsamı açıklandı; proje sahibi ilk iş olarak cihaz testlerini seçti. Tek liste: `docs/DEVICE_TEST_CHECKLIST.md` (12 bölüm, ⭐ öncelikli testler). Sonuçlar geldikçe buraya işlenecek.
-- 2026-12-11 İnternetsiz açılış düzeltildi (proje sahibi isteği).
-  - Bulgular: (1) Profil sorgusu internetsiz açılışta ~7 sn bekleyip tam ekran hata veriyordu. (2) Oturum anahtarı (1 saat) dolmuşsa Supabase oturumu ~25 sn denedikten sonra "yok" sayıyor, uygulama giriş ekranına düşüyordu.
-  - Çözüm: kayıtlı oturum doğrudan okunuyor (`features/auth/storedSession.ts`); oturum anahtarı adı açıkça yazıldı, kütüphane varsayılanıyla aynı olduğu test ediliyor. Profil, ad, rota listesi ve rota ayrıntısı TanStack Query `dehydrate/hydrate` ile telefonda saklanıyor; yeni bağımlılık yok.
-  - Yapılan testler: 9 yeni birim testi (kopyanın kaydı ve yalnızca aynı kullanıcıya geri yüklenmesi, 30 gün sınırı, çıkışta yazılmaması; internetsiz açılışta oturumun korunması, sunucu reddinde çıkış, depolama anahtarının varsayılanla eşleşmesi); `pnpm check`.
-  - Yapılmayan testler: telefonda uçak modunda soğuk açılış (cihaz listesi G6). Not: Uygulama güncellendikten sonra kopya, internetli ilk kullanımda oluşur; ondan önce internetsiz açılışta eski davranış görülür.
-- 2026-12-11 Erişilebilirlik taraması ve eksik testler (proje sahibi: "devam").
-  - Erişilebilirlik: adı olmayan simge düğmesi bulunmadı (önceki "etiket sayısı az" yorumu kaba bir sayıma dayanıyordu). 5 küçük düzeltme: arka plan düğmelerine rol, iç katmanlar ekran okuyucudan gizlendi.
-  - Bulunan hata: hesapla ilgili 4 bildirim türü ve `admin_new_data_request`, listede dokununca "Önerilerim"e gidiyordu. Düzeltildi; yönlendirme artık her türü açıkça ele alıyor (derleme denetimi).
-  - Yapılan testler: 19 yeni birim testi (medya 6, hesap 4, bildirim 4, uyarılar 3, hata bildirimi 2); `pnpm check`.
-  - Yapılmayan testler: ekran okuyucu ve büyük yazıyla cihazda gezinme (cihaz listesi G2–G3), bildirim listesinde dokunma (B7).
-- 2026-12-11 Çökme ve hata takibi, seçenek B (proje sahibi kararı: kendi veritabanımız, dış servis yok).
-  - Sunucu: `client_errors` tablosu (kullanıcı sütunu yok), `report_client_error` RPC (yalnızca oturum açmış kullanıcı, saatte 30, fazlası sessizce düşer), yalnızca yönetici okur, 90 gün saklama (`purge_expired_data` yeniden tanımlandı). Migration 0071 canlıya uygulandı, tipler üretildi.
-  - Uygulama: `features/errors/reporter.ts`. Kök `ErrorBoundary` (ekran çökmesi), `ErrorUtils` genel hata yakalayıcı, TanStack Query/mutation hataları (yalnızca hata belirtisi olanlar: Zod, TypeError vb., 5xx; internet yok, yetki, doğrulama, istek sınırı gönderilmez). Ekran yolu kimliksiz.
-  - Web: "Uygulama hataları" sayfası (24 saat / 7 gün / 30 gün).
-  - Bilinen sınır: Yakalanmayan Promise hataları (async işlemlerde `await` edilmemiş hatalar) şimdilik yakalanmıyor; Hermes'e özel ayar gerektiriyor. Misafirlerin hataları gönderilmiyor.
-  - Yapılan testler: pgTAP 54 (12 kontrol: misafir engeli, normalleştirme, kullanıcının okuyamaması ve doğrudan yazamaması, saatlik sınır, yönetici okuma, kullanıcı sütunu olmaması, 90 gün temizlik); tüm pgTAP; mobil 10 birim testi (e-posta/anahtar/koordinat temizliği, kimliksiz ekran yolu, hangi hataların gönderildiği, tek gönderim, oturumsuz ve internetsiz bekletme, 7 gün sınırı, sunucu reddinde düşme, hiç hata fırlatmama); web gruplama testi; dönüştürücü eski aydınlatma belgesinden uygulamadaki metnin aynısını üretti; `pnpm check`.
-  - Yapılmayan testler: telefonda gerçek bir hatanın web sayfasında görünmesi (cihaz listesi YA8), canlıda bir kullanıcı oturumuyla kayıt gönderimi.
-- 2026-12-11 İlk açılış rehberi ve kod bakımı (proje sahibi kararları: rehber ilk açılışta, karşılama ekranından önce, misafirler de görür; üç büyük dosya bölünsün).
-  - Rehber: `features/intro` (`IntroPager`, kalıcı `introStore`), rotalar `app/intro.tsx` (ilk açılış, kök koruyucu `needsIntro`) ve `app/tour.tsx` (Ayarlar'dan tekrar). Yönlendirmeyi yine yalnızca kök `Stack.Protected` yapıyor. Oturum açık kullanıcılara otomatik gösterilmiyor; çıkış yapınca bir kez görünür. Görseller mevcut simge dilinden (karşılama ekranındaki kutu + simge); yeni bağımlılık yok.
-  - Kod bakımı: web `lib/api/` (15 dosya; dışa açılan adlar öncekiyle birebir karşılaştırıldı), `features/places/form/`, `features/messages/ChatView.tsx` + `ChatMessageRow` + `RequestBanner` + `chatRows`.
-  - Yapılan testler: 6 yeni birim testi (rehber sayfaları, "Geç", kaydedilen işaret; sohbet satırları ve alt bölüm durumu), 3 yeni yönlendirme testi (kayıtlı işaret okunmadan ekran açılmaz, rehber → karşılama, oturum açıkken rehber açılmaz, Ayarlar'dan tekrar); web tip denetimi ve derleme; `pnpm check` (mobil 281, web 5, ortak 42, tasarım 62).
-  - Yapılmayan testler: rehberin ve bölünen ekranların telefonda denenmesi (cihaz listesi K0, K0b; yer önerme H bölümü; mesajlar M bölümü).
-- 2026-12-11 İngilizce dil desteği (proje sahibi kararları: telefon dili + Ayarlar'da seçim; yasal metinler bilgi amaçlı çeviri, bağlayıcı metin Türkçe; telefon bildirimleri kullanıcının dilinde, cihaz dili sunucuda saklanır).
-  - Uygulama: `lib/i18n.ts` (`deviceLanguage`, `localeTag`: tr → tr-TR, diğer → en-GB), `features/app/languageStore.ts` (kalıcı seçim, kök `_layout` okunmadan ekran açılmıyor), Ayarlar → Dil. Harita dil değişince yeniden kuruluyor (`key`). Yaklaşık 40 dosyada sabit `tr-TR` biçimlendirmesi dile bağlandı. Sıralama (`localeCompare`) ve Türkçe büyük/küçük harf karşılaştırmaları değişmedi.
-  - Çeviri: `locales/en/translation.json`, Türkçe dosyayla aynı anahtar sırası; İngilizce çoğullar `_one`/`_other`. Yasal metinler `docs/legal/en/*.md` kaynağından üretiliyor (Türkçe ile aynı dönüştürücü). Türkçe aydınlatma metnine "uygulama dili" eklendi (yeni veri).
-  - Sunucu: migration 0072 (`push_tokens.locale` varsayılan `tr`, `set_push_token_locale`, `export_my_data` cihaz dili). Canlıya uygulandı, tipler üretildi. `push` fonksiyonu iki dilli şablonlarla yayımlandı (`scripts/gen-push-templates.mjs` artık iki dili üretiyor). Uygulama, bildirim kaydında ve dil değişince cihaz dilini gönderiyor.
-  - Yapılan testler: İngilizce/Türkçe anahtar ve yer tutucu eşleşmesi, yasal metin notu (birim testi); dil seçimi, İngilizce çoğul, tarih biçimi (4 birim testi); İngilizce bütçe tutarı; push şablonlarının iki dilden üretildiği; `render.test.mjs` İngilizce bildirimler; pgTAP 55 (7 kontrol: varsayılan Türkçe, sahibin değiştirmesi, geçersiz dil, başkasının değiştirememesi, misafir engeli, yeniden kayıtta dilin korunması, veri indirmede dil); tüm pgTAP; `pnpm check` (mobil 288, web 5, ortak 42, tasarım 62). Canlıda `push_tokens.locale` sütunu okundu (mevcut kayıt `tr`).
-  - Yapılmayan testler: telefonda İngilizce gezinme, taşan metinler, harita etiketleri (cihaz listesi G7, G8); İngilizce telefon bildirimi (B8). Çeviri bir anadil konuşuru tarafından gözden geçirilmedi.
-- 2026-12-11 Testi az olan bölümlere testler (proje sahibi kararları: hepsi, öncelik sırasıyla; web sayfa testleri için `jsdom` + `@testing-library/react` eklensin).
-  - Kapsam: web yönetim sitesi (8 test dosyası, 29 yeni test), yer fotoğrafları (6), paylaşım ve yorumlar (9), profil kaydetme ve gizlilik (5), takip ve engelleme (11), çevrimdışı harita indirme (8).
-  - Testler sahte bir sunucuyla çalışıyor (`src/test/fakeSupabase.tsx`, iki uygulamada). Sunucu kuralları zaten pgTAP ile test ediliyor; bu testler düğmelerin doğru işlemi doğru bilgilerle gönderdiğini, onay sorularını, hata mesajlarını ve dosya temizliğini denetliyor.
-  - Bulunan ve düzeltilen hata: çevrimdışı indirme iptal/hata durumunda yarım dosya bırakıyordu (`features/offline/packages.ts`).
-  - Testlerin işe yaradığı denetlendi: Kodu bilerek bozdum (ret notu zorunluluğu, moderatör onay sorusu, "burada konakladım" zorunluluğu, engelleme, hatada avatar silme, eski indirme kodu); testler her birini yakaladı. Bozulan kod geri alındı.
-  - Yapılan testler: `pnpm check` (mobil 327, web 34, ortak 42, tasarım 62).
-  - Yapılmayan testler: Bu değişiklik telefonda denenmedi; yalnızca çevrimdışı indirmede davranış değişti (cihaz listesi Ç4). Testi hâlâ az olan yerler: harita ekranı, rota düzenleme ekranı, web sitesinde yer ekleme ve yer listesi sayfaları.
-- 2026-12-11 Kalan bölümlere testler (proje sahibi isteği: "kalan yerlere de test yazalım").
-  - Yeni test dosyaları: `apps/admin/src/pages/__tests__/places.test.tsx` (yer ekleme + yer listesi, 10 test), `features/routes/__tests__/routeEditSave.test.tsx` (7), `features/mapScreen/__tests__/mapTab.test.tsx` (7). Web sahte sunucusuna dosya yükleme/silme eklendi.
-  - Harita ekranı testinde harita (WebView) ve ağır parçalar yerine basit yedekler kullanılıyor; testler ekranın parçaları doğru bağladığını denetliyor. Haritanın kendisi bu testlerle denenmiyor.
-  - Testlerin işe yaradığı denetlendi: kodu bilerek bozdum (birleştirme adaylarında yerin kendisi, hata olunca fotoğraf silme, durak adı zorunluluğu, "yine de kaydet"in sürüm denetimini atlaması, harita içi betik hatasının "harita yüklenemedi" sayılmaması); testler her birini yakaladı. Bozulan kod geri alındı.
-  - Yapılan testler: `pnpm check` (mobil 341, web 44, ortak 42, tasarım 62).
-  - Yapılmayan testler: Uygulama kodu değişmediği için telefonda deneme gerekmiyor. Haritanın kendi davranışı (işaretler, kümeler, dokunma) yalnızca telefonda ve tarayıcı testinde denenebiliyor.
-- 2026-12-11 Üç istek (proje sahibi: görüş mesafesi, kullanıcı adı değiştirme, yeniden onay).
-  - Görüş mesafesi zaten yapılmış ve yayındaymış (Open-Meteo). Karar: ücretsiz sürümle devam. **Yayın öncesi:** Open-Meteo ücretsiz sürümü yalnızca ticari olmayan kullanım için; uygulama ticari olursa ücretli plan gerekir. Kullanım koşullarındaki kaynak listesinde Open-Meteo yok (hukukçu listesine).
-  - Kullanıcı adı değiştirme zaten vardı (Profili düzenle, 10 günde bir). Eklenen: eski ad 30 gün korunuyor (migration 0073, canlıya uygulandı).
-  - Yeniden onay ekranı eklendi (migration 0074, canlıya uygulandı, tipler üretildi). Karar: koşullar + yurt dışı aktarım yeniden kabul; aydınlatma metni yalnızca bilgi; kabul etmeyen uygulamaya giremez (çıkış / hesap silme / acil durum açık). Metin değişince ilgili `LEGAL_VERSIONS` alanı artırılır.
-  - Yapılan testler: pgTAP 56 (10) + 57 (11), tüm pgTAP; 12 yeni mobil test (hesaplama, ekran, yönlendirme); kodu bilerek bozma denemesi yakalandı; `pnpm check` (mobil 353, web 44, ortak 42, tasarım 62).
-  - Yapılmayan testler: telefonda yeniden onay ekranı (iki mevcut hesapla açılışta görünmeli), eski adla yeni hesap açma denemesi.
-- 2026-12-12 Open-Meteo kaldırıldı (proje sahibi kararı); görüş mesafesi artık gösterilmiyor. Yayın öncesi Open-Meteo lisans notu geçersiz. SMS doğrulaması: proje sahibi vazgeçti, e-posta kalıyor.
-  - Yapılan testler: `slim.test.mjs` canlı MET örneğiyle, `pnpm check` (mobil 352). Yapılmayan: telefonda hava ekranı.
-- 2026-12-12 CAPTCHA: Turnstile + yalnızca kayıtta seçildi, plan açıklandı, ardından proje sahibi vazgeçti. Kod yazılmadı.
-- 2026-12-12 Kod taraması + verimlilik incelemesi (proje sahibi onayı). Silinen: 5 metin, 2 tip. Davranış değişmedi; `pnpm check` geçti. Telefonda yavaş bir ekran görülürse ölçülerek ele alınacak.
-- 2026-12-12 Erişilebilirlik: proje sahibi etiketleri kaldırmaktan vazgeçti; bunun yerine tüm sesli etiketler denetlendi (1 düzeltme, CHANGELOG). Yapılmayan: VoiceOver/TalkBack ile telefonda gezinme (cihaz listesi G2–G3).
+Eski kayıtlar (2026-12-11 ve öncesi): `docs/archive/`.
 
 ### 2026-12-12 — Tema cilası
 - Proje sahibi istedi: mevcut altı tema daha kaliteli olsun; önizlemeyi onayladı, boyutlar değişmesin dedi.
