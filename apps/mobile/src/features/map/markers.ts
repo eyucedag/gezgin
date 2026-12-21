@@ -39,4 +39,4 @@ export function buildMarkerImages(): MarkerImage[] {
 }
 
 /** Density (heat) layer ramp on the zoomed-out map, low → high: lightest green to darkest green (no warm colours). Same in light and dark. */
-export const DENSITY_HEAT_COLORS = ['rgba(176,222,160,0.6)', 'rgba(106,184,112,0.75)', 'rgba(46,125,82,0.88)', 'rgba(14,66,42,0.96)'] as const;
+export const DENSITY_HEAT_COLORS = ['rgba(120,200,120,0.8)', 'rgba(60,160,85,0.88)', 'rgba(25,110,62,0.94)', 'rgba(8,52,32,0.98)'] as const;
