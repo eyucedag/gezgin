@@ -103,18 +103,6 @@
 
 ## Son kayıtlar (yeni kayıt en alta eklenir)
 
-### 2026-12-11 — Rota sayfası ve oluşturma ekranı sadeleştirme
-- Kararlar (proje sahibi): rota sayfasında açılır bölümler; oluşturmada tek sayfa kompakt düzen. Menüye taşıma sorusu yanıtlanmadı, bir şey taşınmadı.
-- Yapılan testler: `pnpm check` (228 mobil test; düzenleyicide satırların açılması için yeni test).
-- Yapılmayan testler: cihazda görünüm (iki ekran, açık/koyu tema, küçük ekranda yan yana düğmeler).
-
-### 2026-12-11 — Genel sadeleştirme
-- Önerilen 5 maddeden proje sahibi yalnızca "başlık şeritleri + profil kısayolları"nı seçti. Rotalar sekmesi butonları, harita +/− butonları ve yer ekleme formu değiştirilmedi.
-- Hero bileşeni kompakt (tek satır); profil kısayolları yatay kaydırılabilir hap düğmeler.
-- Cihaz testi bekliyor.
-- 2026-12-11: Profil seyahat biçiminden "Karma" kaldırıldı (enum değeri silinmedi; yıkıcı işlem yok). Cihaz testi bekliyor.
-- 2026-12-11: Profil üst kısmı "Yan yana, kompakt" düzene geçti (ProfileHeader; kendi profilim ve başkalarının profili). Cihaz testi bekliyor.
-
 ### 2026-12-11 — KVKK değerlendirmesi
 - Proje sahibinin KVKK metnine göre uygulama değerlendirildi; ilk adım (A) olarak `docs/KVKK.md` veri envanteri yazıldı.
 - Sıradaki öneriler (onay bekliyor): B uygulama düzeltmeleri (18+ beyanı, aydınlatma bağlantısı, rıza yönetimi, veri indirmeyi tamamlama, KVKK başvuru yolu), C saklama süreleri (veri silen işlem; onay gerekli), D yönetici iki adımlı doğrulama.
@@ -266,3 +254,10 @@
 - 2026-12-21 (fotoğraf, Unsplash): Unsplash Access Key ortam ağ sırrı olarak eklendi (`api.unsplash.com`, `Authorization: Client-ID <anahtar>`; demo kota 50 istek/saat). Flickr: ücretsiz hesaplara API anahtarı verilmiyor, vazgeçildi. İzin listesine `api.flickr.com`, `live.staticflickr.com`, `api.unsplash.com`, `images.unsplash.com`, `pixabay.com`, `cdn.pixabay.com` eklendi. Fotoğrafsız 20 yer (14 bisiklet yolu, 4 şelale, 2 göl) için 20 Unsplash sorgusu: hiçbirinde yerin kendisi çıkmadı (genel İstanbul/şelale stok görselleri; 8 sorgu 0 sonuç). Hiçbir şey yüklenmedi. Unsplash/Pixabay lisansları CC değil; kullanılırsa `place_photos_source_url_check` genişletilmeli (yeni migration) ve API koşulları (Unsplash: kendi adresinden gösterim) ayrıca denetlenmeli.
 - 2026-12-21: Ortam izin listesinden `api.unsplash.com`, `images.unsplash.com`, `pixabay.com`, `cdn.pixabay.com` çıkarıldı (proje sahibi isteği; Pixabay hiç denenmedi, Unsplash sonuç vermedi). `api.flickr.com` ve `live.staticflickr.com` listede duruyor (Flickr anahtarı alınamadı, kullanılmıyor). Unsplash ağ sırrı ortamda kayıtlı, istenirse ortam ayarlarından silinir.
 - 2026-12-21: `api.flickr.com` ve `live.staticflickr.com` da ortam izin listesinden çıkarıldı (proje sahibi isteği). Fotoğraf kaynakları olarak izinli kalanlar: Wikimedia Commons/Wikidata, Openverse, Mapillary.
+
+### 2026-12-21 — "Diğer doğa keşfi" kaldırıldı
+- Karar (proje sahibi): "Diğer doğa keşfi" alt kategorisi kaldırılır; kayıtları uygun gruplara dağıtılır. Seçilen yol: yeni "Orman / koru / park" grubu (`forest_park`, mükerrer yarıçapı 200 m).
+- Dağıtım (36 yayında kayıt, ada göre; migration 0097 uzak veritabanında): 13 koy/körfez → Plaj / koy; Defterdarburnu (burun) → Manzara noktası; 4 tabiat parkı → Milli park / tabiat parkı; 18 orman, koru ve park → Orman / koru / park. Kayıt silinmedi, yalnızca alt kategori değişti; yeni toplam: plaj 43, milli park 31, manzara 14 (1'i arşivde), orman/koru/park 18.
+- `other_nature` katalogda pasif olarak kaldı: 50 eski öneri kaydı ona bağlı (yabancı anahtar); yeni kayıt açılamaz. OSM içe aktarma betiği (`scripts/osm_to_xlsx.py`) güncellendi: koy → plaj, burun → manzara, orman/park → orman/koru/park, tepe → dağ/zirve.
+- Yapılan testler: `pnpm check` (359 mobil, 57 yönetim, 42 paylaşılan test); geçiş canlı veritabanında geri alınan bir blokta denendi (sayılar yukarıdaki gibi). Yapılmayan testler: yerel pgTAP (bu kapta PostGIS kitaplığı yüklenmiyor), cihazda görünüm (filtre ve kart etiketleri).
+- Açık nokta: 50 eski öneri kaydı (36 onaylı, 14 reddedilmiş) hâlâ `other_nature` gösteriyor; geçmiş kaydı olduğu için dokunulmadı.

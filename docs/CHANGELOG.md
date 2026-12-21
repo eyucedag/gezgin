@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Değişti
+- **"Diğer doğa keşfi" kaldırıldı (proje sahibi kararı, migration 0097):** 36 kayıt ada göre dağıtıldı: 13 koy/körfez → "Plaj / koy", Defterdarburnu → "Manzara noktası", 4 tabiat parkı → "Milli park / tabiat parkı", 18 orman/koru/park → yeni "Orman / koru / park" (`forest_park`). Kayıt silinmedi; `other_nature` pasif kaldı (50 eski öneri ona bağlı). OSM içe aktarma betiği yeni gruplara göre güncellendi.
+
 ### Kaldırıldı
 - **Su 'içilebilirlik' alanı:** Yer ekleme formundan, yer kartından ve katalogdan kaldırıldı (proje sahibi kararı). Migration 0078 yalnızca alan tanımını siler; hiçbir yerde bu değer kayıtlı değildi (0 kayıt, kontrol edildi), veri silinmedi.
 
