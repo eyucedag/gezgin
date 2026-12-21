@@ -215,6 +215,8 @@ describe('suggestion review', () => {
   it('rejecting needs a note; with a note the decision is sent', async () => {
     tables.place_submissions = [row({ status: 'in_review', locked_by: 'me' })];
     renderPage(<SubmissionDetail id="s1" />);
+    // The detail page was opened from a list of ours: after the decision the user returns to it (position kept).
+    const back = vi.spyOn(window.history, 'back').mockImplementation(() => undefined);
     fireEvent.click(await screen.findByText(t('admin.detail.reject')));
     expect(screen.getAllByText(t('admin.detail.feedbackRequired')).length).toBeGreaterThan(1);
     expect(rpcCalls().some(([n]) => n === 'admin_review_submission')).toBe(false);
@@ -224,7 +226,8 @@ describe('suggestion review', () => {
     await waitFor(() =>
       expect(rpcCalls()).toContainEqual(['admin_review_submission', { p_submission_id: 's1', p_action: 'reject', p_feedback: 'Konum yanlış' }]),
     );
-    await waitFor(() => expect(window.location.hash).toBe('#/submissions'));
+    await waitFor(() => expect(back).toHaveBeenCalledOnce());
+    back.mockRestore();
   });
 
   it('approving asks for confirmation first', async () => {
