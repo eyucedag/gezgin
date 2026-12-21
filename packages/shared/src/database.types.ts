@@ -2894,11 +2894,11 @@ export type Database = {
       daily_place_candidates: {
         Args: { p_lat: number; p_limit?: number; p_lng: number; p_seed: string }
         Returns: {
+          area_key: string
           category: string
           id: string
           lat: number
           lng: number
-          province: string
           subcategory: string
         }[]
       }
