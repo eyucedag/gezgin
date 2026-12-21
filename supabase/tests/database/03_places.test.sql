@@ -49,7 +49,7 @@ select is((select verification_level::text from public.places where name = 'Bele
 
 -- Visibility rules
 select public.admin_create_place('Yaklaşık Yer', 'viewpoint', 32.123456, 39.987654, 'site_visit', 'Ziyaret', '', '{}'::jsonb, 'approximate');
-select public.admin_create_place('Gizli Yuva', 'other_nature', 33.0, 38.0, 'site_visit', 'Ziyaret', '', '{}'::jsonb, 'restricted');
+select public.admin_create_place('Gizli Yuva', 'cave', 33.0, 38.0, 'site_visit', 'Ziyaret', '', '{}'::jsonb, 'restricted');
 
 select tests.as_anon();
 select is((select count(*)::int from public.places_in_view(25, 35, 45, 43)), 3, 'map query returns published, non-restricted places only');

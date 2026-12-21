@@ -73,7 +73,12 @@ export const SUBCATEGORY_DEFS: readonly SubcategoryDef[] = [
   sub('cave', 'nature', 'mountain', 8, 80),
   sub('national_park', 'nature', 'tree-pine', 9, 1000),
   sub('beach', 'nature', 'tree-palm', 10, 200),
-  sub('other_nature', 'nature', 'trees', 11, 80),
+  sub('forest_park', 'nature', 'trees', 11, 200),
+  // Nature experiences you visit rather than hike: botanical gardens, butterfly houses, arboretums, nature-themed farms (owner decision 2026-12-21).
+  sub('nature_experience', 'nature', 'flower-2', 13, 150),
+  // Retired 2026-12-21 (owner decision): its places moved to beach / viewpoint / national_park / forest_park.
+  // Kept inactive because old place_submissions rows still reference it.
+  sub('other_nature', 'nature', 'trees', 12, 80, false),
 
   sub('historic_building', 'culture', 'castle', 1, 60),
   sub('archaeological_site', 'culture', 'amphora', 2, 150),
