@@ -76,11 +76,14 @@ export default function Settings() {
               hitSlop={6}
               style={{ flex: 1, alignItems: 'center' }}
             >
-              {/* Swatch: the theme's header colour. All eight share one row and shrink on narrow phones. */}
+              {/* Swatch: the theme's header and primary colours for the current light/dark mode, so it matches what the app shows. */}
               <View
                 style={{ width: '100%', maxWidth: 38, aspectRatio: 1, padding: 2, borderRadius: 999, borderWidth: 2, borderColor: on ? th.colors.primary : 'transparent' }}
               >
-                <View style={{ flex: 1, borderRadius: 999, backgroundColor: themes[n][th.scheme].primary }} />
+                <View style={{ flex: 1, flexDirection: 'row', borderRadius: 999, overflow: 'hidden', borderWidth: 1, borderColor: th.colors.border }}>
+                  <View style={{ flex: 1, backgroundColor: themes[n][th.scheme].header }} />
+                  <View style={{ flex: 1, backgroundColor: themes[n][th.scheme].primary }} />
+                </View>
               </View>
             </Pressable>
           );

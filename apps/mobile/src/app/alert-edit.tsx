@@ -2,7 +2,7 @@ import { ALERT_SEVERITIES, type AlertSeverity } from '@gezgin/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, ChipGroup, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
+import { Button, ChipGroup, InlineMessage, LoadingState, Screen, Text, TextField, useSavedNotice } from '../components/ui';
 import { useProvinces, useSaveAreaAlert } from '../features/alerts/api';
 import { useIsModerator } from '../features/places/api';
 import { errorKey } from '../lib/errors';
@@ -29,6 +29,11 @@ export default function AlertEditScreen() {
   const [codes, setCodes] = useState<string[]>(initialProvinces);
   const [radius, setRadius] = useState<(typeof RADII)[number]>((RADII as readonly string[]).includes(p.radius ?? '') ? (p.radius as (typeof RADII)[number]) : '25');
   const [hours, setHours] = useState<(typeof DURATIONS)[number]>('24');
+
+  // Editing an existing alert stays on this screen after saving; publishing a new one goes back.
+  const signature = JSON.stringify([title, body, severity, mode, codes, radius, hours]);
+  const [savedSignature, setSavedSignature] = useState(signature);
+  const { notice, markSaved } = useSavedNotice(signature !== savedSignature);
 
   if (!isMod) return <Screen><InlineMessage tone="danger" text={tr('alerts.modsOnly')} /></Screen>;
   const names = new Map((provinces.data ?? []).map((x) => [x.code, x.name_tr]));
@@ -62,6 +67,7 @@ export default function AlertEditScreen() {
       <ChipGroup label={tr('alerts.durationLabel')} options={DURATIONS} value={[hours]} onChange={(n) => setHours(last(n) ?? hours)} getLabel={(h) => tr(`alerts.duration.h${h}`)} />
       {p.id ? <Text variant="caption" tone="secondary">{tr('alerts.durationFromNow')}</Text> : null}
       {save.isError ? <InlineMessage tone="danger" text={tr(errorKey(save.error))} /> : null}
+      {notice}
       <Button
         label={tr(p.id ? 'common.save' : 'alerts.publish')}
         disabled={!ok}
@@ -79,7 +85,13 @@ export default function AlertEditScreen() {
               radiusKm: mode === 'circle' ? Number(radius) : null,
               hours: Number(hours),
             },
-            { onSuccess: () => router.back() },
+            {
+              onSuccess: () => {
+                if (!p.id) return router.back();
+                setSavedSignature(signature);
+                markSaved();
+              },
+            },
           )
         }
       />

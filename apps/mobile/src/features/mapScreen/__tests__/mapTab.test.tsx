@@ -79,6 +79,12 @@ jest.mock('../MapSelectionCard', () => ({
     );
   },
 }));
+jest.mock('../DailyPicks', () => ({
+  DailyPicks: ({ hidden }: { hidden: boolean }) => {
+    const { Text: T } = jest.requireActual('react-native');
+    return hidden ? null : <T>daily-picks</T>;
+  },
+}));
 jest.mock('../../places/CategoryRail', () => ({ CategoryRail: () => null, SubcategoryChips: () => null }));
 jest.mock('../../tools/MapInfoStrip', () => ({ MapInfoStrip: () => null }));
 jest.mock('../../map/LocationPermissionSheet', () => ({
@@ -176,6 +182,17 @@ describe('map tab', () => {
     await act(async () => mockMap.props.onPlacePress('p2'));
     expect(screen.getByText('guest-hint')).toBeTruthy();
     expect(screen.queryByText('sheet:p2')).toBeNull();
+  });
+
+  it("today's picks show for signed-in users, and give way to whatever is open on the map", async () => {
+    useAuthStore.setState({ session: { user: { id: 'u1' } } as never, guest: false });
+    await renderReady();
+    expect(screen.getByText('daily-picks')).toBeTruthy();
+    await act(async () => mockMap.props.onPlacePress('p1'));
+    expect(screen.queryByText('daily-picks')).toBeNull();
+    useAuthStore.setState({ session: null, guest: true });
+    await rerender();
+    expect(screen.queryByText('daily-picks')).toBeNull();
   });
 
   it('a place opened from elsewhere shows even if its category was filtered out', async () => {
