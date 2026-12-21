@@ -12,6 +12,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ### Düzeltildi
 - Yönetim sitesinde tablo kaydırılırken satırlar sabit başlığın üstündeki boşlukta görünüyordu ve başlığın alt çizgisi satırlarla birlikte kayıyordu; başlık artık kartın en üstüne yapışık, çizgisi başlıkla birlikte sabit (2026-12-21, proje sahibi ekran görüntüsüyle bildirdi).
+- 2026-12-21 (uygulama; cihazda denenmedi): günün noktalarının halkasına dokununca da yer kartı açılır (`highlight-ring`/`highlight-dot` tıklaması `placePress` gönderir; üstünde işaret ya da küme varsa onun dokunuşu geçerli, iki kez açılmaz).
 - Web yönetim sitesinde yer eklerken kategori ya da alt kategori değişince tüm işaretler siliniyordu; artık yeni seçime uyan işaretler korunur.
 - 2026-12-21 (uygulama; cihazda denenmedi): günün noktaları haritada da vurgulanır: her biri işaretin altında yumuşak bir halka ve nokta ile çizilir (`setHighlights` komutu, `highlights` kaynağı, `highlight-ring`/`highlight-dot` katmanları; işaretler üstte kalır, kategori süzgeci kapalıysa halka yine görünür). Harita başka yönden değişmedi. Misafirde halka yok. Test: harita sayfası komut/katman denetimi, harita sekmesi testi.
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.

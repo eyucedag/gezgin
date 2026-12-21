@@ -27,7 +27,7 @@ export interface MapViewHandle {
   reload: () => void;
 }
 
-const NO_HIGHLIGHTS: { lng: number; lat: number }[] = [];
+const NO_HIGHLIGHTS: { id: string; lng: number; lat: number }[] = [];
 
 export interface MapViewProps {
   ref?: Ref<MapViewHandle>;
@@ -42,7 +42,7 @@ export interface MapViewProps {
   /** temporary pin (a searched location) */
   pin?: { lng: number; lat: number } | null;
   /** places to ring on the map (today's picks) */
-  highlights?: { lng: number; lat: number }[];
+  highlights?: { id: string; lng: number; lat: number }[];
   language: string;
   userLocation: UserLocation | null;
   places: MapPlacePoint[];

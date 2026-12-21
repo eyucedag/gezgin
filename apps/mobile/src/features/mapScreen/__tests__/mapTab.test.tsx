@@ -192,7 +192,7 @@ describe('map tab', () => {
     await renderReady();
     expect(screen.getByText('daily-picks')).toBeTruthy();
     // The same places are ringed on the map.
-    expect(mockMap.props.highlights).toEqual([{ lng: 29.1, lat: 41.1 }]);
+    expect(mockMap.props.highlights).toEqual([{ id: 'd1', lng: 29.1, lat: 41.1 }]);
     await act(async () => mockMap.props.onPlacePress('p1'));
     expect(screen.queryByText('daily-picks')).toBeNull();
     useAuthStore.setState({ session: null, guest: true });

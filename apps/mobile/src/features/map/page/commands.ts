@@ -35,7 +35,7 @@ export const commandsScript = `
         break;
       case 'setHighlights':
         highlightData = { type: 'FeatureCollection', features: (cmd.points || []).slice(0, 20).map(function (p) {
-          return { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
+          return { type: 'Feature', properties: { id: String(p.id) }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
         }) };
         if (map.getSource('highlights')) map.getSource('highlights').setData(highlightData);
         break;

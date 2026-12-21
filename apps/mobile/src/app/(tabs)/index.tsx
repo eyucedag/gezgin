@@ -69,7 +69,7 @@ export default function MapTab() {
   }, [selectedDetail.data, selectedPlace, reveal]);
   const data = useMapData({ bbox, zoom, ready: mapState === 'ready', guest, selectedPlace, location });
   const dailyPicks = useDailyPicks(guest ? null : location);
-  const highlights = useMemo(() => dailyPicks.map((p) => ({ lng: p.lng, lat: p.lat })), [dailyPicks]);
+  const highlights = useMemo(() => dailyPicks.map((p) => ({ id: p.id, lng: p.lng, lat: p.lat })), [dailyPicks]);
   const pickingAny = picking || routePicking || chatPick !== null;
 
   const message = STATUS_MESSAGE[status];

@@ -57,7 +57,9 @@ describe('map page', () => {
     const html = buildMapHtml(cfg);
     expect(html).toContain("case 'setHighlights'");
     expect(html).toContain("id: 'highlight-ring'");
-    expect(commandToScript({ type: 'setHighlights', points: [{ lng: 29, lat: 41 }] })).toContain('"setHighlights"');
+    expect(commandToScript({ type: 'setHighlights', points: [{ id: 'p1', lng: 29, lat: 41 }] })).toContain('"setHighlights"');
+    // Tapping a ring opens the place, but never twice when a marker sits on top.
+    expect(html).toContain("map.on('click', id, function (e) {\n      if (map.queryRenderedFeatures(e.point, { layers: ['places', 'clusters'] })");
     // The page script must still parse (a syntax error would break the whole map).
     const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
     expect(scripts.length).toBeGreaterThan(0);
