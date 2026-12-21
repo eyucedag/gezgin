@@ -1,10 +1,9 @@
 import { localeTag } from '../lib/i18n';
 import { LIMITS, usernameSchema } from '@gezgin/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField } from '../components/ui';
+import { Button, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField, useSavedNotice } from '../components/ui';
 import { isUsernameAvailable, useMyProfile } from '../features/profile/api';
 import { errorKey } from '../lib/errors';
 import { requireSupabase } from '../lib/supabase';
@@ -26,6 +25,7 @@ export default function UsernameChange() {
     enabled: debounced !== null && debounced === candidate,
     queryFn: () => isUsernameAvailable(debounced ?? ''),
   });
+  const { notice, markSaved } = useSavedNotice(text.length > 0);
   const save = useMutation({
     mutationFn: async (name: string) => {
       const { error } = await requireSupabase().rpc('change_username', { p_new: name });
@@ -33,7 +33,9 @@ export default function UsernameChange() {
     },
     onSuccess: async () => {
       await qc.invalidateQueries();
-      router.back();
+      // Stay on this screen: show the new name and the waiting period.
+      setText('');
+      markSaved();
     },
   });
   if (profile.isPending) return <LoadingState />;
@@ -70,6 +72,7 @@ export default function UsernameChange() {
         editable={!waiting}
       />
       {save.error ? <InlineMessage tone="danger" text={tr(errorKey(save.error))} /> : null}
+      {notice}
       <Button
         label={tr('usernameChange.save')}
         disabled={waiting || candidate === null || candidate === profile.data.username || available.data !== true}

@@ -56,15 +56,17 @@ export function useMyRoutes() {
   });
 }
 
+export async function fetchRoute(id: string): Promise<RouteRow | null> {
+  const { data, error } = await requireSupabase().from('routes').select(SELECT).eq('id', id).maybeSingle();
+  if (error) throw error;
+  return data ? sortStops(routeSchema.parse(data)) : null;
+}
+
 export function useRoute(id: string | undefined) {
   return useQuery({
     queryKey: routeKeys.one(id ?? ''),
     enabled: !!id,
-    queryFn: async (): Promise<RouteRow | null> => {
-      const { data, error } = await requireSupabase().from('routes').select(SELECT).eq('id', id ?? '').maybeSingle();
-      if (error) throw error;
-      return data ? sortStops(routeSchema.parse(data)) : null;
-    },
+    queryFn: (): Promise<RouteRow | null> => fetchRoute(id ?? ''),
   });
 }
 

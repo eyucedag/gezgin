@@ -9,6 +9,7 @@ import { DEFAULT_CAMERA, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
+import { DailyPicks } from '../../features/mapScreen/DailyPicks';
 import { LocationMessage, MapBanners } from '../../features/mapScreen/MapBanners';
 import { MapControls } from '../../features/mapScreen/MapControls';
 import { MapPickOverlays } from '../../features/mapScreen/MapPickOverlays';
@@ -194,6 +195,9 @@ export default function MapTab() {
       ) : null}
 
       {mapState === 'ready' ? <MapInfoStrip active={isFocused} /> : null}
+      {mapState === 'ready' && !guest ? (
+        <DailyPicks location={location} hidden={pickingAny || selectedPlace !== null || sel.friend !== null || searchPin !== null || sel.guestHint} />
+      ) : null}
 
       <MapSelectionCard
         hidden={picking}

@@ -4,9 +4,9 @@ import { ArrowDown, ArrowUp, CalendarDays, ChevronDown, ChevronRight, Trash2 } f
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
-import { Button, Chip, CollapsibleSection, DateField, InlineMessage, Screen, Text, TextField, useUnsavedChanges, cardShadow, splitDate } from '../components/ui';
-import { useSaveRoute, type DraftStop } from '../features/routes/api';
-import { canMove, draftSignature, stopRole, useRouteDraft, withEndpointDefaults, type PickTarget } from '../features/routes/draftStore';
+import { Button, Chip, CollapsibleSection, DateField, InlineMessage, Screen, Text, TextField, useSavedNotice, useUnsavedChanges, cardShadow, splitDate } from '../components/ui';
+import { fetchRoute, useSaveRoute, type DraftStop } from '../features/routes/api';
+import { canMove, draftFromRoute, draftSignature, stopRole, useRouteDraft, withEndpointDefaults, type PickTarget } from '../features/routes/draftStore';
 import { errorKey } from '../lib/errors';
 import { useTheme } from '../theme';
 import { toggleMode } from '../features/routes/modes';
@@ -21,12 +21,25 @@ const isoOf = (text: string): string | null => {
 export default function RouteEdit() {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  const { draft, baseline, patch, updateStop, removeStop, moveStop, setPicking, hasEnd } = useRouteDraft();
+  const { draft, baseline, start, patch, updateStop, removeStop, moveStop, setPicking, hasEnd } = useRouteDraft();
   const save = useSaveRoute();
   const [startText, setStartText] = useState(formatBirthDate(draft.startsOn));
   const [endText, setEndText] = useState(formatBirthDate(draft.endsOn));
-  const [initialDates] = useState(() => [startText, endText].join('|'));
+  const [initialDates, setInitialDates] = useState(() => [startText, endText].join('|'));
   const [error, setError] = useState<string | null>(null);
+
+  // After an edit is saved the editor starts again from the saved route, so a second save uses the new stop-list version.
+  const reloadSaved = async (id: string) => {
+    const r = await fetchRoute(id).catch(() => null);
+    if (!r) return;
+    start(draftFromRoute(r));
+    const a = formatBirthDate(r.starts_on);
+    const b = formatBirthDate(r.ends_on);
+    setStartText(a);
+    setEndText(b);
+    setInitialDates([a, b].join('|'));
+    markSaved();
+  };
 
   const submit = () => {
     const s = parseDateInput(startText);
@@ -39,9 +52,12 @@ export default function RouteEdit() {
     if (stops.some((x) => x.startsOn && x.endsOn && x.endsOn < x.startsOn)) return setError('routes.errors.dates');
     setError(null);
     const values = { ...draft, startsOn: s.iso, endsOn: e.iso, stops };
-    // A new route opens its own page (in place of the editor); an edited one goes back to where it was opened.
+    // A new route opens its own page (in place of the editor); an edited one stays here (reloaded from the server).
     const done = {
-      onSuccess: (id: string) => leave(() => (draft.id ? router.back() : router.replace({ pathname: '/route/[id]', params: { id } }))),
+      onSuccess: (id: string) => {
+        if (!draft.id) return leave(() => router.replace({ pathname: '/route/[id]', params: { id } }));
+        leave.afterSave(() => void reloadSaved(id));
+      },
     };
     save.mutate(values, {
       ...done,
@@ -57,6 +73,7 @@ export default function RouteEdit() {
     });
   };
   const dirty = draftSignature(draft) !== baseline || [startText, endText].join('|') !== initialDates;
+  const { notice, markSaved } = useSavedNotice(dirty);
   const leave = useUnsavedChanges({ dirty, onSave: submit });
 
   // Picking on the map keeps the draft in the store, so leaving this screen for it is not "losing changes".
@@ -267,6 +284,7 @@ export default function RouteEdit() {
       </CollapsibleSection>
       {error ? <InlineMessage tone="danger" text={tr(error)} /> : null}
       {save.error ? <InlineMessage tone="danger" text={tr(errorKey(save.error))} /> : null}
+      {notice}
       <Button label={tr('common.save')} loading={save.isPending} onPress={submit} />
     </Screen>
   );

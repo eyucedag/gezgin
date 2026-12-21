@@ -12,7 +12,7 @@ jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn(), navigate: jest.fn(), replace: jest.fn() },
   useNavigation: () => ({ addListener: () => () => undefined, dispatch: jest.fn() }),
 }));
-jest.mock('../../../components/ui/useUnsavedChanges', () => ({ useUnsavedChanges: () => (go: () => void) => go() }));
+jest.mock('../../../components/ui/useUnsavedChanges', () => ({ useUnsavedChanges: () => Object.assign((go: () => void) => go(), { afterSave: (stay: () => void) => stay() }) }));
 // The native date picker is replaced by a text box that takes "GG.AA.YYYY".
 jest.mock('../../../components/ui/DateField', () => {
   const actual = jest.requireActual('../../../components/ui/DateField');
@@ -114,13 +114,14 @@ describe('saving a route', () => {
     expect(savedArgs()[0]).toMatchObject({ p_id: 'r9', p_expected_version: 4 });
     expect(router.back).not.toHaveBeenCalled();
 
-    // "Save anyway" sends without the version check and goes back.
+    // "Save anyway" sends without the version check and stays on the editor (an edited route is not left after saving).
     delete fake.rpcErrors.save_route_v2;
     fake.rpcData.save_route_v2 = 'r9';
     const buttons = alert.mock.calls[0]?.[2] ?? [];
     await act(async () => buttons.find((b) => b.text === t('routes.conflict.overwrite'))?.onPress?.());
-    await waitFor(() => expect(router.back).toHaveBeenCalled());
+    await waitFor(() => expect(savedArgs()).toHaveLength(2));
     expect(savedArgs()[1]).toMatchObject({ p_id: 'r9', p_expected_version: null });
+    expect(router.back).not.toHaveBeenCalled();
   });
 
   it('other save errors are shown on the screen', async () => {

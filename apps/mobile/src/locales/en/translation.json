@@ -4,6 +4,7 @@
     "infoHide": "Hide explanation",
     "continue": "Continue",
     "save": "Save",
+    "savedNotice": "Saved.",
     "cancel": "Cancel",
     "retry": "Try again",
     "offlineSaved": "Couldn't connect to the internet. Showing the latest information saved on your phone.",
@@ -673,6 +674,10 @@
       "openSettings": "Open settings"
     },
     "resetNorth": "Point north up",
+    "daily": {
+      "title": "Near you today",
+      "open": "Open {{name}} on the map"
+    },
     "friendSharing": "{{name}} is sharing their location",
     "friendProfile": "Go to profile"
   },
@@ -885,6 +890,7 @@
     "new": {
       "title": "New place",
       "coords": "Location: {{lat}}, {{lng}}",
+      "area": "Province / district: {{province}} / {{district}}",
       "name": "Place name",
       "category": "Category",
       "subcategory": "Subcategory",
@@ -1218,6 +1224,18 @@
     "baroUncalibrated": "The weather couldn't be fetched, so standard pressure (1013 hPa) was used; it may differ from the real altitude.",
     "noBarometer": "This phone has no pressure sensor; only GPS altitude is shown. GPS altitude is an estimate and can be off by tens of metres.",
     "compassTitle": "Compass",
+    "calibration": {
+      "title": "Sensor calibration",
+      "link": "Calibrate sensors",
+      "compassTitle": "Compass",
+      "compassBody": "If compass accuracy is low, the heading may be wrong. Metal, magnets, magnetic cases and electronics disturb the compass.",
+      "compassSteps": "Move the phone through the air in a figure “8”, tilting it on its horizontal and vertical axes a few times. Then go back to the compass page and wait for the heading to settle.",
+      "baroTitle": "Pressure and altitude",
+      "baroBody": "The pressure sensor can't be adjusted by the user. The app corrects the altitude itself with the sea-level pressure from the weather forecast; this needs internet and location to be on.",
+      "settingsTitle": "Phone settings",
+      "settingsBody": "Location permission must be allowed (while using the app) and precise location must be on. The phone's own system does the compass calibration; if needed, check the location and sensor options in your phone's settings.",
+      "openSettings": "Open phone settings"
+    },
     "noCompass": "The compass isn't available on this phone.",
     "calibrate": "Compass accuracy is low: move the phone in a figure 8 in the air.",
     "headingA11y": "Heading {{deg}} degrees, {{dir}}",

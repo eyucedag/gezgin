@@ -1,10 +1,9 @@
 import { PROFILE_LINK_KINDS, PROFILE_LINKS_MAX, isValidProfileLink, type ProfileLink, type ProfileLinkKind } from '@gezgin/shared';
-import { router } from 'expo-router';
 import { Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { Button, Chip, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField, cardShadow, useUnsavedChanges } from '../components/ui';
+import { Button, Chip, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField, cardShadow, useSavedNotice, useUnsavedChanges } from '../components/ui';
 import { useMyProfile } from '../features/profile/api';
 import { myLinks, useSaveLinks } from '../features/profile/extras';
 import { LINK_ICON } from '../features/profile/linkIcons';
@@ -27,9 +26,17 @@ function LinksForm({ initial }: { initial: ProfileLink[] }) {
   const [kind, setKind] = useState<ProfileLinkKind>('website');
   const [url, setUrl] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const dirty = JSON.stringify(links) !== JSON.stringify(initial);
+  const [base, setBase] = useState<ProfileLink[]>(initial);
+  const dirty = JSON.stringify(links) !== JSON.stringify(base);
+  const { notice, markSaved } = useSavedNotice(dirty);
 
-  const submit = () => save.mutate(links, { onSuccess: () => leave(() => router.back()) });
+  const submit = () =>
+    save.mutate(links, {
+      onSuccess: () => {
+        setBase(links);
+        leave.afterSave(markSaved);
+      },
+    });
   const leave = useUnsavedChanges({ dirty, onSave: submit });
 
   const add = () => {
@@ -87,6 +94,7 @@ function LinksForm({ initial }: { initial: ProfileLink[] }) {
         <Text tone="secondary">{tr('profileLinks.full', { max: PROFILE_LINKS_MAX })}</Text>
       )}
       {save.error ? <InlineMessage tone="danger" text={tr(errorKey(save.error))} /> : null}
+      {notice}
       <Button label={tr('common.save')} disabled={!dirty} loading={save.isPending} onPress={submit} />
     </Screen>
   );
