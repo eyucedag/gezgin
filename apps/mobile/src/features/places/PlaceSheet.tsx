@@ -99,7 +99,8 @@ function PlaceSheetInner({ placeId, userLocation, isAdmin, availableHeight, onCl
         ...sheetShadow,
       }}
     >
-      <View {...pan.panHandlers} style={{ paddingTop: t.spacing.xs, paddingHorizontal: t.spacing.md }}>
+      {/* Tall enough for the close button's whole box (top 8 + 40), so scrolled content never slides under it. */}
+      <View {...pan.panHandlers} style={{ paddingTop: t.spacing.xs, paddingHorizontal: t.spacing.md, minHeight: t.spacing.xs + 40 }}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={tr('place.expand')}
@@ -113,7 +114,7 @@ function PlaceSheetInner({ placeId, userLocation, isAdmin, availableHeight, onCl
           accessibilityLabel={tr('place.close')}
           onPress={close}
           hitSlop={8}
-          style={{ position: 'absolute', right: t.spacing.sm, top: t.spacing.xs, width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}
+          style={{ position: 'absolute', right: t.spacing.md, top: t.spacing.xs, width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}
         >
           <X size={22} color={t.colors.textSecondary} />
         </Pressable>
