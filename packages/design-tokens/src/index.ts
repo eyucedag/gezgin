@@ -64,16 +64,6 @@ export interface SemanticColors {
   onWarning: string;
   /** Selected tab in the bottom bar (on `header`). */
   tabActive: string;
-  /** Header band gradient ends (derived from `header`; `onHeader` stays readable on both). */
-  headerFrom: string;
-  headerTo: string;
-  /** Lighter top of the primary button gradient (`textOnPrimary` stays readable on it). */
-  primaryLight: string;
-  /** Hairline around cards and the ring around icon circles / soft buttons (derived from the theme). */
-  cardBorder: string;
-  ring: string;
-  /** Soft glow under the primary button and the selected tab. */
-  glow: string;
   /** Dimmed backdrop behind bottom sheets. */
   scrim: string;
   /** Behind full-screen photos and videos, and small controls laid over a photo. */
@@ -145,26 +135,10 @@ const sharedDark = {
   ],
 } as const;
 
-/** Linear blend of two #RRGGBB colours (`t` = 0 gives `a`, 1 gives `b`). */
-export const mixHex = (a: string, b: string, t: number): string => {
-  const ch = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
-  return `#${[0, 1, 2].map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * t).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
-};
-
 const build = (spec: ThemeSpec, shared: typeof sharedLight | typeof sharedDark): SemanticColors => {
   const { tint, ...rest } = spec;
-  const dark = shared === sharedDark;
-  // Rich look (owner decision 2026-12-21): gradient ends, borders and glows are derived so every theme gets them.
-  const derived = {
-    headerFrom: mixHex(rest.header, '#FFFFFF', dark ? 0.06 : 0.35),
-    headerTo: dark ? mixHex(rest.header, '#000000', 0.25) : mixHex(rest.header, rest.primary, 0.12),
-    primaryLight: mixHex(rest.primary, '#FFFFFF', dark ? 0.12 : 0.1),
-    cardBorder: mixHex(rest.border, rest.primary, 0.12),
-    ring: mixHex(rest.primarySoft, rest.primary, 0.3),
-    glow: `${rest.primary}${dark ? '66' : '55'}`,
-  };
   // Cards look the same everywhere (owner consistency pass 2026-12-04): `surface` and `surfaceRaised` are one colour.
-  return { ...shared, ...rest, ...derived, surface: rest.surfaceRaised, tints: [tint, ...shared.tints] };
+  return { ...shared, ...rest, surface: rest.surfaceRaised, tints: [tint, ...shared.tints] };
 };
 
 /**

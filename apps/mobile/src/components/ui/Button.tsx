@@ -1,6 +1,5 @@
 import { ActivityIndicator, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { useTheme } from '../../theme';
-import { GradientFill } from './GradientFill';
 import { Text } from './Text';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -27,7 +26,7 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
     ghost: t.colors.primary,
     danger: t.colors.danger,
   };
-  const border = variant === 'secondary' ? t.colors.ring : variant === 'danger' ? t.colors.danger : 'transparent';
+  const border = variant === 'secondary' ? t.colors.primarySoft : variant === 'danger' ? t.colors.danger : 'transparent';
   return (
     <Pressable
       accessibilityRole="button"
@@ -50,13 +49,6 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
       ]}
       {...rest}
     >
-      {variant === 'primary' ? (
-        // Clipped layer (the shadow stays on the button itself, so it is not cut off on iOS).
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: t.radius.button, overflow: 'hidden' }]}>
-          <GradientFill from={t.colors.primaryLight} to={t.colors.primary} />
-          <View style={styles.highlight} />
-        </View>
-      ) : null}
       <View style={styles.row}>
         {loading ? <ActivityIndicator color={fg[variant]} style={{ marginRight: t.spacing.xs }} /> : null}
         <Text variant="bodyStrong" style={{ color: fg[variant] }}>
@@ -79,6 +71,4 @@ const primaryShadow = (color: string) => ({
 const styles = StyleSheet.create({
   base: { justifyContent: 'center', alignItems: 'center', borderWidth: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
-  // Thin light line along the top edge of the primary button.
-  highlight: { position: 'absolute', top: 0, left: 0, right: 0, height: 1, backgroundColor: 'rgba(255,255,255,0.28)' },
 });

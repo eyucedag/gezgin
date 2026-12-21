@@ -1,7 +1,6 @@
 import { View } from 'react-native';
-import Svg, { Circle, Defs, Path, Pattern, Rect } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '../../theme';
-import { GradientFill } from './GradientFill';
 
 /**
  * Two faint mountain ridges along the header's lower edge (the back one fainter). The same for every colour theme:
@@ -25,35 +24,11 @@ export function HeaderSilhouette() {
   );
 }
 
-/** Fine dot texture over the header band. */
-function HeaderDots() {
-  const t = useTheme();
-  return (
-    <Svg
-      width="100%"
-      height="100%"
-      style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-    >
-      <Defs>
-        <Pattern id="headerDots" width="12" height="12" patternUnits="userSpaceOnUse">
-          <Circle cx="2" cy="2" r="0.9" fill="#FFFFFF" opacity={t.scheme === 'dark' ? 0.07 : 0.32} />
-        </Pattern>
-      </Defs>
-      <Rect width="100%" height="100%" fill="url(#headerDots)" />
-    </Svg>
-  );
-}
-
-/** Header background: theme gradient, dot texture and mountain ridges; shared by the tab screens and pushed screens. */
+/** Header background: flat theme colour with the mountain ridges; shared by the tab screens and pushed screens. */
 export function HeaderBackground() {
   const t = useTheme();
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.header, overflow: 'hidden' }}>
-      <GradientFill from={t.colors.headerFrom} to={t.colors.headerTo} direction="diagonal" />
-      <HeaderDots />
       <HeaderSilhouette />
     </View>
   );

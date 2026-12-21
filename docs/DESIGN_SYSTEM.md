@@ -30,12 +30,9 @@ Modern, minimalist, organik, premium, harita odaklı. Haritada arayüz "geri çe
 - Kart zemini tektir: `surface` = `surfaceRaised` (tutarlılık turu, 2026-12-04).
 - Başlık bandının altında tüm temalarda aynı silik dağ çizgisi var (temaya özel silüetler denenip 2026-12-05'te bırakıldı); tüm başlıklarda (sekme ve açılan sayfalar) görünür.
 
-## 2b. Zengin görünüm (proje sahibi kararı, 2026-12-21)
-- Başlık bandı: `headerFrom` → `headerTo` çapraz geçiş + nokta dokusu + iki katmanlı dağ (`HeaderBackground`). Geçiş uçları temadan türetilir (`build` içinde); `onHeader` ve `onHeaderMuted` her iki uçta AA testlidir.
-- Kart: 1 px çizgi + kısa gölge (`cardShadow`); `SectionCard`'ta üstte 4 px `primary → accent` şeridi. Kart iç boşluğu 16.
-- Ana buton: `primaryLight → primary` dikey geçiş, üstte ince ışık çizgisi, tema renginde parlama. İkincil buton `ring` çizgili. Seçili çip: `primarySoft` dolgu + `primary` çizgi, yazı ve ✓.
-- Sekme çubuğu: `header → headerTo` geçiş; seçili sekme yuvarlak hap (`tabActive`) ve hafif parlama.
-- Gradyanlar `GradientFill` (react-native-svg) ile çizilir; gölge ile kırpma aynı görünümde olmaz (iOS gölgeyi keser), kırpılan katman ayrı tutulur.
+## 2b. Zengin görünüm (proje sahibi kararı, 2026-12-21; renk kısmı aynı gün geri alındı)
+- **Kalan (şekil ve yazı):** başlıklarda Fraunces, köşeler (buton 14, kart 20, sheet 28), kart iç boşluğu 16, kısa kart gölgesi + 1 px nötr çizgi (`cardShadow`), başlıkta iki katmanlı dağ silüeti, sekme çubuğunda yuvarlak seçili sekme.
+- **Geri alınan (renk):** başlık ve sekme çubuğu renk geçişi, nokta dokusu, ana buton geçişi ve ışık çizgisi, kart üst şeridi, temadan türetilmiş çizgi/halka/parlama renkleri ve seçili çip dolgusu. Başlık, sekme çubuğu ve buton yine düz tema rengi; temaların renk değerleri hiç değişmedi.
 
 ## 3. ⚠️ Kategori ve Arayüz Renk Çakışması
 

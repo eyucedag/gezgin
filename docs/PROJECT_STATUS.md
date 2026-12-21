@@ -116,6 +116,9 @@ Eski kayıtlar (2026-12-11 ve öncesi): `docs/archive/`.
 - Yapıldı: renk katmanları, gölgeler, başlık kalınlığı/harf aralığı, ana düğme gölgesi ve basma efekti (`packages/design-tokens`, `components/ui`). Yapılmadı (bilinçli): köşe yuvarlaklığı, boşluk, boyut değişikliği; koyu modda kart kenarına ince ışık çizgisi (boyutu etkilememesi için).
 - Test: otomatik testler geçti (kontrast dahil). Telefonda görsel kontrol yapılmadı.
 
+### 2026-12-21 — Zengin temanın renk kısmı geri alındı
+- Proje sahibi: "sadece tema renkleri" geri alınsın. Geri alınan: renk geçişleri (başlık, sekme çubuğu, ana buton), nokta dokusu, kart üst şeridi, türetilmiş renk alanları (`headerFrom/headerTo/primaryLight/cardBorder/ring/glow`; token ve test kaldırıldı), seçili çip dolgusu; `GradientFill` bileşeni silindi. Kalan: Fraunces, köşeler, boyutlar, boşluk, kısa gölge + nötr çizgi, çift dağ silueti, yuvarlak seçili sekme. Yedi temanın renk değerleri hiç değişmemişti. Test: `pnpm check` geçti (tasarım 72, mobil 359); telefonda bakılmadı.
+
 ### 2026-12-12 — Sekiz renk teması
 - Proje sahibi kararı: eski altı tema yerine kırmızı, sarı, yeşil, mavi, turuncu, pembe, mor, gri (koyu, soğuk tonlu). Varsayılan: Yeşil. Önizleme: `docs/design/theme-eight-preview.html`.
 - Test: otomatik testler geçti (82 tasarım değeri testi, kontrast dahil; mobil 353). Telefonda görsel kontrol yapılmadı; sarı tema koyu zeytin-hardal görünür (beyaz yazı okunsun diye).

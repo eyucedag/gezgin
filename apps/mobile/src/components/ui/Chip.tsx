@@ -29,14 +29,14 @@ export function Chip({ label, selected, onToggle, disabled = false, icon }: Chip
           borderRadius: t.radius.chip,
           paddingHorizontal: t.spacing.md,
           gap: t.spacing.xxs,
-          backgroundColor: selected ? t.colors.primarySoft : t.colors.surface,
+          backgroundColor: selected ? t.colors.selectedChip : t.colors.surface,
           borderColor: selected ? t.colors.primary : t.colors.border,
           opacity: disabled ? 0.5 : pressed ? 0.85 : 1,
         },
       ]}
     >
-      {icon ?? (selected ? <Check size={16} color={t.colors.primary} /> : null)}
-      <Text variant="label" style={selected ? { color: t.colors.primary, fontFamily: t.fontFamily.semibold } : undefined}>{label}</Text>
+      {icon ?? (selected ? <Check size={16} color={t.colors.textPrimary} /> : null)}
+      <Text variant="label">{label}</Text>
     </Pressable>
   );
 }

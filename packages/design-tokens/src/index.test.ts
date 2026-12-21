@@ -34,13 +34,6 @@ describe('contrast', () => {
       expect(contrastRatio(c.primary, c.selectedChip)).toBeGreaterThanOrEqual(AA_TEXT);
       for (const tint of c.tints) expect(contrastRatio(tint.fg, tint.bg)).toBeGreaterThanOrEqual(AA_TEXT);
     });
-    it(`${name} ${scheme}: header text stays readable along the whole gradient, button text on its lighter top`, () => {
-      for (const end of [c.headerFrom, c.headerTo]) {
-        expect(contrastRatio(c.onHeader, end)).toBeGreaterThanOrEqual(AA_TEXT);
-        expect(contrastRatio(c.onHeaderMuted, end)).toBeGreaterThanOrEqual(AA_TEXT);
-      }
-      expect(contrastRatio(c.textOnPrimary, c.primaryLight)).toBeGreaterThanOrEqual(AA_TEXT);
-    });
     it(`${name} ${scheme}: text on danger / warning / primary fills and on the selected tab meets AA`, () => {
       expect(contrastRatio(c.onDanger, c.danger)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(c.onWarning, c.warning)).toBeGreaterThanOrEqual(AA_TEXT);
