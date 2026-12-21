@@ -117,10 +117,10 @@ export const layersScript = `
   // the CSS transition turns it smoothly between compass readings instead of jumping from one to the next.
   var headingMarker = null, headingEl = null, headingTurn = 0;
   var headingSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
-    + '<defs><linearGradient id="hc" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="24">'
+    + '<defs><linearGradient id="hc" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="22">'
     + '<stop offset="0" stop-color="' + cfg.userDotColor + '" stop-opacity="0.05"/>'
     + '<stop offset="1" stop-color="' + cfg.userDotColor + '" stop-opacity="0.55"/></linearGradient></defs>'
-    + '<path d="M25.23 23.33 L13.53 8.36 A30 30 0 0 1 50.47 8.36 L38.77 23.33 A11 11 0 0 0 25.23 23.33 Z" fill="url(#hc)"/></svg>';
+    + '<path d="M26.84 22.29 L19.32 8.16 A27 27 0 0 1 44.68 8.16 L37.16 22.29 A11 11 0 0 0 26.84 22.29 Z" fill="url(#hc)"/></svg>';
 
   function refreshHeading() {
     var f = userData.features && userData.features[0];
