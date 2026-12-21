@@ -1,8 +1,10 @@
 import { colors, type ColorScheme } from '@gezgin/design-tokens';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { t } from './lib/i18n';
+import { toast } from './lib/toast';
 import './styles.css';
 
 /** Design tokens → CSS variables (single source of truth with the mobile app). */
@@ -16,7 +18,15 @@ const media = window.matchMedia('(prefers-color-scheme: dark)');
 applyTokens(media.matches ? 'dark' : 'light');
 media.addEventListener('change', (e) => applyTokens(e.matches ? 'dark' : 'light'));
 
-const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } });
+// Mutations opt in to a success toast with `meta: { toast: true }`; the others keep their own inline message.
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
+  mutationCache: new MutationCache({
+    onSuccess: (_data, _vars, _ctx, mutation) => {
+      if (mutation.meta?.toast) toast(t('web.common.saved'));
+    },
+  }),
+});
 
 const root = document.getElementById('root');
 if (root)

@@ -2,9 +2,17 @@ import { categoryColors } from '@gezgin/design-tokens';
 import { subcategoryBySlug } from '@gezgin/shared';
 import type { ReactNode } from 'react';
 import { t } from '../lib/i18n';
+import { canGoBack, goBack } from '../lib/router';
 
 export function Loading() {
-  return <p className="muted">{t('web.common.loading')}</p>;
+  return (
+    <div role="status" className="skeleton-wrap">
+      <span className="sr-only">{t('web.common.loading')}</span>
+      <div className="skeleton" aria-hidden />
+      <div className="skeleton short" aria-hidden />
+      <div className="skeleton" aria-hidden />
+    </div>
+  );
 }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
@@ -16,7 +24,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 }
 
 export function Empty({ children }: { children?: ReactNode }) {
-  return <p className="muted">{children ?? t('web.common.empty')}</p>;
+  return <p className="empty muted">{children ?? t('web.common.empty')}</p>;
 }
 
 export function CategoryDot({ subcategory }: { subcategory: string }) {
@@ -33,10 +41,20 @@ export function StatusBadge({ status, label }: { status: string; label: string }
   return <span className={`badge ${tone[status] ?? 'neutral'}`}>{label}</span>;
 }
 
+/** Goes back to the page the user came from (list position and filters are restored); `to` is used when there is none. */
 export function BackLink({ to }: { to: string }) {
   return (
     <p>
-      <a href={`#${to}`}>{t('web.common.back')}</a>
+      <a
+        href={`#${to}`}
+        onClick={(e) => {
+          if (!canGoBack()) return;
+          e.preventDefault();
+          goBack(to);
+        }}
+      >
+        {t('web.common.back')}
+      </a>
     </p>
   );
 }

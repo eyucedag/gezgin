@@ -37,6 +37,7 @@ export function useContentReports(status: 'open' | 'resolved' | 'dismissed' | 'a
 export function useModerate() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { kind: 'resolve'; id: string; action: string; days?: number; note?: string } | { kind: 'reinstate'; userId: string }) => {
       const { error } =
         v.kind === 'resolve'

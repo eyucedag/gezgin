@@ -1,9 +1,10 @@
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState, type FormEvent } from 'react';
+import { Toaster } from './components/Toaster';
 import { Loading } from './components/ui';
 import { useContentReports, useDataRequests, useFeedbackList, useVerificationRequests, usePendingPhotos, usePendingVideos, usePlaceReports, useRoles, useSubmissions, useApprovedCount } from './lib/api';
 import { t } from './lib/i18n';
-import { match, useRoute } from './lib/router';
+import { lastNavWasTraversal, match, useRoute } from './lib/router';
 import { supabase } from './lib/supabase';
 import { Dashboard } from './pages/Dashboard';
 import { DataRequests } from './pages/DataRequests';
@@ -82,6 +83,15 @@ function AdminGate({ userId }: { userId: string }) {
 
 function Shell() {
   const route = useRoute();
+  const [menuOpen, setMenuOpen] = useState(false);
+  // A tapped link changes the route; fold the mobile menu away so the page is visible.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [route.path, route.query]);
+  // A clicked link opens the new page at the top; back/forward keep (or restore, see listState) the old position.
+  useEffect(() => {
+    if (!lastNavWasTraversal()) window.scrollTo(0, 0);
+  }, [route.path, route.query]);
   const pending = useSubmissions(['pending_review', 'in_review']);
   const bulkCount = pending.data?.filter((x) => !x.submitter_id).length;
   const userCount = pending.data?.filter((x) => !!x.submitter_id).length;
@@ -95,28 +105,53 @@ function Shell() {
   const verifications = useVerificationRequests('pending');
   const dataRequests = useDataRequests('open');
 
-  const nav: { to: string; label: string; count?: number; active: boolean }[] = [
-    { to: '/', label: t('web.nav.dashboard'), active: route.path === '/' },
-    { to: '/submissions?status=bulk', label: t('web.nav.bulk'), count: bulkCount, active: route.query.get('status') === 'bulk' },
-    { to: '/submissions?status=bulkchanges', label: t('web.nav.bulkChanges'), count: changes.data?.filter((x) => !x.submitter_id).length, active: route.query.get('status') === 'bulkchanges' },
-    { to: '/submissions?status=approved', label: t('web.nav.approved'), count: approved.data, active: route.query.get('status') === 'approved' },
-    { to: '/submissions', label: t('web.nav.submissions'), count: userCount, active: route.path.startsWith('/submission') && !route.query.get('status') },
-    { to: '/submissions?status=changes', label: t('web.nav.changes'), count: changes.data?.filter((x) => !!x.submitter_id).length, active: route.query.get('status') === 'changes' },
-    { to: '/photos', label: t('web.nav.photos'), count: photos.data?.length, active: route.path.startsWith('/photo') },
-    { to: '/videos', label: t('web.nav.videos'), count: videos.data?.length, active: route.path === '/videos' },
-    { to: '/content-reports', label: t('admin.contentReports.title'), count: contentReports.data?.length, active: route.path === '/content-reports' },
-    { to: '/reports', label: t('web.nav.reports'), count: reports.data?.length, active: route.path.startsWith('/report') },
-    { to: '/feedback', label: t('web.nav.feedback'), count: feedback.data?.length, active: route.path.startsWith('/feedback') },
-    { to: '/data-requests', label: t('web.nav.dataRequests'), count: dataRequests.data?.length, active: route.path === '/data-requests' },
-    { to: '/verifications', label: t('web.nav.verifications'), count: verifications.data?.length, active: route.path === '/verifications' },
-    { to: '/reviews', label: t('web.nav.reviews'), active: route.path === '/reviews' },
-    { to: '/add-place', label: t('web.nav.addPlace'), active: route.path === '/add-place' },
-    { to: '/places', label: t('web.nav.places'), active: route.path === '/places' },
-    { to: '/users', label: t('web.nav.users'), active: route.path === '/users' },
-    { to: '/settings', label: t('web.nav.settings'), active: route.path === '/settings' },
-    { to: '/client-errors', label: t('web.nav.clientErrors'), active: route.path === '/client-errors' },
-    { to: '/logs', label: t('web.nav.logs'), active: route.path === '/logs' },
+  type NavItem = { to: string; label: string; count?: number; active: boolean };
+  const q = route.query.get('status');
+  const changeList = changes.data ?? [];
+  const groups: { key: string; items: NavItem[] }[] = [
+    {
+      key: 'applications',
+      items: [
+        { to: '/submissions?status=bulk', label: t('web.nav.bulk'), count: bulkCount, active: q === 'bulk' },
+        { to: '/submissions?status=bulkchanges', label: t('web.nav.bulkChanges'), count: changeList.filter((x) => !x.submitter_id).length, active: q === 'bulkchanges' },
+        { to: '/submissions', label: t('web.nav.submissions'), count: userCount, active: route.path.startsWith('/submission') && !q },
+        { to: '/submissions?status=changes', label: t('web.nav.changes'), count: changeList.filter((x) => !!x.submitter_id).length, active: q === 'changes' },
+        { to: '/submissions?status=approved', label: t('web.nav.approved'), count: approved.data, active: q === 'approved' },
+      ],
+    },
+    {
+      key: 'moderation',
+      items: [
+        { to: '/photos', label: t('web.nav.photos'), count: photos.data?.length, active: route.path.startsWith('/photo') },
+        { to: '/videos', label: t('web.nav.videos'), count: videos.data?.length, active: route.path === '/videos' },
+        { to: '/content-reports', label: t('admin.contentReports.title'), count: contentReports.data?.length, active: route.path === '/content-reports' },
+        { to: '/reports', label: t('web.nav.reports'), count: reports.data?.length, active: route.path.startsWith('/report') },
+        { to: '/feedback', label: t('web.nav.feedback'), count: feedback.data?.length, active: route.path.startsWith('/feedback') },
+        { to: '/verifications', label: t('web.nav.verifications'), count: verifications.data?.length, active: route.path === '/verifications' },
+        { to: '/data-requests', label: t('web.nav.dataRequests'), count: dataRequests.data?.length, active: route.path === '/data-requests' },
+      ],
+    },
+    {
+      key: 'content',
+      items: [
+        { to: '/add-place', label: t('web.nav.addPlace'), active: route.path === '/add-place' },
+        { to: '/places', label: t('web.nav.places'), active: route.path === '/places' },
+        { to: '/reviews', label: t('web.nav.reviews'), active: route.path === '/reviews' },
+        { to: '/users', label: t('web.nav.users'), active: route.path === '/users' },
+      ],
+    },
+    {
+      key: 'system',
+      items: [
+        { to: '/settings', label: t('web.nav.settings'), active: route.path === '/settings' },
+        { to: '/client-errors', label: t('web.nav.clientErrors'), active: route.path === '/client-errors' },
+        { to: '/logs', label: t('web.nav.logs'), active: route.path === '/logs' },
+      ],
+    },
   ];
+  const dashboardActive = route.path === '/';
+  // Applications are listed in `groups` for the menu, but the badge on the mobile menu button counts only open work.
+  const totalOpen = groups.filter((g) => g.key !== 'content' && g.key !== 'system').flatMap((g) => g.items).reduce((a, n) => a + (n.to.endsWith('status=approved') ? 0 : (n.count ?? 0)), 0);
 
   let page;
   let p: Record<string, string> | null;
@@ -143,41 +178,52 @@ function Shell() {
 
   return (
     <div className="layout">
-      <nav className="sidebar" aria-label={t('web.fields.menu')}>
+      <header className="topbar">
         <div className="brand">{t('web.appName')}</div>
-        {nav.map((n) => (
-          <a key={n.to} href={`#${n.to}`} className={`nav-link${n.active ? ' active' : ''}`} aria-current={n.active ? 'page' : undefined}>
-            <span>{n.label}</span>
-            {n.count ? <span className="count">{n.count}</span> : null}
-          </a>
+        <button className="btn secondary menu-toggle" aria-expanded={menuOpen} aria-controls="sidebar" onClick={() => setMenuOpen((v) => !v)}>
+          {menuOpen ? t('web.nav.menuClose') : t('web.nav.menuOpen')}
+          {!menuOpen && totalOpen > 0 ? <span className="count">{totalOpen}</span> : null}
+        </button>
+      </header>
+      <nav id="sidebar" className={`sidebar${menuOpen ? ' open' : ''}`} aria-label={t('web.fields.menu')}>
+        <div className="brand">{t('web.appName')}</div>
+        <a href="#/" className={`nav-link${dashboardActive ? ' active' : ''}`} aria-current={dashboardActive ? 'page' : undefined}>
+          <span>{t('web.nav.dashboard')}</span>
+        </a>
+        {groups.map((g) => (
+          <div key={g.key} role="group" aria-labelledby={`nav-${g.key}`}>
+            <div className="nav-group" id={`nav-${g.key}`}>{t(`web.navGroups.${g.key}`)}</div>
+            {g.items.map((n) => (
+              <a key={n.to} href={`#${n.to}`} className={`nav-link${n.active ? ' active' : ''}`} aria-current={n.active ? 'page' : undefined}>
+                <span>{n.label}</span>
+                {n.count ? <span className="count">{n.count}</span> : null}
+              </a>
+            ))}
+          </div>
         ))}
         <div className="spacer" />
-        <button className="btn ghost" onClick={() => void supabase.auth.signOut()}>{t('web.nav.signOut')}</button>
-      </nav>
-      <main className="main">
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
-          <button
-            className="btn ghost"
-            style={{ padding: '4px 12px' }}
-            onClick={() => {
-              void (async () => {
-                try {
-                  const keys = await caches.keys();
-                  await Promise.all(keys.map((k) => caches.delete(k)));
-                } catch {
-                  /* cache API unavailable */
-                }
-                const u = new URL(window.location.href);
-                u.searchParams.set('r', String(Date.now()));
-                window.location.replace(u.toString());
-              })();
-            }}
-          >
-            {t('web.nav.refresh')}
-          </button>
+        <div className="nav-footer">
+          <button className="btn ghost nav-foot" onClick={refreshApp}>{t('web.nav.refresh')}</button>
+          <button className="btn ghost nav-foot" onClick={() => void supabase.auth.signOut()}>{t('web.nav.signOut')}</button>
         </div>
-        {page}
-      </main>
+      </nav>
+      <main className="main">{page}</main>
+      <Toaster />
     </div>
   );
+}
+
+/** Drops the browser caches and reloads with a cache-busting query so a new site version is picked up. */
+function refreshApp() {
+  void (async () => {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    } catch {
+      /* cache API unavailable */
+    }
+    const u = new URL(window.location.href);
+    u.searchParams.set('r', String(Date.now()));
+    window.location.replace(u.toString());
+  })();
 }

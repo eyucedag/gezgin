@@ -2891,6 +2891,17 @@ export type Database = {
         }
         Returns: string
       }
+      daily_place_candidates: {
+        Args: { p_lat: number; p_limit?: number; p_lng: number; p_seed: string }
+        Returns: {
+          area_key: string
+          category: string
+          id: string
+          lat: number
+          lng: number
+          subcategory: string
+        }[]
+      }
       delete_comment: { Args: { p_comment: string }; Returns: undefined }
       delete_journey: {
         Args: { p_id: string; p_track_only?: boolean }
@@ -3205,6 +3216,13 @@ export type Database = {
           lng: number
           origin: Database["public"]["Enums"]["place_origin"]
           subcategory: string
+        }[]
+      }
+      point_area: {
+        Args: { p_lat: number; p_lng: number }
+        Returns: {
+          district: string
+          province: string
         }[]
       }
       post_comment_list: {

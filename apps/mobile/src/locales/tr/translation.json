@@ -4,6 +4,7 @@
     "infoHide": "Açıklamayı gizle",
     "continue": "Devam et",
     "save": "Kaydet",
+    "savedNotice": "Kaydedildi.",
     "cancel": "Vazgeç",
     "retry": "Tekrar dene",
     "offlineSaved": "İnternete bağlanılamadı. Telefonda kayıtlı son bilgiler gösteriliyor.",
@@ -668,6 +669,10 @@
       "openSettings": "Ayarları aç"
     },
     "resetNorth": "Kuzeyi yukarı al",
+    "daily": {
+      "title": "Bugün yakınında",
+      "open": "{{name}} yerini haritada aç"
+    },
     "friendSharing": "{{name}} konumunu paylaşıyor",
     "friendProfile": "Profile git"
   },
@@ -704,6 +709,8 @@
     "cave": "Mağara / jeolojik oluşum",
     "national_park": "Milli park / tabiat parkı",
     "beach": "Plaj / koy",
+    "forest_park": "Orman / koru / park",
+    "nature_experience": "Doğa deneyimi / bahçe",
     "other_nature": "Diğer doğa keşfi",
     "historic_building": "Tarihi yapı",
     "archaeological_site": "Arkeolojik alan",
@@ -880,6 +887,7 @@
     "new": {
       "title": "Yeni yer",
       "coords": "Konum: {{lat}}, {{lng}}",
+      "area": "İl / ilçe: {{province}} / {{district}}",
       "name": "Yer adı",
       "category": "Kategori",
       "subcategory": "Alt kategori",
@@ -1199,6 +1207,14 @@
     "baroUncalibrated": "Hava durumu alınamadığı için standart basınç (1013 hPa) kullanıldı; gerçek yükseklikten farklı olabilir.",
     "noBarometer": "Bu telefonda basınç sensörü yok; yalnızca GPS yüksekliği gösteriliyor. GPS yüksekliği tahminidir ve onlarca metre sapabilir.",
     "compassTitle": "Pusula",
+    "calibration": {
+      "action": "Kalibre et",
+      "compassBody": "Pusula doğruluğu düşükse yön yanlış gösterebilir. Metal, mıknatıs, manyetik kılıf ve elektronik cihazlar pusulayı bozar.",
+      "compassSteps": "Telefonu havada, yatay ve dikey eksenlerde dönerek “8” çizer gibi birkaç kez hareket ettir. Ardından pusula sayfasına dönüp yönün oturmasını bekle.",
+      "baroBody": "Basınç sensörü kullanıcı tarafından ayarlanamaz. Uygulama, hava tahminindeki deniz seviyesi basıncıyla yüksekliği kendisi düzeltir; bunun için internet ve konum açık olmalı.",
+      "settingsBody": "Konum izni verilmiş (uygulama kullanılırken yeterlidir) ve hassas konum açık olmalıdır. Pusula kalibrasyonu telefonun kendi sistemi tarafından yapılır; gerekirse telefonun ayarlarından konum ve sensör seçeneklerine bak.",
+      "openSettings": "Telefon ayarlarını aç"
+    },
     "noCompass": "Bu telefonda pusula kullanılamıyor.",
     "calibrate": "Pusula doğruluğu düşük: telefonu havada 8 çizerek hareket ettir.",
     "headingA11y": "Yön {{deg}} derece, {{dir}}",

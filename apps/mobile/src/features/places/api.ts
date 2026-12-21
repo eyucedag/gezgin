@@ -30,6 +30,21 @@ export function usePlacesInView(bbox: Bbox | null) {
   });
 }
 
+/** Province and district names of a point (own database, no outside service); null while loading or outside known boundaries. */
+export function usePointArea(lat: number, lng: number) {
+  return useQuery({
+    queryKey: ['places', 'area', Math.round(lat * 1e4), Math.round(lng * 1e4)] as const,
+    enabled: Number.isFinite(lat) && Number.isFinite(lng),
+    staleTime: 60 * 60_000,
+    queryFn: async (): Promise<{ province: string | null; district: string | null }> => {
+      const { data, error } = await requireSupabase().rpc('point_area', { p_lat: lat, p_lng: lng });
+      if (error) throw error;
+      const row = data?.[0];
+      return { province: row?.province ?? null, district: row?.district ?? null };
+    },
+  });
+}
+
 /** Amenities of places in view; fetched only while an amenity filter is active (signed-in users). */
 export function usePlaceAmenitiesInView(bbox: Bbox | null, enabled: boolean) {
   return useQuery({

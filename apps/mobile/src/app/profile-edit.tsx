@@ -37,7 +37,6 @@ export default function ProfileEdit() {
           customSkills: p.custom_skills,
           avatarPath: p.avatar_path,
         }}
-        onSaved={() => router.back()}
       />
     </Screen>
   );

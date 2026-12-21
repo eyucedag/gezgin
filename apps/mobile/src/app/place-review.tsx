@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Button, Checkbox, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField, useUnsavedChanges } from '../components/ui';
+import { Button, Checkbox, ErrorState, InlineMessage, LoadingState, Screen, Text, TextField, useSavedNotice, useUnsavedChanges } from '../components/ui';
 import { useDeleteReview, useMyPlaceState, useUpsertReview } from '../features/places/interactions';
 import { StarInput } from '../features/places/Stars';
 import { errorKey } from '../lib/errors';
@@ -28,12 +28,25 @@ function ReviewForm({ placeId, placeName, initial }: { placeId: string; placeNam
   const [body, setBody] = useState(initial?.body ?? '');
   const [anonymous, setAnonymous] = useState(initial?.is_anonymous ?? false);
   const error = upsert.error ?? remove.error;
+  // Saved values; editing an existing review stays on this screen, so the baseline moves forward.
+  const [base, setBase] = useState({ rating: initial?.rating ?? 0, body: initial?.body ?? '', anonymous: initial?.is_anonymous ?? false });
+  const dirty = rating !== base.rating || body !== base.body || anonymous !== base.anonymous;
+  const { notice, markSaved } = useSavedNotice(dirty);
 
   const save = () => {
     if (rating === 0) return;
-    upsert.mutate({ placeId, rating, body: body.trim(), anonymous }, { onSuccess: () => leave(() => router.back()) });
+    upsert.mutate(
+      { placeId, rating, body: body.trim(), anonymous },
+      {
+        onSuccess: () => {
+          // A first review is new content: go back. An edit stays here.
+          if (!initial) return leave(() => router.back());
+          setBase({ rating, body, anonymous });
+          leave.afterSave(markSaved);
+        },
+      },
+    );
   };
-  const dirty = rating !== (initial?.rating ?? 0) || body !== (initial?.body ?? '') || anonymous !== (initial?.is_anonymous ?? false);
   const leave = useUnsavedChanges({ dirty, onSave: save, saveLabelKey: 'reviews.submit' });
   const confirmDelete = () =>
     Alert.alert(tr('reviews.deleteConfirm'), undefined, [
@@ -63,6 +76,7 @@ function ReviewForm({ placeId, placeName, initial }: { placeId: string; placeNam
         {tr(anonymous ? 'reviews.anonymousNote' : 'reviews.publicNote')}
       </Text>
       {error ? <InlineMessage tone="danger" text={tr(errorKey(error))} /> : null}
+      {notice}
       <Button label={tr('reviews.submit')} disabled={rating === 0} loading={upsert.isPending} onPress={save} />
       {initial ? <Button label={tr('reviews.delete')} variant="danger" loading={remove.isPending} onPress={confirmDelete} /> : null}
     </Screen>

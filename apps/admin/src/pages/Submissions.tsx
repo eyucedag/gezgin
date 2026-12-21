@@ -5,7 +5,8 @@ import { errorMessage, useClaim, useDuplicates, useReview, useBulkReject, useBul
 import { SubmissionEditForm } from '../components/SubmissionEditForm';
 import { coord, dateTime, t } from '../lib/i18n';
 import { downloadPlacemark } from '../lib/kml';
-import { go } from '../lib/router';
+import { useRemembered, useScrollRestore } from '../lib/listState';
+import { go, goBack } from '../lib/router';
 import { supabase } from '../lib/supabase';
 
 // MapLibre (~1 MB) is loaded only when a submission is opened.
@@ -30,11 +31,14 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   // Approved rows can be taken off the map only when the place still exists.
   const selectable = (s: { resulting_place_id: string | null }) => status !== 'approved' || !!s.resulting_place_id;
   const [picked, setPicked] = useState<Set<string>>(new Set());
-  const [q, setQ] = useState('');
-  const [photoF, setPhotoF] = useState<'all' | 'with' | 'sure' | 'without' | 'unsure'>('all');
-  const [popF, setPopF] = useState<'all' | 'views' | 'signals' | 'none'>('all');
-  const [subF, setSubF] = useState('');
-  const [catF, setCatF] = useState('');
+  // Filters, sort and scroll position come back when the user returns from a detail page.
+  const [q, setQ] = useRemembered(`${status}:q`, '');
+  const [photoF, setPhotoF] = useRemembered<'all' | 'with' | 'sure' | 'without' | 'unsure'>(`${status}:photo`, 'all');
+  const [popF, setPopF] = useRemembered<'all' | 'views' | 'signals' | 'none'>(`${status}:pop`, 'all');
+  const [subF, setSubF] = useRemembered(`${status}:sub`, '');
+  const [catF, setCatF] = useRemembered(`${status}:cat`, '');
+  const card = useRef<HTMLDivElement>(null);
+  useScrollRestore(!!list.data && withPhotos !== undefined && unsure !== undefined, card);
   const cats = [...new Set((list.data ?? []).map((s) => catOf(s.subcategory)))].sort((a, b) => t(`categories.${a}`).localeCompare(t(`categories.${b}`), 'tr-TR'));
   const subs = [...new Set((list.data ?? []).filter((s) => !catF || catOf(s.subcategory) === catF).map((s) => s.subcategory))].sort((a, b) => t(`subcategories.${a}`).localeCompare(t(`subcategories.${b}`), 'tr-TR'));
   const needle = q.trim().toLocaleLowerCase('tr-TR');
@@ -47,7 +51,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
       (photoF === 'all' || (photoF === 'with' ? !!withPhotos?.has(s.id) : photoF === 'without' ? !withPhotos?.has(s.id) : photoF === 'sure' ? !!withPhotos?.has(s.id) && !(unsure?.has(s.id) && s.status !== 'approved') : !!unsure?.has(s.id) && s.status !== 'approved')),
   );
   // Suggestions with photos first (stable: keeps the oldest-first order inside each group).
-  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
+  const [sort, setSort] = useRemembered<{ key: SortKey; dir: 1 | -1 } | null>(`${status}:sort`, null);
   const submitterName = (id: string | null) => (id ? (names.data?.[id] ?? '') : t('admin.systemSubmitter'));
   const sortValue = (s: ReturnType<typeof useSubmissions>['data'] extends (infer R)[] | undefined ? R : never, key: SortKey) =>
     key === 'photo' ? String(withPhotos?.has(s.id) ? 0 : 1) : key === 'popularity' ? String((s.web_views ?? 0) * 1000 + Math.min(s.commons_files ?? 0, 99) * 10 + Math.min(s.osm_signals ?? 0, 9)).padStart(14, '0') : key === 'name' ? s.name : key === 'category' ? t(`categories.${catOf(s.subcategory)}`) : key === 'subcategory' ? t(`subcategories.${s.subcategory}`) : key === 'submitter' ? submitterName(s.submitter_id) : key === 'date' ? s.created_at : t(`submissions.status.${s.status}`);
@@ -153,7 +157,7 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
       {list.isError ? <ErrorBox message={errorMessage(list.error)} onRetry={() => void list.refetch()} /> : null}
       {list.data && list.data.length === 0 ? <Empty>{t('admin.queueEmpty')}</Empty> : null}
       {list.data && list.data.length > 0 ? (
-        <div className="card">
+        <div className="card" ref={card}>
           <table>
             <thead>
               <tr>
@@ -233,6 +237,13 @@ export function Submissions({ status }: { status: 'pending' | 'bulk' | 'changes'
   );
 }
 
+/** The list a suggestion belongs to: where "back" goes when the user did not come from one of our own pages. */
+function listOf(s: { status: string; submitter_id: string | null }) {
+  if (s.status === 'approved') return '/submissions?status=approved';
+  if (s.status === 'changes_requested') return s.submitter_id ? '/submissions?status=changes' : '/submissions?status=bulkchanges';
+  return s.submitter_id ? '/submissions' : '/submissions?status=bulk';
+}
+
 export function SubmissionDetail({ id }: { id: string }) {
   const sub = useSubmission(id);
   const s = sub.data;
@@ -274,12 +285,12 @@ export function SubmissionDetail({ id }: { id: string }) {
     setLocal(null);
     if (action !== 'approve' && feedback.trim().length < 3) return setLocal(t('admin.detail.feedbackRequired'));
     if (action === 'approve' && !window.confirm(`${t('admin.detail.approve')}: ${s.name}?`)) return;
-    review.mutate({ id: s.id, action, feedback: feedback.trim() }, { onSuccess: () => go(s.submitter_id ? '/submissions' : '/submissions?status=bulk') });
+    review.mutate({ id: s.id, action, feedback: feedback.trim() }, { onSuccess: () => goBack(listOf(s)) });
   };
 
   return (
     <>
-      <BackLink to="/submissions" />
+      <BackLink to={listOf(s)} />
       <h1><CategoryDot subcategory={s.subcategory} />{s.name}</h1>
       <div className="grid">
         <Suspense fallback={<div className="map" />}>

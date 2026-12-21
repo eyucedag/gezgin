@@ -19,7 +19,7 @@ import { Controller, useForm, useWatch, type Resolver } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'expo-image';
 import { Pressable, View } from 'react-native';
-import { Avatar, Button, ChipGroup, DateField, InlineMessage, Text, TextField, useUnsavedChanges } from '../../components/ui';
+import { Avatar, Button, ChipGroup, DateField, InlineMessage, Text, TextField, useSavedNotice, useUnsavedChanges } from '../../components/ui';
 import { errorKey } from '../../lib/errors';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useTheme } from '../../theme';
@@ -59,8 +59,10 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
   const [avatarLocal, setAvatarLocal] = useState<string | null | undefined>(undefined);
   const [coverLocal, setCoverLocal] = useState<string | null | undefined>(undefined);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  // Photo choices already saved while the screen stays open (edit mode); only newer changes count as unsaved.
+  const [savedPhotos, setSavedPhotos] = useState<{ avatar: string | null | undefined; cover: string | null | undefined }>({ avatar: undefined, cover: undefined });
 
-  const { control, handleSubmit, setError, formState } = useForm<ProfileSetupInput, unknown, ProfileSetupOutput>({
+  const { control, handleSubmit, setError, formState, getValues, reset } = useForm<ProfileSetupInput, unknown, ProfileSetupOutput>({
     resolver: profileResolver(mode, initial),
     defaultValues: initial ?? {
       username: '',
@@ -134,7 +136,17 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
     }
     try {
       await save.mutateAsync({ values, avatarLocalUri: avatarLocal, coverLocalUri: coverLocal });
-      leave(() => onSaved?.());
+      if (mode === 'create') {
+        leave(() => onSaved?.());
+        return;
+      }
+      // Editing: stay on the screen, the saved values become the new baseline.
+      reset(getValues());
+      setSavedPhotos({ avatar: avatarLocal, cover: coverLocal });
+      leave.afterSave(() => {
+        markSaved();
+        onSaved?.();
+      });
     } catch (e) {
       const key = e instanceof PhotoTooLargeError ? 'errors.photoTooLarge' : errorKey(e);
       if (key === 'errors.usernameTaken') setError('username', { message: key });
@@ -142,8 +154,9 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
   });
 
   // Editing an existing profile: ask before leaving with unsaved changes (first setup cannot be left anyway).
-  const dirty = mode === 'update' && (formState.isDirty || avatarLocal !== undefined || coverLocal !== undefined);
+  const dirty = mode === 'update' && (formState.isDirty || avatarLocal !== savedPhotos.avatar || coverLocal !== savedPhotos.cover);
   const leave = useUnsavedChanges({ dirty, onSave: () => void onSubmit() });
+  const { notice, markSaved } = useSavedNotice(dirty);
 
   const usernameStatusText =
     usernameStatus === 'checking'
@@ -401,6 +414,7 @@ export function ProfileForm({ mode, initial, submitLabel, onSaved }: ProfileForm
       />
 
       {submitError && submitError !== 'errors.usernameTaken' ? <InlineMessage tone="danger" text={tr(submitError)} /> : null}
+      {notice}
       <Button label={submitLabel} loading={formState.isSubmitting || save.isPending} onPress={() => void onSubmit()} />
     </View>
   );

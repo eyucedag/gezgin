@@ -23,7 +23,7 @@ import { useTheme } from '../../../theme';
 import { PhotoTooLargeError, type PickedAsset } from '../../media/pickImage';
 import { useSubmissionPhotos } from '../../photos/api';
 import { useDuplicateCandidates, useResubmitPlace, useSubmitPlace, useUpdateSubmissionPhotos } from '../../submissions/api';
-import { useCreatePlace } from '../api';
+import { useCreatePlace, usePointArea } from '../api';
 import { formatDistance } from '../geo';
 import { AttributeFields } from './AttributeFields';
 import { CategoryPicker } from './CategoryPicker';
@@ -41,6 +41,7 @@ export function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Pla
   const { t: tr, i18n } = useTranslation();
   const lng = initial.lng;
   const lat = initial.lat;
+  const area = usePointArea(lat, lng);
   const create = useCreatePlace();
   const suggest = useSubmitPlace();
   const resubmit = useResubmitPlace();
@@ -127,6 +128,9 @@ export function PlaceForm({ mode, initial, submissionId, feedback }: { mode: Pla
       {mode !== 'admin' ? <InlineMessage tone="secondary" text={tr('place.new.moderationNote')} /> : null}
       {feedback ? <InlineMessage tone="danger" text={tr('place.new.feedbackFromAdmin', { feedback })} /> : null}
       <Text tone="secondary">{tr('place.new.coords', { lat: fmt.format(lat), lng: fmt.format(lng) })}</Text>
+      {area.data && (area.data.province || area.data.district) ? (
+        <Text tone="secondary">{tr('place.new.area', { province: area.data.province ?? '—', district: area.data.district ?? '—' })}</Text>
+      ) : null}
 
       <Controller
         control={control}
