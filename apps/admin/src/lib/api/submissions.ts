@@ -82,6 +82,7 @@ export function useClaim() {
 export function useReview() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { id: string; action: 'approve' | 'request_changes' | 'reject'; feedback?: string }) => {
       const { error } = await supabase.rpc('admin_review_submission', {
         p_submission_id: v.id,
@@ -193,6 +194,7 @@ export function useArchivePlace() {
 export function useBulkArchive() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (items: { id: string; placeId: string }[]) => {
       const failed: string[] = [];
       for (const it of items) {
@@ -209,6 +211,7 @@ export function useBulkArchive() {
 export function useDeletePlaces() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (placeIds: string[]) => {
       const { data, error } = await supabase.rpc('admin_delete_places', { p_place_ids: placeIds });
       if (error) raise(error);
@@ -222,6 +225,7 @@ export function useDeletePlaces() {
 export function useBulkReject() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { ids: string[]; feedback: string }) => {
       const failed: string[] = [];
       for (const id of v.ids) {

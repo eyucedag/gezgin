@@ -40,6 +40,7 @@ export function useVerificationRequests(status: 'pending' | 'approved' | 'reject
 export function useReviewVerification() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { id: string; approve: boolean; note: string }) => {
       const { error } = await supabase.rpc('mod_review_verification', { p_id: v.id, p_approve: v.approve, p_note: v.note });
       if (error) raise(error);

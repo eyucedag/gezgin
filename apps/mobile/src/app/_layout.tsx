@@ -158,6 +158,7 @@ function RootNavigator() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="altitude" options={{ title: tr('tools.altitudeTitle') }} />
           <Stack.Screen name="compass" options={{ title: tr('tools.compassTitle') }} />
+          <Stack.Screen name="calibration" options={{ title: tr('tools.calibration.title') }} />
         </Stack.Protected>
         {/* Emergency is never behind the legal update screen. */}
         <Stack.Protected guard={ready || guest || needsLegal} redirectTo={home}>

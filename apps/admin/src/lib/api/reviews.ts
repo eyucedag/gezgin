@@ -20,6 +20,7 @@ export function useAdminReviews(status: 'published' | 'hidden' | 'all', query: s
 export function useSetReviewStatus() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { id: string; status: 'published' | 'hidden'; note: string }) => {
       const { error } = await supabase.rpc('admin_set_review_status', { p_id: v.id, p_status: v.status, p_note: v.note });
       if (error) raise(error);

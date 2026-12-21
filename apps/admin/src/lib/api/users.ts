@@ -20,6 +20,7 @@ export function useFindUsers(query: string) {
 export function useUserAction() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (
       v: { kind: 'moderator'; userId: string; on: boolean } | { kind: 'verified'; userId: string; on: boolean; note: string } | { kind: 'reinstate'; userId: string },
     ) => {

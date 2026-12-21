@@ -16,10 +16,19 @@ export interface UnsavedChangesOptions {
  * Asks "save or discard?" when the user leaves a screen with unsaved changes (back button, swipe, hardware back).
  * Returns `leave(fn)`: lifts the guard and then runs `fn` (use it for navigation after a successful save).
  */
-export function useUnsavedChanges({ dirty, onSave, saveLabelKey }: UnsavedChangesOptions): (fn: () => void) => void {
+export type LeaveFn = ((fn: () => void) => void) & {
+  /**
+   * Call after a successful save. If the save was started from the "save or discard?" prompt the user was on the way out,
+   * so leaving continues; otherwise (the Save button) the screen stays and `stay` runs (e.g. show "Saved").
+   */
+  afterSave: (stay: () => void) => void;
+};
+
+export function useUnsavedChanges({ dirty, onSave, saveLabelKey }: UnsavedChangesOptions): LeaveFn {
   const { t } = useTranslation();
   const [released, setReleased] = useState(false);
   const pending = useRef<(() => void) | null>(null);
+  const resume = useRef<(() => void) | null>(null);
 
   // Navigation may only continue after a render with the guard off, hence the ref + effect.
   useEffect(() => {
@@ -45,9 +54,25 @@ export function useUnsavedChanges({ dirty, onSave, saveLabelKey }: UnsavedChange
     Alert.alert(t('unsaved.title'), t('unsaved.body'), [
       { text: t('unsaved.stay'), style: 'cancel' },
       { text: t('unsaved.discard'), style: 'destructive', onPress: () => leave(repeat) },
-      { text: t(saveLabelKey ?? 'common.save'), onPress: onSave },
+      {
+        text: t(saveLabelKey ?? 'common.save'),
+        onPress: () => {
+          resume.current = repeat;
+          onSave();
+        },
+      },
     ]);
   });
 
-  return leave;
+  const afterSave = useCallback(
+    (stay: () => void) => {
+      const r = resume.current;
+      resume.current = null;
+      if (r) leave(r);
+      else stay();
+    },
+    [leave],
+  );
+
+  return Object.assign(leave, { afterSave });
 }

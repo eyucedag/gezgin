@@ -3207,6 +3207,13 @@ export type Database = {
           subcategory: string
         }[]
       }
+      point_area: {
+        Args: { p_lat: number; p_lng: number }
+        Returns: {
+          district: string
+          province: string
+        }[]
+      }
       post_comment_list: {
         Args: { p_post: string }
         Returns: {

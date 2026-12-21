@@ -53,6 +53,7 @@ export function usePlaceSummary(id: string | null | undefined) {
 export function useSetPlaceReportStatus() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { id: string; status: PlaceReportStatus }) => {
       const { error } = await supabase.rpc('admin_set_place_report_status', { p_report_id: v.id, p_status: v.status });
       if (error) raise(error);

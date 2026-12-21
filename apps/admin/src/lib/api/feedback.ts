@@ -47,6 +47,7 @@ export function useScreenshotUrl(path: string | null | undefined) {
 export function useSetFeedbackStatus() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { id: string; status: FeedbackStatus }) => {
       const { error } = await supabase.rpc('admin_set_feedback_status', { p_feedback_id: v.id, p_status: v.status });
       if (error) raise(error);

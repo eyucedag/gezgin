@@ -52,6 +52,7 @@ export function usePhoto(id: string) {
 export function useReviewPhoto() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { id: string; approve: boolean; reason?: string }) => {
       const { error } = await supabase.rpc('admin_review_photo', { p_photo_id: v.id, p_approve: v.approve, p_reason: v.reason || undefined });
       if (error) raise(error);
