@@ -33,6 +33,12 @@ export const commandsScript = `
         if (map.getSource('density')) map.getSource('density').setData(densityData);
         if (map.getSource('density-count')) map.getSource('density-count').setData(densityData);
         break;
+      case 'setHighlights':
+        highlightData = { type: 'FeatureCollection', features: (cmd.points || []).slice(0, 20).map(function (p) {
+          return { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } };
+        }) };
+        if (map.getSource('highlights')) map.getSource('highlights').setData(highlightData);
+        break;
       case 'setPin':
         pinData = cmd.pin ? { type: 'FeatureCollection', features: [{ type: 'Feature',
           properties: {}, geometry: { type: 'Point', coordinates: [cmd.pin.lng, cmd.pin.lat] } }] } : empty;

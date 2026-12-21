@@ -79,6 +79,8 @@ jest.mock('../MapSelectionCard', () => ({
     );
   },
 }));
+const mockPicks = [{ id: 'd1', lng: 29.1, lat: 41.1, category: 'nature', subcategory: 'cave' }];
+jest.mock('../useDailyPicks', () => ({ useDailyPicks: (loc: unknown) => (loc ? mockPicks : []) }));
 jest.mock('../DailyPicks', () => ({
   DailyPicks: ({ hidden }: { hidden: boolean }) => {
     const { Text: T } = jest.requireActual('react-native');
@@ -186,13 +188,17 @@ describe('map tab', () => {
 
   it("today's picks show for signed-in users, and give way to whatever is open on the map", async () => {
     useAuthStore.setState({ session: { user: { id: 'u1' } } as never, guest: false });
+    mockLoc.location = { lng: 29.1, lat: 41 };
     await renderReady();
     expect(screen.getByText('daily-picks')).toBeTruthy();
+    // The same places are ringed on the map.
+    expect(mockMap.props.highlights).toEqual([{ lng: 29.1, lat: 41.1 }]);
     await act(async () => mockMap.props.onPlacePress('p1'));
     expect(screen.queryByText('daily-picks')).toBeNull();
     useAuthStore.setState({ session: null, guest: true });
     await rerender();
     expect(screen.queryByText('daily-picks')).toBeNull();
+    expect(mockMap.props.highlights).toEqual([]);
   });
 
   it('a place opened from elsewhere shows even if its category was filtered out', async () => {

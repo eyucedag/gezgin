@@ -1,5 +1,5 @@
 import { router, useIsFocused } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Button, Text } from '../../components/ui';
@@ -10,6 +10,7 @@ import { LocationPermissionSheet } from '../../features/map/LocationPermissionSh
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
 import { DailyPicks } from '../../features/mapScreen/DailyPicks';
+import { useDailyPicks } from '../../features/mapScreen/useDailyPicks';
 import { LocationMessage, MapBanners } from '../../features/mapScreen/MapBanners';
 import { MapControls } from '../../features/mapScreen/MapControls';
 import { MapPickOverlays } from '../../features/mapScreen/MapPickOverlays';
@@ -67,6 +68,8 @@ export default function MapTab() {
     if (d && d.id === selectedPlace) reveal(d.category, d.subcategory);
   }, [selectedDetail.data, selectedPlace, reveal]);
   const data = useMapData({ bbox, zoom, ready: mapState === 'ready', guest, selectedPlace, location });
+  const dailyPicks = useDailyPicks(guest ? null : location);
+  const highlights = useMemo(() => dailyPicks.map((p) => ({ lng: p.lng, lat: p.lat })), [dailyPicks]);
   const pickingAny = picking || routePicking || chatPick !== null;
 
   const message = STATUS_MESSAGE[status];
@@ -103,6 +106,7 @@ export default function MapTab() {
         userDotColor={t.colors.info}
         pinColor={t.colors.danger}
         pin={searchPin}
+        highlights={highlights}
         clusterColor={t.colors.primary}
         language={i18n.language}
         userLocation={location}
@@ -196,7 +200,7 @@ export default function MapTab() {
 
       {mapState === 'ready' ? <MapInfoStrip active={isFocused} /> : null}
       {mapState === 'ready' && !guest ? (
-        <DailyPicks location={location} hidden={pickingAny || selectedPlace !== null || sel.friend !== null || searchPin !== null || sel.guestHint} />
+        <DailyPicks picks={dailyPicks} hidden={pickingAny || selectedPlace !== null || sel.friend !== null || searchPin !== null || sel.guestHint} />
       ) : null}
 
       <MapSelectionCard

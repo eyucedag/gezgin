@@ -75,6 +75,13 @@ export const layersScript = `
     }
     if (!map.getSource('places')) {
       map.addSource('places', { type: 'geojson', data: placesData, cluster: true, clusterRadius: 48, clusterMaxZoom: 14 });
+      // Today's picks: a soft ring and dot under the markers (so a marker hides the dot, a hidden category still shows it).
+      map.addSource('highlights', { type: 'geojson', data: highlightData });
+      map.addLayer({ id: 'highlight-ring', type: 'circle', source: 'highlights', paint: {
+        'circle-radius': 24, 'circle-color': cfg.clusterColor, 'circle-opacity': 0.22,
+        'circle-stroke-color': cfg.clusterColor, 'circle-stroke-width': 3, 'circle-stroke-opacity': 0.9 } });
+      map.addLayer({ id: 'highlight-dot', type: 'circle', source: 'highlights', paint: {
+        'circle-radius': 6, 'circle-color': cfg.clusterColor, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2 } });
       map.addLayer({ id: 'clusters', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: {
         'circle-color': cfg.clusterColor, 'circle-opacity': 0.92, 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 3,
         'circle-radius': ['step', ['get', 'point_count'], 16, 10, 20, 50, 26] } });

@@ -6,7 +6,7 @@ import { useMapFocus, PLACE_FOCUS_ZOOM } from '../map/focusStore';
 import { categoryColor } from '../map/markers';
 import { CatalogIcon } from '../places/CatalogIcon';
 import { INFO_STRIP_HEIGHT } from '../tools/MapInfoStrip';
-import { useDailyPickName, useDailyPicks } from './useDailyPicks';
+import { useDailyPickName } from './useDailyPicks';
 import type { StoredPick } from './dailyPicksStore';
 
 function PickChip({ pick }: { pick: StoredPick }) {
@@ -44,10 +44,9 @@ function PickChip({ pick }: { pick: StoredPick }) {
  * "Today near you": a few places around the user, the same all day and different the next day.
  * Shown above the bottom info strip while nothing else is open on the map.
  */
-export function DailyPicks({ location, hidden }: { location: { lat: number; lng: number } | null; hidden: boolean }) {
+export function DailyPicks({ picks, hidden }: { picks: StoredPick[]; hidden: boolean }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  const picks = useDailyPicks(location);
   if (hidden || picks.length === 0) return null;
   return (
     <View style={{ position: 'absolute', left: 0, right: 0, bottom: INFO_STRIP_HEIGHT + t.spacing.sm, gap: t.spacing.xs }}>

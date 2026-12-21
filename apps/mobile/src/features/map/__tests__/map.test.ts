@@ -53,6 +53,16 @@ describe('map page', () => {
     expect(html).toContain(`href="${MAPLIBRE_ASSETS.css.url}" integrity="${MAPLIBRE_ASSETS.css.integrity}"`);
     expect(MAPLIBRE_ASSETS.js.url).toContain(`@${MAPLIBRE_ASSETS.version}/`);
   });
+  it("rings today's picks under the markers and accepts them by command", () => {
+    const html = buildMapHtml(cfg);
+    expect(html).toContain("case 'setHighlights'");
+    expect(html).toContain("id: 'highlight-ring'");
+    expect(commandToScript({ type: 'setHighlights', points: [{ lng: 29, lat: 41 }] })).toContain('"setHighlights"');
+    // The page script must still parse (a syntax error would break the whole map).
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
+    expect(scripts.length).toBeGreaterThan(0);
+    for (const code of scripts) expect(() => new Function(code)).not.toThrow();
+  });
   it('hides the base map points of interest', () => {
     expect(buildMapHtml(cfg)).toContain("['source-layer'] === 'poi'");
   });
