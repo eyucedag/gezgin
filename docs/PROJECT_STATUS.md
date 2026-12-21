@@ -154,7 +154,7 @@ _2026-12-11 → 2026-12-15 kayıtları (rota/profil sadeleştirme, KVKK adımlar
 ### 2026-12-21 — Doğa ve Keşif tam incelemesi
 - Kapsam (proje sahibi isteği): 141 yerin alt kategorisi, kategoriye uygunluğu, gezgine uygunluğu ve gereksizleri. OSM (Nominatim) ile şüpheli yerlerin özellik türü denetlendi. Öneri sunuldu, proje sahibi "hepsini uygula" dedi.
 - Uygulanan (migration 0099; kimlik bazlı, silme yok): 7 kent ormanı/mesire alanı → `forest_park`; Garipçe Kalesi → `historic_building`; Mavramoloz Kadir Gölü → `lake`; Caddebostan (3→1) ve Menekşe (2→1) plajları birleştirildi (`merged`); 5 yer arşivlendi; 9 ad düzeltildi. Sonuç: orman/koru/park 25, milli park/tabiat parkı 22 (yayında), göl 5, arşivdeki doğa kaydı 7.
-- Açık nokta: Dragos Sahili (OSM'de manzara noktası; gerçekte sahil yürüyüşü) olduğu gibi bırakıldı; plaja taşınması proje sahibine sorulacak. Keçilik Kıyısı, Ergene Sahili, Küçük Malatra adlarına dokunulmadı.
+- Dragos Sahili (OSM'de manzara noktası; gerçekte sahil yürüyüşü) proje sahibi kararıyla Plaj / koy grubuna taşındı (migration 0101; 0100 numarası başka bir dalda kullanılıyor). Keçilik Kıyısı, Ergene Sahili, Küçük Malatra adlarına dokunulmadı.
 - Fotoğraf: 6 bekleyen fotoğraf (2 önceki oturum, 4 bu oturum) proje sahibi hesabıyla onaylandı; Pati Boğazı ve Kefal Ağzı "eşleşme emin değil" işaretliydi. Fotoğrafsız 20 yer duruyor.
 - Arşiv (kural 15): CHANGELOG 43 KB → 32 KB; 26 eski kayıt (şarj, kamp, cami, toplu silmeler) metni değişmeden `docs/archive/CHANGELOG_2026-12_yer_incelemeleri.md` dosyasına taşındı.
 - Yapılan test: migration canlı veritabanında geri alınan blokta denendi, sayılar beklenenle eşleşti, sonra uygulandı. Yapılmayan: yerel pgTAP (PostGIS kütüphane uyumsuzluğu), cihazda deneme.
