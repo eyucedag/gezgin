@@ -49,6 +49,16 @@ describe('pickDailyPlaces', () => {
   });
 });
 
+describe('city picks', () => {
+  it('has no distance limit when the candidates are already from the city, and skips travel needs', () => {
+    const far = Array.from({ length: 12 }, (_, i) => ({ ...point(i), lat: here.lat + 1 + i * 0.01 }));
+    expect(pickDailyPlaces(far, opts)).toHaveLength(0);
+    expect(pickDailyPlaces(far, { ...opts, anywhere: true })).toHaveLength(5);
+    const water = Array.from({ length: 12 }, (_, i) => ({ ...point(i, 0.01, 'water'), c: 'travel_needs' }));
+    expect(pickDailyPlaces([...water, point(50)], { ...opts, anywhere: true }).map((p) => p.id)).toEqual(['p50']);
+  });
+});
+
 describe('helpers', () => {
   it('formats the local day', () => {
     expect(localDayKey(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');

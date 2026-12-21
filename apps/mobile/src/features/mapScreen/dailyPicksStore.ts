@@ -13,8 +13,10 @@ export interface StoredPick {
 interface DailyPicksState {
   userId: string | null;
   day: string | null;
+  /** the area the picks were chosen in ("Province/District", or just "Province"); null when picked around the user */
+  area: string | null;
   picks: StoredPick[];
-  save: (userId: string, day: string, picks: StoredPick[]) => void;
+  save: (userId: string, day: string, area: string | null, picks: StoredPick[]) => void;
 }
 
 /**
@@ -26,13 +28,14 @@ export const useDailyPicksStore = create<DailyPicksState>()(
     (set) => ({
       userId: null,
       day: null,
+      area: null,
       picks: [],
-      save: (userId, day, picks) => set({ userId, day, picks }),
+      save: (userId, day, area, picks) => set({ userId, day, area, picks }),
     }),
     {
       name: 'gezgin.dailyPicks.v1',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ userId: s.userId, day: s.day, picks: s.picks }),
+      partialize: (s) => ({ userId: s.userId, day: s.day, area: s.area, picks: s.picks }),
     },
   ),
 );
