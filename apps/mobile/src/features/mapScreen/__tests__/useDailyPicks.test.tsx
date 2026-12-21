@@ -18,11 +18,38 @@ const subs = ['viewpoint', 'waterfall', 'lake', 'cave', 'museum', 'beach', 'view
 beforeEach(() => {
   fake.reset();
   fake.rpcData.places_in_view = subs.map((s, i) => row(i, s));
+  fake.rpcData.daily_place_candidates = [];
+  fake.rpcData.point_area = [{ province: 'İstanbul', district: 'Fatih' }];
   useAuthStore.setState({ session: { user: { id: 'u1' } } as never, guest: false });
-  useDailyPicksStore.setState({ userId: null, day: null, picks: [] });
+  useDailyPicksStore.setState({ userId: null, day: null, province: null, picks: [] });
 });
 
+const cityRow = (i: number, s: string, category = 'nature') => ({ province: 'İstanbul', id: `00000000-0000-4000-8000-1000000000${String(i).padStart(2, '0')}`, lng: 28.5 + i * 0.05, lat: 41.2, category, subcategory: s });
+const citySubs = ['viewpoint', 'waterfall', 'lake', 'cave', 'museum', 'beach', 'viewpoint', 'lake'];
+
 describe('useDailyPicks', () => {
+  it('picks from the whole city, far beyond the user, and stores the city', async () => {
+    fake.rpcData.daily_place_candidates = citySubs.map((s, i) => cityRow(i, s));
+    const { result } = await renderPicks({ lat: 41, lng: 29 });
+    await waitFor(() => expect(result.current).toHaveLength(5));
+    expect(result.current.every((p) => p.id.includes('-1000000000'))).toBe(true);
+    expect(useDailyPicksStore.getState().province).toBe('İstanbul');
+    expect(fake.called('places_in_view')).toBe(false);
+  });
+
+  it('never offers travel needs, and picks again when the user is in another city', async () => {
+    fake.rpcData.daily_place_candidates = [...citySubs.map((s, i) => cityRow(i, s)), cityRow(20, 'water', 'travel_needs'), cityRow(21, 'toilet', 'travel_needs')];
+    const { result, rerender } = await renderPicks({ lat: 41, lng: 29 });
+    await waitFor(() => expect(result.current).toHaveLength(5));
+    expect(result.current.some((p) => p.category === 'travel_needs')).toBe(false);
+
+    fake.rpcData.point_area = [{ province: 'Ankara', district: 'Çankaya' }];
+    fake.rpcData.daily_place_candidates = citySubs.map((s, i) => ({ ...cityRow(i + 30, s), province: 'Ankara' }));
+    await act(async () => rerender({ loc: { lat: 39.93, lng: 32.85 } }));
+    await waitFor(() => expect(useDailyPicksStore.getState().province).toBe('Ankara'));
+  });
+
+
   it('picks five nearby places once, then keeps them for the day even if the user moves', async () => {
     const { result, rerender } = await renderPicks({ lat: 41, lng: 29 });
     await waitFor(() => expect(result.current).toHaveLength(5));

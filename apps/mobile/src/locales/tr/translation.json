@@ -1206,14 +1206,10 @@
     "noBarometer": "Bu telefonda basınç sensörü yok; yalnızca GPS yüksekliği gösteriliyor. GPS yüksekliği tahminidir ve onlarca metre sapabilir.",
     "compassTitle": "Pusula",
     "calibration": {
-      "title": "Sensör kalibrasyonu",
-      "link": "Sensörleri kalibre et",
-      "compassTitle": "Pusula",
+      "action": "Kalibre et",
       "compassBody": "Pusula doğruluğu düşükse yön yanlış gösterebilir. Metal, mıknatıs, manyetik kılıf ve elektronik cihazlar pusulayı bozar.",
       "compassSteps": "Telefonu havada, yatay ve dikey eksenlerde dönerek “8” çizer gibi birkaç kez hareket ettir. Ardından pusula sayfasına dönüp yönün oturmasını bekle.",
-      "baroTitle": "Basınç ve yükseklik",
       "baroBody": "Basınç sensörü kullanıcı tarafından ayarlanamaz. Uygulama, hava tahminindeki deniz seviyesi basıncıyla yüksekliği kendisi düzeltir; bunun için internet ve konum açık olmalı.",
-      "settingsTitle": "Telefon ayarları",
       "settingsBody": "Konum izni verilmiş (uygulama kullanılırken yeterlidir) ve hassas konum açık olmalıdır. Pusula kalibrasyonu telefonun kendi sistemi tarafından yapılır; gerekirse telefonun ayarlarından konum ve sensör seçeneklerine bak.",
       "openSettings": "Telefon ayarlarını aç"
     },
