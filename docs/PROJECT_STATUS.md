@@ -158,4 +158,4 @@ _2026-12-11 → 2026-12-15 kayıtları (rota/profil sadeleştirme, KVKK adımlar
 - Fotoğraf: 6 bekleyen fotoğraf (2 önceki oturum, 4 bu oturum) proje sahibi hesabıyla onaylandı; Pati Boğazı ve Kefal Ağzı "eşleşme emin değil" işaretliydi. Fotoğrafsız 20 yer duruyor.
 - Arşiv (kural 15): CHANGELOG 43 KB → 32 KB; 26 eski kayıt (şarj, kamp, cami, toplu silmeler) metni değişmeden `docs/archive/CHANGELOG_2026-12_yer_incelemeleri.md` dosyasına taşındı.
 - Yapılan test: migration canlı veritabanında geri alınan blokta denendi, sayılar beklenenle eşleşti, sonra uygulandı. Yapılmayan: yerel pgTAP (PostGIS kütüphane uyumsuzluğu), cihazda deneme.
-
+- Geri alma (aynı gün, yeniden kontrol sonrası; migration 0102): arşive alınan 5 yer yayına döndü. Gerekçeler tutmadı: Kasatura Körfezi resmî tabiatı koruma alanı (1987, ~315 ha, Vize/Kıyıköy; ziyaret koşulları doğrulanamadı); İstanbul Kelebek Çiftliği açık bir tesis; 3 bisiklet yolu için aleyhte kanıt yok (Palamut ve Ayazma için eski "şimdilik kalıyor" kararı vardı). Arşivdeki doğa kaydı yine 2'ye indi. Açık nokta: Kelebek Çiftliği alt kategorisi (Milli park / tabiat parkı) tam oturmuyor.
