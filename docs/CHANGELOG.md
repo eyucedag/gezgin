@@ -11,6 +11,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 - **Web yönetim sitesi arayüzü (2026-12-21):** Menü dört gruba ayrıldı (Başvurular, Moderasyon, Yerler ve kullanıcılar, Sistem) ve kenar çubuğu sayfayla birlikte kaymaz; "Yenile" ve "Çıkış yap" altta sabit. Mobilde menü "Menü" düğmesiyle açılır (açıkken bekleyen iş toplamı rozeti). Özet sayfası menüyle aynı bölünmeyle tüm bekleyen işleri gösterir (toplu yükleme / kullanıcı başvurusu ayrımı, şikâyet, KVKK, doğrulama dahil), boş kuyruklar sönük. Geniş tablolar kartın içinde kaydırılır (toplu yükleme tablosunda "Durum" sütunu kartın dışına taşıyordu) ve başlık satırı sabit kalır. Yükleniyor için iskelet, boş durum için kesikli kutu. İşaretli işlemlerde (inceleme, durum, birleştirme, toplu işlemler vb.) "İşlem kaydedildi" bildirimi (`meta: { toast: true }`). Yalnızca web; veritabanı ve mobil değişmedi.
 
 ### Düzeltildi
+- Yönetim sitesinde tablo kaydırılırken satırlar sabit başlığın üstündeki boşlukta görünüyordu ve başlığın alt çizgisi satırlarla birlikte kayıyordu; başlık artık kartın en üstüne yapışık, çizgisi başlıkla birlikte sabit (2026-12-21, proje sahibi ekran görüntüsüyle bildirdi).
 - Web yönetim sitesinde yer eklerken kategori ya da alt kategori değişince tüm işaretler siliniyordu; artık yeni seçime uyan işaretler korunur.
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.
 

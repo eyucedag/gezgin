@@ -89,8 +89,10 @@ button.link:hover { text-decoration: underline; }
 
 /* Layout polish: wide tables scroll inside their card, the header row stays visible. */
 .main { max-width: 1400px; }
-.card:has(> table) { overflow: auto; max-height: 75vh; }
-.card:has(> table) th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.card:has(> table) { overflow: auto; max-height: 75vh; padding-top: 0; }
+/* No padding above the header: rows scrolling through it would show above the sticky row. */
+.card:has(> table) th { position: sticky; top: 0; background: var(--surface); z-index: 1; padding-top: 16px; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--border); }
+.card:has(> table) > strong:first-child { display: block; padding-top: 16px; }
 .stat.zero .num { color: var(--text-secondary); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skeleton-wrap { display: grid; gap: 10px; max-width: 520px; }
