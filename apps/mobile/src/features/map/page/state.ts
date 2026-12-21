@@ -3,6 +3,7 @@ export const stateScript = `
   var empty = { type: 'FeatureCollection', features: [] };
   var userData = empty;
   var pinData = empty;
+  var highlightData = empty;
   var placesData = empty;
   var friendsData = empty;
   var densityData = empty;

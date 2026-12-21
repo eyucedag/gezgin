@@ -81,6 +81,7 @@ export type MapCommand =
   | { type: 'setLongPress'; enabled: boolean }
   | { type: 'zoomBy'; delta: number }
   | { type: 'resetNorth' }
+  | { type: 'setHighlights'; points: { id: string; lng: number; lat: number }[] }
   | { type: 'setPin'; pin: { lng: number; lat: number } | null }
   | { type: 'setUserLocation'; location: UserLocation | null };
 

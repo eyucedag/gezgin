@@ -27,6 +27,8 @@ export interface MapViewHandle {
   reload: () => void;
 }
 
+const NO_HIGHLIGHTS: { id: string; lng: number; lat: number }[] = [];
+
 export interface MapViewProps {
   ref?: Ref<MapViewHandle>;
   styleUrl: string;
@@ -39,6 +41,8 @@ export interface MapViewProps {
   pinColor?: string;
   /** temporary pin (a searched location) */
   pin?: { lng: number; lat: number } | null;
+  /** places to ring on the map (today's picks) */
+  highlights?: { id: string; lng: number; lat: number }[];
   language: string;
   userLocation: UserLocation | null;
   places: MapPlacePoint[];
@@ -70,6 +74,7 @@ export function MapView({
   clusterColor,
   pinColor,
   pin = null,
+  highlights = NO_HIGHLIGHTS,
   language,
   userLocation,
   places,
@@ -146,6 +151,10 @@ export function MapView({
   useEffect(() => {
     if (ready) send({ type: 'setPin', pin: pinLng !== undefined && pinLat !== undefined ? { lng: pinLng, lat: pinLat } : null });
   }, [ready, pinLng, pinLat, send]);
+
+  useEffect(() => {
+    if (ready) send({ type: 'setHighlights', points: highlights });
+  }, [ready, highlights, send]);
 
   useEffect(() => {
     if (ready) send({ type: 'setRoute', route });
