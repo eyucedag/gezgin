@@ -44,6 +44,7 @@ def rule(p):
     if t('tourism') == 'museum': return 'culture', 'museum'
     if t('tourism') == 'viewpoint': return 'nature', 'viewpoint'
     if t('tourism') in ('gallery', 'attraction'): return 'culture', 'cultural_site'
+    if t('leisure') == 'garden' and t('garden:type') in ('botanical', 'botanical_garden'): return 'nature', 'nature_experience'
     if t('tourism') in ('zoo', 'theme_park', 'aquarium'): return 'culture', 'other_culture'
     h = t('historic')
     if h in ('ruins', 'archaeological_site'): return 'culture', 'archaeological_site'
