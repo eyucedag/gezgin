@@ -35,6 +35,7 @@ describe('map bridge (untrusted WebView messages)', () => {
   it('serializes commands as a safe script', () => {
     const script = commandToScript({ type: 'flyTo', center: [29, 41], zoom: 10 });
     expect(commandToScript({ type: 'setUserLocation', location: { lng: 1, lat: 2, accuracy: null } })).not.toContain('<');
+    expect(commandToScript({ type: 'setUserHeading', heading: 123 })).toContain('"heading":123');
     expect(script).not.toContain('</script>');
     expect(script.startsWith('window.__gezgin')).toBe(true);
     expect(script.endsWith('true;')).toBe(true);
@@ -52,6 +53,15 @@ describe('map page', () => {
     expect(html).toContain(`src="${MAPLIBRE_ASSETS.js.url}" integrity="${MAPLIBRE_ASSETS.js.integrity}" crossorigin="anonymous"`);
     expect(html).toContain(`href="${MAPLIBRE_ASSETS.css.url}" integrity="${MAPLIBRE_ASSETS.css.integrity}"`);
     expect(MAPLIBRE_ASSETS.js.url).toContain(`@${MAPLIBRE_ASSETS.version}/`);
+  });
+  it('draws the phone heading as a cone under the location dot', () => {
+    const html = buildMapHtml(cfg);
+    expect(html).toContain("case 'setUserHeading'");
+    expect(html).toContain("id: 'user-heading'");
+    expect(html).toContain("'icon-rotation-alignment': 'map'");
+    // The page script must still parse.
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
+    for (const s of scripts) expect(() => new Function(s)).not.toThrow();
   });
   it("rings today's picks under the markers and accepts them by command", () => {
     const html = buildMapHtml(cfg);

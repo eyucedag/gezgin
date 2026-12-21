@@ -45,6 +45,8 @@ export interface MapViewProps {
   highlights?: { id: string; lng: number; lat: number }[];
   language: string;
   userLocation: UserLocation | null;
+  /** compass heading (degrees clockwise from north) drawn as a cone on the location dot */
+  userHeading?: number | null;
   places: MapPlacePoint[];
   /** zoomed-out heat layer cells (empty when single places are shown) */
   density?: MapDensityPoint[];
@@ -77,6 +79,7 @@ export function MapView({
   highlights = NO_HIGHLIGHTS,
   language,
   userLocation,
+  userHeading = null,
   places,
   density = NO_DENSITY,
   route = null,
@@ -135,6 +138,9 @@ export function MapView({
   useEffect(() => {
     if (ready) send({ type: 'setUserLocation', location: userLocation });
   }, [ready, userLocation, send]);
+  useEffect(() => {
+    if (ready) send({ type: 'setUserHeading', heading: userHeading });
+  }, [ready, userHeading, send]);
 
   useEffect(() => {
     if (ready) send({ type: 'setPlaces', places });

@@ -9,6 +9,7 @@ import { DEFAULT_CAMERA, MAP_STYLE_URL } from '../../features/map/config';
 import { LocationPermissionSheet } from '../../features/map/LocationPermissionSheet';
 import { MapView, type MapViewHandle } from '../../features/map/MapView';
 import { useCurrentLocation, type LocationStatus } from '../../features/map/useCurrentLocation';
+import { useUserHeading } from '../../features/map/useUserHeading';
 import { DailyPicks } from '../../features/mapScreen/DailyPicks';
 import { useDailyPicks } from '../../features/mapScreen/useDailyPicks';
 import { LocationMessage, MapBanners } from '../../features/mapScreen/MapBanners';
@@ -54,6 +55,7 @@ export default function MapTab() {
   const sel = useMapSelection();
   const { dispatch, picking, placeId: selectedPlace } = sel;
   const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
+  const userHeading = useUserHeading(isFocused && mapState === 'ready' && location !== null);
   const { bbox, zoom, bearing, center, onCameraChange, flyToLocation, onMapReady } = useMapCamera({
     mapRef,
     active: isFocused && mapState === 'ready',
@@ -110,6 +112,7 @@ export default function MapTab() {
         clusterColor={t.colors.primary}
         language={i18n.language}
         userLocation={location}
+        userHeading={userHeading}
         places={data.visiblePlaces}
         density={data.densityPoints}
         friends={data.friends}

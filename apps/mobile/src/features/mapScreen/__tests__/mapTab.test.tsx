@@ -42,6 +42,7 @@ const mockLoc = {
   dismiss: jest.fn(),
 };
 jest.mock('../../map/useCurrentLocation', () => ({ useCurrentLocation: () => mockLoc }));
+jest.mock('../../map/useUserHeading', () => ({ useUserHeading: (active: boolean) => (active ? 135 : null) }));
 
 const mockCamera = { flyToLocation: jest.fn(), onMapReady: jest.fn(), onFocus: null as null | ((f: { placeId?: string }) => void) };
 jest.mock('../useMapCamera', () => ({
@@ -193,6 +194,8 @@ describe('map tab', () => {
     expect(screen.getByText('daily-picks')).toBeTruthy();
     // The same places are ringed on the map.
     expect(mockMap.props.highlights).toEqual([{ id: 'd1', lng: 29.1, lat: 41.1 }]);
+    // The location dot shows which way the phone points.
+    expect(mockMap.props.userHeading).toBe(135);
     await act(async () => mockMap.props.onPlacePress('p1'));
     expect(screen.queryByText('daily-picks')).toBeNull();
     useAuthStore.setState({ session: null, guest: true });

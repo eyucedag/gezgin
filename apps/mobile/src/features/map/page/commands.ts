@@ -48,6 +48,11 @@ export const commandsScript = `
         userData = cmd.location ? { type: 'FeatureCollection', features: [{ type: 'Feature',
           properties: {}, geometry: { type: 'Point', coordinates: [cmd.location.lng, cmd.location.lat] } }] } : empty;
         if (map.getSource('user')) map.getSource('user').setData(userData);
+        refreshHeading();
+        break;
+      case 'setUserHeading':
+        userHeading = typeof cmd.heading === 'number' && isFinite(cmd.heading) ? cmd.heading : null;
+        refreshHeading();
         break;
     }
   } };

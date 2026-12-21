@@ -2,6 +2,8 @@
 export const stateScript = `
   var empty = { type: 'FeatureCollection', features: [] };
   var userData = empty;
+  var userHeading = null;
+  var headingData = empty;
   var pinData = empty;
   var highlightData = empty;
   var placesData = empty;

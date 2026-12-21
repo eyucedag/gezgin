@@ -1207,13 +1207,11 @@
     "baroUncalibrated": "Hava durumu alınamadığı için standart basınç (1013 hPa) kullanıldı; gerçek yükseklikten farklı olabilir.",
     "noBarometer": "Bu telefonda basınç sensörü yok; yalnızca GPS yüksekliği gösteriliyor. GPS yüksekliği tahminidir ve onlarca metre sapabilir.",
     "compassTitle": "Pusula",
-    "calibration": {
-      "action": "Kalibre et",
-      "compassBody": "Pusula doğruluğu düşükse yön yanlış gösterebilir. Metal, mıknatıs, manyetik kılıf ve elektronik cihazlar pusulayı bozar.",
-      "compassSteps": "Telefonu havada, yatay ve dikey eksenlerde dönerek “8” çizer gibi birkaç kez hareket ettir. Ardından pusula sayfasına dönüp yönün oturmasını bekle.",
-      "baroBody": "Basınç sensörü kullanıcı tarafından ayarlanamaz. Uygulama, hava tahminindeki deniz seviyesi basıncıyla yüksekliği kendisi düzeltir; bunun için internet ve konum açık olmalı.",
-      "settingsBody": "Konum izni verilmiş (uygulama kullanılırken yeterlidir) ve hassas konum açık olmalıdır. Pusula kalibrasyonu telefonun kendi sistemi tarafından yapılır; gerekirse telefonun ayarlarından konum ve sensör seçeneklerine bak.",
-      "openSettings": "Telefon ayarlarını aç"
+    "sensorHelp": {
+      "compassIos": "iPhone pusulayı kendisi kalibre eder. Yön yanlış görünüyorsa telefonu havada “8” çizer gibi birkaç kez döndür; metal, mıknatıs ve manyetik kılıflardan uzak dur. Pusula kalibrasyonu kapalıysa Ayarlar > Gizlilik ve Güvenlik > Konum Servisleri > Sistem Hizmetleri bölümünden “Pusula Kalibrasyonu”nu aç.",
+      "compassAndroid": "Android pusulayı kendisi kalibre eder. Yön yanlış görünüyorsa telefonu havada “8” çizer gibi birkaç kez döndür; metal, mıknatıs ve manyetik kılıflardan uzak dur. Düzelmezse kılıfı çıkarıp telefonu yeniden başlatmak yardımcı olabilir.",
+      "altitudeIos": "Yükseklik, iPhone’un GPS’inden ve (varsa) basınç sensöründen gelir. Basınç sensörü elle ayarlanamaz; uygulama yüksekliği hava tahminindeki deniz seviyesi basıncıyla kendisi düzeltir (internet gerekir). Konum izni verilmiş olmalı ve Ayarlar > Gizlilik ve Güvenlik > Konum Servisleri bölümünde uygulama için “Kesin Konum” açık olmalı.",
+      "altitudeAndroid": "Yükseklik, telefonun GPS’inden ve (varsa) basınç sensöründen gelir. Basınç sensörü elle ayarlanamaz; uygulama yüksekliği hava tahminindeki deniz seviyesi basıncıyla kendisi düzeltir (internet gerekir). Konum izni verilmiş olmalı ve uygulamanın konum iznide “Kesin konum” seçili olmalı (Ayarlar > Uygulamalar > İzinler > Konum)."
     },
     "noCompass": "Bu telefonda pusula kullanılamıyor.",
     "calibrate": "Pusula doğruluğu düşük: telefonu havada 8 çizerek hareket ettir.",

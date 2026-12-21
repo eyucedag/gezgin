@@ -83,7 +83,9 @@ export type MapCommand =
   | { type: 'resetNorth' }
   | { type: 'setHighlights'; points: { id: string; lng: number; lat: number }[] }
   | { type: 'setPin'; pin: { lng: number; lat: number } | null }
-  | { type: 'setUserLocation'; location: UserLocation | null };
+  | { type: 'setUserLocation'; location: UserLocation | null }
+  /** compass heading in degrees clockwise from north; null hides the direction cone */
+  | { type: 'setUserHeading'; heading: number | null };
 
 /** JavaScript to inject into the page. JSON.stringify output is a valid JS literal; `<` is escaped defensively. */
 export function commandToScript(cmd: MapCommand): string {
