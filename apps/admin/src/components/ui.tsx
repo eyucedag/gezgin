@@ -4,7 +4,14 @@ import type { ReactNode } from 'react';
 import { t } from '../lib/i18n';
 
 export function Loading() {
-  return <p className="muted">{t('web.common.loading')}</p>;
+  return (
+    <div role="status" className="skeleton-wrap">
+      <span className="sr-only">{t('web.common.loading')}</span>
+      <div className="skeleton" aria-hidden />
+      <div className="skeleton short" aria-hidden />
+      <div className="skeleton" aria-hidden />
+    </div>
+  );
 }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
@@ -16,7 +23,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 }
 
 export function Empty({ children }: { children?: ReactNode }) {
-  return <p className="muted">{children ?? t('web.common.empty')}</p>;
+  return <p className="empty muted">{children ?? t('web.common.empty')}</p>;
 }
 
 export function CategoryDot({ subcategory }: { subcategory: string }) {

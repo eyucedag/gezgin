@@ -52,6 +52,7 @@ export function usePlaceDuplicates(p: AdminPlaceRow | null | undefined) {
 export function useMergePlace() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { source: string; target: string; note: string }) => {
       const { data, error } = await supabase.rpc('admin_merge_place', { p_source: v.source, p_target: v.target, p_note: v.note });
       if (error) raise(error);

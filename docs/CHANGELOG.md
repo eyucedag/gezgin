@@ -7,6 +7,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 ### Kaldırıldı
 - **Su 'içilebilirlik' alanı:** Yer ekleme formundan, yer kartından ve katalogdan kaldırıldı (proje sahibi kararı). Migration 0078 yalnızca alan tanımını siler; hiçbir yerde bu değer kayıtlı değildi (0 kayıt, kontrol edildi), veri silinmedi.
 
+### Değişti
+- **Web yönetim sitesi arayüzü (2026-12-21):** Menü dört gruba ayrıldı (Başvurular, Moderasyon, Yerler ve kullanıcılar, Sistem) ve kenar çubuğu sayfayla birlikte kaymaz; "Yenile" ve "Çıkış yap" altta sabit. Mobilde menü "Menü" düğmesiyle açılır (açıkken bekleyen iş toplamı rozeti). Özet sayfası menüyle aynı bölünmeyle tüm bekleyen işleri gösterir (toplu yükleme / kullanıcı başvurusu ayrımı, şikâyet, KVKK, doğrulama dahil), boş kuyruklar sönük. Geniş tablolar kartın içinde kaydırılır (toplu yükleme tablosunda "Durum" sütunu kartın dışına taşıyordu) ve başlık satırı sabit kalır. Yükleniyor için iskelet, boş durum için kesikli kutu. İşaretli işlemlerde (inceleme, durum, birleştirme, toplu işlemler vb.) "İşlem kaydedildi" bildirimi (`meta: { toast: true }`). Yalnızca web; veritabanı ve mobil değişmedi.
+
 ### Düzeltildi
 - Web yönetim sitesinde yer eklerken kategori ya da alt kategori değişince tüm işaretler siliniyordu; artık yeni seçime uyan işaretler korunur.
 - Yer eklerken kaynak türü resmî olmayan bir türe (ör. Açık veri) değiştirilince üstte yapılan tüm işaretler siliniyordu; artık yalnızca resmî kaynak gerektiren değerler temizlenir.

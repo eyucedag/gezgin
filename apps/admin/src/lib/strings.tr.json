@@ -30,12 +30,24 @@
     "settings": "Ayarlar",
     "addPlace": "Yer ekle",
     "dataRequests": "KVKK başvuruları",
-    "clientErrors": "Uygulama hataları"
+    "clientErrors": "Uygulama hataları",
+    "menuOpen": "Menü",
+    "menuClose": "Menüyü kapat"
+  },
+  "navGroups": {
+    "applications": "Başvurular",
+    "moderation": "Moderasyon",
+    "content": "Yerler ve kullanıcılar",
+    "system": "Sistem"
   },
   "dashboard": {
     "title": "Özet",
     "open": "Aç",
-    "storage": "Depolama: {{mb}} MB / 1 GB (ücretsiz katman)"
+    "storage": "Depolama: {{mb}} MB / 1 GB (ücretsiz katman)",
+    "pendingWork": "Bekleyen işler",
+    "allClear": "Şu an bekleyen iş yok.",
+    "system": "Sistem",
+    "overall": "Genel"
   },
   "common": {
     "loading": "Yükleniyor…",
@@ -45,7 +57,9 @@
     "empty": "Burada şu an bir şey yok.",
     "search": "Ara",
     "note": "Not (isteğe bağlı)",
-    "confirm": "Emin misin?"
+    "confirm": "Emin misin?",
+    "close": "Kapat",
+    "saved": "İşlem kaydedildi."
   },
   "logs": {
     "title": "Son işlemler (denetim kaydı)",

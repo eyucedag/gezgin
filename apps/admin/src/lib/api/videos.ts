@@ -52,6 +52,7 @@ export function useVideoSignedUrl(path: string | null) {
 export function useReviewVideo() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { id: string; approve: boolean; reason?: string }) => {
       const { error } = await supabase.rpc('admin_review_video_post', { p_post: v.id, p_approve: v.approve, p_reason: v.reason || undefined });
       if (error) raise(error);

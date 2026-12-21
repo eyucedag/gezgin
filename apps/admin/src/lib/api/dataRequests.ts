@@ -23,6 +23,7 @@ export function useDataRequests(status: DataRequestStatus | 'all') {
 export function useAnswerDataRequest() {
   const qc = useQueryClient();
   return useMutation({
+    meta: { toast: true },
     mutationFn: async (v: { id: string; answer: string }) => {
       const { error } = await supabase.rpc('admin_answer_data_request', { p_id: v.id, p_answer: v.answer });
       if (error) raise(error);
