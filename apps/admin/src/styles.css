@@ -14,7 +14,7 @@ h1 { font-size: 24px; margin: 0 0 16px; font-weight: 700; }
 h2 { font-size: 18px; margin: 24px 0 8px; font-weight: 600; }
 .muted { color: var(--text-secondary); }
 .small { font-size: 13px; }
-.layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
 .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px 12px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .topbar { display: none; }
 .nav-group { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); padding: 16px 12px 4px; }
@@ -67,8 +67,9 @@ textarea { min-height: 90px; resize: vertical; }
 .tabs button { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; color: var(--text-primary); }
 .tabs button.on { background: var(--selected-chip); border-color: var(--primary); }
 :focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
-@media (max-width: 760px) {
-  .layout { grid-template-columns: 1fr; }
+/* Tablet portrait and phones: the menu folds into a drawer so the content gets the full width. */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
   .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
   .topbar .brand { padding: 0; }
   .menu-toggle { gap: 8px; min-height: 36px; }
@@ -76,11 +77,15 @@ textarea { min-height: 90px; resize: vertical; }
   .sidebar.open { display: flex; }
   .sidebar > .brand { display: none; }
   .sidebar .spacer { display: none; }
+  .main { padding: 16px 20px; }
+}
+@media (max-width: 760px) {
   .main { padding: 16px; }
   .kv { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .stat { padding: 12px; }
   .stat .num { font-size: 26px; }
+}
 }
 .map-tall { height: 420px; cursor: crosshair; }
 
@@ -107,3 +112,7 @@ button.link:hover { text-decoration: underline; }
 .toast-close { background: none; border: 0; font-size: 18px; line-height: 1; cursor: pointer; color: var(--text-secondary); padding: 0 4px; }
 
 .nav-footer { position: sticky; bottom: -20px; margin: 0 -12px -20px; padding: 8px 12px 12px; background: var(--surface); border-top: 1px solid var(--border); display: flex; flex-direction: column; }
+
+/* Form labels: caption above the control (checkbox / radio labels stay inline). */
+form.card.grid label:has(> input:not([type='checkbox']):not([type='radio']), > select, > textarea) { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+form.card.grid label > :is(input, select, textarea) { font-size: 15px; font-weight: 400; color: var(--text-primary); }
