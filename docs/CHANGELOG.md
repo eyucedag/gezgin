@@ -4,6 +4,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler Sem
 
 ## [Yayınlanmadı]
 
+### Eklendi
+- **Zengin tema önizlemesi** (`docs/design/theme-rich-preview.html`): başlıkta geçiş ve dokulu dağ, Fraunces başlıklar, kart üst şeridi, yumuşak köşeler. Yalnızca önizleme; uygulamaya geçirilmedi.
+
 ### Kaldırıldı
 - **Su 'içilebilirlik' alanı:** Yer ekleme formundan, yer kartından ve katalogdan kaldırıldı (proje sahibi kararı). Migration 0078 yalnızca alan tanımını siler; hiçbir yerde bu değer kayıtlı değildi (0 kayıt, kontrol edildi), veri silinmedi.
 

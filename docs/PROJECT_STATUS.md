@@ -222,6 +222,8 @@
 
 - 2026-12-12: Pastel tema seti uygulandı (7 tema, açık/koyu ayrı). Sınır: açık modda buton ve bağlantı rengi tek renk olduğundan orta tonda kaldı (önizlemedeki pastel buton yok). WCAG AA testleri geçti; telefonda bakılmadı.
 
+- 2026-12-21: **Zengin tema önerisi** (güçlü yoğunluk) için önizleme hazırlandı: `docs/design/theme-rich-preview.html` (şimdiki ve önerilen görünüm, açık + koyu; yeşil, mavi, pembe, mor). Proje sahibi kararları: başlıklarda Fraunces eklenir (yeni paket `@expo-google-fonts/fraunces`), yoğunluk güçlü, önce önizleme. Önerilen değişiklikler: başlıkta renk geçişi + nokta dokusu + çift katmanlı dağ; kartta üst şerit + ince kenarlık; geçişli buton; yuvarlak seçili sekme; köşeler buton 12→14, kart 16→20, sheet 24→28; kart iç boşluğu 12→16; display 28→32, title 22→24. **Önizleme onayı bekleniyor; koda geçilmedi.** Harita, kategori ve durum renkleri değişmez.
+
 - 2026-12-12: Basınç sensörü yoksa yükseklik notuna "GPS tahminidir, onlarca metre sapabilir" eklendi (proje sahibi isteği; Android farkı barometre eksikliğinden).
 
 - 2026-12-12: Yolculuk özeti kartı eklendi (Yeni özellikler 1/5). Test: iz projeksiyonu, ortalama hız, kart bileşeni (jest). Yapılmadı: telefonda paylaşım denemesi (görsel üretimi ve paylaşım sayfası yalnızca cihazda denenebilir), Android paylaşım davranışı.
