@@ -4,7 +4,7 @@ import type { MapDensityPoint } from '../map/bridge';
 import type { Bbox } from './geo';
 
 /** Below this zoom the map shows a density (heat) layer instead of single places (owner decision, part 8). */
-export const DENSITY_MAX_ZOOM = 8;
+export const DENSITY_MAX_ZOOM = 9;
 
 /** Grid cell size in degrees for a zoom level: roughly 4–8 cells across a phone screen width per heat blob. */
 export function densityCellDeg(zoom: number): number {

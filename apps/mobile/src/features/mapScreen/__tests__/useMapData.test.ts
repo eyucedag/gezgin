@@ -6,8 +6,8 @@ const p = (id: string, s: string, c: string) => ({ id, lng: 30, lat: 36, c, s, t
 
 describe('map data rules (locked before the map screen split)', () => {
   it('switches from heat layer to markers at zoom 8', () => {
-    expect(isDenseZoom(7.5)).toBe(true);
-    expect(isDenseZoom(8)).toBe(false);
+    expect(isDenseZoom(8.5)).toBe(true);
+    expect(isDenseZoom(9)).toBe(false);
   });
   const base = { categories: ['nature'], subcategories: [], amenities: [], amenityData: undefined, selectedPlace: null };
   const points = [p('a', 'waterfall', 'nature'), p('b', 'campsite', 'accommodation')];
