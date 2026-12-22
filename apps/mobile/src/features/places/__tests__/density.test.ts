@@ -11,8 +11,14 @@ describe('filterDensity', () => {
     { lng: 30.5, lat: 36.5, subcategory: 'waterfall', n: 1 },
     { lng: 31.5, lat: 36.5, subcategory: 'campsite', n: 4 },
   ];
-  it('shows nothing when no category is chosen', () => {
-    expect(filterDensity(cells, [], [], catOf)).toEqual([]);
+  it('shows every category when none is chosen', () => {
+    expect(filterDensity(cells, [], [], catOf)).toEqual([
+      { lng: 30.5, lat: 36.5, n: 6 },
+      { lng: 31.5, lat: 36.5, n: 4 },
+    ]);
+  });
+  it('still skips cells of unknown subcategories when none is chosen', () => {
+    expect(filterDensity([{ lng: 1, lat: 2, subcategory: 'retired', n: 9 }], [], [], catOf)).toEqual([]);
   });
   it('sums the chosen categories per cell', () => {
     expect(filterDensity(cells, ['accommodation'], [], catOf)).toEqual([

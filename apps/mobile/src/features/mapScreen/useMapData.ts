@@ -53,7 +53,7 @@ export function useMapData(args: {
 
   const places = usePlacesInView(dense ? null : bbox);
   const amenityData = usePlaceAmenitiesInView(dense ? null : bbox, amenities.length > 0 && !guest);
-  const densityQuery = usePlacesDensity(bbox, zoom, dense && categories.length > 0);
+  const densityQuery = usePlacesDensity(bbox, zoom, dense);
 
   const densityPoints = useMemo(
     () => (dense ? filterDensity(densityQuery.data ?? [], categories, subcategories, subcategoryCategory) : NO_DENSITY),

@@ -36,19 +36,22 @@ export function usePlacesDensity(bbox: Bbox | null, zoom: number, enabled: boole
   });
 }
 
-/** Applies the category / subcategory filter (same rules as the map points, primary subcategory) and sums per cell. */
+/**
+ * Applies the category / subcategory filter (same rules as the map points, primary subcategory) and sums per cell.
+ * With no category chosen the zoomed-out map shows every category (owner decision, 2026-12-22).
+ */
 export function filterDensity(
   cells: readonly DensityCell[],
   categories: readonly string[],
   subcategories: readonly string[],
   subcategoryCategory: (sub: string) => string | undefined,
 ): MapDensityPoint[] {
-  if (categories.length === 0) return [];
+  const all = categories.length === 0;
   const narrowed = new Set(subcategories.map(subcategoryCategory).filter((c): c is string => !!c));
   const sums = new Map<string, MapDensityPoint>();
   for (const c of cells) {
     const cat = subcategoryCategory(c.subcategory);
-    if (!cat || !categories.includes(cat)) continue;
+    if (!cat || (!all && !categories.includes(cat))) continue;
     if (narrowed.has(cat) && !subcategories.includes(c.subcategory)) continue;
     const key = `${c.lng},${c.lat}`;
     const cur = sums.get(key);

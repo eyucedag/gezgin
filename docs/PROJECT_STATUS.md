@@ -179,3 +179,4 @@ _2026-12-11 → 2026-12-15 kayıtları (rota/profil sadeleştirme, KVKK adımlar
 - 2026-12-21 (uygulama): yön konisi daraltıldı (±38° → ±28°) ve biraz kısaltıldı (30 → 27 px); Chromium'da görüntüsü kontrol edildi, telefonda denenmedi.
 - 2026-12-21 (uygulama): günün noktalarında halka yerine köşede ampul rozeti, şerit ve yazı aynı sarı renkte; yoğunluk katmanı açık yeşil → koyu yeşil (kırmızı yok). Cihaz testi Y18 (6) ve (7).
 - 2026-12-21 (uygulama): yoğunluk katmanı açık yeşil başlangıcı çok soluk olduğu için görünmüyordu; ramp belirginleştirildi (açık yeşil → çok koyu yeşil). Cihaz testi Y18 (7).
+- 2026-12-22 (uygulama): yoğunluk katmanı hiçbir kategori seçili değilken de tüm kategorileri gösterir (proje sahibi kararı); günün noktalarında ilçenin kendi yerleri takviyede garanti edildi. Cihaz testi Y18 (7).

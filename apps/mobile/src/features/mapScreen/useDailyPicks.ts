@@ -67,11 +67,15 @@ export function useDailyPicks(location: { lat: number; lng: number } | null): St
       areaKey = city.data.area;
       chosen = pickDailyPlaces(city.data.points, { dayKey, userKey: userId, location: { lat, lng }, anywhere: true });
     } else if (cityShort && around.data && !around.isPlaceholderData) {
-      // The area's own places plus the ones around the user (no duplicates).
-      const own = city.data?.points ?? [];
+      // The area's own places always count; the rest is topped up from around the user (no duplicates).
+      const own = (city.data?.points ?? []).slice(0, DAILY_COUNT);
       const seen = new Set(own.map((p) => p.id));
       areaKey = city.data?.area ?? null;
-      chosen = pickDailyPlaces([...own, ...around.data.filter((p) => !seen.has(p.id))], { dayKey, userKey: userId, location: { lat, lng }, anywhere: true });
+      const rest = pickDailyPlaces(
+        around.data.filter((p) => !seen.has(p.id)),
+        { dayKey, userKey: userId, location: { lat, lng }, count: DAILY_COUNT - own.length, anywhere: true },
+      );
+      chosen = [...own, ...rest];
     }
     if (chosen.length === 0) return;
     save(
