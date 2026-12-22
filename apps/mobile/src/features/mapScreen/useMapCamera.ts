@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { DEFAULT_CAMERA, LOCATE_ZOOM } from '../map/config';
 import { useMapCenter, useMapFocus, type MapFocus } from '../map/focusStore';
 import type { MapViewHandle } from '../map/MapView';
-import { quantizeBbox, type Bbox } from '../places/geo';
+import { bboxWidthKm, quantizeBbox, type Bbox } from '../places/geo';
 
 export interface CameraEvent {
   center: [number, number];
@@ -12,10 +12,11 @@ export interface CameraEvent {
 }
 
 /** Rounds zoom to half steps, snaps a near-north bearing to 0, and keeps the old bbox object if the quantized area is unchanged. */
-export function normalizeCamera(c: CameraEvent, prevBbox: Bbox | null): { zoom: number; bearing: number; bbox: Bbox } {
+export function normalizeCamera(c: CameraEvent, prevBbox: Bbox | null): { zoom: number; bearing: number; bbox: Bbox; widthKm: number } {
   const next = quantizeBbox(c.bounds, c.zoom);
   return {
     zoom: Math.round(c.zoom * 2) / 2,
+    widthKm: Math.round(bboxWidthKm(c.bounds)),
     bearing: Math.abs(c.bearing) < 0.5 ? 0 : c.bearing,
     bbox: prevBbox && prevBbox.every((v, i) => v === next[i]) ? prevBbox : next,
   };
@@ -37,6 +38,7 @@ export function useMapCamera(args: {
   const { mapRef, active, autoLocate } = args;
   const [bbox, setBbox] = useState<Bbox | null>(null);
   const [zoom, setZoom] = useState(0);
+  const [widthKm, setWidthKm] = useState(Infinity);
   const [bearing, setBearing] = useState(0);
   const center = useRef<[number, number]>(DEFAULT_CAMERA.center);
   const onFocusRef = useRef(args.onFocus);
@@ -52,6 +54,7 @@ export function useMapCamera(args: {
     bboxRef.current = n.bbox;
     setBbox(n.bbox);
     setZoom(n.zoom);
+    setWidthKm(n.widthKm);
     setBearing(n.bearing);
   }, []);
 
@@ -86,5 +89,5 @@ export function useMapCamera(args: {
     });
   }, [autoLocate, flyToLocation]);
 
-  return { bbox, zoom, bearing, center, onCameraChange, flyToLocation, onMapReady };
+  return { bbox, zoom, widthKm, bearing, center, onCameraChange, flyToLocation, onMapReady };
 }

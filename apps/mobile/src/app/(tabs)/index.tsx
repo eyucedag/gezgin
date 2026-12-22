@@ -56,7 +56,7 @@ export default function MapTab() {
   const { dispatch, picking, placeId: selectedPlace } = sel;
   const { status, location, locate, autoLocate, requestPermission, dismiss } = useCurrentLocation(isFocused);
   const userHeading = useUserHeading(isFocused && mapState === 'ready' && location !== null);
-  const { bbox, zoom, bearing, center, onCameraChange, flyToLocation, onMapReady } = useMapCamera({
+  const { bbox, zoom, widthKm, bearing, center, onCameraChange, flyToLocation, onMapReady } = useMapCamera({
     mapRef,
     active: isFocused && mapState === 'ready',
     autoLocate,
@@ -69,7 +69,7 @@ export default function MapTab() {
     const d = selectedDetail.data;
     if (d && d.id === selectedPlace) reveal(d.category, d.subcategory);
   }, [selectedDetail.data, selectedPlace, reveal]);
-  const data = useMapData({ bbox, zoom, ready: mapState === 'ready', guest, selectedPlace, location });
+  const data = useMapData({ bbox, zoom, widthKm, ready: mapState === 'ready', guest, selectedPlace, location });
   const dailyPicks = useDailyPicks(guest ? null : location);
   const highlights = useMemo(() => dailyPicks.map((p) => ({ id: p.id, lng: p.lng, lat: p.lat })), [dailyPicks]);
   const pickingAny = picking || routePicking || chatPick !== null;

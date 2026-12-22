@@ -21,6 +21,11 @@ export type Bbox = [number, number, number, number];
  * Expands the visible bounds by 25 % and snaps them to a zoom-dependent grid, so small pans reuse the
  * cached query instead of hitting the server again.
  */
+/** Width of an area in kilometres, measured at its middle latitude. */
+export function bboxWidthKm([w, s, e, n]: Bbox): number {
+  return Math.abs(e - w) * 111.32 * Math.cos((((s + n) / 2) * Math.PI) / 180);
+}
+
 export function quantizeBbox([w, s, e, n]: Bbox, zoom: number): Bbox {
   const padX = (e - w) * 0.25;
   const padY = (n - s) * 0.25;

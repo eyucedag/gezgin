@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { topSeverity, useAreaAlerts } from '../alerts/api';
 import type { MapDensityPoint, MapFriend, MapPlacePoint, UserLocation } from '../map/bridge';
 import { usePlaceAmenitiesInView, usePlacesInView } from '../places/api';
-import { DENSITY_MAX_ZOOM, filterDensity, usePlacesDensity } from '../places/density';
+import { DENSITY_MIN_SPAN_KM, filterDensity, usePlacesDensity } from '../places/density';
 import { applyAmenityFilter, applyFilters, usePlaceFilters, withOpenPlace } from '../places/filterStore';
 import type { Bbox } from '../places/geo';
 import { avatarPublicUrl } from '../profile/api';
@@ -14,8 +14,8 @@ const NO_DENSITY: MapDensityPoint[] = [];
 const NO_PLACES: MapPlacePoint[] = [];
 const subcategoryCategory = (slug: string) => subcategoryBySlug(slug)?.category;
 
-/** Zoomed out → density (heat) layer; zoomed in → single places. */
-export const isDenseZoom = (zoom: number) => zoom < DENSITY_MAX_ZOOM;
+/** Zoomed out (the screen spans 100 km or more) → density (heat) layer; closer → single places. */
+export const isDenseSpan = (widthKm: number) => widthKm >= DENSITY_MIN_SPAN_KM;
 
 /** Places drawn as markers: none while zoomed out; otherwise filtered, keeping the open place visible. */
 export function buildVisiblePlaces(args: {
@@ -42,13 +42,15 @@ export function isFilterEmpty(args: { ready: boolean; categoryCount: number; den
 export function useMapData(args: {
   bbox: Bbox | null;
   zoom: number;
+  /** width of the visible area in km */
+  widthKm: number;
   ready: boolean;
   guest: boolean;
   selectedPlace: string | null;
   location: UserLocation | null;
 }) {
-  const { bbox, zoom, ready, guest, selectedPlace, location } = args;
-  const dense = isDenseZoom(zoom);
+  const { bbox, zoom, widthKm, ready, guest, selectedPlace, location } = args;
+  const dense = isDenseSpan(widthKm);
   const { categories, subcategories, amenities } = usePlaceFilters();
 
   const places = usePlacesInView(dense ? null : bbox);

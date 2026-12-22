@@ -1,13 +1,14 @@
-import { buildVisiblePlaces, isDenseZoom, isFilterEmpty } from '../useMapData';
+import { buildVisiblePlaces, isDenseSpan, isFilterEmpty } from '../useMapData';
 
 jest.mock('../../../lib/supabase', () => ({ requireSupabase: jest.fn() }));
 
 const p = (id: string, s: string, c: string) => ({ id, lng: 30, lat: 36, c, s, t: false });
 
 describe('map data rules (locked before the map screen split)', () => {
-  it('switches from heat layer to markers at zoom 8', () => {
-    expect(isDenseZoom(8.5)).toBe(true);
-    expect(isDenseZoom(9)).toBe(false);
+  it('switches from heat layer to markers when the screen spans less than 100 km', () => {
+    expect(isDenseSpan(150)).toBe(true);
+    expect(isDenseSpan(100)).toBe(true);
+    expect(isDenseSpan(99)).toBe(false);
   });
   const base = { categories: ['nature'], subcategories: [], amenities: [], amenityData: undefined, selectedPlace: null };
   const points = [p('a', 'waterfall', 'nature'), p('b', 'campsite', 'accommodation')];
