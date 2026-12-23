@@ -14,7 +14,7 @@ const NO_DENSITY: MapDensityPoint[] = [];
 const NO_PLACES: MapPlacePoint[] = [];
 const subcategoryCategory = (slug: string) => subcategoryBySlug(slug)?.category;
 
-/** Zoomed out (the screen spans 100 km or more) → density (heat) layer; closer → single places. */
+/** Zoomed out (the screen spans 50 km or more) → density (heat) layer; closer → single places. */
 export const isDenseSpan = (widthKm: number) => widthKm >= DENSITY_MIN_SPAN_KM;
 
 /** Places drawn as markers: none while zoomed out; otherwise filtered, keeping the open place visible. */

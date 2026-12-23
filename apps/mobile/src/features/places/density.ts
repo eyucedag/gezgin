@@ -5,10 +5,10 @@ import type { Bbox } from './geo';
 
 /**
  * The map shows a density (heat) layer instead of single places once the screen is at least this many
- * kilometres wide (owner decision, part 8; set to 100 km on 2026-12-22). Measured on the real visible
+ * kilometres wide (owner decision, part 8; set to 100 km, then 50 km on 2026-12-22). Measured on the real visible
  * width, so it does not depend on the phone's screen size.
  */
-export const DENSITY_MIN_SPAN_KM = 100;
+export const DENSITY_MIN_SPAN_KM = 50;
 
 /** Grid cell size in degrees for a zoom level: roughly 4–8 cells across a phone screen width per heat blob. */
 export function densityCellDeg(zoom: number): number {

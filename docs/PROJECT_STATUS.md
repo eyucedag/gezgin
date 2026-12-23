@@ -182,3 +182,4 @@ _2026-12-11 → 2026-12-15 kayıtları (rota/profil sadeleştirme, KVKK adımlar
 - 2026-12-22 (uygulama): yoğunluk katmanı hiçbir kategori seçili değilken de tüm kategorileri gösterir (proje sahibi kararı); günün noktalarında ilçenin kendi yerleri takviyede garanti edildi. Cihaz testi Y18 (7).
 - 2026-12-22 (uygulama): yoğunluk katmanı biraz daha yakınken de görünsün diye eşik zoom 8 → 9 yapıldı (DENSITY_MAX_ZOOM). Cihaz testi Y18 (7).
 - 2026-12-22 (uygulama): yoğunluk eşiği zoom yerine görünen genişliğe bağlandı: ekranda en az 100 km görünürken yoğunluk, daha yakınken yer işaretleri (DENSITY_MIN_SPAN_KM; telefon boyutundan bağımsız). Önceki zoom 8 → 9 değişikliği geri alındı. Cihaz testi Y18 (7).
+- 2026-12-22 (uygulama): yoğunluk eşiği 100 km → 50 km (proje sahibi isteği; DENSITY_MIN_SPAN_KM). Cihaz testi Y18 (7).
